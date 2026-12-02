@@ -795,7 +795,12 @@ function OrderCenter({changed,refreshToken,initialId,openManual,openIntake}){
       <OrderFinanceSummary finance={finance} onQuote={()=>setTab('quote')} onSettle={()=>setTab('settlement')}/>
       <OrderPhotoDocs files={files} addFiles={addOrderFiles} openFile={openOrderFile} openDocs={()=>setTab('docs')} getThumbnail={api.attachments.thumbnail}/>
       <section className="orderOverviewComplaint"><Panel title="Zgłoszenie klienta"><p className="complaint">{o.complaint||'Nie dodano jeszcze opisu zgłoszenia.'}</p><div className="orderComplaintMeta"><span>Priorytet: <b>{o.priority==='PILNY'?'Pilne':'Standardowe'}</b></span><span>Limit diagnostyki: <b>{money(o.diagnosis_limit)}</b></span></div></Panel></section>
-      <Panel title="Co blokuje zlecenie">{partsOpen.length?<>{partsOpen.slice(0,6).map(p=><div className="blocker" key={p.id}><b>{p.name}</b><span>{p.status.replaceAll('_',' ')} {p.expected_at&&`· ETA ${new Date(p.expected_at).toLocaleString('pl-PL')}`}</span></div>)}</>:closeout?.parts_documented?<div className="okbox">✓ Części rozliczone i zamknięte</div>:<div className="pendingbox">○ Części zostaną sprawdzone po akceptacji zakresu</div>}{!hasBasicDiagnosis(diag)&&<div className="warnbox">! Brak opisu rozpoznanej usterki</div>}</Panel>
+      <Panel title="Wymaga uwagi"><div className="orderAttentionList">
+ {partsOpen.length>0&&<div className="orderAttentionItem"><div><b>Części wymagają obsługi</b><span>{partsOpen.length} otwartych pozycji</span></div><button type="button" onClick={()=>setTab('parts')}>Otwórz części</button></div>}
+ {!hasBasicDiagnosis(diag)&&<div className="orderAttentionItem"><div><b>Brak zapisanej diagnozy</b><span>Uzupełnij rozpoznanie usterki po diagnostyce</span></div><button type="button" onClick={()=>setTab('diagnosis')}>Otwórz diagnozę</button></div>}
+ {o.wait_state&&o.wait_state!=='BRAK'&&<div className="orderAttentionItem"><div><b>Zlecenie oczekuje</b><span>{o.wait_state==='KLIENT'?'Na klienta':o.wait_state==='CZESCI'?'Na części':'Na decyzję'}</span></div></div>}
+ {!partsOpen.length&&hasBasicDiagnosis(diag)&&(!o.wait_state||o.wait_state==='BRAK')&&<p className="orderAttentionClear">Brak aktualnie oznaczonych blokad. Kolejne czynności wybierzesz w odpowiedniej zakładce zlecenia.</p>}
+ </div></Panel>
       <OrderCompletionPanel data={completionData} setTab={setTab}/>
      <Panel title="Podsumowanie realizacji"><div className="centerFacts"><div><span>Czas rzeczywisty</span><b>{durText(actualMinutes)}</b></div><div><span>Pozycje robocizny</span><b>{items.length}</b></div><div><span>Zdjęcia / pliki</span><b>{files.length}</b></div><div><span>Otwarte części</span><b>{partsOpen.length}</b></div></div></Panel>
    </div>}
