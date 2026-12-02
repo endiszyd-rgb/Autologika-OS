@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/ios-pwa
+      - feature/ios-aztec-zxing-wasm-20261202
       - audit/ios-sync-integrity
   workflow_dispatch:
 
