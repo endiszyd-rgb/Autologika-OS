@@ -1,0 +1,10 @@
+
+.vinCopy{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-width:0;vertical-align:middle}
+.vinCopyText{overflow-wrap:anywhere;word-break:break-all;min-width:0}
+.vinCopyButton{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;min-height:30px!important;padding:5px!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:8px!important;background:rgba(255,255,255,.045)!important;color:inherit!important;cursor:pointer;touch-action:manipulation}
+.vinCopyButton:hover{background:rgba(255,255,255,.1)!important}
+.vinCopyButton:focus-visible{outline:2px solid #f593a7;outline-offset:2px}
+.vinCopyButton.copied{color:#8edb90!important}
+.vinInputRow{display:flex;align-items:center;gap:6px;min-width:0}
+.vinInputRow>input{flex:1 1 auto;min-width:0;width:100%}
+.vinUnavailable{color:inherit;opacity:.65}
