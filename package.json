@@ -39,7 +39,8 @@
     "polish-vehicle-registration-certificate-decoder": "^1.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "tesseract.js": "^7.0.0"
+    "tesseract.js": "^7.0.0",
+    "zxing-wasm": "3.1.3"
   },
   "devDependencies": {
     "@babel/parser": "^7.29.8",
