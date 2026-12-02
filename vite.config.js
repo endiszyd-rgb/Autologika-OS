@@ -15,6 +15,10 @@ export default defineConfig({
         ['pol.traineddata.gz','node_modules/@tesseract.js-data/pol/4.0.0/pol.traineddata.gz']
       ])this.emitFile({type:'asset',fileName:`ocr/${name}`,source:fs.readFileSync(source)})
     }},
+    {name:'local-aztec-wasm',generateBundle(){
+      this.emitFile({type:'asset',fileName:'aztec/zxing_reader.wasm',
+        source:fs.readFileSync('node_modules/zxing-wasm/dist/reader/zxing_reader.wasm')})
+    }},
     VitePWA({
       registerType: 'prompt',
       injectRegister: null,
@@ -44,7 +48,7 @@ export default defineConfig({
         clientsClaim: false,
         skipWaiting: false,
         navigateFallback: 'index.html',
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm}'],
         globIgnores:['ocr/**'],
         runtimeCaching: [
           {
