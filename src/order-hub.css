@@ -342,3 +342,12 @@ html.ui2 .orderCenterPage .orderAttentionItem span{color:var(--ui-text-3);font-s
 html.ui2 .orderCenterPage .orderAttentionItem button{flex:none;padding:9px 12px;border-radius:9px}
 html.ui2 .orderCenterPage .orderAttentionClear{margin:0;color:var(--ui-text-3);line-height:1.55}
 @media(max-width:620px){html.ui2 .orderCenterPage .orderAttentionItem{align-items:stretch;flex-direction:column}html.ui2 .orderCenterPage .orderAttentionItem button{width:100%}}
+
+/* Ręczny pomiar dostępny wyłącznie w zaawansowanej diagnostyce. */
+.diagnosticTimer{display:grid;gap:12px;padding:14px;border:1px solid #6c4a52;border-radius:12px;background:#28171d;margin-bottom:14px;min-width:0}
+.diagnosticTimer>div:first-child{display:grid;gap:5px}
+.diagnosticTimer>div:first-child small{color:#bdaab1;font-size:12px;line-height:1.45}
+.diagnosticTimer .actionrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.diagnosticTimer .workerSelect{flex:1 1 200px;min-width:0;max-width:100%}
+.diagnosticTimer .diagnosticTimerTotal{font-size:13px;color:#c5b7bc}
+.diagnosticTimer .diagnosticTimerTotal b{color:#fff}

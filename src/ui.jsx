@@ -25,6 +25,7 @@ const paths = {
  arrow:'M5 12h14 M13 6l6 6-6 6',
  car:'M5 9l2-5h10l2 5 M3 10l2-1h14l2 1v8H3z M5 18v3 M19 18v3 M6 13h2 M16 13h2',
  check:'m5 12 4 4L19 6',
+ copy:'M8 8h12v13H8z M16 8V3H4v13h4',
  play:'m8 4 12 8-12 8z',
  chevron:'m9 5 7 7-7 7',
  bolt:'m13 2-9 12h7l-1 8 10-12h-7z',

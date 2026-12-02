@@ -8,6 +8,7 @@ import {moneyExact,moneyWhole,formatPhone} from './format.mjs'
 import './order-hub.css'
 import {VehiclePhoto} from './vehicle-photo.jsx'
 import {Icon,StatusBadge} from './ui.jsx'
+import {VinCopy} from './vin-copy.jsx'
 import {DOC_CATEGORIES,docCategory,documentationStats,isImageFile,itemCategory,newestFirst,orderFinance,orderProgress,orderSections,vehicleSpecs,vehicleTitle} from './order-hub-model.mjs'
 
 export const formatMoney=moneyExact
@@ -22,7 +23,7 @@ export function PlateBadge({plate}){
 export function VehicleSpecChips({vehicle}){
  const specs=vehicleSpecs(vehicle)
  if(!specs.length&&!vehicle?.vin)return null
- return <dl className="vehicleSpecChips">{specs.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}{vehicle?.vin&&<div className="vin"><dt>VIN</dt><dd>{vehicle.vin}</dd></div>}</dl>
+ return <dl className="vehicleSpecChips">{specs.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}{vehicle?.vin&&<div className="vin"><dt>VIN</dt><dd><VinCopy vin={vehicle.vin}/></dd></div>}</dl>
 }
 
 export function IntakeVehicleCard({vehicle}){
