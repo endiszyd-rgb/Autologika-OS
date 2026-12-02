@@ -136,3 +136,22 @@ html.ui2 .laborCalc .laborManualFields input{width:100%}
 @media (prefers-reduced-motion:reduce){
  html.ui2 .laborCalc *,html.ui2 .laborCalc *::before{transition:none!important;animation:none!important}
 }
+
+
+/* Compact DVI editor and usable touch targets on iPhone. */
+.orderDviComposer{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.orderDviComposer label{min-width:0}
+.orderDviComposer :is(input,textarea,select){max-width:100%;min-width:0}
+.orderDviReminder{display:flex!important;flex-direction:row;align-items:center;gap:12px;padding:12px;border:1px solid #55433a;border-radius:12px;background:#2a1e17;color:#f1ddba!important}
+.orderDviReminder input{flex:0 0 22px;width:22px;height:22px}
+.orderDviButtons{display:flex;justify-content:flex-end;gap:9px}
+.orderDviItemActions{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+.orderDviItemActions button{min-height:42px}
+@media(max-width:750px){
+ .orderDviComposer{grid-template-columns:1fr}
+ .orderDviButtons{flex-wrap:wrap}
+ .dviList article{grid-template-columns:minmax(0,1fr)!important;gap:9px}
+ .dviList article>div:last-child,.dviList article>strong{grid-column:1!important}
+ .orderDviItemActions{justify-content:flex-start}
+ .repairWorkspaceIntro ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
