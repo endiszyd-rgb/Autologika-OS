@@ -1253,6 +1253,27 @@ ipcMain.handle('repairs:snapshotEstimate',(_,{orderId,quoteId,status})=>snapshot
 ipcMain.handle('dvi:list',(_,orderId)=>listDvi(getDb(),orderId))
 ipcMain.handle('dvi:create',(_,{orderId,author})=>createDviInspection(getDb(),{orderId,author}))
 ipcMain.handle('dvi:addItem',(_,{inspectionId,data})=>addDviItem(getDb(),{inspectionId,data}))
+ipcMain.handle('dvi:updateItem',(_,{itemId,data})=>{
+ const db=getDb(),item=db.prepare('SELECT i.*,d.order_id FROM dvi_items i JOIN dvi_inspections d ON d.id=i.inspection_id WHERE i.id=?').get(Number(itemId))
+ if(!item)throw new Error('Pozycja DVI nie istnieje.')
+ requireEditableOrder(db,item.order_id)
+ if(item.repair_operation_id)throw new Error('Pozycja jest powiązana z naprawą; najpierw rozlicz naprawę.')
+ const status=String(data.status||item.status).toUpperCase()
+ if(!['OK','OBSERVATION','REPAIR'].includes(status))throw new Error('Nieprawidłowy status DVI.')
+ const description=String(data.description??item.description).trim(),area=String(data.area??item.area).trim()
+ if(!description||!area)throw new Error('Uzupełnij obszar i opis.')
+ db.prepare("UPDATE dvi_items SET area=?,description=?,status=?,proposed_amount=?,decision=CASE WHEN ?='REPAIR' THEN 'PENDING' ELSE decision END WHERE id=?")
+  .run(area,description,status,Math.max(0,Number(data.amount??item.proposed_amount)||0),status,item.id)
+ return {ok:true,id:item.id}
+})
+ipcMain.handle('dvi:removeItem',(_,itemId)=>{
+ const db=getDb(),item=db.prepare('SELECT i.*,d.order_id FROM dvi_items i JOIN dvi_inspections d ON d.id=i.inspection_id WHERE i.id=?').get(Number(itemId))
+ if(!item)throw new Error('Pozycja DVI nie istnieje.')
+ requireEditableOrder(db,item.order_id)
+ if(item.repair_operation_id)throw new Error('Pozycja jest powiązana z naprawą — nie można jej usunąć.')
+ db.prepare('DELETE FROM dvi_items WHERE id=?').run(item.id)
+ return {ok:true,id:item.id}
+})
 ipcMain.handle('dvi:decide',(_,{itemId,decision,decidedBy})=>decideDviItem(getDb(),{itemId,decision,decidedBy}))
 ipcMain.handle('dvi:convertToRepair',(_,{itemId,data})=>convertDviItemToRepair(getDb(),{itemId,data}))
 ipcMain.handle('dvi:createToken',(_,{inspectionId,ttlHours})=>createDviToken(getDb(),{inspectionId,ttlHours}))

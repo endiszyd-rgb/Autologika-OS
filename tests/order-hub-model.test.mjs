@@ -140,8 +140,9 @@ test('Order Center keeps smoke-test hooks and wires the new presentational block
   assert.match(center,/<OrderSectionTiles sections=\{sections\} activeTab=\{tab\} setTab=\{setTab\}\/>/)
   assert.match(center,/<OrderPhotoDocs files=\{files\} addFiles=\{addOrderFiles\}/,'zdjęcia dodawane istniejącą ścieżką (PC i PWA)')
   assert.match(center,/exportPdf=\{kind=>api\.orders\.exportPdf\(o\.id,kind\)\}/)
-  const quickGrid=center.match(/<div className="quickGrid compact">([\s\S]*?)<\/div><\/Panel>/)[1]
-  assert.equal((quickGrid.match(/<button/g)||[]).length,4,'szybkie akcje bez zmian (test UI liczy aktywne przyciski)')
+  assert.doesNotMatch(center, /title="Szybkie akcje"/, 'uproszczony przegląd nie zawiera zbędnych szybkich akcji')
+  assert.match(center, /orderOverviewComplaint/, 'zgłoszenie klienta ma wydzieloną sekcję')
+  assert.match(center, /title="Wymaga uwagi"/, 'blokady zastąpiono listą działań')
 })
 
 test('quick intake renders a single vehicle card instead of the duplicated preview',async()=>{
