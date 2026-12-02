@@ -332,3 +332,13 @@ html.ui2 .orderCenterPage .orderComplaintMeta b{color:var(--ui-text)}
  html.ui2 .orderCenterPage .orderTabPrimary button{flex:1 1 calc(50% - 6px);font-size:11px;letter-spacing:0;padding:9px 5px}
  html.ui2 .orderCenterPage .orderTabSecondary button{flex:1 1 auto;padding-inline:9px;font-size:12px}
 }
+
+
+html.ui2 .orderCenterPage .orderAttentionList{display:grid;gap:10px;min-width:0}
+html.ui2 .orderCenterPage .orderAttentionItem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--ui-border);border-radius:11px;background:var(--ui-surface-2)}
+html.ui2 .orderCenterPage .orderAttentionItem>div{display:grid;gap:4px;min-width:0}
+html.ui2 .orderCenterPage .orderAttentionItem b{color:var(--ui-text);font-size:13px}
+html.ui2 .orderCenterPage .orderAttentionItem span{color:var(--ui-text-3);font-size:12px}
+html.ui2 .orderCenterPage .orderAttentionItem button{flex:none;padding:9px 12px;border-radius:9px}
+html.ui2 .orderCenterPage .orderAttentionClear{margin:0;color:var(--ui-text-3);line-height:1.55}
+@media(max-width:620px){html.ui2 .orderCenterPage .orderAttentionItem{align-items:stretch;flex-direction:column}html.ui2 .orderCenterPage .orderAttentionItem button{width:100%}}
