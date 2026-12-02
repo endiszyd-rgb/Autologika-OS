@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   # Preview branch builds must never cancel the production Pages publication.
-  group: ${{ github.ref == 'refs/heads/main' && 'pages' || github.ref }}
+  group: ${{ github.ref == 'refs/heads/main' && 'autologika-ios-production-only' || format('autologika-preview-{0}', github.ref) }}
   cancel-in-progress: true
 
 jobs:
