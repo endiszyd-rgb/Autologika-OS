@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/ios-pwa
+      - feature/manual-order-attention-20261202
       - fix/ios-zoom-vin-copy-20261202
       - feature/order-dvi-ux-20261202
       - feature/ios-aztec-zxing-wasm-20261202
