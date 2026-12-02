@@ -1120,6 +1120,13 @@ ipcMain.handle('settings:getApprovalArchive',()=>({path:archiveBasePath(app,getD
 ipcMain.handle('settings:openApprovalArchive',async()=>{const target=archiveBasePath(app,getDb());fs.mkdirSync(target,{recursive:true});const error=await shell.openPath(target);if(error)throw new Error(error);return{ok:true,path:target}})
 ipcMain.handle('settings:chooseApprovalArchive',async()=>{const db=getDb(),current=archiveBasePath(app,db),result=await dialog.showOpenDialog({title:'Wybierz folder archiwum akceptacji',defaultPath:current,properties:['openDirectory','createDirectory']});if(result.canceled||!result.filePaths[0])return{canceled:true,path:current};const selected=path.resolve(result.filePaths[0]);db.prepare(`INSERT INTO sync_meta(key,value) VALUES ('approval_archive_path',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value`).run(selected);return{canceled:false,path:selected}})
 
+ipcMain.handle('timeline:addAttention',(_,{orderId,details})=>{
+ const db=getDb(),value=String(details||'').trim()
+ requireEditableOrder(db,orderId)
+ if(!value||value.length>1500)throw new Error('Uwaga musi zawierać od 1 do 1500 znaków.')
+ const result=db.prepare("INSERT INTO order_events(order_id,event_type,title,details) VALUES (?,'MANUAL_ATTENTION','Uwaga warsztatu',?)").run(orderId,value)
+ return {ok:true,id:Number(result.lastInsertRowid)}
+})
 ipcMain.handle('timeline:list',(_,orderId)=>{
   const db=getDb()
   const events=db.prepare(`SELECT id,event_type type,title,details,created_at FROM order_events WHERE order_id=?`).all(orderId)
