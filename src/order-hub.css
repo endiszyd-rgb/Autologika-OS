@@ -351,3 +351,12 @@ html.ui2 .orderCenterPage .orderAttentionClear{margin:0;color:var(--ui-text-3);l
 .diagnosticTimer .workerSelect{flex:1 1 200px;min-width:0;max-width:100%}
 .diagnosticTimer .diagnosticTimerTotal{font-size:13px;color:#c5b7bc}
 .diagnosticTimer .diagnosticTimerTotal b{color:#fff}
+
+
+html.ui2 .orderCenterPage .orderAttentionComposer{display:grid;gap:10px;padding:14px;border:1px solid var(--ui-border-strong);border-radius:12px;background:var(--ui-surface-2)}
+html.ui2 .orderCenterPage .orderAttentionComposer label{font-size:13px;font-weight:650;color:var(--ui-text)}
+html.ui2 .orderCenterPage .orderAttentionComposer textarea{display:block;width:100%;min-width:0;box-sizing:border-box;font-size:16px;line-height:1.55;resize:vertical}
+html.ui2 .orderCenterPage .orderAttentionComposer .actionrow{justify-content:flex-end;flex-wrap:wrap}
+html.ui2 .orderCenterPage .orderAttentionItem.manual{border-left:3px solid var(--ui-accent-text)}
+html.ui2 .orderCenterPage .orderAttentionItem.manual span{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+html.ui2 .orderCenterPage .orderAttentionItem.manual small{color:var(--ui-text-3)}
