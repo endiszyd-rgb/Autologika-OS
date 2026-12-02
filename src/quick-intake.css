@@ -9,3 +9,10 @@
 @media(max-width:720px){.intakeDuplicateWarning{align-items:stretch;flex-direction:column}.intakeDuplicateWarning>div:last-child{justify-content:stretch}.intakeDuplicateWarning button{flex:1}}
 
 .intakeScanActions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}.intakeScanActions button{min-height:44px}.intakeScanActions small{color:#aab5ad}
+
+
+.intakeVehicleAlerts{margin:12px 0;padding:14px 16px;border:1px solid #c18b3b;border-left:4px solid #dfaa4a;border-radius:14px;background:#2a2115;color:#f7ecd4}
+.intakeVehicleAlerts>div{display:grid;gap:4px}.intakeVehicleAlerts strong{font-size:15px}.intakeVehicleAlerts small{color:#d5ba89}
+.intakeVehicleAlerts ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.intakeVehicleAlerts li{display:grid;gap:4px;padding:10px 12px;border:1px solid #6f5630;border-radius:10px;background:#21190e}
+.intakeVehicleAlerts li b{font-size:13px}.intakeVehicleAlerts li span{font-size:12px;color:#d4be9e;overflow-wrap:anywhere}
