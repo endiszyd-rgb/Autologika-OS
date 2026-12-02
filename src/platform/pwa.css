@@ -63,3 +63,11 @@ body{padding-left:var(--pwa-safe-left);padding-right:var(--pwa-safe-right);overs
 .pwaPlatform .aztecCamera{z-index:11010;inset:auto 0 auto 0;top:var(--pwa-overlay-top,0px);height:var(--pwa-overlay-height,100dvh);min-height:0;grid-template-rows:auto minmax(70px,1fr) auto;overflow:hidden}.aztecCamera .aztecCameraTop{min-height:0;flex-shrink:0}.aztecCamera .aztecViewport{min-height:0;overflow:hidden}.aztecCamera .aztecCameraPanel{min-height:0;max-height:48dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}.aztecCamera .aztecCameraActions{flex-wrap:wrap;overflow:visible}.aztecCamera .aztecCameraActions .pwaNativeFile{flex:1 1 140px}
 
 .pwaDeliveryReview{display:grid;gap:10px}.pwaDeliveryReview label{display:grid;gap:5px}.pwaDeliveryItem{display:grid;gap:10px;border:1px solid #536552;border-radius:10px;padding:12px;min-width:0}.pwaDeliveryItem input{max-width:100%;min-width:0}.pwaDeliveryItem input[type=checkbox]{width:24px;height:24px}.pwaDeliveryNumbers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Safari: stop automatic focus zoom and horizontal overflow that mimics zoom. */
+@media (max-width:900px){
+ html:has(.pwaPlatform),body:has(.pwaPlatform),.pwaPlatform{max-width:100%;overflow-x:clip}
+ .pwaPlatform :is(input,textarea,select){font-size:16px!important}
+ .pwaPlatform :is(.shell,.shell>main,.orderCenterPage,.workspaceContent,.orderTabDock,.intakePage){min-width:0;max-width:100%;box-sizing:border-box}
+ .pwaPlatform :is(img,video,canvas){max-width:100%}
+}
