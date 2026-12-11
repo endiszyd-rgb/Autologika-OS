@@ -576,3 +576,20 @@ html.ui2 :where(.shell,.modal,.plannerModal,.stockModal) :is(button.primary,.rel
  /* Kalkulator: pole czasu wyróżnione także na telefonie (ogólna reguła telefonu wymusza 16 px) */
  html.ui2 .laborCalc .laborCalcHours input{font-size:20px!important}
 }
+
+/* Desktop: readable navigation and quieter dashboard; touch layouts unchanged. */
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+ html.ui2:not(.pwaPlatform) .shell>aside .navSection button{color:var(--ui-text-2)}
+ html.ui2:not(.pwaPlatform) .shell>aside .navSection button em{font-size:var(--ui-text-md)}
+ html.ui2:not(.pwaPlatform) .shell>aside .navSection button.active{color:var(--ui-text)}
+ html.ui2:not(.pwaPlatform) .shell>aside .navSection button.active em{font-weight:var(--ui-weight-semibold)}
+ html.ui2:not(.pwaPlatform) .studioKpi .kpiTop,
+ html.ui2:not(.pwaPlatform) .studioKpi .kpiBottom{font-size:var(--ui-text-sm);color:var(--ui-text-2)}
+ html.ui2:not(.pwaPlatform) .studioOrderLabels{font-size:var(--ui-text-xs);color:var(--ui-text-2)}
+ html.ui2:not(.pwaPlatform) .studioFilters button{font-size:var(--ui-text-xs);min-height:32px;color:var(--ui-text-2)}
+ html.ui2:not(.pwaPlatform) .studioFilters button.active,
+ html.ui2:not(.pwaPlatform) .studioFilters button[aria-pressed="true"]{color:var(--ui-text)}
+ html.ui2:not(.pwaPlatform) .shell .studioKpi:hover:not(:disabled),
+ html.ui2:not(.pwaPlatform) .shell .studioKpi:active:not(:disabled){transform:none}
+ html.ui2:not(.pwaPlatform) :is(.studioOrder,.studioAttention,.studioAppointment,.studioTimer,.studioKpi,.studioFilters button):focus-visible{outline:2px solid var(--ui-border-focus);outline-offset:-2px}
+}
