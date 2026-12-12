@@ -12,3 +12,17 @@ html:not(.ui2) :is(.primary,.releaseVehicleButton){background:#e52532!important;
 html.workshopOutdoor{font-size:17px}html.workshopOutdoor body{--text2:#c8c5c6;--line:#5c5558}html.workshopOutdoor .panel,html.workshopOutdoor .studioPanel,html.workshopOutdoor .centerTabs,html.workshopOutdoor .centerPicker{background:#160d0f!important;backdrop-filter:none!important;border-color:#716a6d!important}html.workshopOutdoor button,html.workshopOutdoor input,html.workshopOutdoor select,html.workshopOutdoor textarea{min-height:50px;font-size:14px}html.workshopOutdoor aside nav button{min-height:50px}html.workshopOutdoor small,html.workshopOutdoor .muted{color:#c8c5c6!important}
 @media(max-width:600px){.orderTabDock>.orderTabSecondary{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.orderTabDock>.orderTabSecondary>button{padding-inline:4px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Compact desktop order header; retain the existing mobile layout and actions. */
+@media(min-width:1100px){
+  .orderCenterPage .centerHero.orderHero{gap:12px;padding:12px 14px;margin-bottom:8px;align-items:center}
+  .orderCenterPage .centerHeroIdentity{min-width:0;overflow-wrap:anywhere}
+  .orderCenterPage .centerHero.orderHero h2{font-size:24px;line-height:1.2;margin:3px 0 5px}
+  .orderCenterPage .orderTitleRow{gap:10px;margin:4px 0;flex-wrap:wrap}
+  .orderCenterPage .orderTitleRow>button{min-height:44px}
+  .orderCenterPage .centerHeroRight{gap:4px;flex-shrink:0}
+  .orderCenterPage .centerHeroRight>b{font-size:24px;line-height:1.2}
+  .orderCenterPage .workflowAdvisor{gap:12px;padding:9px 12px;margin-bottom:8px;flex-wrap:wrap}
+  .orderCenterPage .workflowAdvisor>div:first-child{flex:1 1 260px;min-width:0}
+  .orderCenterPage .workflowAdvisor .actionrow{display:flex;flex-wrap:wrap;white-space:normal;gap:6px}
+}
