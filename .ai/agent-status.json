@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "tasks": {
+    "UI-01": {
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "TODO"
+    },
+    "UI-02": {
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO"
+    },
+    "UI-03": {
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO"
+    },
+    "UI-04": {
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO"
+    },
+    "QA-01": {
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO"
+    }
+  },
+  "claims": {},
+  "history": []
+}
