@@ -39,7 +39,7 @@
       "paths": [
         ".github/workflows/pr-checks.yml"
       ],
-      "expires": "2026-12-13T22:44:00.972Z"
+      "expires": "2026-12-13T22:48:28.712Z"
     },
     "UI-03": {
       "agent": "Claude",
@@ -95,6 +95,13 @@
       "agent": "Claude",
       "id": "UI-03",
       "detail": "reopen from REVIEW: npm run test:ui (ui-preview.cjs) fails on PR #28 - script expects customer <select> removed by the new search; adapt test"
+    },
+    {
+      "at": "2026-12-13T22:18:28.712Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "CI-01",
+      "detail": ""
     }
   ]
 }
