@@ -1,7 +1,10 @@
-# Queue
-- P0: PR #26 dashboard order lists and quick actions; verify existing work first.
-- P0: PR #27 order center, verify overlap with #21.
-- P1: vehicle intake simplify without removing consents.
-- P1: calendar desktop UX and mobile regression checks.
-- P1: full build and visual checks when environment permits.
-Mark completed only with commit and verification. Claim task before editing; release on completion or blockage.
+# Shared task queue
+Assignments are proposed work ownership, not proof an agent is running. Status: TODO, IN_PROGRESS, BLOCKED, REVIEW, DONE. Only owner edits assigned scope unless explicit handoff. Claim via STATE.md with blob SHA compare-and-swap before editing; on conflict re-read. Record branch, PR, paths, lease expiry (UTC), last SHA, next action. No overlapping file edits without coordination.
+| ID | Priority | Owner | Backup | Status | Scope |
+|---|---|---|---|---|---|
+| UI-01 | P0 | ChatGPT | Codex | TODO | PR #26 dashboard/navigation; shell.css |
+| UI-02 | P0 | Codex | Claude | TODO | PR #27 order center; check #21 overlap; main.jsx and workshop-ergonomics.css |
+| UI-03 | P1 | Claude | Codex | TODO | Vehicle intake; preserve consents; wait for UI-02 if shared files |
+| UI-04 | P1 | Codex | Claude | TODO | Calendar desktop/mobile UX; wait for conflicting tasks |
+| QA-01 | P1 | Codex | ChatGPT | TODO | Build, tests and visual regression; review feature branches |
+ChatGPT coordinates queue and reviews UX; Claude handles complex logic and architecture; Codex implements and tests. Backup may claim BLOCKED task after owner releases it or lease expires and branch/PR is checked. DONE requires commit and verification evidence. Aztec frozen.
