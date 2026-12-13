@@ -30,6 +30,11 @@
       "owner": "Claude",
       "backup": "Codex",
       "status": "REVIEW"
+    },
+    "QA-02": {
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO"
     }
   },
   "claims": {},

@@ -4,4 +4,5 @@
 - src/design-system/shell.css: navigation/dashboard styles.
 - src/quick-intake-screen.jsx (QuickIntake screen, lazy-loaded from main.jsx page 'intake'), src/quick-intake-model.js (pure intake logic, tested in tests/quick-intake-model.test.mjs), src/quick-intake.css. VehicleIntakePanel is still defined in src/main.jsx (shared with UI-02 scope).
 - Tests: npm test = .cjs (need Electron binary) + .mjs + scripts/audit-ui-connections.cjs; npx vite build works without Electron.
+- CI: .github/workflows/pr-checks.yml (PR #29, not yet on main). Electron smoke tests: scripts/run-electron-smoke.cjs <script>; test:layout = ui-layout-audit.cjs (artifacts/layout), test:ui = ui-preview.cjs (artifacts/ui); need `npm run rebuild` and a display (xvfb-run).
 Expand only when a task requires new paths; record verified component names.

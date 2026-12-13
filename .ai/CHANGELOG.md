@@ -5,3 +5,6 @@
 2026-12-13: UI-01 PR #26 ea8372ef5b7e282fb4d67d718229fe04ecc7ffe9: desktop order typography, secondary scan action border, 40px quick actions and keyboard focus. Diff verified; no PR workflow runs returned; build/visual tests pending. Claim released, REVIEW.
 
 2026-12-13: UI-03 PR #28 2b9a9847ab09d9a0db6debb978012f7efc3c91e7 (Claude): intake customer picker replaced with one search over customers (name/phone/company/e-mail) and vehicles (plate/VIN) with clickable results; Enter picks exact/single result; duplicate 'Nowy klient' button removed; save button shows explicit blockers (intakeSaveBlockers); Ctrl+Enter saves. New model functions searchIntakeRecords, intakeSaveBlockers with tests. Build and mjs tests passed; visual/Electron tests pending QA-01.
+
+2026-12-13: CI-01 PR #29 f92e0fe (Claude): .github/workflows/pr-checks.yml for every PR - npm ci, rebuild, npm test, vite build; Electron test:layout and test:ui under xvfb with screenshot artifacts (test:ui non-blocking until QA-02). First run on #29: tests/build success, layout success, ui-preview failure (pre-existing).
+2026-12-13: UI-03 PR #28 67ba9ed (Claude): scripts/ui-preview.cjs intake scenario adapted to the unified search (customer by name result, vehicle by exact plate/VIN); found during full Electron run. Registered QA-02 for pre-existing .pendingbox failure.
