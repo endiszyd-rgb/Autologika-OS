@@ -8,3 +8,5 @@
 
 2026-12-13: CI-01 PR #29 f92e0fe (Claude): .github/workflows/pr-checks.yml for every PR - npm ci, rebuild, npm test, vite build; Electron test:layout and test:ui under xvfb with screenshot artifacts (test:ui non-blocking until QA-02). First run on #29: tests/build success, layout success, ui-preview failure (pre-existing).
 2026-12-13: UI-03 PR #28 67ba9ed (Claude): scripts/ui-preview.cjs intake scenario adapted to the unified search (customer by name result, vehicle by exact plate/VIN); found during full Electron run. Registered QA-02 for pre-existing .pendingbox failure.
+
+2026-12-13: QA-02 PR #30 def82ce (Claude): npm run test:ui green again - ui-preview.cjs assertions updated for order-center UI removed in 9a02f02/c97934a (pendingbox, catalog checkboxes, Przypisz części, quickGrid, time START). Test-only; npm test 262+242 OK.

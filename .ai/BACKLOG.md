@@ -8,7 +8,7 @@ Assignments are proposed work ownership, not proof an agent is running. Status: 
 | UI-04 | P1 | Codex | Claude | TODO | Calendar desktop/mobile UX; wait for conflicting tasks |
 | QA-01 | P1 | Codex | ChatGPT | TODO | Build, tests and visual regression; review feature branches |
 | CI-01 | P0 | Claude | Codex | REVIEW | PR #29. PR CI workflow (.github/workflows/pr-checks.yml): npm ci, npm test (.cjs+.mjs+UI audit), vite build, Electron layout audit under xvfb with artifacts. Deps: none. Done: workflow runs on a PR and results recorded. |
-| QA-02 | P1 | Codex | Claude | TODO | Fix pre-existing `npm run test:ui` failure on main: scripts/ui-preview.cjs expects `.pendingbox` containing 'po akceptacji zakresu' in order center (null). Decide app regression (src/main.jsx / order workspace, UI-02 area) vs stale test. Done: test:ui green locally/CI, then remove continue-on-error from ui-preview job in pr-checks.yml. |
+| QA-02 | P1 | Claude | Codex | REVIEW | PR #30: ui-preview.cjs stale order-center assertions updated (test-only). Follow-up after #29+#30 merge: drop continue-on-error from ui-preview job; after #27 merge: adapt .repairWorkspaceIntro/.repairWorkspaceQuickAdd assertions (~l.627-629). |
 ChatGPT coordinates queue and reviews UX; Claude handles complex logic and architecture; Codex implements and tests. Backup may claim BLOCKED task after owner releases it or lease expires and branch/PR is checked. DONE requires commit and verification evidence. Aztec frozen.
 
 ## Dynamic ownership
