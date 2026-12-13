@@ -17,9 +17,11 @@ if(action==='claim'){
  if(!branch||!paths.length||paths.some(p=>p.startsWith('/')||p.split('/').some(x=>!x||x==='.'||x==='..')||p.includes('\\')))fail('Specify normalized repository paths');
  if(c&&active(c))fail('Task already reserved');
  if(t.status==='DONE'||t.status==='REVIEW')fail('Task not available');
- if(agent!==t.owner&&!(t.status==='BLOCKED'&&agent===t.backup))fail('Not assigned');
+ if(!['TODO','BLOCKED'].includes(t.status))fail('Task not available');
+ const previousOwner=t.owner;
  if(c&&!active(c))fail('Expired claim requires explicit recovery after checking branch and PR');
  for(const [key,v] of Object.entries(s.claims))if(v.paths.some(a=>paths.some(b=>overlap(a,b))))fail('File conflict with '+key);
+ if(previousOwner!==agent){s.history.push({at:new Date(now).toISOString(),action:'reassign',agent,id,detail:'Previous owner: '+previousOwner});t.owner=agent;t.backup=previousOwner;}
  s.claims[id]={agent,branch,paths,expires:new Date(now+30*60000).toISOString()};t.status='IN_PROGRESS';
 }else if(action==='recover'){
  if(!c||active(c)||!args.join(' ').trim())fail('Expired claim and verified recovery evidence required');
