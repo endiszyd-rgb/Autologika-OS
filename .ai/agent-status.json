@@ -4,7 +4,7 @@
     "UI-01": {
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "TODO"
+      "status": "IN_PROGRESS"
     },
     "UI-02": {
       "owner": "Codex",
@@ -27,6 +27,22 @@
       "status": "TODO"
     }
   },
-  "claims": {},
-  "history": []
+  "claims": {
+    "UI-01": {
+      "agent": "ChatGPT",
+      "branch": "ui/desktop-navigation-dashboard-clarity",
+      "paths": [
+        "src/design-system/shell.css"
+      ],
+      "expires": "2026-12-13T08:26:55Z"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-13T07:56:55Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "UI-01"
+    }
+  ]
 }
