@@ -51,7 +51,7 @@
         "tests/quick-intake-model.test.mjs",
         "scripts/ui-preview.cjs"
       ],
-      "expires": "2026-12-13T22:47:21.774Z"
+      "expires": "2026-12-13T22:48:30.807Z"
     }
   },
   "history": [
@@ -101,6 +101,13 @@
       "action": "renew",
       "agent": "Claude",
       "id": "CI-01",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-13T22:18:30.807Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "UI-03",
       "detail": ""
     }
   ]
