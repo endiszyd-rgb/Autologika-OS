@@ -29,18 +29,10 @@
     "CI-01": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "REVIEW"
     }
   },
   "claims": {
-    "CI-01": {
-      "agent": "Claude",
-      "branch": "ci/pr-checks",
-      "paths": [
-        ".github/workflows/pr-checks.yml"
-      ],
-      "expires": "2026-12-13T22:48:28.712Z"
-    },
     "UI-03": {
       "agent": "Claude",
       "branch": "feature/vehicle-intake-quick-search",
@@ -109,6 +101,13 @@
       "agent": "Claude",
       "id": "UI-03",
       "detail": ""
+    },
+    {
+      "at": "2026-12-13T22:21:48.354Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "CI-01",
+      "detail": "PR #29 f92e0fe; CI on PR: Testy i kompilacja success, Audyt ukladu success, Scenariusze UI failure = pre-existing main bug (QA-02), non-blocking"
     }
   ]
 }
