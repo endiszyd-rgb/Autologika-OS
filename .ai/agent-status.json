@@ -14,7 +14,7 @@
     "UI-03": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "REVIEW"
     },
     "UI-04": {
       "owner": "Codex",
@@ -32,20 +32,7 @@
       "status": "REVIEW"
     }
   },
-  "claims": {
-    "UI-03": {
-      "agent": "Claude",
-      "branch": "feature/vehicle-intake-quick-search",
-      "paths": [
-        "src/quick-intake-screen.jsx",
-        "src/quick-intake-model.js",
-        "src/quick-intake.css",
-        "tests/quick-intake-model.test.mjs",
-        "scripts/ui-preview.cjs"
-      ],
-      "expires": "2026-12-13T22:48:30.807Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -108,6 +95,13 @@
       "agent": "Claude",
       "id": "CI-01",
       "detail": "PR #29 f92e0fe; CI on PR: Testy i kompilacja success, Audyt ukladu success, Scenariusze UI failure = pre-existing main bug (QA-02), non-blocking"
+    },
+    {
+      "at": "2026-12-13T22:21:50.558Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-03",
+      "detail": "PR #28 67ba9ed; npm test 262+244 OK, vite build OK, test:layout OK, ui-preview intake steps OK (adapted); ui-preview later fails on pre-existing .pendingbox (QA-02, also on main)"
     }
   ]
 }
