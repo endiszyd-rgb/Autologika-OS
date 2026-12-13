@@ -1,8 +1,8 @@
 # Shared task queue
-Assignments are proposed work ownership, not proof an agent is running. Status: TODO, IN_PROGRESS, BLOCKED, REVIEW, DONE. Only owner edits assigned scope unless explicit handoff. Claim via STATE.md with blob SHA compare-and-swap before editing; on conflict re-read. Record branch, PR, paths, lease expiry (UTC), last SHA, next action. No overlapping file edits without coordination.
+Assignments are proposed work ownership, not proof an agent is running. Status: TODO, IN_PROGRESS, BLOCKED, REVIEW, DONE. Only owner edits assigned scope unless explicit handoff. Claim via agent-status.json with blob SHA compare-and-swap before editing; on conflict re-read. Record branch, PR, paths, lease expiry (UTC), last SHA, next action. No overlapping file edits without coordination.
 | ID | Priority | Owner | Backup | Status | Scope |
 |---|---|---|---|---|---|
-| UI-01 | P0 | ChatGPT | Codex | TODO | PR #26 dashboard/navigation; shell.css |
+| UI-01 | P0 | ChatGPT | Codex | REVIEW | PR #26 dashboard/navigation; shell.css |
 | UI-02 | P0 | Codex | Claude | TODO | PR #27 order center; check #21 overlap; main.jsx and workshop-ergonomics.css |
 | UI-03 | P1 | Claude | Codex | TODO | Vehicle intake; preserve consents; wait for UI-02 if shared files |
 | UI-04 | P1 | Codex | Claude | TODO | Calendar desktop/mobile UX; wait for conflicting tasks |
