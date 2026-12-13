@@ -593,3 +593,15 @@ html.ui2 :where(.shell,.modal,.plannerModal,.stockModal) :is(button.primary,.rel
  html.ui2:not(.pwaPlatform) .shell .studioKpi:active:not(:disabled){transform:none}
  html.ui2:not(.pwaPlatform) :is(.studioOrder,.studioAttention,.studioAppointment,.studioTimer,.studioKpi,.studioFilters button):focus-visible{outline:2px solid var(--ui-border-focus);outline-offset:-2px}
 }
+
+/* Desktop dashboard: readable order identity and explicit action hierarchy. */
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+ html.ui2:not(.pwaPlatform) .studioOrder .studioVehicle b{font-size:var(--ui-text-md);line-height:1.35}
+ html.ui2:not(.pwaPlatform) .studioOrder .studioVehicle small{font-size:var(--ui-text-xs);color:var(--ui-text-2);line-height:1.4}
+ html.ui2:not(.pwaPlatform) .studioOrder>strong{font-size:var(--ui-text-md)}
+ html.ui2:not(.pwaPlatform) .studioOrder>svg{color:var(--ui-text-2)}
+ html.ui2:not(.pwaPlatform) .dashQuickActions .ui-btn{min-height:40px;line-height:1.3}
+ html.ui2:not(.pwaPlatform) .dashQuickActions .studioDocumentScan{border-color:var(--ui-border-strong);color:var(--ui-text-2)}
+ html.ui2:not(.pwaPlatform) .dashQuickActions .studioDocumentScan:hover{color:var(--ui-text)}
+ html.ui2:not(.pwaPlatform) .dashQuickActions .ui-btn:focus-visible{outline:2px solid var(--ui-border-focus);outline-offset:2px}
+}
