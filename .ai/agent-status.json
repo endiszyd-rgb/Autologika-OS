@@ -32,12 +32,21 @@
       "status": "REVIEW"
     },
     "QA-02": {
-      "owner": "Codex",
-      "backup": "Claude",
-      "status": "TODO"
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "IN_PROGRESS"
     }
   },
-  "claims": {},
+  "claims": {
+    "QA-02": {
+      "agent": "Claude",
+      "branch": "fix/ui-preview-stale-order-assertions",
+      "paths": [
+        "scripts/ui-preview.cjs"
+      ],
+      "expires": "2026-12-14T00:05:33.545Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -107,6 +116,20 @@
       "agent": "Claude",
       "id": "UI-03",
       "detail": "PR #28 67ba9ed; npm test 262+244 OK, vite build OK, test:layout OK, ui-preview intake steps OK (adapted); ui-preview later fails on pre-existing .pendingbox (QA-02, also on main)"
+    },
+    {
+      "at": "2026-12-13T23:35:33.545Z",
+      "action": "reassign",
+      "agent": "Claude",
+      "id": "QA-02",
+      "detail": "Previous owner: Codex"
+    },
+    {
+      "at": "2026-12-13T23:35:33.545Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "QA-02",
+      "detail": "fix/ui-preview-stale-order-assertions scripts/ui-preview.cjs"
     }
   ]
 }
