@@ -1,0 +1,2 @@
+# Resume state
+Initialized 2026-12-13. Prior reports, not independently reverified: PR #26 branch ui/desktop-navigation-dashboard-clarity, src/design-system/shell.css. Next: verify HEAD and existing styles, improve order list readability and quick action hierarchy, commit and check CI. PR #27 repair scope/navigation follows; check overlap with #21. PR #25 Aztec frozen. Full build not confirmed. Record actual SHA, PR, test results, owner, blockers and next action after each run. Never store customer data or secrets.
