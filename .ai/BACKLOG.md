@@ -8,3 +8,6 @@ Assignments are proposed work ownership, not proof an agent is running. Status: 
 | UI-04 | P1 | Codex | Claude | TODO | Calendar desktop/mobile UX; wait for conflicting tasks |
 | QA-01 | P1 | Codex | ChatGPT | TODO | Build, tests and visual regression; review feature branches |
 ChatGPT coordinates queue and reviews UX; Claude handles complex logic and architecture; Codex implements and tests. Backup may claim BLOCKED task after owner releases it or lease expires and branch/PR is checked. DONE requires commit and verification evidence. Aztec frozen.
+
+## Dynamic ownership
+Owner is preferred, not exclusive. Current ownership/status in agent-status.json overrides this table. Any agent may atomically claim unclaimed TODO/BLOCKED work after checking dependencies and existing PRs. Never take active or unresolved expired claims. REVIEW does not block unrelated work. Add distinct tasks when queue is exhausted.
