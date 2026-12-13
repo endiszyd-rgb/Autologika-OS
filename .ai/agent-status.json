@@ -44,7 +44,7 @@
       "paths": [
         "scripts/ui-preview.cjs"
       ],
-      "expires": "2026-12-14T00:05:33.545Z"
+      "expires": "2026-12-14T00:07:58.681Z"
     }
   },
   "history": [
@@ -130,6 +130,13 @@
       "agent": "Claude",
       "id": "QA-02",
       "detail": "fix/ui-preview-stale-order-assertions scripts/ui-preview.cjs"
+    },
+    {
+      "at": "2026-12-13T23:37:58.681Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "QA-02",
+      "detail": ""
     }
   ]
 }
