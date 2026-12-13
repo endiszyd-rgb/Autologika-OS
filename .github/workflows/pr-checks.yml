@@ -1,0 +1,86 @@
+name: PR checks
+
+# Weryfikacja każdego pull requesta: testy, kompilacja i audyt wyglądu w Electronie.
+# Izolowane bazy testowe; bez sekretów, bez wdrożeń.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  ELECTRON_DISABLE_SANDBOX: '1'
+
+jobs:
+  test-build:
+    name: Testy i kompilacja
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Zainstaluj zależności (z binarką Electron)
+        run: npm ci
+      - name: Przebuduj better-sqlite3 dla Electron
+        run: npm run rebuild
+      - name: Testy (.cjs, .mjs, audyt połączeń UI)
+        run: npm test
+      - name: Kompilacja Vite
+        run: npm run build
+
+  layout-audit:
+    name: Audyt układu (Electron)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run rebuild
+      - name: Audyt układu wszystkich ekranów
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" npm run test:layout
+      - name: Zapisz zrzuty ekranu
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-screenshots
+          path: artifacts/layout
+          if-no-files-found: warn
+          retention-days: 14
+
+  ui-preview:
+    name: Scenariusze UI (Electron)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # QA-02: ui-preview.cjs pada już na main (brak .pendingbox w centrum zlecenia).
+    # Do czasu naprawy QA-02 wynik jest raportowany, ale nie blokuje PR.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run rebuild
+      - name: Scenariusze UI
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" npm run test:ui
+      - name: Zapisz zrzuty ekranu
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-preview-screenshots
+          path: artifacts/ui
+          if-no-files-found: warn
+          retention-days: 14
