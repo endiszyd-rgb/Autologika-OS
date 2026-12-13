@@ -25,6 +25,11 @@
       "owner": "Codex",
       "backup": "ChatGPT",
       "status": "TODO"
+    },
+    "CI-01": {
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO"
     }
   },
   "claims": {},
