@@ -14,7 +14,7 @@
     "UI-03": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "REVIEW"
     },
     "UI-04": {
       "owner": "Codex",
@@ -27,19 +27,7 @@
       "status": "TODO"
     }
   },
-  "claims": {
-    "UI-03": {
-      "agent": "Claude",
-      "branch": "feature/vehicle-intake-quick-search",
-      "paths": [
-        "src/quick-intake-screen.jsx",
-        "src/quick-intake-model.js",
-        "src/quick-intake.css",
-        "tests/quick-intake-model.test.mjs"
-      ],
-      "expires": "2026-12-13T12:37:22.028Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -60,6 +48,13 @@
       "agent": "Claude",
       "id": "UI-03",
       "detail": "feature/vehicle-intake-quick-search src/quick-intake-screen.jsx src/quick-intake-model.js src/quick-intake.css tests/quick-intake-model.test.mjs"
+    },
+    {
+      "at": "2026-12-13T12:09:24.450Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-03",
+      "detail": "PR #28 2b9a9847ab09d9a0db6debb978012f7efc3c91e7; vite build OK; mjs 244/244; audit UI OK; 3 cjs need Electron binary (env); visual/test:ui pending QA-01"
     }
   ]
 }
