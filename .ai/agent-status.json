@@ -34,19 +34,10 @@
     "QA-02": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "REVIEW"
     }
   },
-  "claims": {
-    "QA-02": {
-      "agent": "Claude",
-      "branch": "fix/ui-preview-stale-order-assertions",
-      "paths": [
-        "scripts/ui-preview.cjs"
-      ],
-      "expires": "2026-12-14T00:07:58.681Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -137,6 +128,13 @@
       "agent": "Claude",
       "id": "QA-02",
       "detail": ""
+    },
+    {
+      "at": "2026-12-13T23:43:30.440Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "QA-02",
+      "detail": "PR #30 def82ce; npm run test:ui exit 0 locally (Xvfb), npm test 262+242 OK; test-only change, stale assertions for UI removed in 9a02f02/c97934a"
     }
   ]
 }
