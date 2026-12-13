@@ -105,21 +105,23 @@ app.on('browser-window-created', (_, win) => {
       const inventoryDb=require('../electron/db.cjs').getDb()
       const intakeActive=inventoryDb.prepare(`SELECT o.id order_id,o.vehicle_id,v.customer_id,v.mileage,v.vin,v.plate,v.make FROM orders o JOIN vehicles v ON v.id=o.vehicle_id WHERE o.archived_at IS NULL AND o.status!='WYDANE' ORDER BY o.id LIMIT 1`).get()
       assert.ok(intakeActive)
+      const intakeSearch=async query=>{await win.webContents.executeJavaScript(`{
+        const input=document.querySelector('.intakeQuickSearch input');
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,${JSON.stringify(String(query))});
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      }`);await delay(250)}
+      const intakeCustomer=inventoryDb.prepare('SELECT name FROM customers WHERE id=?').get(intakeActive.customer_id)
+      await intakeSearch(intakeCustomer.name)
+      assert.equal(await win.webContents.executeJavaScript(`[...document.querySelectorAll('.intakeSearchResults button')].some(button=>button.querySelector('i')?.textContent==='KLIENT')`),true)
+      await win.webContents.executeJavaScript(`[...document.querySelectorAll('.intakeSearchResults button')].find(button=>button.querySelector('i')?.textContent==='KLIENT'&&button.querySelector('b').textContent===${JSON.stringify(intakeCustomer.name)}).click()`)
+      await delay(250)
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.intakeQuickSearch input').value`),'')
       assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.intakeRecordPicker select')[0].options.length>1`),true)
-      await win.webContents.executeJavaScript(`{
-        const customerSelect=document.querySelectorAll('.intakeRecordPicker select')[0];
-        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(customerSelect,${JSON.stringify(String(intakeActive.customer_id))});
-        customerSelect.dispatchEvent(new Event('change',{bubbles:true}));
-      }`)
-      await delay(250)
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.intakeRecordPicker select')[1].options.length>1`),true)
       assert.equal(await win.webContents.executeJavaScript(`[...document.querySelectorAll('.formgrid label')].find(x=>x.textContent.startsWith('Imię / firma')).querySelector('input').readOnly`),true)
-      await win.webContents.executeJavaScript(`{
-        const vehicleSelect=document.querySelectorAll('.intakeRecordPicker select')[1];
-        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(vehicleSelect,${JSON.stringify(String(intakeActive.vehicle_id))});
-        vehicleSelect.dispatchEvent(new Event('change',{bubbles:true}));
-      }`)
+      await intakeSearch(intakeActive.plate||intakeActive.vin)
+      await win.webContents.executeJavaScript(`document.querySelector('.intakeSearchResults button.exact').click()`)
       await delay(250)
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.intakeRecordPicker select')[0].value`),String(intakeActive.vehicle_id))
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.intakeDuplicateWarning b').textContent.includes(${JSON.stringify(`#${intakeActive.order_id}`)})`),true)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.stickyIntake .primary').disabled`),true)
       const duplicateError=await win.webContents.executeJavaScript(`window.autologika.intake.create({customer_id:${Number(intakeActive.customer_id)},vehicle_id:${Number(intakeActive.vehicle_id)},title:'Nieświadomy duplikat'}).then(()=>null).catch(error=>error.message||String(error))`)
