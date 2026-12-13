@@ -14,7 +14,7 @@
     "UI-03": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO"
+      "status": "IN_PROGRESS"
     },
     "UI-04": {
       "owner": "Codex",
@@ -27,7 +27,19 @@
       "status": "TODO"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-03": {
+      "agent": "Claude",
+      "branch": "feature/vehicle-intake-quick-search",
+      "paths": [
+        "src/quick-intake-screen.jsx",
+        "src/quick-intake-model.js",
+        "src/quick-intake.css",
+        "tests/quick-intake-model.test.mjs"
+      ],
+      "expires": "2026-12-13T12:37:22.028Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -41,6 +53,13 @@
       "agent": "ChatGPT",
       "id": "UI-01",
       "detail": "PR #26 ea8372ef5b7e282fb4d67d718229fe04ecc7ffe9; CSS committed; build and visual tests pending"
+    },
+    {
+      "at": "2026-12-13T12:07:22.028Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-03",
+      "detail": "feature/vehicle-intake-quick-search src/quick-intake-screen.jsx src/quick-intake-model.js src/quick-intake.css tests/quick-intake-model.test.mjs"
     }
   ]
 }
