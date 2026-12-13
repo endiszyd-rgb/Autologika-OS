@@ -1,0 +1,2 @@
+# AutoLogika agent workflow
+Read .ai/STATE.md on ai/workflow-state first. Verify target branch HEAD and PR, read only task-relevant code. Implement, test, commit, update state. After two failed attempts switch method or task. Coordinate ownership before editing; do not overwrite concurrent changes. No automatic merge/deploy, customer data or paid services. Aztec is working; do not modify without confirmed regression. Preserve mobile, business functions and consents. Prioritize PC UX. Report actual results only.
