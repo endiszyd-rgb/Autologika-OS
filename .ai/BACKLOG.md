@@ -4,7 +4,7 @@ Assignments are proposed work ownership, not proof an agent is running. Status: 
 |---|---|---|---|---|---|
 | UI-01 | P0 | ChatGPT | Codex | REVIEW | PR #26 dashboard/navigation; shell.css |
 | UI-02 | P0 | Codex | Claude | TODO | PR #27 order center; check #21 overlap; main.jsx and workshop-ergonomics.css |
-| UI-03 | P1 | Claude | Codex | TODO | Vehicle intake; preserve consents; wait for UI-02 if shared files |
+| UI-03 | P1 | Claude | Codex | REVIEW | PR #28 vehicle intake: unified customer/vehicle search, explicit save blockers, Ctrl+Enter; quick-intake files only |
 | UI-04 | P1 | Codex | Claude | TODO | Calendar desktop/mobile UX; wait for conflicting tasks |
 | QA-01 | P1 | Codex | ChatGPT | TODO | Build, tests and visual regression; review feature branches |
 ChatGPT coordinates queue and reviews UX; Claude handles complex logic and architecture; Codex implements and tests. Backup may claim BLOCKED task after owner releases it or lease expires and branch/PR is checked. DONE requires commit and verification evidence. Aztec frozen.
