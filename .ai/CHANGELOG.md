@@ -38,3 +38,5 @@
 2026-12-14: BUG-01 PR #40 56da5f8 (Claude): shared DB time helper src/db-time.mjs (SQLite CURRENT_TIMESTAMP = UTC) + tests; Historia zmian wyceny shows local 'dziś/wczoraj/dd.mm.rrrr HH:MM' instead of raw UTC text. npm test 262+248, vite build, test:layout, test:ui (#30 script) OK. Successor BUG-02 (Codex: review #40 + main.jsx timeline).
 
 2026-12-14: UI-13 PR #41 8a21ac3 (Claude): Organizacja warsztatu - bay names kept when the count field is cleared/retyped, add/remove/reorder bays, save blockers instead of silent normalization, HH:00 selects, dirty state + undo, warning about upcoming appointments/Hala assignment on renamed/removed bays; src/workshop-layout-model.mjs + tests. npm test 262+250, vite build, test:layout, test:ui (#30 script) OK. Successor RV-03.
+
+2026-12-14: QA-05 (Claude): all 17 open PRs (#25-#41) merge together without conflicts; combined tree passes npm test 262+292, vite build, test:layout, test:ui. No app code changed.
