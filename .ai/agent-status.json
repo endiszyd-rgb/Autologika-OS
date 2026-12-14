@@ -310,6 +310,23 @@
       ],
       "depends": [],
       "done": "Results recorded in STATE; defects registered as tasks."
+    },
+    "UI-14": {
+      "title": "Dokumentacja techniczna: bezpieczna edycja (błędy, podwójne zapisy, nieaktualne odpowiedzi) + wyszukiwanie słowami",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "scope": "technical-manual.jsx: save/delete/create errors shown instead of unhandled rejections and dialogs keep data, busy guard against double submit (hotspot/step/page), stale list/detail responses ignored on fast page switch or typing, hotspot delete confirmation (like steps), Ctrl+Enter in dialogs, tree + document search by words in any order without diacritics. No electron/data change. Helpers in src/technical-manual-model.mjs + tests.",
+      "paths": [
+        "src/technical-manual.jsx",
+        "src/technical-manual-model.mjs",
+        "tests/technical-manual-model.test.mjs",
+        "src/technical-manual.css"
+      ],
+      "branch": "ui/technical-manual-safe-edit",
+      "depends": [],
+      "done": "tests + npm test, vite build, test:layout, test:ui green; Electron functional check."
     }
   },
   "claims": {},
@@ -893,6 +910,13 @@
       "agent": "Claude",
       "id": "QA-05",
       "detail": "Integration tree qa/integration-all-prs f136732 (local only) = main ef23854 + octopus of #25-#41 (17 PRs). Pairwise git merge-tree: 0 conflicts among 136 pairs. Combined: npm test 262/262 cjs + 292/292 mjs (incl. src-reachability, UI audit) OK, vite build OK, test:layout OK (44 views/13 dialogs), test:ui exit 0 RENDERER_ERRORS [] (ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw). No semantic conflict found. Successor: none new - follow-ups already registered (RV-01/RV-02/RV-03 reviews, CI-02 after #29+#30, BUG-02 after #40+#27); verification-only task produces no new defect."
+    },
+    {
+      "at": "2026-12-14T22:32:35.472Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-14",
+      "detail": "No eligible TODO/BLOCKED; technical-manual.jsx free of open PRs (#25-#41)."
     }
   ]
 }
