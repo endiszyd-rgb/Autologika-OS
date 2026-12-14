@@ -20,3 +20,5 @@
 2026-12-14: QA-03 (Claude): PR #27 f4724d0 full local Electron verification green (npm test 262+242, vite build, test:layout, test:ui); merges cleanly with #30. No code changes.
 
 2026-12-14: UI-05 PR #32 2395ddc (Claude): correct Polish plural forms in PC counters via shared pluralPl/countPl (format.mjs) + tests/format-plural.test.mjs. npm test 262+245, vite build, test:layout OK; test:ui OK with PR #30 script.
+
+2026-12-14: UI-06 closed obsolete (src/dashboard.jsx unused since 1.1.10; Hala Pulpit already has day labels and overflow link). QA-04 PR #33 d6c52e2: tests/src-reachability.test.mjs - fails on any new unreachable src module; known dead: src/dashboard.jsx, src/order-workspace.jsx/.css (removal = Andreas decision).

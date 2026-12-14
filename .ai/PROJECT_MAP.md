@@ -7,3 +7,5 @@
 - Tests: npm test = .cjs (need Electron binary) + .mjs + scripts/audit-ui-connections.cjs; npx vite build works without Electron.
 - CI: .github/workflows/pr-checks.yml (PR #29, not yet on main). Electron smoke tests: scripts/run-electron-smoke.cjs <script>; test:layout = ui-layout-audit.cjs (artifacts/layout), test:ui = ui-preview.cjs (artifacts/ui); need `npm run rebuild` and a display (xvfb-run).
 Expand only when a task requires new paths; record verified component names.
+
+- Pulpit (start screen) = src/hala/HalaPage.jsx + hala-model.mjs. LEGACY/UNUSED (do not edit): src/dashboard.jsx (old WorkshopDashboard), src/order-workspace.jsx/.css. tests/src-reachability.test.mjs (QA-04, PR #33) lists them in KNOWN_UNREACHABLE.
