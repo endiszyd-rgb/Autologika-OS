@@ -77,9 +77,9 @@
       "owner": "Codex",
       "backup": "ChatGPT",
       "status": "TODO",
-      "predecessor": "UI-04,UI-05,QA-04,UI-07,UI-08,UI-09",
+      "predecessor": "UI-04,UI-05,QA-04,UI-07,UI-08,UI-09,UI-10",
       "priority": "P2",
-      "pr": "#31,#32,#33,#34,#35,#36",
+      "pr": "#31,#32,#33,#34,#35,#36,#37",
       "paths": [
         "src/schedule-model.mjs",
         "src/format.mjs",
@@ -89,10 +89,12 @@
         "tests/workflow-model.test.mjs",
         "src/care.jsx",
         "src/care-model.mjs",
-        "tests/care-model.test.mjs"
+        "tests/care-model.test.mjs",
+        "src/catalog-price-book-model.mjs",
+        "tests/catalog-price-book-model.test.mjs"
       ],
       "depends": [],
-      "scope": "Independent review of small Claude PRs: #31 dayLoad (opening hours, bay filter, cancelled excluded, edge: closed day/zero bays), #32 pluralPl/countPl usage (12/13/14, 22-24, 112), #33 reachability test (dynamic import(), lazy routes, workers - no false positives). Review only. #34 Pulpit bay picker search (filterOrderRows reuse; Enter assigns single result; check keyboard focus trap still works). Includes #35 Workflow stage buttons (UI-08): keyboard/touch move via ←/→, no-op drop on same column, foreign drag text ignored, API error toast, buttons disabled during save; check card width at 1100px and touch. Includes #36 Autologika Care (UI-09): new-reminder form has no preselected vehicle, search picker (plate/VIN compact, Enter single/exact), date-or-mileage required, mileage > odometer, no past date, presets +6/+12 mies./+15 000 km, relative due hint, Wykonane error toast; check dialog at <=760px.",
+      "scope": "Independent review of small Claude PRs: #31 dayLoad (opening hours, bay filter, cancelled excluded, edge: closed day/zero bays), #32 pluralPl/countPl usage (12/13/14, 22-24, 112), #33 reachability test (dynamic import(), lazy routes, workers - no false positives). Review only. #34 Pulpit bay picker search (filterOrderRows reuse; Enter assigns single result; check keyboard focus trap still works). Includes #35 Workflow stage buttons (UI-08): keyboard/touch move via ←/→, no-op drop on same column, foreign drag text ignored, API error toast, buttons disabled during save; check card width at 1100px and touch. Includes #36 Autologika Care (UI-09): new-reminder form has no preselected vehicle, search picker (plate/VIN compact, Enter single/exact), date-or-mileage required, mileage > odometer, no past date, presets +6/+12 mies./+15 000 km, relative due hint, Wykonane error toast; check dialog at <=760px. Includes #37 Cennik Autologiki (UI-10): search words any order/no diacritics (e.g. \"przednia klocki\", \"lacznik\"), chips Wszystkie/Bez ceny/Zmienione counts follow group+search, save blockers text, Ctrl+Enter, error toast on save/reset/load, stat zmienionych excludes __repair_pricing_v1; check chips at 1100px and <=760px.",
       "acceptance": "Per-PR verdict with evidence in STATE; edge-case gaps added as tests or new tasks."
     },
     "CI-02": {
@@ -173,7 +175,8 @@
       ],
       "branch": "ui/price-book-filters",
       "dependencies": [],
-      "acceptance": "helper tests; npm test, vite build, test:layout green; test:ui with #30 script green (catalog-price-book step, 240 rows default); no files of open PRs"
+      "acceptance": "helper tests; npm test, vite build, test:layout green; test:ui with #30 script green (catalog-price-book step, 240 rows default); no files of open PRs",
+      "pr": "#37"
     }
   },
   "claims": {
@@ -587,6 +590,13 @@
       "agent": "Claude",
       "id": "UI-10",
       "detail": ""
+    },
+    {
+      "at": "2026-12-14T17:35:53.109Z",
+      "action": "extend",
+      "agent": "Claude",
+      "id": "RV-02",
+      "detail": "Reciprocal follow-up of UI-10: review PR #37 03d0681 (reused existing review task, no duplicate)."
     }
   ]
 }

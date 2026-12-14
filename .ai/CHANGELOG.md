@@ -28,3 +28,5 @@
 2026-12-14: UI-08 PR #35 b1f5196 (Claude): Workflow board - stage change by ← / → buttons (keyboard, touch), no-op/foreign drops ignored, API error toast; src/workflow-model.mjs + tests. npm test 262+244, vite build, test:layout, test:ui (#30 script) OK. Successor RV-02 (extended).
 
 2026-12-14: UI-09 PR #36 1e4701f (Claude): Autologika Care - reminder form with explicit vehicle search (no preselected first vehicle), date-or-mileage validation, presets, relative due labels, error toast; src/care-model.mjs + tests. npm test 262+250, vite build, test:layout, test:ui (#30 script) OK. Successor RV-02 (extended).
+
+2026-12-14: UI-10 PR #37 03d0681 (Claude): Cennik Autologiki - word search (any order, no diacritics), Bez ceny/Zmienione filters with counts, save blockers, Ctrl+Enter, error toasts; src/catalog-price-book-model.mjs + tests. npm test 262+248, vite build, test:layout, test:ui (#30 script) OK. Successor RV-02 (extended).
