@@ -12,3 +12,5 @@
 2026-12-13: QA-02 PR #30 def82ce (Claude): npm run test:ui green again - ui-preview.cjs assertions updated for order-center UI removed in 9a02f02/c97934a (pendingbox, catalog checkboxes, Przypisz części, quickGrid, time START). Test-only; npm test 262+242 OK.
 
 2026-12-14: UI-04 PR #31 ca190b0 (Claude): Terminarz day load meter - booked hours vs capacity (bays x opening hours), colour levels free/busy/full, bay filter aware, a11y meter. New dayLoad() with test. npm test 262+243, vite build, test:layout OK; test:ui OK with PR #30 script.
+
+2026-12-14: QA-01 (Claude): local Electron verification - #26 all green (with #30 ui-preview script); #27 tests/build/layout green, test:ui fails on intentional flat order tabs (handoff Codex); #21 superseded by main, recommend close. No code changes.
