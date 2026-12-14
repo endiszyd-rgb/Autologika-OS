@@ -24,7 +24,7 @@
     "QA-01": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "DONE"
     },
     "CI-01": {
       "owner": "Claude",
@@ -37,16 +37,7 @@
       "status": "REVIEW"
     }
   },
-  "claims": {
-    "QA-01": {
-      "agent": "Claude",
-      "branch": "qa/pr-verification",
-      "paths": [
-        "docs/qa/pr-verification.md"
-      ],
-      "expires": "2026-12-14T04:53:21.978Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -186,6 +177,13 @@
       "agent": "Claude",
       "id": "QA-01",
       "detail": "qa/pr-verification docs/qa/pr-verification.md"
+    },
+    {
+      "at": "2026-12-14T04:30:29.462Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "QA-01",
+      "detail": "Evidence 5de9ce7 STATE.md: #26 ea8372e npm test 262+242, vite build, test:layout OK, test:ui OK with #30 script; #27 f387758 tests/build/layout OK, test:ui fails .orderTabPrimary (intended flat tabs, handoff Codex); #21 superseded by main"
     }
   ]
 }
