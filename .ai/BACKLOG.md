@@ -3,7 +3,7 @@ Assignments are proposed work ownership, not proof an agent is running. Status: 
 | ID | Priority | Owner | Backup | Status | Scope |
 |---|---|---|---|---|---|
 | UI-01 | P0 | ChatGPT | Codex | REVIEW | PR #26 dashboard/navigation; shell.css |
-| UI-02 | P0 | Codex | Claude | TODO | PR #27 order center; check #21 overlap; main.jsx and workshop-ergonomics.css |
+| UI-02 | P0 | ChatGPT | Codex | REVIEW | PR #27: smoke tests adapted to flat tabs and single repair action; full Electron verification pending |
 | UI-03 | P1 | Claude | Codex | REVIEW | PR #28 vehicle intake: unified customer/vehicle search, explicit save blockers, Ctrl+Enter; quick-intake files + scripts/ui-preview.cjs intake steps |
 | UI-04 | P1 | Claude | Codex | REVIEW | PR #31: per-day load meter (dayLoad in schedule-model.mjs). Further calendar ideas (separate tasks): mobile single-day view, keyboard week navigation, '0 wizyt' pluralisation |
 | QA-01 | P1 | Claude | Codex | DONE | 2026-12-14 verification of #26 (green with #30 script), #27 (test:ui fails on intended flat tabs -> Codex adapts test), #21 (superseded, close). #28-#31 verified earlier. Further PRs are covered by CI-01 once #29 is on main. |
