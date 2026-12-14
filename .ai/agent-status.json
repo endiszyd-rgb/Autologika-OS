@@ -339,7 +339,7 @@
         "tests/technical-manual-model.test.mjs",
         "src/technical-manual.css"
       ],
-      "expires": "2026-12-14T23:04:01.070Z"
+      "expires": "2026-12-14T23:09:44.415Z"
     }
   },
   "history": [
@@ -939,6 +939,13 @@
     },
     {
       "at": "2026-12-14T22:34:01.070Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "UI-14",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-14T22:39:44.415Z",
       "action": "renew",
       "agent": "Claude",
       "id": "UI-14",
