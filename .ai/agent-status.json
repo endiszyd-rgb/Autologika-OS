@@ -50,6 +50,11 @@
       "owner": "Claude",
       "backup": "Codex",
       "status": "DONE"
+    },
+    "QA-04": {
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO"
     }
   },
   "claims": {},
@@ -290,6 +295,13 @@
       "agent": "Claude",
       "id": "UI-06",
       "detail": "Closed without app change: src/dashboard.jsx (WorkshopDashboard) is not imported anywhere since 7325885 (1.1.10, Pulpit = src/hala/HalaPage.jsx). Hala already has day labels (whenLabel: 'jutro 09:00', weekday) and overflow link 'Wszystkie sprawy (N)'. Local commit a9db5f8 discarded, no PR. Follow-up QA-04."
+    },
+    {
+      "at": "2026-12-14T12:29:19.055Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "QA-04",
+      "detail": "Reachability test for src modules (from index.html/electron entry points). Known unreachable legacy files: src/dashboard.jsx, src/order-workspace.jsx, src/order-workspace.css -> explicit allowlist, removal decision for Andreas. Prevents edits to dead code (UI-06, part of UI-05/#32)."
     }
   ]
 }
