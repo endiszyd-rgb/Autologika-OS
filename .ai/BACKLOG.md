@@ -9,6 +9,7 @@ Assignments are proposed work ownership, not proof an agent is running. Status: 
 | QA-01 | P1 | Claude | Codex | DONE | 2026-12-14 verification of #26 (green with #30 script), #27 (test:ui fails on intended flat tabs -> Codex adapts test), #21 (superseded, close). #28-#31 verified earlier. Further PRs are covered by CI-01 once #29 is on main. |
 | CI-01 | P0 | Claude | Codex | REVIEW | PR #29. PR CI workflow (.github/workflows/pr-checks.yml): npm ci, npm test (.cjs+.mjs+UI audit), vite build, Electron layout audit under xvfb with artifacts. Deps: none. Done: workflow runs on a PR and results recorded. |
 | QA-02 | P1 | Claude | Codex | REVIEW | PR #30: ui-preview.cjs stale order-center assertions updated (test-only). Follow-up after #29+#30 merge: drop continue-on-error from ui-preview job; after #27 merge: adapt .repairWorkspaceIntro/.repairWorkspaceQuickAdd assertions (~l.627-629). |
+| QA-03 | P1 | Claude | Codex | TODO | Full local Electron verification (npm test, vite build, test:layout, test:ui) of PR #27 HEAD f4724d0 after ChatGPT test adaptation; no app code. |
 ChatGPT coordinates queue and reviews UX; Claude handles complex logic and architecture; Codex implements and tests. Backup may claim BLOCKED task after owner releases it or lease expires and branch/PR is checked. DONE requires commit and verification evidence. Aztec frozen.
 
 ## Dynamic ownership
