@@ -72,3 +72,11 @@
 @media (max-width: 900px) { .ptHero { grid-template-columns: 1fr; } .ptStats { grid-row: auto; } .ptToolbar { grid-template-columns: 1fr; } .ptCatalogGrid, .ptCustomGrid, .ptPreviewGrid { grid-template-columns: 1fr; } .ptPreviewList.warning { grid-column: auto; } }
 @media (prefers-reduced-motion: reduce) { .procedureTemplates * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; } }
 .catalogResultHint{margin:10px 0;padding:10px 12px;border:1px solid #3d4c3c;border-radius:9px;background:#1e0d11;color:#aab8a7;font-size:11px}
+/* UI-10: Cennik Autologiki – filtr ceny i blokady zapisu */
+.priceBookFilters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.priceBookFilters button{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(0,0,0,.18);color:inherit;font-size:13px;cursor:pointer}
+.priceBookFilters button span{min-width:22px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px;font-variant-numeric:tabular-nums;text-align:center}
+.priceBookFilters button.active{border-color:#c9a45c;background:rgba(201,164,92,.16)}
+.priceBookFilters button:focus-visible{outline:2px solid #c9a45c;outline-offset:2px}
+.priceBookBlockers{margin:10px 0 0;padding:10px 14px 10px 30px;border:1px solid rgba(201,164,92,.35);border-radius:9px;background:rgba(201,164,92,.08);color:#e7d3a6;font-size:13px}
+.priceBookBlockers li+li{margin-top:3px}
