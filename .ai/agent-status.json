@@ -40,6 +40,11 @@
       "owner": "Claude",
       "backup": "Codex",
       "status": "DONE"
+    },
+    "UI-05": {
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO"
     }
   },
   "claims": {},
@@ -231,6 +236,13 @@
       "agent": "Claude",
       "id": "QA-03",
       "detail": "PR #27 f4724d0 local: npm test 262+242 OK, UI audit OK, vite build OK, test:layout OK (44 views/13 dialogs), test:ui exit 0 (Electron+Xvfb). Contains main ef23854; merges cleanly with #30 (identical ui-preview changes). Remote checks: only vehicle-photo-checks success (no pr-checks until #29 on main)."
+    },
+    {
+      "at": "2026-12-14T08:27:46.891Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-05",
+      "detail": "Polish plural forms in PC counters (finance 2 zleceń, parts 1/2 pozycji, N dokumentów, delivery import, order readiness): shared pluralPl in format.mjs + test. Files outside open PRs."
     }
   ]
 }
