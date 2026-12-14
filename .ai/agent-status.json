@@ -200,7 +200,7 @@
     },
     "UI-12": {
       "title": "Diagnostyka / Baza wiedzy / Asystent: bezpieczny zapis i wyszukiwanie zlecenia",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -218,7 +218,19 @@
       "lastCommit": null
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-12": {
+      "agent": "Claude",
+      "branch": "ui/diagnostics-safe-save",
+      "paths": [
+        "src/diagnostic-screens.jsx",
+        "src/diagnostic-screens-model.mjs",
+        "tests/diagnostic-screens-model.test.mjs",
+        "src/android-parity.css"
+      ],
+      "expires": "2026-12-14T19:57:56.897Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -666,6 +678,13 @@
       "agent": "Claude",
       "id": "UI-12",
       "detail": "Queue had no eligible work (RV-01/RV-02 Codex reviews, CI-02 blocked on #29+#30, nothing merged since ef23854); diagnostic-screens.jsx free of open PRs"
+    },
+    {
+      "at": "2026-12-14T19:27:56.897Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-12",
+      "detail": "ui/diagnostics-safe-save src/diagnostic-screens.jsx src/diagnostic-screens-model.mjs tests/diagnostic-screens-model.test.mjs src/android-parity.css"
     }
   ]
 }
