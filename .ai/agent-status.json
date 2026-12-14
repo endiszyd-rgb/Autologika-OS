@@ -157,6 +157,23 @@
       "branch": "ui/care-reminder-form",
       "dependencies": [],
       "acceptance": "helper tests; npm test, vite build, test:layout (opens Nowe przypomnienie dialog) green; test:ui with #30 script green (Care steps); no files of open PRs"
+    },
+    "UI-10": {
+      "title": "Cennik Autologiki: wyszukiwanie słów, filtr Bez ceny, bezpieczny zapis",
+      "status": "TODO",
+      "owner": "Claude",
+      "backup": "Codex",
+      "priority": "P1",
+      "scope": "Price book (page pricing, CatalogPricingV2 in src/work-catalog-ui.jsx): search matches the whole phrase as one substring (\"klocki przod\" / words in other order / no diacritics find nothing); no way to list variants still without workshop price (\"Ustal cenę\") which is the main setup job; save/reset/load have no error handling (unhandled rejections, no feedback, double click); save disabled for price<=0 without explanation; ELR shows Infinity/NaN for 0 h. Custom template add has no catch. Add pure helpers in src/catalog-price-book-model.mjs (token search any order, diacritics, compact; filter all/missing/custom with counts; draft blockers; safe ELR) + tests; filter chips; busy + error toast; blockers text. No backend change.",
+      "paths": [
+        "src/work-catalog-ui.jsx",
+        "src/catalog-price-book-model.mjs",
+        "tests/catalog-price-book-model.test.mjs",
+        "src/procedure-templates.css"
+      ],
+      "branch": "ui/price-book-filters",
+      "dependencies": [],
+      "acceptance": "helper tests; npm test, vite build, test:layout green; test:ui with #30 script green (catalog-price-book step, 240 rows default); no files of open PRs"
     }
   },
   "claims": {},
@@ -537,6 +554,13 @@
       "agent": "Claude",
       "id": "UI-09",
       "detail": "PR #36 1e4701ffb25f5d73d2e5742046c50f3a660f454a. npm test 262+250 OK, vite build OK, test:layout OK (44/13 incl. Care dialog), test:ui with PR #30 script exit 0 RENDERER_ERRORS [], one-off Electron functional check OK. Successor: RV-02 (Codex, extended with #36)."
+    },
+    {
+      "at": "2026-12-14T17:28:08.876Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-10",
+      "detail": "No eligible Claude/unowned work (RV-01/RV-02 Codex reviews, CI-02 blocked on #29+#30); no PR merged since ef23854. Price book files free of open PRs."
     }
   ]
 }
