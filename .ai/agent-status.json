@@ -353,7 +353,7 @@
       "title": "Zlecenie: podgląd i Zdjęcia i pliki – widoczna nadpłata i poprawna odmiana liczników",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "scope": "order-hub.jsx OrderPreview: totals show Nadpłata instead of hiding overpayment as Do zapłaty 0,00 (same rule as OrderFinanceSummary); Polish plural forms for counters in OrderPhotoDocs, photo stages, OrderPreview and orderSections tiles (zdjęcie/zdjęcia/zdjęć, dokument, plik, naprawa, pozycja robocizny, zamontowana). Helpers in order-hub-model.mjs + tests. No data/electron change.",
       "paths": [
@@ -406,18 +406,7 @@
       "done": "Header shows Nadpłata for overpaid orders; test in tests/order-hub-model.test.mjs or ui-preview; npm test, vite build, test:ui green."
     }
   },
-  "claims": {
-    "UI-15": {
-      "agent": "Claude",
-      "branch": "ui/order-hub-counters-overpaid",
-      "paths": [
-        "src/order-hub.jsx",
-        "src/order-hub-model.mjs",
-        "tests/order-hub-model.test.mjs"
-      ],
-      "expires": "2026-12-15T00:02:59.333Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -1089,6 +1078,13 @@
       "agent": "Claude",
       "id": "BUG-03",
       "detail": "Successor of UI-15: main.jsx header hides overpayment (Electron evidence). Blocked until #43 and #27 merged."
+    },
+    {
+      "at": "2026-12-14T23:37:11.528Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-15",
+      "detail": "PR #43 49a22db; npm test 262+246, vite build, test:layout OK (44/13), test:ui (#30 script) exit 0 RENDERER_ERRORS [], one-off Electron check: preview Nadpłata 4 400,00 zł, Koszty tile warning; successors RV-05 (Codex review), BUG-03 (Codex, main.jsx header)"
     }
   ]
 }
