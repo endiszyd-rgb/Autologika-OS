@@ -77,16 +77,17 @@
       "owner": "Codex",
       "backup": "ChatGPT",
       "status": "TODO",
-      "predecessor": "UI-04,UI-05,QA-04",
+      "predecessor": "UI-04,UI-05,QA-04,UI-07",
       "priority": "P2",
-      "pr": "#31,#32,#33",
+      "pr": "#31,#32,#33,#34",
       "paths": [
         "src/schedule-model.mjs",
         "src/format.mjs",
-        "tests/src-reachability.test.mjs"
+        "tests/src-reachability.test.mjs",
+        "src/hala/HalaPage.jsx"
       ],
       "depends": [],
-      "scope": "Independent review of small Claude PRs: #31 dayLoad (opening hours, bay filter, cancelled excluded, edge: closed day/zero bays), #32 pluralPl/countPl usage (12/13/14, 22-24, 112), #33 reachability test (dynamic import(), lazy routes, workers - no false positives). Review only.",
+      "scope": "Independent review of small Claude PRs: #31 dayLoad (opening hours, bay filter, cancelled excluded, edge: closed day/zero bays), #32 pluralPl/countPl usage (12/13/14, 22-24, 112), #33 reachability test (dynamic import(), lazy routes, workers - no false positives). Review only. #34 Pulpit bay picker search (filterOrderRows reuse; Enter assigns single result; check keyboard focus trap still works).",
       "acceptance": "Per-PR verdict with evidence in STATE; edge-case gaps added as tests or new tasks."
     },
     "CI-02": {
