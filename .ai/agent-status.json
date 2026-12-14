@@ -55,6 +55,56 @@
       "owner": "Claude",
       "backup": "Codex",
       "status": "REVIEW"
+    },
+    "RV-01": {
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "predecessor": "UI-03",
+      "priority": "P1",
+      "pr": "#28",
+      "paths": [
+        "src/quick-intake-screen.jsx",
+        "src/quick-intake-model.js",
+        "src/quick-intake.css",
+        "scripts/ui-preview.cjs"
+      ],
+      "depends": [],
+      "scope": "Independent review of PR #28 (vehicle intake unified search): code review, npm test, test:ui with #30 script, intake screenshots desktop+mobile, keyboard flow (Enter picks exact/single result, Ctrl+Enter saves, blockers text). Review only, no merge authorization.",
+      "acceptance": "Review verdict with evidence (commands+results, screenshots) recorded in STATE; defects registered as separate tasks."
+    },
+    "RV-02": {
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "predecessor": "UI-04,UI-05,QA-04",
+      "priority": "P2",
+      "pr": "#31,#32,#33",
+      "paths": [
+        "src/schedule-model.mjs",
+        "src/format.mjs",
+        "tests/src-reachability.test.mjs"
+      ],
+      "depends": [],
+      "scope": "Independent review of small Claude PRs: #31 dayLoad (opening hours, bay filter, cancelled excluded, edge: closed day/zero bays), #32 pluralPl/countPl usage (12/13/14, 22-24, 112), #33 reachability test (dynamic import(), lazy routes, workers - no false positives). Review only.",
+      "acceptance": "Per-PR verdict with evidence in STATE; edge-case gaps added as tests or new tasks."
+    },
+    "CI-02": {
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "predecessor": "CI-01,QA-02",
+      "priority": "P1",
+      "pr": "#29,#30",
+      "paths": [
+        ".github/workflows/pr-checks.yml"
+      ],
+      "depends": [
+        "#29 merged",
+        "#30 merged"
+      ],
+      "scope": "After Andreas merges #29 and #30: remove continue-on-error from ui-preview job in pr-checks.yml so test:ui blocks PRs; confirm one green PR CI run with all three jobs.",
+      "acceptance": "PR with the change, CI run link showing Testy i kompilacja + Audyt ukladu + Scenariusze UI green."
     }
   },
   "claims": {},
@@ -323,6 +373,13 @@
       "agent": "Claude",
       "id": "QA-04",
       "detail": "PR #33 d6c52e2: tests/src-reachability.test.mjs; npm test 262+245 OK, negative check OK, passes on #26-#28,#31,#32 heads, vite build OK, test:layout OK, test:ui only known QA-02 .pendingbox"
+    },
+    {
+      "at": "2026-12-14T14:29:14Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-01,RV-02,CI-02",
+      "detail": "reciprocal follow-ups for UI-03, UI-04, UI-05, QA-04, CI-01, QA-02"
     }
   ]
 }
