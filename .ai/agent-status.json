@@ -177,6 +177,21 @@
       "dependencies": [],
       "acceptance": "helper tests; npm test, vite build, test:layout green; test:ui with #30 script green (catalog-price-book step, 240 rows default); no files of open PRs",
       "pr": "#37"
+    },
+    "UI-11": {
+      "title": "Centrum części: wyszukiwanie w bazie części przy dodawaniu do zlecenia",
+      "status": "TODO",
+      "owner": "Claude",
+      "backup": "Codex",
+      "priority": "P1",
+      "scope": "Centrum części > + Część do zlecenia > Szukaj w swojej bazie części (matchingVehicleParts in src/vehicle-part-match.js, used by NewJobPart in main.jsx): query matched as one substring of name+number+brand+OE (\"W712/95\" vs typed \"W 712 95\", OE \"5Q0411315A\" vs stored \"5Q0 411 315 A\", words in other order find nothing) and universal parts without vehicle_fitment (oil, bulbs, consumables) can never be found. Fix in model only: token search (any order, no diacritics, compact numbers), with a query also list universal parts (ranked after vehicle-fitting ones); parts fitted to another vehicle stay hidden; empty query unchanged. No main.jsx change (owned by open PRs).",
+      "paths": [
+        "src/vehicle-part-match.js",
+        "tests/vehicle-part-match.test.mjs"
+      ],
+      "branch": "ui/parts-search-tokens",
+      "dependencies": [],
+      "acceptance": "model tests; npm test, vite build, test:layout green; test:ui with #30 script green (parts step unchanged); no files of open PRs"
     }
   },
   "claims": {},
@@ -592,6 +607,13 @@
       "agent": "Claude",
       "id": "UI-10",
       "detail": "PR #37 03d068128595e862212e1e4de7c3ebd81a357115. npm test 262+248 OK, vite build OK, test:layout OK (44/13), test:ui with PR #30 script exit 0 RENDERER_ERRORS [], one-off Electron functional check OK. Successor: RV-02 (Codex, extended with #37)."
+    },
+    {
+      "at": "2026-12-14T18:27:48.577Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-11",
+      "detail": "Queue had no eligible work (RV-01/RV-02 Codex reviews, CI-02 blocked on #29+#30, nothing merged since ef23854)"
     }
   ]
 }
