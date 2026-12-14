@@ -262,7 +262,7 @@
     },
     "UI-13": {
       "title": "Ustawienia > Organizacja warsztatu: bezpieczna edycja stanowisk i godzin",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -279,7 +279,19 @@
       "acceptance": "model tests; npm test, vite build, test:layout green; test:ui with #30 script green; Electron functional check of the form; no files of open PRs"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-13": {
+      "agent": "Claude",
+      "branch": "ui/workshop-layout-form",
+      "paths": [
+        "src/settings-screen.jsx",
+        "src/workshop-layout-model.mjs",
+        "tests/workshop-layout-model.test.mjs",
+        "src/styles.css"
+      ],
+      "expires": "2026-12-14T21:57:42.850Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -811,6 +823,13 @@
       "agent": "Claude",
       "id": "UI-13",
       "detail": "Queue had no eligible Claude/unowned work (RV-01/RV-02/BUG-02 Codex, CI-02/BUG-02 blocked on unmerged PRs; no PR merged since ef23854). Registered UI-13 in settings-screen.jsx (free of open PRs #21,#25-#40)."
+    },
+    {
+      "at": "2026-12-14T21:27:42.850Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-13",
+      "detail": "ui/workshop-layout-form src/settings-screen.jsx src/workshop-layout-model.mjs tests/workshop-layout-model.test.mjs src/styles.css"
     }
   ]
 }
