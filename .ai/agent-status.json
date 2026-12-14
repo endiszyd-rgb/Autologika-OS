@@ -140,7 +140,7 @@
     },
     "UI-09": {
       "title": "Autologika Care: bezpieczny formularz przypomnienia i czytelne terminy",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -156,7 +156,19 @@
       "acceptance": "helper tests; npm test, vite build, test:layout (opens Nowe przypomnienie dialog) green; test:ui with #30 script green (Care steps); no files of open PRs"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-09": {
+      "agent": "Claude",
+      "branch": "ui/care-reminder-form",
+      "paths": [
+        "src/care.jsx",
+        "src/care-model.mjs",
+        "tests/care-model.test.mjs",
+        "src/care.css"
+      ],
+      "expires": "2026-12-14T16:57:52.565Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -499,6 +511,13 @@
       "agent": "Claude",
       "id": "UI-09",
       "detail": "Queue had no eligible Claude/unowned work (RV-01/RV-02 Codex reviews, CI-02 blocked on #29+#30); no PR merged since ef23854."
+    },
+    {
+      "at": "2026-12-14T16:27:52.565Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-09",
+      "detail": "ui/care-reminder-form src/care.jsx src/care-model.mjs tests/care-model.test.mjs src/care.css"
     }
   ]
 }
