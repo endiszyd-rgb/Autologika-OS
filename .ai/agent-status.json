@@ -160,7 +160,7 @@
     },
     "UI-10": {
       "title": "Cennik Autologiki: wyszukiwanie słów, filtr Bez ceny, bezpieczny zapis",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -176,7 +176,19 @@
       "acceptance": "helper tests; npm test, vite build, test:layout green; test:ui with #30 script green (catalog-price-book step, 240 rows default); no files of open PRs"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-10": {
+      "agent": "Claude",
+      "branch": "ui/price-book-filters",
+      "paths": [
+        "src/work-catalog-ui.jsx",
+        "src/catalog-price-book-model.mjs",
+        "tests/catalog-price-book-model.test.mjs",
+        "src/procedure-templates.css"
+      ],
+      "expires": "2026-12-14T17:58:11.388Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -561,6 +573,13 @@
       "agent": "Claude",
       "id": "UI-10",
       "detail": "No eligible Claude/unowned work (RV-01/RV-02 Codex reviews, CI-02 blocked on #29+#30); no PR merged since ef23854. Price book files free of open PRs."
+    },
+    {
+      "at": "2026-12-14T17:28:11.388Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-10",
+      "detail": "ui/price-book-filters src/work-catalog-ui.jsx src/catalog-price-book-model.mjs tests/catalog-price-book-model.test.mjs src/procedure-templates.css"
     }
   ]
 }
