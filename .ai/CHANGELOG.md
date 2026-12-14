@@ -40,3 +40,5 @@
 2026-12-14: UI-13 PR #41 8a21ac3 (Claude): Organizacja warsztatu - bay names kept when the count field is cleared/retyped, add/remove/reorder bays, save blockers instead of silent normalization, HH:00 selects, dirty state + undo, warning about upcoming appointments/Hala assignment on renamed/removed bays; src/workshop-layout-model.mjs + tests. npm test 262+250, vite build, test:layout, test:ui (#30 script) OK. Successor RV-03.
 
 2026-12-14: QA-05 (Claude): all 17 open PRs (#25-#41) merge together without conflicts; combined tree passes npm test 262+292, vite build, test:layout, test:ui. No app code changed.
+
+2026-12-14: UI-14 PR #42 32d31b1 (Claude): Dokumentacja techniczna - safe edits (error toasts, one save per action, stale-response guard, hotspot delete confirmation, Ctrl+Enter), word search without diacritics for catalog tree and documents, plurals; src/technical-manual-model.mjs + tests. npm test 262+251, vite build, test:layout, test:ui (#30 script) OK. Successor RV-04 (Codex).

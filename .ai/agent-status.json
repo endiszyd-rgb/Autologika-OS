@@ -315,7 +315,7 @@
       "title": "Dokumentacja techniczna: bezpieczna edycja (błędy, podwójne zapisy, nieaktualne odpowiedzi) + wyszukiwanie słowami",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "scope": "technical-manual.jsx: save/delete/create errors shown instead of unhandled rejections and dialogs keep data, busy guard against double submit (hotspot/step/page), stale list/detail responses ignored on fast page switch or typing, hotspot delete confirmation (like steps), Ctrl+Enter in dialogs, tree + document search by words in any order without diacritics. No electron/data change. Helpers in src/technical-manual-model.mjs + tests.",
       "paths": [
@@ -326,22 +326,31 @@
       ],
       "branch": "ui/technical-manual-safe-edit",
       "depends": [],
-      "done": "tests + npm test, vite build, test:layout, test:ui green; Electron functional check."
-    }
-  },
-  "claims": {
-    "UI-14": {
-      "agent": "Claude",
+      "done": "tests + npm test, vite build, test:layout, test:ui green; Electron functional check.",
+      "pr": "#42",
+      "last_sha": "32d31b1",
+      "successor": "RV-04"
+    },
+    "RV-04": {
+      "title": "Niezależna recenzja PR #42 (UI-14 Dokumentacja techniczna)",
+      "status": "TODO",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "priority": "P2",
+      "predecessor": "UI-14",
+      "pr": "#42",
       "branch": "ui/technical-manual-safe-edit",
+      "scope": "Independent review of PR #42 (no merge authorization): one save per action (double click/Ctrl+Enter), error toasts on failed IPC, stale list/detail guard, hotspot delete confirmation, client-side word search (diacritics, 500-row limit fallback via serverQuery/mergeRows), tree shows models with matching documents; layout at 1100px and <=760px.",
       "paths": [
         "src/technical-manual.jsx",
         "src/technical-manual-model.mjs",
-        "tests/technical-manual-model.test.mjs",
-        "src/technical-manual.css"
+        "tests/technical-manual-model.test.mjs"
       ],
-      "expires": "2026-12-14T23:11:36.454Z"
+      "depends": [],
+      "done": "Verdict with evidence (commands+results, screenshots) in STATE; defects registered as separate tasks."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -957,6 +966,20 @@
       "agent": "Claude",
       "id": "UI-14",
       "detail": ""
+    },
+    {
+      "at": "2026-12-14T22:46:22.638Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-04",
+      "detail": "Successor of UI-14 (PR #42 32d31b1), preferred owner Codex. Review only."
+    },
+    {
+      "at": "2026-12-14T22:46:22.638Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-14",
+      "detail": "PR #42 32d31b1; npm test 262+251, vite build, test:layout OK (44/13), test:ui (#30 script) exit 0 RENDERER_ERRORS [], Electron functional check OK; successor RV-04 (Codex)"
     }
   ]
 }
