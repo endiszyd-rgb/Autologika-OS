@@ -105,6 +105,18 @@
       ],
       "scope": "After Andreas merges #29 and #30: remove continue-on-error from ui-preview job in pr-checks.yml so test:ui blocks PRs; confirm one green PR CI run with all three jobs.",
       "acceptance": "PR with the change, CI run link showing Testy i kompilacja + Audyt ukladu + Scenariusze UI green."
+    },
+    "UI-07": {
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "paths": [
+        "src/hala/HalaPage.jsx",
+        "src/order-list-model.mjs",
+        "tests/order-list-model.test.mjs"
+      ],
+      "scope": "Pulpit bay order picker: search by words in any order and compact plate/VIN (reuse filterOrderRows matching); Enter assigns the single result."
     }
   },
   "claims": {},
