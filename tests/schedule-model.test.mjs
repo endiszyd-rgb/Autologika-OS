@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {addDays,onDay,segmentOnDay,moveToDay,conflicts,overlappingAppointments} from '../src/schedule-model.mjs'
+import {addDays,onDay,segmentOnDay,moveToDay,conflicts,overlappingAppointments,dayLoad} from '../src/schedule-model.mjs'
 
 test('overnight appointment is split into readable daily segments',()=>{
  const firstDay=new Date(2026,8,9),secondDay=addDays(firstDay,1)
@@ -42,4 +42,22 @@ test('appointment overlap preview excludes itself and touching boundaries',()=>{
  const candidate={id:1,start_at:'2026-09-09T08:00:00Z',end_at:'2026-09-09T09:00:00Z',bay:'Stanowisko 1',status:'PLAN'}
  assert.deepEqual(overlappingAppointments(rows,candidate),[])
  assert.deepEqual(overlappingAppointments(rows,{...candidate,id:9,end_at:'2026-09-09T09:15:00Z'}).map(x=>x.id),[1,2])
+})
+
+test('day load counts booked minutes within opening hours against bay capacity',()=>{
+ const day=new Date(2026,8,9),at=(h,m=0,d=9)=>new Date(2026,8,d,h,m).toISOString()
+ const rows=[
+  {id:1,start_at:at(7),end_at:at(10),bay:'A',status:'PLAN'},
+  {id:2,start_at:at(12),end_at:at(13,30),bay:'B',status:'ZAKONCZONY'},
+  {id:3,start_at:at(9),end_at:at(17),bay:'A',status:'ANULOWANY'},
+  {id:4,start_at:at(17),end_at:at(9,0,10),bay:'B',status:'W_TRAKCIE'}
+ ]
+ const load=dayLoad(rows,day,{bays:['A','B'],openingHour:8,closingHour:18})
+ assert.equal(load.capacityMinutes,1200)
+ assert.equal(load.minutes,120+90+60)
+ assert.equal(load.level,'free')
+ assert.equal(dayLoad(rows,day,{bays:['A'],openingHour:7,closingHour:11}).level,'busy')
+ assert.equal(dayLoad([{id:5,start_at:at(8),end_at:at(18),status:'PLAN'}],day,{bays:['A'],openingHour:8,closingHour:18}).level,'full')
+ assert.equal(dayLoad(rows,day,{bays:[],openingHour:8,closingHour:18}).level,'none')
+ assert.equal(dayLoad(rows,day,{bays:['A'],openingHour:18,closingHour:8}).capacityMinutes,0)
 })
