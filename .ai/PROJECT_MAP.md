@@ -15,3 +15,6 @@ Expand only when a task requires new paths; record verified component names.
 - Autologika Care = src/care.jsx (page 'Autologika Care', lazy from main.jsx) + src/care-model.mjs (UI-09, PR #36: vehicle search, draft validation, presets, relative due); backend electron/service-reminders.cjs (urgency, days_remaining).
 
 - Cennik Autologiki (page 'pricing') = CatalogPricingV2 in src/work-catalog-ui.jsx; filter/search helpers src/catalog-price-book-model.mjs (UI-10, PR #37). src/quote-item-editor.jsx is imported by main.jsx but never rendered (dead code, do not edit).
+
+- Technika > Diagnostyka / Baza wiedzy / Asystent wiedzy / VIN-AZTEC = src/diagnostic-screens.jsx (lazy from main.jsx); helpers src/diagnostic-screens-model.mjs (UI-12, PR #39). Styles in src/android-parity.css (.diagnosticsOrderPicker, .knowledgeToolbar, .askrow). VinScanner part = Aztec-related, frozen.
+- SQLite CURRENT_TIMESTAMP columns are UTC text; parse with ...'T'+'Z' (see hala-model.mjs toDate) before display - BUG-01.
