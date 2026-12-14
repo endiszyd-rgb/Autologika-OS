@@ -222,7 +222,7 @@
     },
     "BUG-01": {
       "title": "Czas zdarzeń z SQLite (UTC) wyświetlany jako czas lokalny – przesunięcie o 1–2 h",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -261,18 +261,7 @@
       "acceptance": "Review verdict for #40 with commands+results in STATE; main.jsx timeline shows local time of action (Electron check with TZ=Europe/Warsaw); npm test, vite build, test:layout, test:ui green; stored timestamps unchanged"
     }
   },
-  "claims": {
-    "BUG-01": {
-      "agent": "Claude",
-      "branch": "fix/db-utc-time",
-      "paths": [
-        "src/db-time.mjs",
-        "tests/db-time.test.mjs",
-        "src/repair-pricing.jsx"
-      ],
-      "expires": "2026-12-14T20:59:26.173Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -790,6 +779,13 @@
       "agent": "Claude",
       "id": "BUG-02",
       "detail": "Successor of BUG-01 (preferred owner Codex): review #40 + main.jsx timeline call sites (deps #40, #27)"
+    },
+    {
+      "at": "2026-12-14T20:35:34.020Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-01",
+      "detail": "PR #40 56da5f8 (helper src/db-time.mjs + QuoteHistory); npm test 262+248, db-time 6/6 in 3 TZ, vite build, test:layout OK, test:ui (#30 script, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS []; Electron probe OK; successor BUG-02 (Codex)"
     }
   ]
 }
