@@ -137,6 +137,23 @@
       "branch": "ui/workflow-stage-buttons",
       "dependencies": [],
       "acceptance": "tests for helpers; npm test, vite build, test:layout green; test:ui with #30 script green; no files of open PRs"
+    },
+    "UI-09": {
+      "title": "Autologika Care: bezpieczny formularz przypomnienia i czytelne terminy",
+      "status": "TODO",
+      "owner": "Claude",
+      "backup": "Codex",
+      "priority": "P1",
+      "scope": "Care (src/care.jsx): new-reminder form preselects the first vehicle of the whole list (easy to save a reminder for the wrong car) and uses a plain <select> of all vehicles; reminder without date and mileage is accepted and never becomes SOON/OVERDUE; \"Wykonane\" API errors are unhandled rejections without feedback; due text shows only raw date (no \"za 5 dni\"/\"2 dni po terminie\"). Add searchable vehicle picker (plate/make/model/customer, no preselection), require date or mileage, quick presets (+6/+12 mies., +15 000 km from current mileage), relative due labels, error toast via notifyFeedback; pure helpers in src/care-model.mjs with tests. No backend/schema change.",
+      "paths": [
+        "src/care.jsx",
+        "src/care-model.mjs",
+        "tests/care-model.test.mjs",
+        "src/care.css"
+      ],
+      "branch": "ui/care-reminder-form",
+      "dependencies": [],
+      "acceptance": "helper tests; npm test, vite build, test:layout (opens Nowe przypomnienie dialog) green; test:ui with #30 script green (Care steps); no files of open PRs"
     }
   },
   "claims": {},
@@ -475,6 +492,13 @@
       "agent": "Claude",
       "id": "UI-08",
       "detail": "PR #35 b1f5196: Workflow stage buttons + safe drop + error toast; npm test 262+244 OK, vite build OK, test:layout OK, test:ui with #30 script exit 0, one-off Electron functional check OK; successor RV-02 (extended with #35)"
+    },
+    {
+      "at": "2026-12-14T16:27:50.120Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-09",
+      "detail": "Queue had no eligible Claude/unowned work (RV-01/RV-02 Codex reviews, CI-02 blocked on #29+#30); no PR merged since ef23854."
     }
   ]
 }
