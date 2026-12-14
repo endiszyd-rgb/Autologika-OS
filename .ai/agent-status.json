@@ -123,7 +123,7 @@
     },
     "UI-08": {
       "title": "Workflow (Kanban): zmiana etapu bez przeciągania + obsługa błędów",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -139,19 +139,7 @@
       "acceptance": "tests for helpers; npm test, vite build, test:layout green; test:ui with #30 script green; no files of open PRs"
     }
   },
-  "claims": {
-    "UI-08": {
-      "agent": "Claude",
-      "branch": "ui/workflow-stage-buttons",
-      "paths": [
-        "src/operations-screens.jsx",
-        "src/workflow-model.mjs",
-        "tests/workflow-model.test.mjs",
-        "src/ui-polish.css"
-      ],
-      "expires": "2026-12-14T16:05:53.419Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -480,6 +468,13 @@
       "agent": "Claude",
       "id": "RV-02",
       "detail": "reciprocal follow-up of UI-08 (#35) reused instead of duplicate"
+    },
+    {
+      "at": "2026-12-14T15:36:15.854Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-08",
+      "detail": "PR #35 b1f5196: Workflow stage buttons + safe drop + error toast; npm test 262+244 OK, vite build OK, test:layout OK, test:ui with #30 script exit 0, one-off Electron functional check OK; successor RV-02 (extended with #35)"
     }
   ]
 }
