@@ -302,7 +302,7 @@
       "title": "Integracja wszystkich otwartych PR (#25-#41): macierz konfliktów + pełne testy na połączonym drzewie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P1",
       "scope": "Verification only, no app code. Pairwise git merge-tree of all open PRs, octopus merge onto main ef23854 in a throwaway branch (not pushed as PR), npm test, vite build, test:layout, test:ui on combined tree. Report semantic conflicts and recommended merge order for Andreas.",
       "paths": [
@@ -312,16 +312,7 @@
       "done": "Results recorded in STATE; defects registered as tasks."
     }
   },
-  "claims": {
-    "QA-05": {
-      "agent": "Claude",
-      "branch": "qa/integration-all-prs",
-      "paths": [
-        "docs/qa/qa-05-integration.md"
-      ],
-      "expires": "2026-12-14T22:57:12.585Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -895,6 +886,13 @@
       "agent": "Claude",
       "id": "QA-05",
       "detail": "qa/integration-all-prs docs/qa/qa-05-integration.md"
+    },
+    {
+      "at": "2026-12-14T22:31:27.204Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "QA-05",
+      "detail": "Integration tree qa/integration-all-prs f136732 (local only) = main ef23854 + octopus of #25-#41 (17 PRs). Pairwise git merge-tree: 0 conflicts among 136 pairs. Combined: npm test 262/262 cjs + 292/292 mjs (incl. src-reachability, UI audit) OK, vite build OK, test:layout OK (44 views/13 dialogs), test:ui exit 0 RENDERER_ERRORS [] (ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw). No semantic conflict found. Successor: none new - follow-ups already registered (RV-01/RV-02/RV-03 reviews, CI-02 after #29+#30, BUG-02 after #40+#27); verification-only task produces no new defect."
     }
   ]
 }
