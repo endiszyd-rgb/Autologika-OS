@@ -9,7 +9,7 @@
     "UI-02": {
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "REVIEW"
     },
     "UI-03": {
       "owner": "Claude",
@@ -37,16 +37,7 @@
       "status": "REVIEW"
     }
   },
-  "claims": {
-    "UI-02": {
-      "agent": "ChatGPT",
-      "branch": "ui/repair-scope-single-action",
-      "paths": [
-        "scripts/ui-preview.cjs"
-      ],
-      "expires": "2026-12-14T07:27:20.665Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -207,6 +198,13 @@
       "agent": "ChatGPT",
       "id": "UI-02",
       "detail": "PR #27 test adaptation scripts/ui-preview.cjs"
+    },
+    {
+      "at": "2026-12-14T06:58:11.671Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "UI-02",
+      "detail": "PR #27 f4724d0b89306bf0381bfa2a867ea93e4357dbc4; adapted UI smoke test to flat 15 tabs, End=release, single repair action; incorporated QA-02 test fixes (base script identical to main); Electron tests not run here, pending CI/local verification."
     }
   ]
 }
