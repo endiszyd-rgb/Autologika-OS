@@ -297,6 +297,19 @@
       "pr": "#41",
       "dependencies": [],
       "acceptance": "Verdict with evidence (npm test, test:layout, test:ui with #30 script, screenshots) in STATE; defects registered as separate tasks; no merge"
+    },
+    "QA-05": {
+      "title": "Integracja wszystkich otwartych PR (#25-#41): macierz konfliktów + pełne testy na połączonym drzewie",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "scope": "Verification only, no app code. Pairwise git merge-tree of all open PRs, octopus merge onto main ef23854 in a throwaway branch (not pushed as PR), npm test, vite build, test:layout, test:ui on combined tree. Report semantic conflicts and recommended merge order for Andreas.",
+      "paths": [
+        "docs/qa/qa-05-integration.md"
+      ],
+      "depends": [],
+      "done": "Results recorded in STATE; defects registered as tasks."
     }
   },
   "claims": {},
@@ -859,6 +872,13 @@
       "agent": "Claude",
       "id": "UI-13",
       "detail": "PR #41 8a21ac3; npm test 262+250, vite build, test:layout OK, test:ui (#30 script) exit 0, Electron functional check OK; successor RV-03 (Codex)"
+    },
+    {
+      "at": "2026-12-14T22:27:10.212Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "QA-05",
+      "detail": "No eligible TODO/BLOCKED for Claude (RV-01/02/03 independent Codex reviews; CI-02, BUG-02 blocked on unmerged PRs). 17 open PRs, none merged since ef23854 -> integration QA."
     }
   ]
 }
