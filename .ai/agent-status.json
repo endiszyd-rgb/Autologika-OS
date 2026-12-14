@@ -121,7 +121,7 @@
     },
     "UI-08": {
       "title": "Workflow (Kanban): zmiana etapu bez przeciągania + obsługa błędów",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -137,7 +137,19 @@
       "acceptance": "tests for helpers; npm test, vite build, test:layout green; test:ui with #30 script green; no files of open PRs"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-08": {
+      "agent": "Claude",
+      "branch": "ui/workflow-stage-buttons",
+      "paths": [
+        "src/operations-screens.jsx",
+        "src/workflow-model.mjs",
+        "tests/workflow-model.test.mjs",
+        "src/ui-polish.css"
+      ],
+      "expires": "2026-12-14T15:57:28.432Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -431,6 +443,13 @@
       "agent": "Claude",
       "id": "UI-08",
       "detail": "queue empty for Claude (RV-01/RV-02 Codex review tasks, CI-02 blocked by #29/#30); Workflow board free of open PRs"
+    },
+    {
+      "at": "2026-12-14T15:27:28.432Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-08",
+      "detail": "ui/workflow-stage-buttons src/operations-screens.jsx src/workflow-model.mjs tests/workflow-model.test.mjs src/ui-polish.css"
     }
   ]
 }
