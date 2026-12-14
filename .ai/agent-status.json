@@ -118,6 +118,23 @@
         "tests/order-list-model.test.mjs"
       ],
       "scope": "Pulpit bay order picker: search by words in any order and compact plate/VIN (reuse filterOrderRows matching); Enter assigns the single result."
+    },
+    "UI-08": {
+      "title": "Workflow (Kanban): zmiana etapu bez przeciągania + obsługa błędów",
+      "status": "TODO",
+      "owner": "Claude",
+      "backup": "Codex",
+      "priority": "P1",
+      "scope": "Workflow board (src/operations-screens.jsx Kanban) moves cards only by HTML5 drag&drop: impossible with keyboard and on touch screens (mobile/tablet), drop on the same column triggers a needless status call, invalid drag payload (NaN id) is sent to the API, and API errors (closed/archived order) are swallowed as unhandled rejections without feedback. Add per-card previous/next stage buttons (aria labels), skip no-op/invalid drops, show error via notifyFeedback, pure helpers in src/workflow-model.mjs with tests.",
+      "paths": [
+        "src/operations-screens.jsx",
+        "src/workflow-model.mjs",
+        "tests/workflow-model.test.mjs",
+        "src/ui-polish.css"
+      ],
+      "branch": "ui/workflow-stage-buttons",
+      "dependencies": [],
+      "acceptance": "tests for helpers; npm test, vite build, test:layout green; test:ui with #30 script green; no files of open PRs"
     }
   },
   "claims": {},
@@ -407,6 +424,13 @@
       "agent": "Claude",
       "id": "UI-07",
       "detail": "PR #34 43407de; npm test 262+243 OK, vite build OK, test:layout OK, test:ui with #30 script exit 0; successor RV-02 (extended with #34)"
+    },
+    {
+      "at": "2026-12-14T15:27:25.947Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-08",
+      "detail": "queue empty for Claude (RV-01/RV-02 Codex review tasks, CI-02 blocked by #29/#30); Workflow board free of open PRs"
     }
   ]
 }
