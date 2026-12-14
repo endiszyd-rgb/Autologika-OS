@@ -109,7 +109,7 @@
     "UI-07": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "paths": [
         "src/hala/HalaPage.jsx",
@@ -119,7 +119,18 @@
       "scope": "Pulpit bay order picker: search by words in any order and compact plate/VIN (reuse filterOrderRows matching); Enter assigns the single result."
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-07": {
+      "agent": "Claude",
+      "branch": "ui/hala-picker-search",
+      "paths": [
+        "src/hala/HalaPage.jsx",
+        "src/order-list-model.mjs",
+        "tests/order-list-model.test.mjs"
+      ],
+      "expires": "2026-12-14T15:00:14.542Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -392,6 +403,13 @@
       "agent": "Claude",
       "id": "RV-01,RV-02,CI-02",
       "detail": "reciprocal follow-ups for UI-03, UI-04, UI-05, QA-04, CI-01, QA-02"
+    },
+    {
+      "at": "2026-12-14T14:30:14.542Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-07",
+      "detail": "ui/hala-picker-search src/hala/HalaPage.jsx src/order-list-model.mjs tests/order-list-model.test.mjs"
     }
   ]
 }
