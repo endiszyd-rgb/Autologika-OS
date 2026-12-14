@@ -49,21 +49,10 @@
     "UI-06": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "DONE"
     }
   },
-  "claims": {
-    "UI-06": {
-      "agent": "Claude",
-      "branch": "ui/dashboard-upcoming-labels",
-      "paths": [
-        "src/dashboard.jsx",
-        "src/dashboard-model.mjs",
-        "tests/dashboard-model.test.mjs"
-      ],
-      "expires": "2026-12-14T12:53:33.014Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -294,6 +283,13 @@
       "agent": "Claude",
       "id": "UI-06",
       "detail": "ui/dashboard-upcoming-labels src/dashboard.jsx src/dashboard-model.mjs tests/dashboard-model.test.mjs"
+    },
+    {
+      "at": "2026-12-14T12:29:16.967Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "UI-06",
+      "detail": "Closed without app change: src/dashboard.jsx (WorkshopDashboard) is not imported anywhere since 7325885 (1.1.10, Pulpit = src/hala/HalaPage.jsx). Hala already has day labels (whenLabel: 'jutro 09:00', weekday) and overflow link 'Wszystkie sprawy (N)'. Local commit a9db5f8 discarded, no PR. Follow-up QA-04."
     }
   ]
 }
