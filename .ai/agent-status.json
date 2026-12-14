@@ -77,17 +77,19 @@
       "owner": "Codex",
       "backup": "ChatGPT",
       "status": "TODO",
-      "predecessor": "UI-04,UI-05,QA-04,UI-07",
+      "predecessor": "UI-04,UI-05,QA-04,UI-07,UI-08",
       "priority": "P2",
-      "pr": "#31,#32,#33,#34",
+      "pr": "#31,#32,#33,#34,#35",
       "paths": [
         "src/schedule-model.mjs",
         "src/format.mjs",
         "tests/src-reachability.test.mjs",
-        "src/hala/HalaPage.jsx"
+        "src/hala/HalaPage.jsx",
+        "src/workflow-model.mjs",
+        "tests/workflow-model.test.mjs"
       ],
       "depends": [],
-      "scope": "Independent review of small Claude PRs: #31 dayLoad (opening hours, bay filter, cancelled excluded, edge: closed day/zero bays), #32 pluralPl/countPl usage (12/13/14, 22-24, 112), #33 reachability test (dynamic import(), lazy routes, workers - no false positives). Review only. #34 Pulpit bay picker search (filterOrderRows reuse; Enter assigns single result; check keyboard focus trap still works).",
+      "scope": "Independent review of small Claude PRs: #31 dayLoad (opening hours, bay filter, cancelled excluded, edge: closed day/zero bays), #32 pluralPl/countPl usage (12/13/14, 22-24, 112), #33 reachability test (dynamic import(), lazy routes, workers - no false positives). Review only. #34 Pulpit bay picker search (filterOrderRows reuse; Enter assigns single result; check keyboard focus trap still works). Includes #35 Workflow stage buttons (UI-08): keyboard/touch move via ←/→, no-op drop on same column, foreign drag text ignored, API error toast, buttons disabled during save; check card width at 1100px and touch.",
       "acceptance": "Per-PR verdict with evidence in STATE; edge-case gaps added as tests or new tasks."
     },
     "CI-02": {
@@ -471,6 +473,13 @@
       "agent": "Claude",
       "id": "UI-08",
       "detail": ""
+    },
+    {
+      "at": "2026-12-14T15:36:13.629Z",
+      "action": "extend",
+      "agent": "Claude",
+      "id": "RV-02",
+      "detail": "reciprocal follow-up of UI-08 (#35) reused instead of duplicate"
     }
   ]
 }
