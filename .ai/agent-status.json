@@ -197,6 +197,25 @@
       "pr": "#38",
       "lastCommit": "14e0ee6",
       "successor": "RV-02"
+    },
+    "UI-12": {
+      "title": "Diagnostyka / Baza wiedzy / Asystent: bezpieczny zapis i wyszukiwanie zlecenia",
+      "status": "TODO",
+      "owner": "Claude",
+      "backup": "Codex",
+      "priority": "P1",
+      "scope": "Technika > Diagnostyka (src/diagnostic-screens.jsx): \"Zapisz diagnozę\" gives no feedback and save errors (e.g. closed order) are unhandled rejections; diagnostics.get without catch and without stale-response guard (switching order quickly can show/save order A card under order B); picker is a plain select of all active orders defaulting to the first. Fix: race-safe load (ignore stale responses, reset card while loading), busy + success/error toast on save, order search (words any order, plate compact) and default to first order in DIAGNOZA. Baza wiedzy: list load/create errors -> toast, busy (no duplicate case on double click), correct plural przypadek/przypadki/przypadków. Asystent wiedzy: try/finally (was stuck on Szukam… on error), Ctrl+Enter. Helpers in src/diagnostic-screens-model.mjs + tests. No main.jsx change.",
+      "paths": [
+        "src/diagnostic-screens.jsx",
+        "src/diagnostic-screens-model.mjs",
+        "tests/diagnostic-screens-model.test.mjs",
+        "src/android-parity.css"
+      ],
+      "branch": "ui/diagnostics-safe-save",
+      "dependencies": [],
+      "acceptance": "model tests; npm test, vite build, test:layout green; test:ui with #30 script green; no files of open PRs",
+      "pr": null,
+      "lastCommit": null
     }
   },
   "claims": {},
@@ -640,6 +659,13 @@
       "agent": "Claude",
       "id": "UI-11",
       "detail": "PR #38 14e0ee6; npm test 262+244, vite build, test:layout OK, test:ui (#30 script) exit 0; successor RV-02 (Codex, extended)"
+    },
+    {
+      "at": "2026-12-14T19:27:54.571Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-12",
+      "detail": "Queue had no eligible work (RV-01/RV-02 Codex reviews, CI-02 blocked on #29+#30, nothing merged since ef23854); diagnostic-screens.jsx free of open PRs"
     }
   ]
 }
