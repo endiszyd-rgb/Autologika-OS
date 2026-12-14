@@ -262,7 +262,7 @@
     },
     "UI-13": {
       "title": "Ustawienia > Organizacja warsztatu: bezpieczna edycja stanowisk i godzin",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -299,19 +299,7 @@
       "acceptance": "Verdict with evidence (npm test, test:layout, test:ui with #30 script, screenshots) in STATE; defects registered as separate tasks; no merge"
     }
   },
-  "claims": {
-    "UI-13": {
-      "agent": "Claude",
-      "branch": "ui/workshop-layout-form",
-      "paths": [
-        "src/settings-screen.jsx",
-        "src/workshop-layout-model.mjs",
-        "tests/workshop-layout-model.test.mjs",
-        "src/styles.css"
-      ],
-      "expires": "2026-12-14T22:01:31.279Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -864,6 +852,13 @@
       "agent": "Claude",
       "id": "RV-03",
       "detail": "Successor of UI-13 (PR #41 8a21ac3), preferred owner Codex. Review only."
+    },
+    {
+      "at": "2026-12-14T21:35:47.610Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-13",
+      "detail": "PR #41 8a21ac3; npm test 262+250, vite build, test:layout OK, test:ui (#30 script) exit 0, Electron functional check OK; successor RV-03 (Codex)"
     }
   ]
 }
