@@ -14,3 +14,5 @@
 2026-12-14: UI-04 PR #31 ca190b0 (Claude): Terminarz day load meter - booked hours vs capacity (bays x opening hours), colour levels free/busy/full, bay filter aware, a11y meter. New dayLoad() with test. npm test 262+243, vite build, test:layout OK; test:ui OK with PR #30 script.
 
 2026-12-14: QA-01 (Claude): local Electron verification - #26 all green (with #30 ui-preview script); #27 tests/build/layout green, test:ui fails on intentional flat order tabs (handoff Codex); #21 superseded by main, recommend close. No code changes.
+
+- 2026-12-14 ChatGPT UI-02: PR #27 f4724d0b89306bf0381bfa2a867ea93e4357dbc4; adapted UI smoke test to flat 15 tabs, End=release, single repair action; incorporated QA-02 test fixes (base script identical to main); Electron tests not run here, pending CI/local verification.
