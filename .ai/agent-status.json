@@ -353,7 +353,7 @@
       "title": "Zlecenie: podgląd i Zdjęcia i pliki – widoczna nadpłata i poprawna odmiana liczników",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "scope": "order-hub.jsx OrderPreview: totals show Nadpłata instead of hiding overpayment as Do zapłaty 0,00 (same rule as OrderFinanceSummary); Polish plural forms for counters in OrderPhotoDocs, photo stages, OrderPreview and orderSections tiles (zdjęcie/zdjęcia/zdjęć, dokument, plik, naprawa, pozycja robocizny, zamontowana). Helpers in order-hub-model.mjs + tests. No data/electron change.",
       "paths": [
@@ -367,7 +367,18 @@
       "pr": null
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-15": {
+      "agent": "Claude",
+      "branch": "ui/order-hub-counters-overpaid",
+      "paths": [
+        "src/order-hub.jsx",
+        "src/order-hub-model.mjs",
+        "tests/order-hub-model.test.mjs"
+      ],
+      "expires": "2026-12-14T23:57:32.998Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -1004,6 +1015,13 @@
       "agent": "Claude",
       "id": "UI-15",
       "detail": "No eligible Claude/unowned TODO (RV-01..04 Codex reviews, CI-02/BUG-02 blocked on unmerged PRs; nothing merged since ef23854). order-hub.jsx only in superseded #21 (no effective diff vs main per QA-01)."
+    },
+    {
+      "at": "2026-12-14T23:27:32.998Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-15",
+      "detail": "ui/order-hub-counters-overpaid src/order-hub.jsx src/order-hub-model.mjs tests/order-hub-model.test.mjs"
     }
   ]
 }
