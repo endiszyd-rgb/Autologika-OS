@@ -44,24 +44,10 @@
     "UI-05": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "REVIEW"
     }
   },
-  "claims": {
-    "UI-05": {
-      "agent": "Claude",
-      "branch": "ui/polish-plural-counters",
-      "paths": [
-        "src/format.mjs",
-        "src/company-screens.jsx",
-        "src/parts-workspace.jsx",
-        "src/delivery-document-import.jsx",
-        "src/order-workspace.jsx",
-        "tests/format-plural.test.mjs"
-      ],
-      "expires": "2026-12-14T08:58:35.826Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -271,6 +257,13 @@
       "agent": "Claude",
       "id": "UI-05",
       "detail": ""
+    },
+    {
+      "at": "2026-12-14T08:32:30.675Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-05",
+      "detail": "PR #32 2395ddc; npm test 262+245 OK, vite build OK, test:layout OK, test:ui exit 0 with PR #30 script (main script fails on known QA-02 .pendingbox)"
     }
   ]
 }
