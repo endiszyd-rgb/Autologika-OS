@@ -39,19 +39,10 @@
     "QA-03": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "DONE"
     }
   },
-  "claims": {
-    "QA-03": {
-      "agent": "Claude",
-      "branch": "qa/pr27-verification",
-      "paths": [
-        "docs/qa/pr27-verification.md"
-      ],
-      "expires": "2026-12-14T08:53:04.841Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -233,6 +224,13 @@
       "agent": "Claude",
       "id": "QA-03",
       "detail": "qa/pr27-verification docs/qa/pr27-verification.md"
+    },
+    {
+      "at": "2026-12-14T08:27:15.401Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "QA-03",
+      "detail": "PR #27 f4724d0 local: npm test 262+242 OK, UI audit OK, vite build OK, test:layout OK (44 views/13 dialogs), test:ui exit 0 (Electron+Xvfb). Contains main ef23854; merges cleanly with #30 (identical ui-preview changes). Remote checks: only vehicle-photo-checks success (no pr-checks until #29 on main)."
     }
   ]
 }
