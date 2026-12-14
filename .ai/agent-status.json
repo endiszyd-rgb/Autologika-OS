@@ -77,19 +77,22 @@
       "owner": "Codex",
       "backup": "ChatGPT",
       "status": "TODO",
-      "predecessor": "UI-04,UI-05,QA-04,UI-07,UI-08",
+      "predecessor": "UI-04,UI-05,QA-04,UI-07,UI-08,UI-09",
       "priority": "P2",
-      "pr": "#31,#32,#33,#34,#35",
+      "pr": "#31,#32,#33,#34,#35,#36",
       "paths": [
         "src/schedule-model.mjs",
         "src/format.mjs",
         "tests/src-reachability.test.mjs",
         "src/hala/HalaPage.jsx",
         "src/workflow-model.mjs",
-        "tests/workflow-model.test.mjs"
+        "tests/workflow-model.test.mjs",
+        "src/care.jsx",
+        "src/care-model.mjs",
+        "tests/care-model.test.mjs"
       ],
       "depends": [],
-      "scope": "Independent review of small Claude PRs: #31 dayLoad (opening hours, bay filter, cancelled excluded, edge: closed day/zero bays), #32 pluralPl/countPl usage (12/13/14, 22-24, 112), #33 reachability test (dynamic import(), lazy routes, workers - no false positives). Review only. #34 Pulpit bay picker search (filterOrderRows reuse; Enter assigns single result; check keyboard focus trap still works). Includes #35 Workflow stage buttons (UI-08): keyboard/touch move via ←/→, no-op drop on same column, foreign drag text ignored, API error toast, buttons disabled during save; check card width at 1100px and touch.",
+      "scope": "Independent review of small Claude PRs: #31 dayLoad (opening hours, bay filter, cancelled excluded, edge: closed day/zero bays), #32 pluralPl/countPl usage (12/13/14, 22-24, 112), #33 reachability test (dynamic import(), lazy routes, workers - no false positives). Review only. #34 Pulpit bay picker search (filterOrderRows reuse; Enter assigns single result; check keyboard focus trap still works). Includes #35 Workflow stage buttons (UI-08): keyboard/touch move via ←/→, no-op drop on same column, foreign drag text ignored, API error toast, buttons disabled during save; check card width at 1100px and touch. Includes #36 Autologika Care (UI-09): new-reminder form has no preselected vehicle, search picker (plate/VIN compact, Enter single/exact), date-or-mileage required, mileage > odometer, no past date, presets +6/+12 mies./+15 000 km, relative due hint, Wykonane error toast; check dialog at <=760px.",
       "acceptance": "Per-PR verdict with evidence in STATE; edge-case gaps added as tests or new tasks."
     },
     "CI-02": {
@@ -532,6 +535,13 @@
       "agent": "Claude",
       "id": "UI-09",
       "detail": ""
+    },
+    {
+      "at": "2026-12-14T16:40:26.240Z",
+      "action": "extend",
+      "agent": "Claude",
+      "id": "RV-02",
+      "detail": "Reciprocal follow-up of UI-09: review PR #36 1e4701f (reused existing review task, no duplicate)."
     }
   ]
 }
