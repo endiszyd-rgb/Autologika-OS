@@ -49,10 +49,21 @@
     "UI-06": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO"
+      "status": "IN_PROGRESS"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-06": {
+      "agent": "Claude",
+      "branch": "ui/dashboard-upcoming-labels",
+      "paths": [
+        "src/dashboard.jsx",
+        "src/dashboard-model.mjs",
+        "tests/dashboard-model.test.mjs"
+      ],
+      "expires": "2026-12-14T12:53:33.014Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -276,6 +287,13 @@
       "agent": "Claude",
       "id": "UI-06",
       "detail": "Queue empty (all REVIEW/DONE). Pulpit: relative day labels (Dziś/Jutro/weekday) in Najbliższe terminy + overflow count in Wymaga reakcji; new src/dashboard-model.mjs + test. Files not touched by open PRs #25-#32."
+    },
+    {
+      "at": "2026-12-14T12:23:33.014Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-06",
+      "detail": "ui/dashboard-upcoming-labels src/dashboard.jsx src/dashboard-model.mjs tests/dashboard-model.test.mjs"
     }
   ]
 }
