@@ -186,7 +186,7 @@
         "tests/catalog-price-book-model.test.mjs",
         "src/procedure-templates.css"
       ],
-      "expires": "2026-12-14T17:58:11.388Z"
+      "expires": "2026-12-14T18:04:14.007Z"
     }
   },
   "history": [
@@ -580,6 +580,13 @@
       "agent": "Claude",
       "id": "UI-10",
       "detail": "ui/price-book-filters src/work-catalog-ui.jsx src/catalog-price-book-model.mjs tests/catalog-price-book-model.test.mjs src/procedure-templates.css"
+    },
+    {
+      "at": "2026-12-14T17:34:14.007Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "UI-10",
+      "detail": ""
     }
   ]
 }
