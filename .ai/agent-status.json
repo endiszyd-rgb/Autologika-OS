@@ -39,10 +39,19 @@
     "QA-03": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO"
+      "status": "IN_PROGRESS"
     }
   },
-  "claims": {},
+  "claims": {
+    "QA-03": {
+      "agent": "Claude",
+      "branch": "qa/pr27-verification",
+      "paths": [
+        "docs/qa/pr27-verification.md"
+      ],
+      "expires": "2026-12-14T08:53:04.841Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -217,6 +226,13 @@
       "agent": "Claude",
       "id": "QA-03",
       "detail": "Full local Electron verification of PR #27 f4724d0 (ChatGPT UI-02 test adaptation, Electron tests not run). No TODO/BLOCKED tasks in queue."
+    },
+    {
+      "at": "2026-12-14T08:23:04.841Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "QA-03",
+      "detail": "qa/pr27-verification docs/qa/pr27-verification.md"
     }
   ]
 }
