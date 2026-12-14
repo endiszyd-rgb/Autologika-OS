@@ -4,7 +4,7 @@
 | Task | Agent | Status | Branch/PR | Paths | Lease expiry UTC | Last SHA | Next action |
 |---|---|---|---|---|---|---|---|
 | UI-01 | ChatGPT | REVIEW | ui/desktop-navigation-dashboard-clarity / #26 | src/design-system/shell.css | — | ea8372ef5b7e282fb4d67d718229fe04ecc7ffe9 | QA-01 Codex: run layout/build and inspect desktop/mobile; no active claim |
-| UI-02 | Codex | TODO | PR #27 | src/main.jsx, src/workshop-ergonomics.css | — | f387758142076ad2a085177fe2bdca4fc1b99b34 | Check overlap with #21; existing scope simplification already committed; test empty/populated/locked orders |
+| UI-02 | ChatGPT | REVIEW | PR #27 | scripts/ui-preview.cjs | — | f4724d0b89306bf0381bfa2a867ea93e4357dbc4 | Run full Electron test:ui; review flat tabs |
 | UI-03 | Claude | REVIEW | feature/vehicle-intake-quick-search / #28 | src/quick-intake-*, tests/quick-intake-model.test.mjs, scripts/ui-preview.cjs | — | 67ba9ed1c4a7429048119802bcbf51d250ac57d1 | Human/ChatGPT review of intake screenshots; merge decision by Andreas |
 | CI-01 | Claude | REVIEW | ci/pr-checks / #29 | .github/workflows/pr-checks.yml | — | f92e0fe209d84f190b197d241c28bfacd11f28e7 | Andreas: merge #29 so every PR gets checks |
 | QA-02 | Claude | REVIEW | fix/ui-preview-stale-order-assertions / #30 | scripts/ui-preview.cjs | — | def82ceaf6ee2e6f49ca5619eeed836420ab50fc | Merge #30; then remove continue-on-error in pr-checks.yml (CI-01) |
@@ -30,3 +30,5 @@ UI-03 (2026-12-13, Claude): PR #28. vite build OK, tests/*.mjs 244/244, audit-ui
 - PR #27 f387758 (UI-02, Codex): merges cleanly into main; npm test 262+242 OK, vite build OK, test:layout OK. test:ui with PR #30 script FAILS at ui-preview.cjs l.305: `.orderTabPrimary` missing - #27 commit 5779485 intentionally replaces grouped order tabs (START/NAPRAWA/CZĘŚCI/DOKUMENTACJA/WYCENA I WYDANIE) with one flat tablist of 15 tabs, and drops the empty-state 'Dodaj pierwszą naprawę' action (header '+ Dodaj naprawę' stays). HANDOFF Codex: after #30 merges, update ui-preview.cjs l.305-325 (tab group clicks) and l.~627-629 (.repairWorkspaceIntro/.repairWorkspaceQuickAdd) in #27; UX decision for Andreas/ChatGPT: 15 flat tabs vs 5 groups on PC (both pass layout audit).
 - PR #21 b9b6ded (fix/ios-zoom-vin-copy-20261202): superseded - all src/electron changes already on main (3269fd6, ef23854); only diff = older pwa-pages.yml (conflicts with main, would revert production-isolation concurrency) and test file name. Recommend Andreas closes #21 without merge.
 No application code changed in this session.
+
+PR #27 f4724d0b89306bf0381bfa2a867ea93e4357dbc4; adapted UI smoke test to flat 15 tabs, End=release, single repair action; incorporated QA-02 test fixes (base script identical to main); Electron tests not run here, pending CI/local verification.
