@@ -9,3 +9,5 @@
 Expand only when a task requires new paths; record verified component names.
 
 - Pulpit (start screen) = src/hala/HalaPage.jsx + hala-model.mjs. LEGACY/UNUSED (do not edit): src/dashboard.jsx (old WorkshopDashboard), src/order-workspace.jsx/.css. tests/src-reachability.test.mjs (QA-04, PR #33) lists them in KNOWN_UNREACHABLE.
+
+- Workflow (Kanban) = Kanban in src/operations-screens.jsx (page 'kanban'); stage-move helpers src/workflow-model.mjs (UI-08, PR #35). Stages = statuses without WYDANE (release only via QC/wydanie, enforced in electron/order-lifecycle.cjs).
