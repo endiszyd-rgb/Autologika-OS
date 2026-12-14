@@ -59,7 +59,7 @@
         "src/order-workspace.jsx",
         "tests/format-plural.test.mjs"
       ],
-      "expires": "2026-12-14T08:57:49.030Z"
+      "expires": "2026-12-14T08:58:35.826Z"
     }
   },
   "history": [
@@ -264,6 +264,13 @@
       "agent": "Claude",
       "id": "UI-05",
       "detail": "ui/polish-plural-counters src/format.mjs src/company-screens.jsx src/parts-workspace.jsx src/delivery-document-import.jsx src/order-workspace.jsx tests/format-plural.test.mjs"
+    },
+    {
+      "at": "2026-12-14T08:28:35.826Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "UI-05",
+      "detail": ""
     }
   ]
 }
