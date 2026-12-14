@@ -17,9 +17,9 @@
       "status": "REVIEW"
     },
     "UI-04": {
-      "owner": "Codex",
-      "backup": "Claude",
-      "status": "TODO"
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "IN_PROGRESS"
     },
     "QA-01": {
       "owner": "Codex",
@@ -37,7 +37,19 @@
       "status": "REVIEW"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-04": {
+      "agent": "Claude",
+      "branch": "ui/schedule-day-load",
+      "paths": [
+        "src/schedule.jsx",
+        "src/schedule.css",
+        "src/schedule-model.mjs",
+        "tests/schedule-model.test.mjs"
+      ],
+      "expires": "2026-12-14T00:53:37.415Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -135,6 +147,20 @@
       "agent": "Claude",
       "id": "QA-02",
       "detail": "PR #30 def82ce; npm run test:ui exit 0 locally (Xvfb), npm test 262+242 OK; test-only change, stale assertions for UI removed in 9a02f02/c97934a"
+    },
+    {
+      "at": "2026-12-14T00:23:37.415Z",
+      "action": "reassign",
+      "agent": "Claude",
+      "id": "UI-04",
+      "detail": "Previous owner: Codex"
+    },
+    {
+      "at": "2026-12-14T00:23:37.415Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-04",
+      "detail": "ui/schedule-day-load src/schedule.jsx src/schedule.css src/schedule-model.mjs tests/schedule-model.test.mjs"
     }
   ]
 }
