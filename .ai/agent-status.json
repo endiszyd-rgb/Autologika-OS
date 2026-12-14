@@ -143,7 +143,7 @@
     },
     "UI-09": {
       "title": "Autologika Care: bezpieczny formularz przypomnienia i czytelne terminy",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -159,19 +159,7 @@
       "acceptance": "helper tests; npm test, vite build, test:layout (opens Nowe przypomnienie dialog) green; test:ui with #30 script green (Care steps); no files of open PRs"
     }
   },
-  "claims": {
-    "UI-09": {
-      "agent": "Claude",
-      "branch": "ui/care-reminder-form",
-      "paths": [
-        "src/care.jsx",
-        "src/care-model.mjs",
-        "tests/care-model.test.mjs",
-        "src/care.css"
-      ],
-      "expires": "2026-12-14T17:06:05.331Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -542,6 +530,13 @@
       "agent": "Claude",
       "id": "RV-02",
       "detail": "Reciprocal follow-up of UI-09: review PR #36 1e4701f (reused existing review task, no duplicate)."
+    },
+    {
+      "at": "2026-12-14T16:40:29.434Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-09",
+      "detail": "PR #36 1e4701ffb25f5d73d2e5742046c50f3a660f454a. npm test 262+250 OK, vite build OK, test:layout OK (44/13 incl. Care dialog), test:ui with PR #30 script exit 0 RENDERER_ERRORS [], one-off Electron functional check OK. Successor: RV-02 (Codex, extended with #36)."
     }
   ]
 }
