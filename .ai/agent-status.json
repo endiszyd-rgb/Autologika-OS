@@ -348,6 +348,23 @@
       ],
       "depends": [],
       "done": "Verdict with evidence (commands+results, screenshots) in STATE; defects registered as separate tasks."
+    },
+    "UI-15": {
+      "title": "Zlecenie: podgląd i Zdjęcia i pliki – widoczna nadpłata i poprawna odmiana liczników",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "scope": "order-hub.jsx OrderPreview: totals show Nadpłata instead of hiding overpayment as Do zapłaty 0,00 (same rule as OrderFinanceSummary); Polish plural forms for counters in OrderPhotoDocs, photo stages, OrderPreview and orderSections tiles (zdjęcie/zdjęcia/zdjęć, dokument, plik, naprawa, pozycja robocizny, zamontowana). Helpers in order-hub-model.mjs + tests. No data/electron change.",
+      "paths": [
+        "src/order-hub.jsx",
+        "src/order-hub-model.mjs",
+        "tests/order-hub-model.test.mjs"
+      ],
+      "branch": "ui/order-hub-counters-overpaid",
+      "depends": [],
+      "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of preview with overpayment.",
+      "pr": null
     }
   },
   "claims": {},
@@ -980,6 +997,13 @@
       "agent": "Claude",
       "id": "UI-14",
       "detail": "PR #42 32d31b1; npm test 262+251, vite build, test:layout OK (44/13), test:ui (#30 script) exit 0 RENDERER_ERRORS [], Electron functional check OK; successor RV-04 (Codex)"
+    },
+    {
+      "at": "2026-12-14T23:27:30.610Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-15",
+      "detail": "No eligible Claude/unowned TODO (RV-01..04 Codex reviews, CI-02/BUG-02 blocked on unmerged PRs; nothing merged since ef23854). order-hub.jsx only in superseded #21 (no effective diff vs main per QA-01)."
     }
   ]
 }
