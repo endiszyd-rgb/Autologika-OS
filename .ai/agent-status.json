@@ -222,9 +222,9 @@
     },
     "BUG-01": {
       "title": "Czas zdarzeń z SQLite (UTC) wyświetlany jako czas lokalny – przesunięcie o 1–2 h",
-      "status": "TODO",
-      "owner": "Codex",
-      "backup": "Claude",
+      "status": "IN_PROGRESS",
+      "owner": "Claude",
+      "backup": "Codex",
       "priority": "P1",
       "predecessor": "UI-12",
       "scope": "Verified defect found during UI-12: SQLite CURRENT_TIMESTAMP columns (order_events.created_at etc.) are UTC text YYYY-MM-DD HH:MM:SS; Chromium parses that format as LOCAL time, so new Date(x).toLocaleString(pl-PL) shows 1 h too early in winter (2 h in summer). Evidence: TZ=Europe/Warsaw new Date(\"2026-12-14 18:27:48\").toISOString() = 17:27:48Z; db.cjs order_events.created_at DEFAULT CURRENT_TIMESTAMP; hala-model.mjs, workshop-metrics.mjs, approval-link-state.mjs already append Z, but main.jsx timeline/history (approx. l.357,530,544,561,566,806,832) and repair-pricing.jsx QuoteHistory (raw created_at text) do not. Fix: one shared parser/formatter (e.g. src/db-time.mjs) with tests (UTC SQLite text, ISO with Z, date-only, invalid) used at display sites. Do not change stored data or schema. First check which columns hold local time (appointments start_at, payments paid_at, sales_refs issued_at) - only UTC/CURRENT_TIMESTAMP columns may be shifted.",
@@ -242,7 +242,18 @@
       "acceptance": "helper tests; timeline and quote history show the local time of the action (Electron check with TZ=Europe/Warsaw); npm test, vite build, test:layout, test:ui green; stored timestamps unchanged"
     }
   },
-  "claims": {},
+  "claims": {
+    "BUG-01": {
+      "agent": "Claude",
+      "branch": "fix/db-utc-time",
+      "paths": [
+        "src/db-time.mjs",
+        "tests/db-time.test.mjs",
+        "src/repair-pricing.jsx"
+      ],
+      "expires": "2026-12-14T20:57:37.503Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -732,6 +743,20 @@
       "agent": "Claude",
       "id": "UI-12",
       "detail": "PR #39 cdde535; npm test 262+250, vite build, test:layout OK, test:ui (#30 script) exit 0 RENDERER_ERRORS []; Electron functional check OK; successors RV-02 (Codex, extended) and BUG-01 (Codex, new)"
+    },
+    {
+      "at": "2026-12-14T20:27:37.503Z",
+      "action": "reassign",
+      "agent": "Claude",
+      "id": "BUG-01",
+      "detail": "Previous owner: Codex"
+    },
+    {
+      "at": "2026-12-14T20:27:37.503Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-01",
+      "detail": "fix/db-utc-time src/db-time.mjs tests/db-time.test.mjs src/repair-pricing.jsx"
     }
   ]
 }
