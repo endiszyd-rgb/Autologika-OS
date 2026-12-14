@@ -315,7 +315,7 @@
       "title": "Dokumentacja techniczna: bezpieczna edycja (błędy, podwójne zapisy, nieaktualne odpowiedzi) + wyszukiwanie słowami",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "scope": "technical-manual.jsx: save/delete/create errors shown instead of unhandled rejections and dialogs keep data, busy guard against double submit (hotspot/step/page), stale list/detail responses ignored on fast page switch or typing, hotspot delete confirmation (like steps), Ctrl+Enter in dialogs, tree + document search by words in any order without diacritics. No electron/data change. Helpers in src/technical-manual-model.mjs + tests.",
       "paths": [
@@ -329,7 +329,19 @@
       "done": "tests + npm test, vite build, test:layout, test:ui green; Electron functional check."
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-14": {
+      "agent": "Claude",
+      "branch": "ui/technical-manual-safe-edit",
+      "paths": [
+        "src/technical-manual.jsx",
+        "src/technical-manual-model.mjs",
+        "tests/technical-manual-model.test.mjs",
+        "src/technical-manual.css"
+      ],
+      "expires": "2026-12-14T23:02:38.062Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -917,6 +929,13 @@
       "agent": "Claude",
       "id": "UI-14",
       "detail": "No eligible TODO/BLOCKED; technical-manual.jsx free of open PRs (#25-#41)."
+    },
+    {
+      "at": "2026-12-14T22:32:38.062Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-14",
+      "detail": "ui/technical-manual-safe-edit src/technical-manual.jsx src/technical-manual-model.mjs tests/technical-manual-model.test.mjs src/technical-manual.css"
     }
   ]
 }
