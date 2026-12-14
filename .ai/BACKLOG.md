@@ -5,7 +5,7 @@ Assignments are proposed work ownership, not proof an agent is running. Status: 
 | UI-01 | P0 | ChatGPT | Codex | REVIEW | PR #26 dashboard/navigation; shell.css |
 | UI-02 | P0 | Codex | Claude | TODO | PR #27 order center; check #21 overlap; main.jsx and workshop-ergonomics.css |
 | UI-03 | P1 | Claude | Codex | REVIEW | PR #28 vehicle intake: unified customer/vehicle search, explicit save blockers, Ctrl+Enter; quick-intake files + scripts/ui-preview.cjs intake steps |
-| UI-04 | P1 | Codex | Claude | TODO | Calendar desktop/mobile UX; wait for conflicting tasks |
+| UI-04 | P1 | Claude | Codex | REVIEW | PR #31: per-day load meter (dayLoad in schedule-model.mjs). Further calendar ideas (separate tasks): mobile single-day view, keyboard week navigation, '0 wizyt' pluralisation |
 | QA-01 | P1 | Codex | ChatGPT | TODO | Build, tests and visual regression; review feature branches |
 | CI-01 | P0 | Claude | Codex | REVIEW | PR #29. PR CI workflow (.github/workflows/pr-checks.yml): npm ci, npm test (.cjs+.mjs+UI audit), vite build, Electron layout audit under xvfb with artifacts. Deps: none. Done: workflow runs on a PR and results recorded. |
 | QA-02 | P1 | Claude | Codex | REVIEW | PR #30: ui-preview.cjs stale order-center assertions updated (test-only). Follow-up after #29+#30 merge: drop continue-on-error from ui-preview job; after #27 merge: adapt .repairWorkspaceIntro/.repairWorkspaceQuickAdd assertions (~l.627-629). |

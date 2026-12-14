@@ -10,3 +10,5 @@
 2026-12-13: UI-03 PR #28 67ba9ed (Claude): scripts/ui-preview.cjs intake scenario adapted to the unified search (customer by name result, vehicle by exact plate/VIN); found during full Electron run. Registered QA-02 for pre-existing .pendingbox failure.
 
 2026-12-13: QA-02 PR #30 def82ce (Claude): npm run test:ui green again - ui-preview.cjs assertions updated for order-center UI removed in 9a02f02/c97934a (pendingbox, catalog checkboxes, Przypisz części, quickGrid, time START). Test-only; npm test 262+242 OK.
+
+2026-12-14: UI-04 PR #31 ca190b0 (Claude): Terminarz day load meter - booked hours vs capacity (bays x opening hours), colour levels free/busy/full, bay filter aware, a11y meter. New dayLoad() with test. npm test 262+243, vite build, test:layout OK; test:ui OK with PR #30 script.
