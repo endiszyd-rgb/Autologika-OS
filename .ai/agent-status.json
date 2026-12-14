@@ -259,6 +259,24 @@
         "PR #27 merged or agreed with its owner (open PR touching src/main.jsx)"
       ],
       "acceptance": "Review verdict for #40 with commands+results in STATE; main.jsx timeline shows local time of action (Electron check with TZ=Europe/Warsaw); npm test, vite build, test:layout, test:ui green; stored timestamps unchanged"
+    },
+    "UI-13": {
+      "title": "Ustawienia > Organizacja warsztatu: bezpieczna edycja stanowisk i godzin",
+      "status": "TODO",
+      "owner": "Claude",
+      "backup": "Codex",
+      "priority": "P1",
+      "scope": "src/settings-screen.jsx Organizacja warsztatu (drives Terminarz/Hala). Verified defects: clearing \"Liczba stanowisk\" to type a new number resizes to 1 and resets custom names of other bays; duplicate/empty bay names silently dropped by normalizeWorkshopLayout on save (bay count shrinks without notice); closing<=opening silently clamped; raw hour numbers; no unsaved-changes indicator; renaming/removing a bay with future appointments (appointments.bay is text) leaves a ghost column in Terminarz without warning. Fix: draft model (src/workshop-layout-model.mjs + tests): add/remove bay buttons, names kept while editing count, validation list blocking save (empty, duplicate case-insensitive, hours), HH:00 selects, dirty state + Cofnij zmiany, warning with count of upcoming appointments on renamed/removed bays (appointments.list next 180 days, PC only). Stored format and electron normalize unchanged; PWA unchanged (setWorkshopLayout unavailable there).",
+      "paths": [
+        "src/settings-screen.jsx",
+        "src/workshop-layout-model.mjs",
+        "tests/workshop-layout-model.test.mjs",
+        "src/styles.css"
+      ],
+      "branch": "ui/workshop-layout-form",
+      "pr": null,
+      "dependencies": [],
+      "acceptance": "model tests; npm test, vite build, test:layout green; test:ui with #30 script green; Electron functional check of the form; no files of open PRs"
     }
   },
   "claims": {},
@@ -786,6 +804,13 @@
       "agent": "Claude",
       "id": "BUG-01",
       "detail": "PR #40 56da5f8 (helper src/db-time.mjs + QuoteHistory); npm test 262+248, db-time 6/6 in 3 TZ, vite build, test:layout OK, test:ui (#30 script, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS []; Electron probe OK; successor BUG-02 (Codex)"
+    },
+    {
+      "at": "2026-12-14T21:27:40.194Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-13",
+      "detail": "Queue had no eligible Claude/unowned work (RV-01/RV-02/BUG-02 Codex, CI-02/BUG-02 blocked on unmerged PRs; no PR merged since ef23854). Registered UI-13 in settings-screen.jsx (free of open PRs #21,#25-#40)."
     }
   ]
 }
