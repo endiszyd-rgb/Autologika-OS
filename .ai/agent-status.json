@@ -7,9 +7,9 @@
       "status": "REVIEW"
     },
     "UI-02": {
-      "owner": "Codex",
-      "backup": "Claude",
-      "status": "TODO"
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "IN_PROGRESS"
     },
     "UI-03": {
       "owner": "Claude",
@@ -37,7 +37,16 @@
       "status": "REVIEW"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-02": {
+      "agent": "ChatGPT",
+      "branch": "ui/repair-scope-single-action",
+      "paths": [
+        "scripts/ui-preview.cjs"
+      ],
+      "expires": "2026-12-14T07:27:20.665Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -184,6 +193,20 @@
       "agent": "Claude",
       "id": "QA-01",
       "detail": "Evidence 5de9ce7 STATE.md: #26 ea8372e npm test 262+242, vite build, test:layout OK, test:ui OK with #30 script; #27 f387758 tests/build/layout OK, test:ui fails .orderTabPrimary (intended flat tabs, handoff Codex); #21 superseded by main"
+    },
+    {
+      "at": "2026-12-14T06:57:20.665Z",
+      "action": "reassign",
+      "agent": "ChatGPT",
+      "id": "UI-02",
+      "detail": "Previous owner: Codex"
+    },
+    {
+      "at": "2026-12-14T06:57:20.665Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "UI-02",
+      "detail": "PR #27 test adaptation scripts/ui-preview.cjs"
     }
   ]
 }
