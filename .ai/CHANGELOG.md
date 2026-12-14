@@ -18,3 +18,5 @@
 - 2026-12-14 ChatGPT UI-02: PR #27 f4724d0b89306bf0381bfa2a867ea93e4357dbc4; adapted UI smoke test to flat 15 tabs, End=release, single repair action; incorporated QA-02 test fixes (base script identical to main); Electron tests not run here, pending CI/local verification.
 
 2026-12-14: QA-03 (Claude): PR #27 f4724d0 full local Electron verification green (npm test 262+242, vite build, test:layout, test:ui); merges cleanly with #30. No code changes.
+
+2026-12-14: UI-05 PR #32 2395ddc (Claude): correct Polish plural forms in PC counters via shared pluralPl/countPl (format.mjs) + tests/format-plural.test.mjs. npm test 262+245, vite build, test:layout OK; test:ui OK with PR #30 script.
