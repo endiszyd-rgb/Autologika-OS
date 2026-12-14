@@ -195,6 +195,12 @@ tbody tr{transition:background-color .16s ease}
 .workflowPage .kanCardBottom em{margin:0;color:#ccec9f;font-size:12px;font-weight:800}
 .workflowPage .kanCardBottom button{min-height:30px;padding:5px 9px;border-color:#4c5b4f;background:#31191f;font-size:11px}
 .workflowPage .kanCardBottom button:hover{border-color:#9ecb70;background:#412129;color:#ddf5bd}
+.workflowPage .kanStageMove{display:flex;gap:6px;margin-top:8px}
+.workflowPage .kanStageMove button{flex:1 1 0;min-width:0;min-height:30px;padding:5px 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:1px solid #3d4a40;background:#211216;color:#b9c4bb;font-size:11px;border-radius:7px}
+.workflowPage .kanStageMove button.next{flex-grow:1.6;color:#ddf5bd;border-color:#4c5b4f}
+.workflowPage .kanStageMove button:hover:not(:disabled){border-color:#9ecb70;background:#412129;color:#ddf5bd}
+.workflowPage .kanStageMove button:focus-visible{outline:2px solid #9ecb70;outline-offset:1px}
+.workflowPage .kanStageMove button:disabled{opacity:.55;cursor:progress}
 .kanEmpty{display:grid;place-items:center;min-height:120px;padding:18px;text-align:center;border:1px dashed #354239;border-radius:10px;background:#1b0d11}
 .kanEmpty span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#371c23;color:#9aca72}
 .kanEmpty b{margin:8px 0 3px;color:#a8b3aa;font-size:11px}.kanEmpty small{color:#718078;font-size:11px;line-height:1.45}
