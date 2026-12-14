@@ -109,7 +109,7 @@
     "UI-07": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "paths": [
         "src/hala/HalaPage.jsx",
@@ -119,18 +119,7 @@
       "scope": "Pulpit bay order picker: search by words in any order and compact plate/VIN (reuse filterOrderRows matching); Enter assigns the single result."
     }
   },
-  "claims": {
-    "UI-07": {
-      "agent": "Claude",
-      "branch": "ui/hala-picker-search",
-      "paths": [
-        "src/hala/HalaPage.jsx",
-        "src/order-list-model.mjs",
-        "tests/order-list-model.test.mjs"
-      ],
-      "expires": "2026-12-14T15:00:14.542Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -410,6 +399,13 @@
       "agent": "Claude",
       "id": "UI-07",
       "detail": "ui/hala-picker-search src/hala/HalaPage.jsx src/order-list-model.mjs tests/order-list-model.test.mjs"
+    },
+    {
+      "at": "2026-12-14T14:34:18.138Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-07",
+      "detail": "PR #34 43407de; npm test 262+243 OK, vite build OK, test:layout OK, test:ui with #30 script exit 0; successor RV-02 (extended with #34)"
     }
   ]
 }
