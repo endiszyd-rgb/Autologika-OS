@@ -231,15 +231,34 @@
       "paths": [
         "src/db-time.mjs",
         "tests/db-time.test.mjs",
-        "src/repair-pricing.jsx",
-        "src/main.jsx"
+        "src/repair-pricing.jsx"
       ],
-      "branch": "fix/db-utc-time-display",
-      "pr": null,
+      "branch": "fix/db-utc-time",
+      "pr": 40,
       "dependencies": [
         "src/main.jsx call sites only after #27/#28 merge or with their owners agreement (open PRs touch main.jsx); helper + repair-pricing.jsx can start now"
       ],
-      "acceptance": "helper tests; timeline and quote history show the local time of the action (Electron check with TZ=Europe/Warsaw); npm test, vite build, test:layout, test:ui green; stored timestamps unchanged"
+      "acceptance": "helper tests; timeline and quote history show the local time of the action (Electron check with TZ=Europe/Warsaw); npm test, vite build, test:layout, test:ui green; stored timestamps unchanged",
+      "note": "Part 1 done in PR #40 56da5f8 (helper src/db-time.mjs + QuoteHistory). main.jsx call sites split into successor BUG-02 (Codex) because main.jsx is touched by open PR #27."
+    },
+    "BUG-02": {
+      "title": "Oś czasu zlecenia (main.jsx): czas z bazy przez src/db-time.mjs + niezależna weryfikacja #40",
+      "status": "TODO",
+      "owner": "Codex",
+      "backup": "Claude",
+      "priority": "P1",
+      "predecessor": "BUG-01",
+      "scope": "Follow-up of BUG-01 (PR #40 adds src/db-time.mjs: parseDbTime/formatDbDateTime/dbTimeIso; SQLite \"YYYY-MM-DD HH:MM:SS\" = UTC, ISO with zone as-is, \"YYYY-MM-DDTHH:MM\" and date-only = local). (1) Independent review of PR #40 (no merge authorization): tests with TZ=UTC/Europe/Warsaw, QuoteHistory in Electron shows local time. (2) Replace display of DB timestamps in src/main.jsx order timeline / history (approx. l.357,530,544,561,566,806,832 on main ef23854) with formatDbDateTime. timeline:list (electron/main.cjs l.1130) mixes order_events/job_part_orders/approvals.created_at (CURRENT_TIMESTAMP = UTC) with work_logs.started_at, payments.paid_at, sales_refs.issued_at - first verify how each is written (UTC CURRENT_TIMESTAMP vs local/ISO from renderer) and only treat UTC text as UTC. Also server-side sort by created_at string mixes formats - consider sorting by parsed time in renderer. No data/schema change.",
+      "paths": [
+        "src/main.jsx"
+      ],
+      "branch": null,
+      "pr": null,
+      "dependencies": [
+        "PR #40 merged",
+        "PR #27 merged or agreed with its owner (open PR touching src/main.jsx)"
+      ],
+      "acceptance": "Review verdict for #40 with commands+results in STATE; main.jsx timeline shows local time of action (Electron check with TZ=Europe/Warsaw); npm test, vite build, test:layout, test:ui green; stored timestamps unchanged"
     }
   },
   "claims": {
@@ -764,6 +783,13 @@
       "agent": "Claude",
       "id": "BUG-01",
       "detail": ""
+    },
+    {
+      "at": "2026-12-14T20:35:15.189Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-02",
+      "detail": "Successor of BUG-01 (preferred owner Codex): review #40 + main.jsx timeline call sites (deps #40, #27)"
     }
   ]
 }

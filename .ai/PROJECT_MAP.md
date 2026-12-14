@@ -17,4 +17,4 @@ Expand only when a task requires new paths; record verified component names.
 - Cennik Autologiki (page 'pricing') = CatalogPricingV2 in src/work-catalog-ui.jsx; filter/search helpers src/catalog-price-book-model.mjs (UI-10, PR #37). src/quote-item-editor.jsx is imported by main.jsx but never rendered (dead code, do not edit).
 
 - Technika > Diagnostyka / Baza wiedzy / Asystent wiedzy / VIN-AZTEC = src/diagnostic-screens.jsx (lazy from main.jsx); helpers src/diagnostic-screens-model.mjs (UI-12, PR #39). Styles in src/android-parity.css (.diagnosticsOrderPicker, .knowledgeToolbar, .askrow). VinScanner part = Aztec-related, frozen.
-- SQLite CURRENT_TIMESTAMP columns are UTC text; parse with ...'T'+'Z' (see hala-model.mjs toDate) before display - BUG-01.
+- SQLite CURRENT_TIMESTAMP columns are UTC text; parse with ...'T'+'Z' (see hala-model.mjs toDate) before display - BUG-01. Shared helper: src/db-time.mjs parseDbTime/formatDbDateTime/dbTimeIso (PR #40); used by QuoteHistory in src/repair-pricing.jsx; main.jsx timeline = BUG-02.

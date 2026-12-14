@@ -34,3 +34,5 @@
 2026-12-14: UI-11 PR #38 14e0ee6 (Claude): Centrum części - inventory search in '+ Część do zlecenia': words any order, no diacritics (Ł), part/OE numbers without spaces, universal parts listed after vehicle-fitting ones; src/vehicle-part-match.js + tests. npm test 262+244, vite build, test:layout, test:ui (#30 script) OK. Successor RV-02 (extended).
 
 2026-12-14: UI-12 PR #39 cdde535 (Claude): Diagnostyka - stale-response guard for the diagnostics card, save/error toasts, order search with default DIAGNOZA; Baza wiedzy errors + no duplicate case + plural; Asystent error handling + Ctrl+Enter; src/diagnostic-screens-model.mjs + tests. npm test 262+250, vite build, test:layout, test:ui (#30 script) OK. Successors RV-02 (extended), BUG-01 (Codex, UTC time display).
+
+2026-12-14: BUG-01 PR #40 56da5f8 (Claude): shared DB time helper src/db-time.mjs (SQLite CURRENT_TIMESTAMP = UTC) + tests; Historia zmian wyceny shows local 'dziś/wczoraj/dd.mm.rrrr HH:MM' instead of raw UTC text. npm test 262+248, vite build, test:layout, test:ui (#30 script) OK. Successor BUG-02 (Codex: review #40 + main.jsx timeline).
