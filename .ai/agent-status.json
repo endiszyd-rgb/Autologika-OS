@@ -180,7 +180,7 @@
     },
     "UI-11": {
       "title": "Centrum części: wyszukiwanie w bazie części przy dodawaniu do zlecenia",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -194,7 +194,17 @@
       "acceptance": "model tests; npm test, vite build, test:layout green; test:ui with #30 script green (parts step unchanged); no files of open PRs"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-11": {
+      "agent": "Claude",
+      "branch": "ui/parts-search-tokens",
+      "paths": [
+        "src/vehicle-part-match.js",
+        "tests/vehicle-part-match.test.mjs"
+      ],
+      "expires": "2026-12-14T18:57:50.967Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -614,6 +624,13 @@
       "agent": "Claude",
       "id": "UI-11",
       "detail": "Queue had no eligible work (RV-01/RV-02 Codex reviews, CI-02 blocked on #29+#30, nothing merged since ef23854)"
+    },
+    {
+      "at": "2026-12-14T18:27:50.967Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-11",
+      "detail": "ui/parts-search-tokens src/vehicle-part-match.js tests/vehicle-part-match.test.mjs"
     }
   ]
 }
