@@ -54,10 +54,19 @@
     "QA-04": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO"
+      "status": "IN_PROGRESS"
     }
   },
-  "claims": {},
+  "claims": {
+    "QA-04": {
+      "agent": "Claude",
+      "branch": "qa/src-reachability",
+      "paths": [
+        "tests/src-reachability.test.mjs"
+      ],
+      "expires": "2026-12-14T12:59:21.341Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -302,6 +311,13 @@
       "agent": "Claude",
       "id": "QA-04",
       "detail": "Reachability test for src modules (from index.html/electron entry points). Known unreachable legacy files: src/dashboard.jsx, src/order-workspace.jsx, src/order-workspace.css -> explicit allowlist, removal decision for Andreas. Prevents edits to dead code (UI-06, part of UI-05/#32)."
+    },
+    {
+      "at": "2026-12-14T12:29:21.341Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "QA-04",
+      "detail": "qa/src-reachability tests/src-reachability.test.mjs"
     }
   ]
 }
