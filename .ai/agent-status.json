@@ -289,7 +289,7 @@
         "tests/workshop-layout-model.test.mjs",
         "src/styles.css"
       ],
-      "expires": "2026-12-14T21:57:42.850Z"
+      "expires": "2026-12-14T22:01:31.279Z"
     }
   },
   "history": [
@@ -830,6 +830,13 @@
       "agent": "Claude",
       "id": "UI-13",
       "detail": "ui/workshop-layout-form src/settings-screen.jsx src/workshop-layout-model.mjs tests/workshop-layout-model.test.mjs src/styles.css"
+    },
+    {
+      "at": "2026-12-14T21:31:31.279Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "UI-13",
+      "detail": ""
     }
   ]
 }
