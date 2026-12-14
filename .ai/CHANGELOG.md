@@ -16,3 +16,5 @@
 2026-12-14: QA-01 (Claude): local Electron verification - #26 all green (with #30 ui-preview script); #27 tests/build/layout green, test:ui fails on intentional flat order tabs (handoff Codex); #21 superseded by main, recommend close. No code changes.
 
 - 2026-12-14 ChatGPT UI-02: PR #27 f4724d0b89306bf0381bfa2a867ea93e4357dbc4; adapted UI smoke test to flat 15 tabs, End=release, single repair action; incorporated QA-02 test fixes (base script identical to main); Electron tests not run here, pending CI/local verification.
+
+2026-12-14: QA-03 (Claude): PR #27 f4724d0 full local Electron verification green (npm test 262+242, vite build, test:layout, test:ui); merges cleanly with #30. No code changes.

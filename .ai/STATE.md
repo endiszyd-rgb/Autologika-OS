@@ -9,6 +9,7 @@
 | CI-01 | Claude | REVIEW | ci/pr-checks / #29 | .github/workflows/pr-checks.yml | — | f92e0fe209d84f190b197d241c28bfacd11f28e7 | Andreas: merge #29 so every PR gets checks |
 | QA-02 | Claude | REVIEW | fix/ui-preview-stale-order-assertions / #30 | scripts/ui-preview.cjs | — | def82ceaf6ee2e6f49ca5619eeed836420ab50fc | Merge #30; then remove continue-on-error in pr-checks.yml (CI-01) |
 | UI-04 | Claude | REVIEW | ui/schedule-day-load / #31 | src/schedule.jsx, src/schedule.css, src/schedule-model.mjs, tests/schedule-model.test.mjs | — | ca190b05e6f902c27327473e2626577d392c6ed8 | Review screenshot (artifacts/layout/03-terminarz-2-0.png) and merge decision by Andreas; next calendar step: mobile day view / keyboard week nav |
+| QA-03 | Claude | DONE | — (no code) | — | — | #27 f4724d0 | Andreas: UX decision 15 flat tabs (2 rows at 1100px) vs 5 groups, then merge #27; #30 then redundant (identical script changes) |
 | QA-01 | Claude | DONE | — (no code) | — | — | main ef23854 / #26 ea8372e / #27 f387758 | Codex: adapt ui-preview.cjs order-tab assertions in #27 (after #30); Andreas: close superseded #21 |
 ## Blockers / handoffs
 None recorded. For each: task ID, agent, UTC date, exact error, attempts, evidence, remaining action, backup, released claim. Update with current blob SHA; re-read on conflict. agent-status.json is authoritative for live claims; reconcile BACKLOG after updates. No secrets or customer data. Aztec frozen; full build unconfirmed.
@@ -32,3 +33,5 @@ UI-03 (2026-12-13, Claude): PR #28. vite build OK, tests/*.mjs 244/244, audit-ui
 No application code changed in this session.
 
 PR #27 f4724d0b89306bf0381bfa2a867ea93e4357dbc4; adapted UI smoke test to flat 15 tabs, End=release, single repair action; incorporated QA-02 test fixes (base script identical to main); Electron tests not run here, pending CI/local verification.
+
+2026-12-14 ~08:45 UTC (Claude) QA-03: PR #27 HEAD f4724d0 (ChatGPT test adaptation) verified locally with Electron+Xvfb (ELECTRON_DISABLE_SANDBOX=1): npm test 262/262 cjs + 242/242 mjs + UI audit OK; vite build OK; test:layout OK (44 views/13 dialogs); test:ui exit 0 (all steps incl. RENDERER_ERRORS []). #27 contains main ef23854 and merges cleanly with #30 (ui-preview changes identical, empty diff) - whichever merges first, the other's script change is a no-op. Screenshot artifacts/ui/order-center-1100.png: 15 flat tabs wrap to 2 rows at 1100px, readable. GitHub checks on f4724d0: only vehicle-photo-checks success (pr-checks.yml not on main). UI-02 handoff from QA-01 is resolved. Open PRs unchanged: #25,#26,#28-#31 open, nothing merged since ef23854. Next: Andreas merge order suggestion #29 -> #30 -> #26/#27/#28/#31 (re-run CI after each); close superseded #21.
