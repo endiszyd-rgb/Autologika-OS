@@ -54,19 +54,10 @@
     "QA-04": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "REVIEW"
     }
   },
-  "claims": {
-    "QA-04": {
-      "agent": "Claude",
-      "branch": "qa/src-reachability",
-      "paths": [
-        "tests/src-reachability.test.mjs"
-      ],
-      "expires": "2026-12-14T12:59:58.822Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -325,6 +316,13 @@
       "agent": "Claude",
       "id": "QA-04",
       "detail": ""
+    },
+    {
+      "at": "2026-12-14T12:32:27.509Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "QA-04",
+      "detail": "PR #33 d6c52e2: tests/src-reachability.test.mjs; npm test 262+245 OK, negative check OK, passes on #26-#28,#31,#32 heads, vite build OK, test:layout OK, test:ui only known QA-02 .pendingbox"
     }
   ]
 }
