@@ -202,7 +202,7 @@
     },
     "UI-12": {
       "title": "Diagnostyka / Baza wiedzy / Asystent: bezpieczny zapis i wyszukiwanie zlecenia",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -242,19 +242,7 @@
       "acceptance": "helper tests; timeline and quote history show the local time of the action (Electron check with TZ=Europe/Warsaw); npm test, vite build, test:layout, test:ui green; stored timestamps unchanged"
     }
   },
-  "claims": {
-    "UI-12": {
-      "agent": "Claude",
-      "branch": "ui/diagnostics-safe-save",
-      "paths": [
-        "src/diagnostic-screens.jsx",
-        "src/diagnostic-screens-model.mjs",
-        "tests/diagnostic-screens-model.test.mjs",
-        "src/android-parity.css"
-      ],
-      "expires": "2026-12-14T20:05:26.367Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -737,6 +725,13 @@
       "agent": "Claude",
       "id": "BUG-01",
       "detail": "Successor of UI-12 (preferred owner Codex); RV-02 extended with #39"
+    },
+    {
+      "at": "2026-12-14T19:40:03.267Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-12",
+      "detail": "PR #39 cdde535; npm test 262+250, vite build, test:layout OK, test:ui (#30 script) exit 0 RENDERER_ERRORS []; Electron functional check OK; successors RV-02 (Codex, extended) and BUG-01 (Codex, new)"
     }
   ]
 }
