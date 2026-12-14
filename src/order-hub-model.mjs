@@ -169,7 +169,7 @@ export function orderSections({repairs=[],items=[],parts=[],files=[],finance,pro
  return [
   {key:'works',tab:'works',label:'Naprawy',value:repairs.length||labor,detail:repairs.length?[countLabel(repairs.length,PL_FORMS.repair),labor?countLabel(labor,PL_FORMS.laborItem):''].filter(Boolean).join(' · '):labor?countLabel(labor,PL_FORMS.laborItem):'Dodaj pierwszą naprawę',tone:procedures?.remaining>0?'warning':repairs.length||labor?'accent':'neutral'},
   {key:'parts',tab:'parts',label:'Części',value:stats.open,detail:stats.total?`${stats.pending} w zamówieniu · ${countLabel(stats.mounted,PL_FORMS.mounted)}`:'Brak przypisanych części',tone:stats.pending?'warning':stats.total?'accent':'neutral'},
-  {key:'costs',tab:'settlement',label:'Koszty',value:finance?finance.total:0,money:true,detail:finance?(finance.settled?'Rozliczone':finance.paid>0?`Wpłacono ${finance.paidPercent}%`:'Brak wpłat'):'—',tone:finance?.settled&&finance.total>0?'success':finance?.paid>0?'info':'neutral'},
+  {key:'costs',tab:'settlement',label:'Koszty',value:finance?finance.total:0,money:true,detail:finance?(number(finance.overpaid)>0.01?'Nadpłata – sprawdź rozliczenie':finance.settled?'Rozliczone':finance.paid>0?`Wpłacono ${finance.paidPercent}%`:'Brak wpłat'):'—',tone:number(finance?.overpaid)>0.01?'warning':finance?.settled&&finance.total>0?'success':finance?.paid>0?'info':'neutral'},
   {key:'docs',tab:'docs',label:'Dokumentacja',value:docs.photos,detail:docs.total?documentationLabel(docs):'Brak zdjęć z przyjęcia',tone:docs.byCategory.PRZYJECIE.photos?'accent':'warning'}
  ]
 }

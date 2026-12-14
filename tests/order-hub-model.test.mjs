@@ -179,6 +179,10 @@ test('balance summary shows overpayment instead of hiding it as zero due',()=>{
   const due=balanceSummary(orderFinance({order:{total:100},payments:[{amount:40}]}))
   assert.deepEqual(due,{label:'Do zapłaty',amount:60,due:true,overpaid:false})
   assert.deepEqual(balanceSummary(orderFinance({order:{total:100},payments:[{amount:100}]})),{label:'Do zapłaty',amount:0,due:false,overpaid:false})
+  const costs=orderSections({finance:orderFinance({order:{total:100},payments:[{amount:150}]})})[2]
+  assert.equal(costs.detail,'Nadpłata – sprawdź rozliczenie')
+  assert.equal(costs.tone,'warning')
+  assert.equal(orderSections({finance:orderFinance({order:{total:100},payments:[{amount:100}]})})[2].detail,'Rozliczone')
 })
 
 test('order preview and photo card use balanceSummary and plural helpers',async()=>{
