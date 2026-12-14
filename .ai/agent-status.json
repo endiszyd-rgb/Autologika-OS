@@ -162,7 +162,7 @@
     },
     "UI-10": {
       "title": "Cennik Autologiki: wyszukiwanie słów, filtr Bez ceny, bezpieczny zapis",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -179,19 +179,7 @@
       "pr": "#37"
     }
   },
-  "claims": {
-    "UI-10": {
-      "agent": "Claude",
-      "branch": "ui/price-book-filters",
-      "paths": [
-        "src/work-catalog-ui.jsx",
-        "src/catalog-price-book-model.mjs",
-        "tests/catalog-price-book-model.test.mjs",
-        "src/procedure-templates.css"
-      ],
-      "expires": "2026-12-14T18:04:14.007Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -597,6 +585,13 @@
       "agent": "Claude",
       "id": "RV-02",
       "detail": "Reciprocal follow-up of UI-10: review PR #37 03d0681 (reused existing review task, no duplicate)."
+    },
+    {
+      "at": "2026-12-14T17:35:57.949Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-10",
+      "detail": "PR #37 03d068128595e862212e1e4de7c3ebd81a357115. npm test 262+248 OK, vite build OK, test:layout OK (44/13), test:ui with PR #30 script exit 0 RENDERER_ERRORS [], one-off Electron functional check OK. Successor: RV-02 (Codex, extended with #37)."
     }
   ]
 }
