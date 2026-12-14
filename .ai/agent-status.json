@@ -19,7 +19,7 @@
     "UI-04": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS"
+      "status": "REVIEW"
     },
     "QA-01": {
       "owner": "Codex",
@@ -37,19 +37,7 @@
       "status": "REVIEW"
     }
   },
-  "claims": {
-    "UI-04": {
-      "agent": "Claude",
-      "branch": "ui/schedule-day-load",
-      "paths": [
-        "src/schedule.jsx",
-        "src/schedule.css",
-        "src/schedule-model.mjs",
-        "tests/schedule-model.test.mjs"
-      ],
-      "expires": "2026-12-14T01:03:17.384Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -168,6 +156,13 @@
       "agent": "Claude",
       "id": "UI-04",
       "detail": ""
+    },
+    {
+      "at": "2026-12-14T00:33:39.734Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-04",
+      "detail": "PR #31 ca190b0; npm test 262+243 OK, vite build OK, test:layout OK, test:ui exit 0 with PR #30 script (main script fails on pre-existing QA-02 before schedule step)"
     }
   ]
 }
