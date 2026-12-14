@@ -44,10 +44,24 @@
     "UI-05": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO"
+      "status": "IN_PROGRESS"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-05": {
+      "agent": "Claude",
+      "branch": "ui/polish-plural-counters",
+      "paths": [
+        "src/format.mjs",
+        "src/company-screens.jsx",
+        "src/parts-workspace.jsx",
+        "src/delivery-document-import.jsx",
+        "src/order-workspace.jsx",
+        "tests/format-plural.test.mjs"
+      ],
+      "expires": "2026-12-14T08:57:49.030Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -243,6 +257,13 @@
       "agent": "Claude",
       "id": "UI-05",
       "detail": "Polish plural forms in PC counters (finance 2 zleceń, parts 1/2 pozycji, N dokumentów, delivery import, order readiness): shared pluralPl in format.mjs + test. Files outside open PRs."
+    },
+    {
+      "at": "2026-12-14T08:27:49.030Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-05",
+      "detail": "ui/polish-plural-counters src/format.mjs src/company-screens.jsx src/parts-workspace.jsx src/delivery-document-import.jsx src/order-workspace.jsx tests/format-plural.test.mjs"
     }
   ]
 }
