@@ -2,6 +2,7 @@ import React,{useEffect,useId,useMemo,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import {useHala,useNewsFeed} from './use-hala.js'
 import {DEFAULT_ACCENT,NEWS_CATEGORIES,RING_LENGTH,clock,eyebrowDate,filterNews,money,newsView,pulsePaths,refreshedLabel,tickerItems} from './hala-model.mjs'
+import {filterOrderRows} from '../order-list-model.mjs'
 import './hala.css'
 
 // Ikony stroke z makiety (bez emoji)
@@ -149,7 +150,6 @@ function BayDetails({bay,api,workshop,openJob,choose,release}){
  </section>
 }
 
-const normalize=value=>String(value||'').toLocaleLowerCase('pl-PL').normalize('NFD').replace(/[̀-ͯ]/g,'')
 function OrderPicker({accent,bayName,orders,bays,labels={},close,choose,goIntake}){
  const[query,setQuery]=useState(''),[busy,setBusy]=useState(false)
  const dialog=useRef(null),input=useRef(null)
@@ -171,12 +171,14 @@ function OrderPicker({accent,bayName,orders,bays,labels={},close,choose,goIntake
   return()=>{document.removeEventListener('keydown',key,true);shell?.removeAttribute('inert');previous?.isConnected&&previous.focus?.()}
  },[])
  const assignedTo=useMemo(()=>{const map=new Map();for(const bay of bays)if(bay.orderId!=null)map.set(String(bay.orderId),bay.name);return map},[bays])
- const list=useMemo(()=>{const needle=normalize(query);return orders.filter(order=>!needle||normalize([order.plate,order.make,order.model,order.customer,order.title,order.id].join(' ')).includes(needle))},[orders,query])
+ // słowa w dowolnej kolejności, rejestracja/VIN bez spacji (wspólne z listą zleceń)
+ const list=useMemo(()=>filterOrderRows(orders,{query}),[orders,query])
  const pick=async order=>{if(busy)return;setBusy(true);try{await choose(order)}finally{setBusy(false)}}
  return createPortal(<div className="halaPickerShade" onMouseDown={event=>event.target===event.currentTarget&&!busy&&close()}>
   <section ref={dialog} id="hala-picker" className="halaPicker" style={{'--hala-accent':accent}} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-busy={busy}>
    <div className="halaPickerHead"><div><small>CENTRUM ZLECENIA</small><h2 id={titleId}>Zlecenie na: {bayName}</h2></div><button type="button" className="halaPickerClose" aria-label="Zamknij wybór zlecenia" disabled={busy} onClick={close}>×</button></div>
-   <label className="halaPickerSearch"><Glyph name="search" size={18}/><span className="visuallyHidden">Szukaj zlecenia</span><input ref={input} type="search" value={query} placeholder="Rejestracja, auto, klient…" onChange={event=>setQuery(event.target.value)}/></label>
+   <label className="halaPickerSearch"><Glyph name="search" size={18}/><span className="visuallyHidden">Szukaj zlecenia</span><input ref={input} type="search" value={query} placeholder="Rejestracja, auto, klient…" onChange={event=>setQuery(event.target.value)} onKeyDown={event=>{if(event.key==='Enter'&&list.length===1){event.preventDefault();pick(list[0])}}} aria-describedby={`${titleId}-hint`}/></label>
+   <p id={`${titleId}-hint`} className="visuallyHidden">Enter przypisuje zlecenie, gdy wynik jest jeden.</p>
    <div className="halaPickerList">
     {list.length?list.map(order=>{const elsewhere=assignedTo.get(String(order.id));return <button key={order.cloud_id||order.id} type="button" className="halaPickerItem" disabled={busy} onClick={()=>pick(order)}>
      <span className="halaPickerPlate halaMono">{order.plate||'—'}</span>
