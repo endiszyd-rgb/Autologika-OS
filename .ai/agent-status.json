@@ -927,7 +927,7 @@
       "title": "PWA: zbiorcza zmiana statusu części kasuje nr zamówienia i ETA",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "scope": "src/platform/pwa-api.js jobParts.batchStatus zawsze zapisuje external_order_no=\"\" i expected_at=null, więc „Oznacz odebrane”/„Zamontuj” w PWA kasuje wcześniej wpisany nr zamówienia hurtowni i ETA (Electron zachowuje je: CASE/COALESCE w jobParts:batchStatus). Ujednolicić: nadpisywać tylko podane wartości, ustawiać ordered_at/received_at/installed_at/returned_at jak backend Electron. Test regresji. Wykryte przy UI-26 (czytanie kodu).",
       "paths": [
@@ -961,6 +961,15 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "BUG-08": {
+      "agent": "Claude",
+      "branch": "fix/pwa-job-parts-batch",
+      "paths": [
+        "src/platform/pwa-api.js",
+        "tests/pwa-job-parts.test.mjs"
+      ],
+      "expires": "2026-12-15T14:07:47.161Z"
     }
   },
   "history": [
@@ -2299,6 +2308,13 @@
       "agent": "Claude",
       "id": "UI-26",
       "detail": "PR #54 9dff981: npm test 262+252 OK, vite build OK, ui-layout-audit OK, ui-preview (skrypt #30) exit 0, sonda Electron (Oznacz zamówione zapisuje ZAMOWIONE+nr+ETA, błąd zamkniętego zlecenia jako komunikat, potwierdzenie ZAMONTOWANE), merge-tree vs #25-#53 czysty. Następnik RV-16 (Codex). Bez zgody na merge."
+    },
+    {
+      "at": "2026-12-15T13:37:47.161Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-08",
+      "detail": "fix/pwa-job-parts-batch src/platform/pwa-api.js tests/pwa-job-parts.test.mjs"
     }
   ]
 }
