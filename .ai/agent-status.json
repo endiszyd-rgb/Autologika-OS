@@ -825,7 +825,7 @@
       "title": "Rozliczenie zlecenia > Płatność: bezpieczny zapis i usuwanie wpłat, nadpłata, dokument sprzedaży",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "scope": "PaymentPanel + SettlementPanel (src/main.jsx l.570-614, zakładka Rozliczenie): (1) usuń płatność bez potwierdzenia i bez obsługi błędu (nieobsłużone odrzucenie); (2) podwójne kliknięcie Zapisz płatność = podwójna wpłata; (3) nadpłata ukryta (Pozostało/Do rozliczenia 0 zł) i brak ostrzeżenia przy kwocie większej od należności; (4) referencja/uwagi zostają po zapisie i trafiają do kolejnej wpłaty; (5) kwota z przecinkiem / >2 miejsc bez czytelnego powodu blokady; (6) dokument sprzedaży: brak obsługi błędu, podwójny zapis, formularz nie czyszczony, duplikat numeru bez ostrzeżenia; (7) czas wpłaty z SQLite (UTC) pokazywany jako lokalny; (8) formy płatności wielkimi literami bez polskich znaków. Logika w src/payment-panel-model.mjs + testy. Bez zmian backendu. Tekst przycisku Zapisz płatność i .settlementSummary data-paid zachowane (ui-preview).",
       "paths": [
@@ -877,17 +877,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-24": {
-      "agent": "Claude",
-      "branch": "ui/order-payment-safe",
-      "paths": [
-        "src/main.jsx",
-        "src/payment-panel-model.mjs",
-        "tests/payment-panel-model.test.mjs",
-        "src/confirmation-dialog.jsx"
-      ],
-      "expires": "2026-12-15T12:12:15.783Z"
     }
   },
   "history": [
@@ -2135,6 +2124,13 @@
       "agent": "Claude",
       "id": "RV-14",
       "detail": "Successor of UI-24 (PR #52 a9fe575), preferred owner Codex; review only, no merge authorization."
+    },
+    {
+      "at": "2026-12-15T11:48:35.786Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-24",
+      "detail": "PR #52 a9fe575 (cb42d69+a9fe575). npm test exit 0 (262+251, audyt OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron OK (nie commitowana), merge-tree czysty z #25-#51, drzewo z #27/#32/#40/#43/#44/#45/#48/#50/#51 build+test OK. Brak CI (pr-checks nie na main). Następnik RV-14 (Codex)."
     }
   ]
 }
