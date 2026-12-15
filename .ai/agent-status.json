@@ -644,7 +644,7 @@
       "title": "PR #47 (Terminarz): npm test pada na audycie UI – klikalny <span> plannerVisitShift",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "QA-06",
       "scope": "QA-06: PR #47 alone (and combined #25-#48): node scripts/audit-ui-connections.cjs -> src/schedule.jsx:37 klikalny <span> nie ma pełnej obsługi klawiatury -> npm test exit 1 (node tests pass). Wrapper span plannerVisitShift has onClick only to stop propagation; buttons already stopPropagation in shiftVisit. Fix: drop span onClick, keep onKeyDown guard. Branch ui/schedule-search-move (PR #47), no new PR.",
@@ -686,6 +686,14 @@
         "src/company-screens.jsx"
       ],
       "expires": "2026-12-15T05:58:43.813Z"
+    },
+    "BUG-05": {
+      "agent": "Claude",
+      "branch": "ui/schedule-search-move",
+      "paths": [
+        "src/schedule.jsx"
+      ],
+      "expires": "2026-12-15T05:59:47.070Z"
     }
   },
   "history": [
@@ -1632,6 +1640,13 @@
       "agent": "Claude",
       "id": "BUG-05",
       "detail": "Found by QA-06: audit-ui-connections fails on PR #47 src/schedule.jsx:37 (UI-19 evidence missed npm test exit code)."
+    },
+    {
+      "at": "2026-12-15T05:29:47.070Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-05",
+      "detail": "ui/schedule-search-move src/schedule.jsx"
     }
   ]
 }
