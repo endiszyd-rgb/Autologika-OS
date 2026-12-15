@@ -1349,7 +1349,7 @@
       "paths": [
         "docs/qa/qa-07-integration.md"
       ],
-      "expires": "2026-12-15T20:57:06.108Z"
+      "expires": "2026-12-15T21:02:50.397Z"
     }
   },
   "history": [
@@ -3087,6 +3087,13 @@
       "agent": "Claude",
       "id": "QA-07",
       "detail": "qa/integration-all-prs docs/qa/qa-07-integration.md"
+    },
+    {
+      "at": "2026-12-15T20:32:50.397Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "QA-07",
+      "detail": ""
     }
   ]
 }
