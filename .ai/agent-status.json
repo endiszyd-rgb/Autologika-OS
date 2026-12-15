@@ -784,7 +784,7 @@
       "title": "Paleta poleceń Ctrl+K: wyszukiwanie słowami, przejście do modułów, odporność na błędy, klawiatura",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "scope": "CommandPalette (src/main.jsx l.171-191, Ctrl+K / Szukaj w pasku górnym): (1) całe zapytanie jako jeden podciąg – golf kowalski / kowalski golf, PO3WN90 vs PO 3WN90, telefon ze spacjami nic nie znajdują; (2) brak rankingu – dokładna rejestracja/VIN/#id nie jest pierwsza, wynik może wypaść poza limit 8; (3) Promise.all – błąd jednego źródła (np. knowledge.list) = nieobsłużone odrzucenie i fałszywe Brak wyników; (4) wyświetlane skróty N/T/W/!/D/F nie działają; (5) nie da się przejść do modułu po nazwie (terminarz, finanse) ani do modułów ukrytych w zwiniętym menu; (6) strzałki nie przewijają aktywnego wyniku, brak semantyki listbox; (7) zlecenie WYDANE bez archived_at oznaczone ZLECENIE. Zmiana: paleta w leniwym src/command-palette.jsx + logika w src/command-palette-model.mjs (testy), w main.jsx tylko wrapper + prop pages. Klasy .commandPalette/.paletteKind/.paletteResults zachowane (ui-preview bez zmian).",
       "paths": [
@@ -843,18 +843,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-23": {
-      "agent": "Claude",
-      "branch": "ui/command-palette-search",
-      "paths": [
-        "src/main.jsx",
-        "src/command-palette.jsx",
-        "src/command-palette-model.mjs",
-        "src/command-palette.css",
-        "tests/command-palette-model.test.mjs"
-      ],
-      "expires": "2026-12-15T11:09:00.996Z"
     }
   },
   "history": [
@@ -2046,6 +2034,13 @@
       "agent": "Claude",
       "id": "RV-13",
       "detail": "Successor of UI-23 (PR #51 9d89dc5), preferred owner Codex; review only, no merge authorization."
+    },
+    {
+      "at": "2026-12-15T10:43:37.282Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-23",
+      "detail": "PR #51 9d89dc5; npm test exit 0 (262+254, audyt UI OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (#30 script) exit 0 RENDERER_ERRORS [], Electron probe OK (word order, compact plate/phone, #id, MODUŁ nav, keyboard scroll, knowledge:list failure notice+retry, no console errors), merge-tree clean vs #25-#50, integration main+#25..#51 build+npm test OK; successor RV-13 (Codex)"
     }
   ]
 }
