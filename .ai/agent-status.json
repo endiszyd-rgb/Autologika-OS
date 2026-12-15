@@ -621,6 +621,24 @@
       "pr": null,
       "depends": [],
       "done": "Results in STATE/BACKLOG; defects registered as tasks; merge order recommendation updated."
+    },
+    "BUG-04": {
+      "title": "Kompilacja po połączeniu PR #32 i #46: podwójny import countPl w src/company-screens.jsx",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "QA-06",
+      "scope": "QA-06 octopus merge #25-#48 on main ef23854: npm test green but vite build fails: src/company-screens.jsx (8:8) The symbol countPl has already been declared. #32 (UI-05) imports countPl(value,forms[]) from format.mjs, #46 (UI-18) imports countPl(count,one,few,many) from employees-model.mjs. Each PR builds alone; whichever merges second breaks main build. Fix in PR #46 (branch ui/employees-roster, no new PR): rename employees-model export to countWithForms (+tests, company-screens usages).",
+      "paths": [
+        "src/employees-model.mjs",
+        "tests/employees-model.test.mjs",
+        "src/company-screens.jsx"
+      ],
+      "branch": "ui/employees-roster",
+      "pr": "#46",
+      "depends": [],
+      "done": "#46 alone and octopus #25-#48: npm test, vite build, test:layout, test:ui green."
     }
   },
   "claims": {
@@ -1567,6 +1585,13 @@
       "agent": "Claude",
       "id": "QA-06",
       "detail": "qa/integration-all-prs docs/qa/qa-06-integration.md"
+    },
+    {
+      "at": "2026-12-15T05:28:41.760Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-04",
+      "detail": "Found by QA-06: vite build of combined #25-#48 fails on duplicate countPl import (#32 + #46)."
     }
   ]
 }
