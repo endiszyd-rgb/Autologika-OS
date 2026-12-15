@@ -576,7 +576,8 @@
         "src/main.jsx",
         "src/new-order-model.mjs",
         "tests/new-order-model.test.mjs",
-        "src/contrast.css"
+        "src/contrast.css",
+        "src/modal-behavior.js"
       ],
       "branch": "ui/new-order-safe-pick",
       "pr": "",
@@ -603,9 +604,10 @@
         "src/main.jsx",
         "src/new-order-model.mjs",
         "tests/new-order-model.test.mjs",
-        "src/contrast.css"
+        "src/contrast.css",
+        "src/modal-behavior.js"
       ],
-      "expires": "2026-12-15T04:59:29.173Z"
+      "expires": "2026-12-15T05:04:15.907Z"
     }
   },
   "history": [
@@ -1489,6 +1491,13 @@
       "agent": "Claude",
       "id": "UI-20",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T04:34:15.907Z",
+      "action": "extend",
+      "agent": "Claude",
+      "id": "UI-20",
+      "detail": "+src/modal-behavior.js: dialog stole focus from autoFocus inputs (React autoFocus sets no attribute) -> keep focus already inside dialog. No open PR touches it."
     }
   ]
 }
