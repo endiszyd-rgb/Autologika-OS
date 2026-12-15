@@ -755,9 +755,30 @@
         "src/customer-profile.css"
       ],
       "branch": "ui/customers-search-owner",
-      "pr": null,
+      "pr": "#50",
       "depends": [],
-      "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron (edycja auta przy aktywnym wyszukiwaniu pokazuje właściciela); merge-tree czysty z otwartymi PR dotykającymi main.jsx."
+      "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron (edycja auta przy aktywnym wyszukiwaniu pokazuje właściciela); merge-tree czysty z otwartymi PR dotykającymi main.jsx.",
+      "last_sha": "ab450af",
+      "successor": "RV-12"
+    },
+    "RV-12": {
+      "title": "Recenzja PR #50 (UI-22 Klienci / auta: wyszukiwanie, właściciel w edytorze pojazdu)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-22",
+      "scope": "Niezależna recenzja PR #50 bez zgody na merge: filterCustomers/filterVehicles (polskie znaki, telefon/rejestracja/VIN bez spacji, wyszukiwanie klienta po aucie, id string/number), VehicleEditor zawsze z pełną listą klientów (edycja auta przy aktywnym wyszukiwaniu), Enter (jedyny wynik / dokładna rejestracja) i Esc, stan wczytywania, baner błędu z ponowieniem (nie sprawdzony w Electron – wymusić błąd api.customers.list), wydajność przy kilku tysiącach klientów (filtrowanie po stronie interfejsu zamiast SQL LIKE), PWA customers.list(\"\"), układ 1500/1100/700 px. Wady jako osobne zadania.",
+      "paths": [
+        "src/customers-model.mjs",
+        "tests/customers-model.test.mjs",
+        "src/main.jsx",
+        "src/customer-profile.css"
+      ],
+      "branch": "ui/customers-search-owner",
+      "pr": "#50",
+      "depends": [],
+      "done": "werdykt z dowodami (komendy + wyniki, zrzuty) w STATE; wady jako osobne zadania; bez merge."
     }
   },
   "claims": {

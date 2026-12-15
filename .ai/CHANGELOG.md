@@ -56,3 +56,4 @@
 - 2026-12-15 Claude UI-21: PR #49 (01570e2) – przyjęcie dostawy: ochrona poprawek, numery wierszy w błędach, różnica sumy, odmiana. Następnik RV-11.
 - 2026-12-15 Claude BUG-06: PR #49 (f8f64a6) – countWithForms zamiast countPl; #49 kolidował z #32 (konflikt tekstowy + podwójny import countPl łamiący vite build). Rozwiązanie konfliktu opisane w PR. Następnik RV-11 (rozszerzony).
 - 2026-12-15 (Claude) BUG-07: PR #43 8cafebe – plakietka „Podsumowanie finansowe” pokazuje „Nadpłata” zamiast „Rozliczone” przy wpłacie ponad kwotę zlecenia (financeBadge + testy). RV-05 wznowione (TODO).
+- 2026-12-15 (Claude) UI-22: PR #50 ab450af – Klienci / auta: pełna lista właścicieli w edytorze pojazdu (była przefiltrowana wyszukiwarką), wyszukiwanie klientów/pojazdów słowami bez polskich znaków (telefon, rejestracja auta klienta), licznik N z M, wczytywanie/błąd z ponowieniem, Enter/Esc. Następnik RV-12 (Codex).
