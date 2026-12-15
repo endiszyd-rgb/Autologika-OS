@@ -44,3 +44,5 @@
 2026-12-14: UI-14 PR #42 32d31b1 (Claude): Dokumentacja techniczna - safe edits (error toasts, one save per action, stale-response guard, hotspot delete confirmation, Ctrl+Enter), word search without diacritics for catalog tree and documents, plurals; src/technical-manual-model.mjs + tests. npm test 262+251, vite build, test:layout, test:ui (#30 script) OK. Successor RV-04 (Codex).
 
 2026-12-14: UI-15 PR #43 49a22db (Claude): Centrum zlecenia - Podgląd zlecenia shows Nadpłata instead of 'Do zapłaty 0,00', Koszty tile warns 'Nadpłata – sprawdź rozliczenie' instead of 'Rozliczone' (shared balanceSummary), Polish plural counters in photo card/stages/preview/section tiles. npm test 262+246, vite build, test:layout OK, test:ui (#30 script) OK, Electron one-off check OK. Successors RV-05, BUG-03 (Codex).
+
+2026-12-15: UI-16 PR #44 12e03dd (Claude): Należności - search, aging since release, filters/chips, sort, load error + retry; lazy src/debtors-screen.jsx + src/debtors-model.mjs + tests. npm test 262+248, vite build, test:layout, test:ui (#30 script) OK. Successor RV-06 (Codex).
