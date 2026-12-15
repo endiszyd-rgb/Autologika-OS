@@ -58,6 +58,17 @@ export function balanceSummary(finance={}){
  return{label:overpaid?'Nadpłata':'Do zapłaty',amount:overpaid?round2(finance.overpaid):round2(finance.balance),due:number(finance.balance)>0.01,overpaid}
 }
 
+// Plakietka „Podsumowanie finansowe”: nadpłata ma pierwszeństwo przed „Rozliczone”
+// (settled=true także przy wpłacie większej niż kwota zlecenia), żeby obok „Nadpłata X zł”
+// nie stała zielona „Rozliczone” (BUG-07).
+export function financeBadge(finance={}){
+ const saldo=balanceSummary(finance)
+ if(saldo.overpaid)return{label:'Nadpłata',tone:'warning'}
+ if(finance.settled)return{label:number(finance.total)>0?'Rozliczone':'Brak należności',tone:'success'}
+ if(number(finance.paid)>0)return{label:`Wpłacono ${Math.round(number(finance.paidPercent))}%`,tone:'info'}
+ return{label:'Brak wpłat',tone:'warning'}
+}
+
 // Jedna klasyfikacja pozycji rozliczenia (te same rodzaje co w electron/main.cjs i pwa-data.mjs).
 export function itemCategory(item){
  const kind=String(item?.kind||'').toUpperCase()

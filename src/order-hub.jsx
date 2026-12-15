@@ -9,7 +9,7 @@ import './order-hub.css'
 import {VehiclePhoto} from './vehicle-photo.jsx'
 import {Icon,StatusBadge} from './ui.jsx'
 import {VinCopy} from './vin-copy.jsx'
-import {DOC_CATEGORIES,PL_FORMS,balanceSummary,countLabel,docCategory,documentationLabel,documentationStats,isImageFile,itemCategory,newestFirst,orderFinance,orderProgress,orderSections,vehicleSpecs,vehicleTitle} from './order-hub-model.mjs'
+import {DOC_CATEGORIES,PL_FORMS,balanceSummary,countLabel,financeBadge,docCategory,documentationLabel,documentationStats,isImageFile,itemCategory,newestFirst,orderFinance,orderProgress,orderSections,vehicleSpecs,vehicleTitle} from './order-hub-model.mjs'
 
 export const formatMoney=moneyExact
 const sectionIcons={works:'check',parts:'inventory',costs:'finance',docs:'documents'}
@@ -60,10 +60,11 @@ export function OrderSectionTiles({sections,activeTab,setTab}){
 
 // Podsumowanie finansowe: wartość, wpłaty, saldo i podział pozycji.
 export function OrderFinanceSummary({finance,onSettle,onQuote}){
- const {total,paid,settled,paidPercent,split,shares,itemized,adjustments,finalPriceSet,exact,diagnosis,discount}=finance
+ const {total,paid,paidPercent,split,shares,itemized,adjustments,finalPriceSet,exact,diagnosis,discount}=finance
  const saldo=balanceSummary(finance)
+ const badge=financeBadge(finance)
  return <section className="orderFinance ui-card" aria-labelledby="orderFinanceTitle">
-  <div className="ui-card__header"><div><span className="ui-eyebrow">KOSZTY</span><h3 id="orderFinanceTitle" className="ui-card__title">Podsumowanie finansowe</h3></div><span className={'ui-badge ui-badge--dot '+(settled?'ui-badge--success':paid>0?'ui-badge--info':'ui-badge--warning')}>{settled?(total>0?'Rozliczone':'Brak należności'):paid>0?`Wpłacono ${paidPercent}%`:'Brak wpłat'}</span></div>
+  <div className="ui-card__header"><div><span className="ui-eyebrow">KOSZTY</span><h3 id="orderFinanceTitle" className="ui-card__title">Podsumowanie finansowe</h3></div><span className={'ui-badge ui-badge--dot ui-badge--'+badge.tone}>{badge.label}</span></div>
   <div className="orderFinanceTotals">
    <div className="primaryTotal"><span>Wartość zlecenia</span><strong>{formatMoney(total)}</strong>{finalPriceSet&&<small>cena końcowa ustalona ręcznie</small>}</div>
    <div><span>Wpłacono</span><strong>{formatMoney(paid)}</strong></div>
