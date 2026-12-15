@@ -685,7 +685,7 @@
         "tests/employees-model.test.mjs",
         "src/company-screens.jsx"
       ],
-      "expires": "2026-12-15T05:58:43.813Z"
+      "expires": "2026-12-15T06:02:06.458Z"
     },
     "BUG-05": {
       "agent": "Claude",
@@ -1660,6 +1660,13 @@
       "action": "renew",
       "agent": "Claude",
       "id": "QA-06",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-15T05:32:06.458Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-04",
       "detail": ""
     }
   ]
