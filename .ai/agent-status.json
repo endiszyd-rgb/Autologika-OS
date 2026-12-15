@@ -1308,7 +1308,7 @@
       "title": "Integracja otwartych PR #25-#64 (po ostatniej kontroli doszły #54-#64): konflikty + pełne testy na połączonym drzewie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "QA-06",
       "scope": "Weryfikacja bez kodu aplikacji. Od ostatniej kontroli integracji (#25-#53) doszło 11 PR #54-#64, wiele w src/main.jsx. git merge-tree parami wszystkich otwartych PR, sekwencyjny merge na main ef23854 w lokalnej gałęzi (nie pushowanej), npm test (kod wyjścia), vite build, ui-layout-audit, ui-preview. Wady rejestrować jako zadania i naprawiać w istniejących PR.",
@@ -1342,14 +1342,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "QA-07": {
-      "agent": "Claude",
-      "branch": "qa/integration-all-prs",
-      "paths": [
-        "docs/qa/qa-07-integration.md"
-      ],
-      "expires": "2026-12-15T21:02:50.397Z"
     }
   },
   "history": [
@@ -3094,6 +3086,13 @@
       "agent": "Claude",
       "id": "QA-07",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T20:33:57.033Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "QA-07",
+      "detail": "Main ef23854, 40 otwartych PR #25-#64 (bez #21 superseded). git merge-tree parami 780 par: 1 konflikt tekstowy - znany #32/#49 src/delivery-document-import.jsx (rozwiazanie BUG-06: -X theirs), brak nowych. Sekwencyjny merge #29,#30,#33,#25-#64 (lokalna galaz qa/integration-all-prs 242b59d, nie pushowana): npm test exit 0 (269/269 cjs + 425/425 mjs, audyt UI OK 543 przyciskow), vite build OK, ui-layout-audit OK 45 widokow/14 okienek, ui-preview exit 0 RENDERER_ERRORS [] (xvfb, ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw). Kazdy z #54-#64 osobno: npm test exit 0 + vite build OK. Brak CI na PR (pr-checks.yml #29 nie na main). Nastepnik: brak nowego - nie wykryto wady; recenzje istnieja (RV-11..RV-26 Codex), CI-02 czeka na #29/#30."
     }
   ]
 }
