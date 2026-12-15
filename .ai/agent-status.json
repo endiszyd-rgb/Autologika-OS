@@ -1365,7 +1365,7 @@
       "title": "Zlecenie › Stan pojazdu i Dane techniczne: bez duplikatów po podwójnym kliku, błędy zapisu widoczne, walidacja przebiegu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "VehicleFindingsPanel (src/main.jsx l.917-925) i TechnicalDataPanel (l.940-950) – hunki wolne od otwartych PR #25-#65 (sprawdzone git diff -U0). Na main: „Zapisz w historii auta” i „Zapisz parametr” bez blokady i bez catch – podwójny klik = 2 wpisy, błąd IPC = nieobsłużone odrzucenie bez komunikatu; technicalData:create {ok:false} ignorowane; zmiana statusu obserwacji bez catch; przebieg ujemny/„120 000” bez komunikatu. Logika w src/vehicle-findings-model.mjs + testy. Bez zmian backendu.",
@@ -1420,16 +1420,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-36": {
-      "agent": "Claude",
-      "branch": "ui/vehicle-state-safe-save",
-      "paths": [
-        "src/main.jsx",
-        "src/vehicle-findings-model.mjs",
-        "tests/vehicle-findings-model.test.mjs"
-      ],
-      "expires": "2026-12-15T22:02:00.730Z"
     }
   },
   "history": [
@@ -3258,6 +3248,13 @@
       "agent": "Claude",
       "id": "RV-28",
       "detail": "Następnik UI-36 (PR #66), recenzja bez zgody na merge, preferowany Codex."
+    },
+    {
+      "at": "2026-12-15T21:35:44.581Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-36",
+      "detail": "PR #66 96a2999 (draft, ui/vehicle-state-safe-save). Sonda Electron 3 kliki: main 3 obserwacje/3 parametry -> PR 1/1; przebieg -500 blokuje zapis z powodem. npm test exit 0 (262+248, audyt OK), vehicle-findings-model 6/6, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], merge-tree vs #25-#65 = 0 konfliktów. Brak CI (#29 nie na main). Następnik RV-28 (Codex)."
     }
   ]
 }
