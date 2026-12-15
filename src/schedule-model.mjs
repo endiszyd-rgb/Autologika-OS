@@ -41,3 +41,20 @@ export function dayLoad(rows,date,{bays=[],openingHour=8,closingHour=18}={}) {
  const ratio=capacityMinutes?minutes/capacityMinutes:0
  return {minutes,capacityMinutes,ratio,level:!capacityMinutes?'none':ratio>=1?'full':ratio>=.75?'busy':'free'}
 }
+const searchText=value=>String(value??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLocaleLowerCase('pl-PL').replaceAll('ł','l')
+export function matchesScheduleSearch(row,query) {
+ const words=searchText(query).split(/\s+/).filter(Boolean)
+ if(!words.length)return true
+ const text=searchText([row?.title,row?.plate,row?.vin,row?.make,row?.model,row?.customer,row?.phone,row?.order_title,row?.work_summary,row?.bay,row?.order_id?`#${row.order_id}`:''].filter(x=>x!=null).join(' '))
+ const compact=text.replace(/[^a-z0-9]/g,'')
+ return words.every(word=>{const bare=word.replace(/[^a-z0-9]/g,'');return text.includes(word)||(bare&&compact.includes(bare))})
+}
+export function visitCountLabel(count) {
+ const n=Math.abs(Math.trunc(Number(count)||0)),last=n%10,lastTwo=n%100
+ return `${n} ${n===1?'wizyta':last>=2&&last<=4&&(lastTwo<12||lastTwo>14)?'wizyty':'wizyt'}`
+}
+export function shiftByDays(row,count) {
+ const start=new Date(row.start_at)
+ if(!Number.isFinite(start.getTime())||!Number.isFinite(new Date(row.end_at).getTime()))return null
+ return moveToDay(row,addDays(start,count))
+}
