@@ -489,7 +489,7 @@
       "title": "Pracownicy: kartoteka z edycją, dezaktywacją/przywróceniem i bezpiecznym formularzem",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "scope": "Firma > Pracownicy (Employees/NewEmployee in src/company-screens.jsx). Verified defects on main ef23854: api.employees.update (name/role/hourly_cost/active) exists in electron/main.cjs l.870 but no UI uses it - a typo in a name or a person who left cannot be fixed/deactivated; employees.list rows (incl. inactive) never displayed, only productivity of active ones; load rejection unhandled and counters show 0 while loading; NewEmployee: whitespace-only name accepted, negative/empty cost, no double-click guard (duplicate employees), rejection unhandled; plurals 1 zleceń / 1 terminów. Renderer only: new src/employees-model.mjs + tests, new src/employees.css; no electron/data/schema/PWA API change. Hunk in company-screens.jsx disjoint from PR #32 (Finance).",
       "paths": [
@@ -525,19 +525,7 @@
       "done": "Verdict with evidence (commands + results, screenshot) in STATE; defects registered as separate tasks."
     }
   },
-  "claims": {
-    "UI-18": {
-      "agent": "Claude",
-      "branch": "ui/employees-roster",
-      "paths": [
-        "src/company-screens.jsx",
-        "src/employees-model.mjs",
-        "tests/employees-model.test.mjs",
-        "src/employees.css"
-      ],
-      "expires": "2026-12-15T03:04:14.249Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -1328,6 +1316,13 @@
       "agent": "Claude",
       "id": "RV-08",
       "detail": "Successor of UI-18 (PR #46 b958fae), preferred owner Codex. Review only."
+    },
+    {
+      "at": "2026-12-15T02:39:13.760Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-18",
+      "detail": "PR #46 b958fae. npm test 262+247 OK, vite build OK, test:layout OK 45/14, test:ui (#30 script, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], Electron probe OK (validation, double-click guard, edit, deactivate/restore in DB, 700px no overflow), merge-tree clean vs #25-#45. Successor RV-08 (Codex)."
     }
   ]
 }
