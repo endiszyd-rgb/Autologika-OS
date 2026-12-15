@@ -1431,6 +1431,24 @@
       "pr": "#67",
       "depends": [],
       "acceptance": "Komentarz recenzji na PR #67 z wynikami npm test, vite build, ui-layout-audit/ui-preview (skrypt #30) i sondą zlecenia NAPRAWA ze starszą procedurą; wykryte wady jako osobne zadania."
+    },
+    "UI-37": {
+      "title": "Zlecenie › + Część: błąd wczytania dostawców/magazynu widoczny, częściowe dane zachowane",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": null,
+      "scope": "CenterNewPart (src/main.jsx l.960-963, hunki wolne od otwartych PR #25-#67): Promise.all bez catch – błąd api.suppliers.list albo api.inventory.list = pusty formularz bez komunikatu i nieobsłużone odrzucenie; jedna awaria kasuje też drugą listę. Poprawka: allSettled + komunikat (notifyFeedback) + zachowanie listy, która się wczytała. Logika w src/center-new-part-model.mjs + test.",
+      "paths": [
+        "src/main.jsx",
+        "src/center-new-part-model.mjs",
+        "tests/center-new-part-model.test.mjs"
+      ],
+      "branch": "ui/center-new-part-load-errors",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Błąd jednej listy: druga dostępna, komunikat z nazwą listy, brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree bez konfliktów; PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -3331,6 +3349,13 @@
       "agent": "Claude",
       "id": "BUG-10",
       "detail": "PR #67 53bb8fe (draft, fix/legacy-procedure-advice). Na main sonda Electron: zlecenie NAPRAWA ze starsza procedura 1/4 -> porada Dokoncz procedure naprawy -> zakladka works bez checklisty, porada bez zmian; przebieg 3/8 z punktem Procedura naprawy. Po zmianie: Zarejestruj czas pracy -> time, przebieg 3/7. npm test exit 0 (262+243, audyt OK), order-process 17/17 (nowy test pada na main), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], merge-tree vs #25-#66 = 0 konfliktow. Brak CI. Nastepnik RV-29 (Codex)."
+    },
+    {
+      "at": "2026-12-15T22:36:03.106Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-37",
+      "detail": "Kandydat z punktu wznowienia BUG-10 (ta sama sesja). Brak innej kwalifikującej pracy dla Claude."
     }
   ]
 }
