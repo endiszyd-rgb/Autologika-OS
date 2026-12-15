@@ -1376,7 +1376,27 @@
       ],
       "branch": "ui/vehicle-state-safe-save",
       "depends": [],
-      "acceptance": "Jeden wpis przy podwójnym kliku, komunikaty błędów zapisu/statusu, powody blokady, ostrzeżenie o duplikacie otwartego tematu i terminie w przeszłości; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30), merge-tree bez nowych konfliktów; PR draft; następnik Codex."
+      "acceptance": "Jeden wpis przy podwójnym kliku, komunikaty błędów zapisu/statusu, powody blokady, ostrzeżenie o duplikacie otwartego tematu i terminie w przeszłości; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30), merge-tree bez nowych konfliktów; PR draft; następnik Codex.",
+      "pr": "#66",
+      "lastCommit": "96a2999",
+      "successor": "RV-28"
+    },
+    "RV-28": {
+      "title": "Recenzja PR #66 (UI-36 Stan pojazdu i Dane techniczne: duplikaty, błędy zapisu, przebieg)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-36",
+      "pr": "#66",
+      "branch": "ui/vehicle-state-safe-save",
+      "scope": "Niezależna recenzja PR #66 (96a2999) bez zgody na merge: src/vehicle-findings-model.mjs (parseFindingMileage – spacje/km/kropki tysięcy, ujemne/ułamki/>2 mln odrzucane; findingWarnings – duplikat otwartego tematu, termin w przeszłości wg daty lokalnej; assertTechCreated dla {ok:false}; saveErrorText), VehicleFindingsPanel/TechnicalDataPanel w src/main.jsx (blokada useRef przy wielokrotnym kliku, komunikat gdy zapis OK a reload błąd, status obserwacji z catch). Ocenić: PWA (vehicleFindings.create/technicalData w pwa-api.js – brak walidacji title po stronie chmury), backend vehicleFindings:create bez walidacji tytułu/statusu (ew. BUG-xx), wąski ekran 390 px.",
+      "paths": [
+        "src/vehicle-findings-model.mjs",
+        "tests/vehicle-findings-model.test.mjs"
+      ],
+      "depends": [],
+      "acceptance": "Komentarz recenzji na PR #66 z wynikami npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) i ręcznej próby (wielokrotny klik, przebieg -500, duplikat tematu); wykryte wady jako osobne zadania."
     }
   },
   "claims": {
@@ -3231,6 +3251,13 @@
       "agent": "Claude",
       "id": "UI-36",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T21:35:42.286Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-28",
+      "detail": "Następnik UI-36 (PR #66), recenzja bez zgody na merge, preferowany Codex."
     }
   ]
 }
