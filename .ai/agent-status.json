@@ -1480,9 +1480,25 @@
         "tests/work-catalog-modal-model.test.mjs"
       ],
       "branch": "ui/work-catalog-modal-safe",
-      "pr": null,
+      "pr": "#69",
       "depends": [],
-      "acceptance": "Błąd ustawień cennika: komunikat i zablokowane dodanie/zapis domyślnych z ponowieniem; błąd danych technicznych/szablonów: ostrzeżenie, dodanie możliwe; błąd zapisu bez ✓ (role=alert); brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
+      "acceptance": "Błąd ustawień cennika: komunikat i zablokowane dodanie/zapis domyślnych z ponowieniem; błąd danych technicznych/szablonów: ostrzeżenie, dodanie możliwe; błąd zapisu bez ✓ (role=alert); brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
+      "lastCommit": "304cc7a",
+      "successor": "RV-31"
+    },
+    "RV-31": {
+      "title": "Recenzja PR #69 (UI-38: Katalog prac – błąd cennika, blokada dodania, kwota w podsumowaniu)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-38",
+      "scope": "Niezależna recenzja PR #69 (ui/work-catalog-modal-safe, 304cc7a) bez zgody na merge: src/work-catalog-modal-model.mjs, WorkCatalogModalV2 w src/work-catalog-ui.jsx. Sprawdzić: czy blokada przy błędzie cennika nie blokuje warsztatu bez ustawionych stawek (pusty cennik = poprawny stan), kwotę w podsumowaniu vs zapisaną (order_items), zapis domyślnej ceny = kwota kalkulacji (czy to oczekiwane przy cenie ręcznej), PWA (api.workTemplates brak), wąski ekran. Ocenić analogiczne problemy w QuoteCatalogModalV2/QuoteItemEditor (obecnie nieużywane importy w main.jsx – decyzja Andreasa).",
+      "paths": [],
+      "branch": "ui/work-catalog-modal-safe",
+      "pr": "#69",
+      "depends": [],
+      "acceptance": "Komentarz recenzji na PR #69 z wynikami npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) i sondą błędu settings:getCatalogOverrides; wady jako osobne zadania; brak merge."
     }
   },
   "claims": {
@@ -3470,6 +3486,13 @@
       "agent": "Claude",
       "id": "UI-38",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T23:46:06.989Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-31",
+      "detail": "Następnik UI-38 (PR #69), recenzja bez zgody na merge, preferowany Codex."
     }
   ]
 }
