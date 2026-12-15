@@ -1230,7 +1230,7 @@
       "title": "Do uwagi / Pulpit: terminy lokalne (odpowiedź klienta, ETA części) porównywane z czasem UTC – alerty 1–2 h za późno",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "UI-31 (wykryte), RV-22",
       "scope": "electron/main.cjs notifications:list (l.1145 reply_due_at, l.1147 expected_at) i licznik pulpitu (l.467): wartości z <input type=datetime-local> (czas lokalny bez strefy) porównywane z datetime('now') = UTC. Zimą (UTC+1) przypomnienie o braku odpowiedzi klienta i spóźniona część pojawiają się 1 h za późno, latem 2 h. Poprawka: wspólny fragment SQL (electron/local-due.cjs) – wartości bez strefy porównywane z datetime(now,localtime), ze strefą (Z/±hh:mm) z UTC; testy node:sqlite pod TZ UTC/Warszawa/Nowy Jork. Bez zmian schematu i danych, bez PWA (PWA new Date() = lokalnie, poprawnie).",
@@ -1266,6 +1266,16 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "BUG-09": {
+      "agent": "Claude",
+      "branch": "fix/local-due-attention",
+      "paths": [
+        "electron/main.cjs",
+        "electron/local-due.cjs",
+        "tests/local-due.test.cjs"
+      ],
+      "expires": "2026-12-15T19:58:19.463Z"
     }
   },
   "history": [
@@ -2919,6 +2929,13 @@
       "agent": "Claude",
       "id": "BUG-09",
       "detail": "Brak kwalifikującej pracy (wszystko REVIEW/zależne/zarezerwowane). Defekt potwierdzony sondą node:sqlite TZ=Europe/Warsaw: termin 20:00 lokalnie o 20:28 lokalnie nie jest uznany za miniony (porównanie z 19:28 UTC)."
+    },
+    {
+      "at": "2026-12-15T19:28:19.463Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-09",
+      "detail": "fix/local-due-attention electron/main.cjs electron/local-due.cjs tests/local-due.test.cjs"
     }
   ]
 }
