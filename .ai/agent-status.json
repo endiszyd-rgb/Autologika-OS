@@ -970,9 +970,25 @@
         "tests/service-reminder-model.test.mjs"
       ],
       "branch": "ui/order-service-reminders",
-      "pr": "",
+      "pr": "#56",
       "depends": [],
-      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; sonda Electron zakładki Przypomnienia; merge-tree czysty z otwartymi PR; PR otwarty."
+      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; sonda Electron zakładki Przypomnienia; merge-tree czysty z otwartymi PR; PR otwarty.",
+      "last_sha": "55ba45b",
+      "successor": "RV-18"
+    },
+    "RV-18": {
+      "title": "Recenzja PR #56 (UI-27 Zlecenie › Przypomnienia serwisowe)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-27",
+      "scope": "Niezależna recenzja PR #56 (55ba45b) bez zgody na merge: src/service-reminder-model.mjs (validateReminderDraft – wymagana data lub przebieg, ostrzeżenia data w przeszłości / przebieg ≤ obecnego; parseMileage; addMonthsKey 31.01→28.02; reminderUrgency zgodna z electron/service-reminders.cjs także dla PWA bez urgency), src/service-reminder-panel.jsx (blokada podwójnego zapisu, okno potwierdzenia przy ostrzeżeniach, błędy add/close jako komunikat, szybkie terminy), lazy wrapper ReminderPanel w src/main.jsx. Uruchomić npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) i ręcznie Zlecenie › Dokumentacja › Przypomnienia w Electron i PWA. Wady -> nowe zadanie BUG.",
+      "paths": [],
+      "branch": "ui/order-service-reminders",
+      "pr": "#56",
+      "depends": [],
+      "done": "Komentarz/recenzja na PR #56 z wynikami testów i listą uwag (lub brak uwag); wady zarejestrowane jako BUG-xx."
     }
   },
   "claims": {
@@ -2402,6 +2418,13 @@
       "agent": "Claude",
       "id": "UI-27",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T14:35:56.662Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-18",
+      "detail": "Następnik UI-27 (PR #56)"
     }
   ]
 }
