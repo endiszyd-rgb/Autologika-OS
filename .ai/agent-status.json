@@ -489,7 +489,7 @@
       "title": "Pracownicy: kartoteka z edycją, dezaktywacją/przywróceniem i bezpiecznym formularzem",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "scope": "Firma > Pracownicy (Employees/NewEmployee in src/company-screens.jsx). Verified defects on main ef23854: api.employees.update (name/role/hourly_cost/active) exists in electron/main.cjs l.870 but no UI uses it - a typo in a name or a person who left cannot be fixed/deactivated; employees.list rows (incl. inactive) never displayed, only productivity of active ones; load rejection unhandled and counters show 0 while loading; NewEmployee: whitespace-only name accepted, negative/empty cost, no double-click guard (duplicate employees), rejection unhandled; plurals 1 zleceń / 1 terminów. Renderer only: new src/employees-model.mjs + tests, new src/employees.css; no electron/data/schema/PWA API change. Hunk in company-screens.jsx disjoint from PR #32 (Finance).",
       "paths": [
@@ -504,7 +504,19 @@
       "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Pracownicy with synthetic data (edit, deactivate, restore, add guard)."
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-18": {
+      "agent": "Claude",
+      "branch": "ui/employees-roster",
+      "paths": [
+        "src/company-screens.jsx",
+        "src/employees-model.mjs",
+        "tests/employees-model.test.mjs",
+        "src/employees.css"
+      ],
+      "expires": "2026-12-15T02:58:08.622Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -1267,6 +1279,13 @@
       "agent": "Claude",
       "id": "UI-18",
       "detail": "No eligible Claude/unowned work (RV-01..07 Codex reviews; CI-02/BUG-02/BUG-03 blocked on unmerged PRs; no PR merged since ef23854). Employees screen free of open PR hunks."
+    },
+    {
+      "at": "2026-12-15T02:28:08.622Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-18",
+      "detail": "ui/employees-roster src/company-screens.jsx src/employees-model.mjs tests/employees-model.test.mjs src/employees.css"
     }
   ]
 }
