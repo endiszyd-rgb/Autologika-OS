@@ -1107,9 +1107,30 @@
         "tests/communication-model.test.mjs"
       ],
       "branch": "ui/order-contact-safe",
-      "pr": null,
+      "pr": "#60",
       "depends": [],
-      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (podwójny klik = 1 kontakt, brak telefonu, czas UTC); PR draft; następnik Codex (recenzja)."
+      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (podwójny klik = 1 kontakt, brak telefonu, czas UTC); PR draft; następnik Codex (recenzja).",
+      "lastCommit": "6bb4697",
+      "successor": "RV-22"
+    },
+    "RV-22": {
+      "title": "Recenzja PR #60 (UI-31 Zlecenie › Kontakt z klientem)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-31",
+      "pr": "#60",
+      "branch": "ui/order-contact-safe",
+      "scope": "Niezależna recenzja PR #60 (6bb4697) bez zgody na merge: src/communication-model.mjs (parseContactTime: SQLite UTC vs datetime-local lokalny vs ISO ze strefą, złe daty; validateContactDraft – treść wymagana, termin w przeszłości = ostrzeżenie; hasPhone zgodny z system:openPhone; replyState; pendingRepliesLabel), src/communication-panel.jsx (blokady useRef zapisu i resolve, komunikaty błędów, przyciski telefon/SMS bez numeru – także PWA, potwierdzenie zastąpienia treści szablonem, Ctrl+Enter), wygląd 1100 px i mobilny. Ocenić lukę backendu: electron/main.cjs attention (l.~1145) porównuje reply_due_at (lokalny datetime-local) z datetime(now) UTC – przypomnienie zimą 1 h później; ewentualna poprawka jako BUG-xx. npm test, vite build, ui-layout-audit, ui-preview (skrypt #30). Wady -> BUG-xx.",
+      "paths": [
+        "src/communication-model.mjs",
+        "src/communication-panel.jsx",
+        "src/communication-panel.css",
+        "tests/communication-model.test.mjs"
+      ],
+      "depends": [],
+      "acceptance": "Raport recenzji w STATE.md z wynikami testów; wykryte wady zarejestrowane jako osobne zadania; brak merge."
     }
   },
   "claims": {
@@ -2679,6 +2700,13 @@
       "agent": "Claude",
       "id": "UI-31",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T17:40:16.564Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-22",
+      "detail": "Następnik UI-31 (recenzja PR #60)"
     }
   ]
 }
