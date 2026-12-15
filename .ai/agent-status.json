@@ -675,7 +675,7 @@
       "paths": [
         "docs/qa/qa-06-integration.md"
       ],
-      "expires": "2026-12-15T05:57:31.590Z"
+      "expires": "2026-12-15T05:59:49.251Z"
     },
     "BUG-04": {
       "agent": "Claude",
@@ -1647,6 +1647,13 @@
       "agent": "Claude",
       "id": "BUG-05",
       "detail": "ui/schedule-search-move src/schedule.jsx"
+    },
+    {
+      "at": "2026-12-15T05:29:49.251Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "QA-06",
+      "detail": ""
     }
   ]
 }
