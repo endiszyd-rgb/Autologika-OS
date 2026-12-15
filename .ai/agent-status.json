@@ -725,7 +725,7 @@
     "BUG-07": {
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "RV-05",
       "branch": "ui/order-hub-counters-overpaid",
@@ -750,6 +750,16 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
+    },
+    "BUG-07": {
+      "agent": "Claude",
+      "branch": "ui/order-hub-counters-overpaid",
+      "paths": [
+        "src/order-hub.jsx",
+        "src/order-hub-model.mjs",
+        "tests/order-hub-model.test.mjs"
+      ],
+      "expires": "2026-12-15T08:56:49.048Z"
     }
   },
   "history": [
@@ -1850,6 +1860,13 @@
       "agent": "Claude",
       "id": "BUG-06",
       "detail": "PR #49 f8f64a6 (ui/delivery-import-safe-review): countWithForms instead of countPl. Negative: tree #25-#48 + 01570e2 vite build fails 'countPl has already been declared'. #49 alone npm test exit 0 262+250, vite build OK. Octopus #25-#48 + f8f64a6 (-X theirs for #32 conflict): npm test exit 0 262+337, vite build OK, ui-layout-audit OK 45/14, ui-preview exit 0 RENDERER_ERRORS []. No CI (pr-checks.yml not on main). Successor RV-11 (extended, Codex)."
+    },
+    {
+      "at": "2026-12-15T08:26:49.048Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-07",
+      "detail": "ui/order-hub-counters-overpaid src/order-hub.jsx src/order-hub-model.mjs tests/order-hub-model.test.mjs"
     }
   ]
 }
