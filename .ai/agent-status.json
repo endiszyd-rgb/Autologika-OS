@@ -1360,6 +1360,23 @@
       ],
       "depends": [],
       "acceptance": "Komentarz recenzji na PR #65 z wynikami npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) i ręcznej próby DVI; wykryte wady jako zadania."
+    },
+    "UI-36": {
+      "title": "Zlecenie › Stan pojazdu i Dane techniczne: bez duplikatów po podwójnym kliku, błędy zapisu widoczne, walidacja przebiegu",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "VehicleFindingsPanel (src/main.jsx l.917-925) i TechnicalDataPanel (l.940-950) – hunki wolne od otwartych PR #25-#65 (sprawdzone git diff -U0). Na main: „Zapisz w historii auta” i „Zapisz parametr” bez blokady i bez catch – podwójny klik = 2 wpisy, błąd IPC = nieobsłużone odrzucenie bez komunikatu; technicalData:create {ok:false} ignorowane; zmiana statusu obserwacji bez catch; przebieg ujemny/„120 000” bez komunikatu. Logika w src/vehicle-findings-model.mjs + testy. Bez zmian backendu.",
+      "paths": [
+        "src/main.jsx",
+        "src/vehicle-findings-model.mjs",
+        "tests/vehicle-findings-model.test.mjs"
+      ],
+      "branch": "ui/vehicle-state-safe-save",
+      "depends": [],
+      "acceptance": "Jeden wpis przy podwójnym kliku, komunikaty błędów zapisu/statusu, powody blokady, ostrzeżenie o duplikacie otwartego tematu i terminie w przeszłości; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30), merge-tree bez nowych konfliktów; PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -3176,6 +3193,13 @@
       "agent": "Claude",
       "id": "UI-35",
       "detail": "PR #65 b229fd2 (draft, ui/order-dvi-safe). Na main sonda: blad vehicleFindings.create po addItem -> 2. klik = 2 obserwacje (duplikat). Po zmianie: npm test exit 0 (262+250, audyt OK), dvi-panel-model 8/8, vite build OK, ui-layout-audit OK, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron (1 pozycja + ostrzezenie, kwota 1250.5, potwierdzenie decyzji, ostrzezenie edycji, blad pickMedia jako komunikat). merge-tree vs #25-#64 = 0 konfliktow; main+#25..#64+#65 npm test exit 0 (269+433), vite build OK. Brak CI. Nastepnik RV-27 (Codex)."
+    },
+    {
+      "at": "2026-12-15T21:27:49.565Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-36",
+      "detail": "Kandydat z punktu wznowienia UI-35 (VehicleFindingsPanel, TechnicalDataPanel). Brak merge od ef23854, brak nowych komentarzy; brak kwalifikującej pracy dla Claude."
     }
   ]
 }
