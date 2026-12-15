@@ -1056,6 +1056,24 @@
       "pr": "#58",
       "depends": [],
       "done": "Werdykt z dowodami w STATE; wady jako osobne zadania; bez merge."
+    },
+    "UI-30": {
+      "title": "Klienci / auta: edytory klienta i pojazdu – walidacja na bieżąco, ostrzeżenia o duplikatach, przebieg ze spacjami, cofnięcie licznika, blokada podwójnego zapisu",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "CustomerEditor/VehicleEditor (src/main.jsx l.359-370, wolne od hunków otwartych PR; #50 zmienia 48 i 315-330, #57 338-353). Na main: przebieg „120 000” odrzucany jako nieprawidłowy, VIN/rok/moc walidowane dopiero po zapisie, brak ostrzeżenia o istniejącym kliencie z tym samym telefonem/e-mailem (2 rekordy), duplikat rej./VIN wykrywany tylko po zapisie w Electron (PWA bez kontroli), brak ostrzeżenia o zmniejszeniu przebiegu, wyścig podwójnego kliknięcia (setBusy). Logika w src/record-editor-model.mjs + testy; bez zmian backendu.",
+      "paths": [
+        "src/main.jsx",
+        "src/record-editor-model.mjs",
+        "tests/record-editor-model.test.mjs"
+      ],
+      "branch": "ui/record-editor-validation",
+      "pr": null,
+      "depends": [],
+      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (przebieg ze spacjami, duplikat telefonu z potwierdzeniem, duplikat rej./VIN przed zapisem, podwójny klik = 1 klient); PR draft; następnik Codex (recenzja)."
     }
   },
   "claims": {
@@ -2564,6 +2582,13 @@
       "agent": "Claude",
       "id": "UI-29",
       "detail": "PR #58 da34a51: npm test exit 0, vite build OK, ui-layout-audit OK 44/13, ui-preview (#30) exit 0 RENDERER_ERRORS [], sonda Electron przed/po (supplier_name, 3 klik=1 dostawca, błąd zamkniętego zlecenia), merge-tree #25-#57 0 konfliktów. Następnik RV-20 (Codex)."
+    },
+    {
+      "at": "2026-12-15T16:28:03.152Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-30",
+      "detail": "No eligible Claude work: own tasks in REVIEW, RV-xx are Codex reviews, CI-02/BUG-02/BUG-03 depend on unmerged PRs; no merges since ef23854."
     }
   ]
 }
