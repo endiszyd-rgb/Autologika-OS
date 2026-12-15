@@ -825,7 +825,7 @@
       "title": "Rozliczenie zlecenia > Płatność: bezpieczny zapis i usuwanie wpłat, nadpłata, dokument sprzedaży",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "scope": "PaymentPanel + SettlementPanel (src/main.jsx l.570-614, zakładka Rozliczenie): (1) usuń płatność bez potwierdzenia i bez obsługi błędu (nieobsłużone odrzucenie); (2) podwójne kliknięcie Zapisz płatność = podwójna wpłata; (3) nadpłata ukryta (Pozostało/Do rozliczenia 0 zł) i brak ostrzeżenia przy kwocie większej od należności; (4) referencja/uwagi zostają po zapisie i trafiają do kolejnej wpłaty; (5) kwota z przecinkiem / >2 miejsc bez czytelnego powodu blokady; (6) dokument sprzedaży: brak obsługi błędu, podwójny zapis, formularz nie czyszczony, duplikat numeru bez ostrzeżenia; (7) czas wpłaty z SQLite (UTC) pokazywany jako lokalny; (8) formy płatności wielkimi literami bez polskich znaków. Logika w src/payment-panel-model.mjs + testy. Bez zmian backendu. Tekst przycisku Zapisz płatność i .settlementSummary data-paid zachowane (ui-preview).",
       "paths": [
@@ -860,6 +860,16 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-24": {
+      "agent": "Claude",
+      "branch": "ui/order-payment-safe",
+      "paths": [
+        "src/main.jsx",
+        "src/payment-panel-model.mjs",
+        "tests/payment-panel-model.test.mjs"
+      ],
+      "expires": "2026-12-15T11:58:55.927Z"
     }
   },
   "history": [
@@ -2065,6 +2075,13 @@
       "agent": "Claude",
       "id": "UI-24",
       "detail": "No eligible Claude/unowned work (RV-* Codex reviews, CI-02/BUG-02/BUG-03 wait for merges, RV-01/RV-05 expired ChatGPT claims protected). main.jsx l.570-614 free of open-PR hunks."
+    },
+    {
+      "at": "2026-12-15T11:28:55.927Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-24",
+      "detail": "ui/order-payment-safe src/main.jsx src/payment-panel-model.mjs tests/payment-panel-model.test.mjs"
     }
   ]
 }
