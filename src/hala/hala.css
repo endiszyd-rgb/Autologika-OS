@@ -292,3 +292,9 @@ html.workshopOutdoor #hala .halaFilter{border-radius:99px;min-height:44px;paddin
 .halaAccentPicker button{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .halaAccentPicker button i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
 .halaAccentPicker button.active{outline:2px solid currentColor;outline-offset:1px}
+
+/* UI-25: stanowisko po terminie (koniec wizyty / termin zlecenia już minął) */
+#hala .halaBay.late:not(.picked){border-color:rgba(245,181,68,.55)}
+.halaLateText{color:#F5C86E;font-weight:600}
+.halaBayPct small.halaLateText{display:block;color:#F5C86E;font-weight:600;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.halaLateNote{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 9px;border-radius:999px;background:rgba(245,181,68,.16);color:#F5C86E;font-size:12px;font-weight:600}
