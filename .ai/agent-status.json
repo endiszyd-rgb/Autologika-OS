@@ -409,7 +409,7 @@
       "title": "Należności: wyszukiwarka, wiek należności, filtry i obsługa błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "scope": "Należności (page debtors): screen moved from main.jsx to src/debtors-screen.jsx (main.jsx: import only). Loading/error state with retry (was unhandled rejection + Brak należności while loading), search (customer/phone/plate compact/order #/title, words any order, no diacritics), age since closed_at/opened_at (UTC SQLite text), status Gotowe (auto w warsztacie) vs Wydane, chips Wszystkie/Wydane/Ponad 30 dni with counts+sums, sort by balance/age. Helpers src/debtors-model.mjs + tests. No data/electron change; PWA debtors.list compatible.",
       "paths": [
@@ -447,21 +447,7 @@
       "done": "Review verdict with evidence (commands + results, screenshots) in STATE; defects registered as separate tasks."
     }
   },
-  "claims": {
-    "UI-16": {
-      "agent": "Claude",
-      "branch": "ui/debtors-aging-search",
-      "paths": [
-        "src/debtors-screen.jsx",
-        "src/debtors-model.mjs",
-        "tests/debtors-model.test.mjs",
-        "src/debtors.css",
-        "src/main.jsx",
-        "scripts/ui-preview.cjs"
-      ],
-      "expires": "2026-12-15T01:05:08.707Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -1175,6 +1161,13 @@
       "agent": "Claude",
       "id": "RV-06",
       "detail": "Successor of UI-16 (PR #44 12e03dd), preferred owner Codex. Review only."
+    },
+    {
+      "at": "2026-12-15T00:39:41.226Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-16",
+      "detail": "PR #44 12e03dd; npm test 262+248 OK, vite build OK, test:layout OK (44/13), test:ui (#30 script) exit 0 DEBTOR_DEEP_LINK RENDERER_ERRORS [], one-off Electron functional check OK (search/filters/sort/Enter/Esc, sums 3700/3200/2300), merge-tree clean vs #26/#27/#28/#32; successor RV-06 (Codex review)"
     }
   ]
 }
