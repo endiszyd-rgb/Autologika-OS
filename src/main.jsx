@@ -55,6 +55,7 @@ import './analytics-shell.css'
 import '@fontsource-variable/outfit'
 import './theme-bordo.css'
 import './ui-2.css'
+import {runRelease} from './closeout-model.mjs'
 import './design-system/tokens.css'
 import './design-system/components.css'
 import './design-system/shell.css'
@@ -648,19 +649,19 @@ function OrderCompletionPanel({data,setTab}){
 }
 
 function CloseoutPanel({order,data,payments,onClosed,reload,locked=false}){
- const [error,setError]=useState(''),[closing,setClosing]=useState(false)
+ const [error,setError]=useState(''),[closing,setClosing]=useState(false),closingRef=useRef(false)
  const paid=payments.reduce((s,x)=>s+Number(x.amount||0),0), balance=Math.max(0,Number(order.total||0)-paid)
  const labelsMap={diagnosis_documented:'Diagnoza / wniosek zapisane',customer_approved:'Akceptacja klienta zapisana',parts_documented:'Części rozliczone / zamknięte',work_logged:'Czas pracy zapisany',qc_done:'Kontrola jakości zakończona',payment_checked:'Płatność rozliczona',release_notes_done:'Zalecenia przy wydaniu zapisane'}
  const effective=Object.fromEntries(Object.keys(labelsMap).map(k=>[k,Boolean(data?.[k])]))
  const completed=Object.keys(labelsMap).filter(k=>effective[k]).length
  const complete=async()=>{
-   setClosing(true);setError('')
-   const result=await api.closeout.complete(order.id)
-   setClosing(false)
-   if(!result?.ok){setError(result?.error||'Nie udało się zamknąć zlecenia.');await reload();return}
-   await onClosed?.()
+   if(closingRef.current)return
+   closingRef.current=true;setClosing(true);setError('')
+   const outcome=await runRelease({complete:()=>api.closeout.complete(order.id),reload,onClosed})
+   closingRef.current=outcome.released;setClosing(false)
+   if(outcome.message)setError(outcome.message)
  }
- return <Panel title="Wydanie pojazdu"><div className={'releaseDecision '+(locked?'done':'')}><div className="releaseDecisionIcon">{locked?'✓':'→'}</div><div><small>{locked?'ZLECENIE ZAMKNIĘTE':'OSTATNI KROK'}</small><h3>{locked?'Pojazd został wydany':'Wydaj pojazd klientowi'}</h3><p>{locked?'Zlecenie jest tylko do odczytu. W razie korekty otwórz je ponownie.':'Kliknięcie od razu zamknie zlecenie i oznaczy pojazd jako wydany.'}</p></div><div className="releaseDecisionMeta"><span>Do zapłaty</span><b className={balance>0.01?'debt':''}>{money(balance)}</b><small>{completed}/7 danych pomocniczych</small></div></div>{balance>0.01&&<div className="warnbox">Pozostało do zapłaty: <b>{money(balance)}</b>. To informacja — wydanie nadal jest możliwe.</div>}<div className="releaseActions"><button onClick={()=>api.orders.exportPdf(order.id,'release')}>Pobierz PDF wydania</button><button className="primary releaseVehicleButton" data-release-order disabled={locked||closing} title={locked?'Zlecenie jest już zamknięte':'Zamknij zlecenie i oznacz pojazd jako wydany'} onClick={complete}>{locked?'✓ POJAZD WYDANY':closing?'WYDAWANIE…':'WYDAJ POJAZD'}</button></div><details className="closeoutOptional"><summary><span>Dane pomocnicze zlecenia</span><b>{completed}/7 uzupełniono</b></summary><p>Lista uzupełnia się automatycznie i nie blokuje wydania.</p><div className="closeoutProgress"><b>{completed}/7</b><span>punktów informacyjnych</span><div><i style={{width:`${completed/7*100}%`}}/></div></div><div className="closeoutChecks">{Object.entries(labelsMap).map(([k,l])=><label className={effective[k]?'ok':''} key={k}><input type="checkbox" checked={effective[k]} readOnly/><span>{l}</span><em>{effective[k]?'✓ uzupełniono':'opcjonalne'}</em></label>)}</div></details>{error&&<div className="warnbox closeoutError">{error}</div>}</Panel>
+ return <Panel title="Wydanie pojazdu"><div className={'releaseDecision '+(locked?'done':'')}><div className="releaseDecisionIcon">{locked?'✓':'→'}</div><div><small>{locked?'ZLECENIE ZAMKNIĘTE':'OSTATNI KROK'}</small><h3>{locked?'Pojazd został wydany':'Wydaj pojazd klientowi'}</h3><p>{locked?'Zlecenie jest tylko do odczytu. W razie korekty otwórz je ponownie.':'Kliknięcie od razu zamknie zlecenie i oznaczy pojazd jako wydany.'}</p></div><div className="releaseDecisionMeta"><span>Do zapłaty</span><b className={balance>0.01?'debt':''}>{money(balance)}</b><small>{completed}/7 danych pomocniczych</small></div></div>{balance>0.01&&<div className="warnbox">Pozostało do zapłaty: <b>{money(balance)}</b>. To informacja — wydanie nadal jest możliwe.</div>}<div className="releaseActions"><button onClick={()=>api.orders.exportPdf(order.id,'release')}>Pobierz PDF wydania</button><button className="primary releaseVehicleButton" data-release-order disabled={locked||closing} title={locked?'Zlecenie jest już zamknięte':'Zamknij zlecenie i oznacz pojazd jako wydany'} onClick={complete}>{locked?'✓ POJAZD WYDANY':closing?'WYDAWANIE…':'WYDAJ POJAZD'}</button></div><details className="closeoutOptional"><summary><span>Dane pomocnicze zlecenia</span><b>{completed}/7 uzupełniono</b></summary><p>Lista uzupełnia się automatycznie i nie blokuje wydania.</p><div className="closeoutProgress"><b>{completed}/7</b><span>punktów informacyjnych</span><div><i style={{width:`${completed/7*100}%`}}/></div></div><div className="closeoutChecks">{Object.entries(labelsMap).map(([k,l])=><label className={effective[k]?'ok':''} key={k}><input type="checkbox" checked={effective[k]} readOnly/><span>{l}</span><em>{effective[k]?'✓ uzupełniono':'opcjonalne'}</em></label>)}</div></details>{error&&<div className="warnbox closeoutError" role="alert">{error}</div>}</Panel>
 }
 
 function Debtors({openOrder,refreshToken}){
