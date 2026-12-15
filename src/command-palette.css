@@ -1,0 +1,13 @@
+/* Paleta poleceń (Ctrl K) – uzupełnienia UI-23; bazowe style w styles.css (.paletteShade, .commandPalette, .paletteResults). */
+.paletteClear{flex:0 0 auto;width:30px;height:30px;min-height:30px;padding:0;display:grid;place-items:center;border:1px solid #553a41;border-radius:8px;background:#28161b;color:#cbb8c0;font-size:18px;line-height:1;box-shadow:none;cursor:pointer}
+.paletteClear:hover{border-color:#d9a52c;color:#f4edf0}
+.paletteNotice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 18px;border-bottom:1px solid #5a3a22;background:#2a1a10;color:#f0cf8a;font-size:12px;font-weight:700}
+.paletteNotice button{flex:0 0 auto;min-height:30px;padding:4px 12px;border:1px solid #8a6424;border-radius:8px;background:#3a2612;color:#f6dfaa;font-size:12px;font-weight:800;box-shadow:none;cursor:pointer}
+.paletteResults{max-height:min(500px,calc(72vh - 150px))}
+.paletteResults>button:focus-visible{outline:2px solid #d9a52c;outline-offset:-2px}
+.paletteFooterTip{margin-left:auto}
+@media (max-width:720px){
+ .commandPalette{width:calc(100vw - 24px)}
+ .paletteResults>button{grid-template-columns:72px 1fr auto;gap:9px;padding:10px 8px}
+ .paletteFooterTip{display:none}
+}
