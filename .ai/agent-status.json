@@ -959,7 +959,7 @@
       "title": "Zlecenie › Przypomnienia serwisowe: walidacja, szybkie terminy, obsługa błędów, czytelne daty",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "scope": "Zakładka zlecenia Przypomnienia (ReminderPanel w src/main.jsx l.630-633, wolne od hunków otwartych PR) przeniesiona do src/service-reminder-panel.jsx: dodanie bez nazwy lub bez daty i przebiegu blokowane z podanym powodem (było: zapis bez terminu, błąd backendu jako nieobsłużony wyjątek); przebieg niższy niż aktualny / data w przeszłości – ostrzeżenie; szybkie terminy (+6 mies., +1 rok, +2 lata, +10/15/30 tys. km); blokada podwójnego kliknięcia; komunikat błędu i potwierdzenie zapisu; formularz czyszczony po dodaniu; daty dd.mm.rrrr, status po terminie / wkrótce / zaplanowane (także PWA bez pola urgency), sortowanie; oznaczanie wykonania z busy i obsługą błędu; odmiana licznika. Logika w src/service-reminder-model.mjs + testy. Klasy serviceReminder/reminderList zachowane (ui-preview bez zmian). Bez zmian backendu.",
       "paths": [
@@ -1012,18 +1012,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-27": {
-      "agent": "Claude",
-      "branch": "ui/order-service-reminders",
-      "paths": [
-        "src/main.jsx",
-        "src/service-reminder-panel.jsx",
-        "src/service-reminder-model.mjs",
-        "src/service-reminder-panel.css",
-        "tests/service-reminder-model.test.mjs"
-      ],
-      "expires": "2026-12-15T15:05:12.099Z"
     }
   },
   "history": [
@@ -2425,6 +2413,13 @@
       "agent": "Claude",
       "id": "RV-18",
       "detail": "Następnik UI-27 (PR #56)"
+    },
+    {
+      "at": "2026-12-15T14:35:58.929Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-27",
+      "detail": "PR #56 55ba45b; npm test exit 0, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron OK, merge-tree czysty z PR dot. main.jsx; brak CI (pr-checks nie na main). Następnik RV-18 (Codex)."
     }
   ]
 }
