@@ -1321,6 +1321,25 @@
       "acceptance": "Wynik w STATE/BACKLOG; wady zarejestrowane/naprawione; kolejność merge zaktualizowana.",
       "successor": "none (brak wady; recenzje RV-11..RV-26 Codex istnieja, CI-02 czeka na #29/#30)",
       "lastCommit": "qa/integration-all-prs 242b59d (lokalnie)"
+    },
+    "UI-35": {
+      "title": "Zlecenie › DVI: bez podwójnych obserwacji po błędzie przypomnienia, kwota z przecinkiem, obsługa błędów mediów/decyzji",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "DviPanel (src/main.jsx l.873-911, wolne od hunków otwartych PR; #27 zmienia l.870-871) -> src/dvi-panel.jsx (lazy) + src/dvi-panel-model.mjs. Na main: (1) addItem OK + vehicleFindings.create błąd => formularz zostaje, ponowny klik = druga obserwacja; (2) błąd reload po udanym zapisie wygląda jak błąd zapisu; (3) „+ Media” bez busy/catch (nieobsłużone odrzucenie); (4) busy w useState – podwójny klik w jednej klatce; (5) kwota Number()||0 – „120,50”/„1 200” => 0 bez komunikatu; (6) edycja pozycji REPAIR z decyzją klienta po cichu przywraca PENDING (dvi:updateItem) – brak ostrzeżenia; (7) Akceptuj/Odrzuć w imieniu klienta bez potwierdzenia. Bez zmian backendu.",
+      "paths": [
+        "src/main.jsx",
+        "src/dvi-panel.jsx",
+        "src/dvi-panel-model.mjs",
+        "tests/dvi-panel-model.test.mjs"
+      ],
+      "branch": "ui/order-dvi-safe",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Jedna obserwacja po błędzie przypomnienia (komunikat), kwota z przecinkiem/spacją, powody blokady, błędy mediów/decyzji jako komunikat, potwierdzenie decyzji i ostrzeżenie o ponownej akceptacji; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30), merge-tree bez nowych konfliktów; PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -3095,6 +3114,13 @@
       "agent": "Claude",
       "id": "QA-07",
       "detail": "Main ef23854, 40 otwartych PR #25-#64 (bez #21 superseded). git merge-tree parami 780 par: 1 konflikt tekstowy - znany #32/#49 src/delivery-document-import.jsx (rozwiazanie BUG-06: -X theirs), brak nowych. Sekwencyjny merge #29,#30,#33,#25-#64 (lokalna galaz qa/integration-all-prs 242b59d, nie pushowana): npm test exit 0 (269/269 cjs + 425/425 mjs, audyt UI OK 543 przyciskow), vite build OK, ui-layout-audit OK 45 widokow/14 okienek, ui-preview exit 0 RENDERER_ERRORS [] (xvfb, ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw). Kazdy z #54-#64 osobno: npm test exit 0 + vite build OK. Brak CI na PR (pr-checks.yml #29 nie na main). Nastepnik: brak nowego - nie wykryto wady; recenzje istnieja (RV-11..RV-26 Codex), CI-02 czeka na #29/#30."
+    },
+    {
+      "at": "2026-12-15T20:35:28.189Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-35",
+      "detail": "Kandydat z punktu wznowienia UI-34 (DviPanel). Hunk l.873-911 wolny od 40 otwartych PR (sprawdzone git diff -U0)."
     }
   ]
 }
