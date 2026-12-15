@@ -903,9 +903,41 @@
         "src/parts-ui.css"
       ],
       "branch": "ui/parts-orders-safe",
+      "pr": "#54",
+      "depends": [],
+      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; merge-tree czysty z otwartymi PR dot. main.jsx; PR otwarty.",
+      "last_sha": "9dff981",
+      "successor": "RV-16"
+    },
+    "RV-16": {
+      "title": "Recenzja PR #54 (UI-26 Centrum części › Zamówienia)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-26",
+      "scope": "Niezależna recenzja PR #54 (9dff981) bez zgody na merge: src/parts-orders-model.mjs (partOrderMatches – #zlecenie, numery/rejestracja bez spacji, Ł; isPartLate; validateOrderedDraft – ETA w przeszłości z tolerancją 24 h; pluralPl), Inventory/MarkPartsOrdered w src/main.jsx (okno zamiast window.prompt, ignorowanie starych odpowiedzi, blokada busy, potwierdzenie ZAMONTOWANE z listy, błędy jako komunikat), parts-ui.css (wyszukiwarka 390 px). Uruchomić npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) i ręcznie Części do zleceń > Oznacz zamówione w Electron. Wady -> nowe zadanie BUG.",
+      "paths": [],
+      "branch": "ui/parts-orders-safe",
+      "pr": "#54",
+      "depends": [],
+      "done": "Komentarz/recenzja na PR #54 z wynikami testów i listą uwag (lub brak uwag); wady zarejestrowane jako BUG-xx."
+    },
+    "BUG-08": {
+      "title": "PWA: zbiorcza zmiana statusu części kasuje nr zamówienia i ETA",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "scope": "src/platform/pwa-api.js jobParts.batchStatus zawsze zapisuje external_order_no=\"\" i expected_at=null, więc „Oznacz odebrane”/„Zamontuj” w PWA kasuje wcześniej wpisany nr zamówienia hurtowni i ETA (Electron zachowuje je: CASE/COALESCE w jobParts:batchStatus). Ujednolicić: nadpisywać tylko podane wartości, ustawiać ordered_at/received_at/installed_at/returned_at jak backend Electron. Test regresji. Wykryte przy UI-26 (czytanie kodu).",
+      "paths": [
+        "src/platform/pwa-api.js",
+        "tests/pwa-job-parts.test.mjs"
+      ],
+      "branch": "fix/pwa-job-parts-batch",
       "pr": "",
       "depends": [],
-      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; merge-tree czysty z otwartymi PR dot. main.jsx; PR otwarty."
+      "done": "Test regresji pokazuje zachowanie nr zamówienia/ETA; npm test, vite build zielone; PR otwarty."
     }
   },
   "claims": {
@@ -2257,6 +2289,20 @@
       "agent": "Claude",
       "id": "UI-26",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T13:37:32.302Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-16",
+      "detail": "Następnik UI-26 (PR #54), preferowany Codex."
+    },
+    {
+      "at": "2026-12-15T13:37:32.303Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-08",
+      "detail": "Wada PWA wykryta przy UI-26."
     }
   ]
 }
