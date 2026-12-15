@@ -1446,9 +1446,25 @@
         "tests/center-new-part-model.test.mjs"
       ],
       "branch": "ui/center-new-part-load-errors",
-      "pr": null,
+      "pr": "#68",
       "depends": [],
-      "acceptance": "Błąd jednej listy: druga dostępna, komunikat z nazwą listy, brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree bez konfliktów; PR draft; następnik Codex."
+      "acceptance": "Błąd jednej listy: druga dostępna, komunikat z nazwą listy, brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree bez konfliktów; PR draft; następnik Codex.",
+      "lastCommit": "4c20ea7",
+      "successor": "RV-30"
+    },
+    "RV-30": {
+      "title": "Recenzja PR #68 (UI-37: + Część – błąd wczytania dostawców/magazynu)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P3",
+      "predecessor": "UI-37",
+      "scope": "Niezależna recenzja PR #68 (ui/center-new-part-load-errors, 4c20ea7): src/center-new-part-model.mjs, CenterNewPart w main.jsx, testy. Sprawdzić w UI, czy magazyn jest dostępny przy błędzie dostawców; ocenić inne miejsca z Promise.all bez catch przy otwieraniu NewJobPart (np. Centrum części). Bez zgody na merge.",
+      "paths": [],
+      "branch": "ui/center-new-part-load-errors",
+      "pr": "#68",
+      "depends": [],
+      "acceptance": "Komentarz recenzji na PR #68 z wynikami npm test, vite build, ui-layout-audit/ui-preview (skrypt #30) i sondą błędu suppliers:list; wykryte wady jako osobne zadania."
     }
   },
   "claims": {
@@ -3387,6 +3403,13 @@
       "agent": "Claude",
       "id": "UI-37",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T22:42:33.791Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-30",
+      "detail": "Następnik UI-37 (PR #68), recenzja bez zgody na merge, preferowany Codex."
     }
   ]
 }
