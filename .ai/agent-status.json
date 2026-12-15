@@ -1156,7 +1156,7 @@
       "title": "Akceptacje klienta: bezpieczna decyzja w historii wycen i w trybie klienta (błędy, podwójne kliknięcia, potwierdzenie)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "ApprovalPanel (src/main.jsx l.555-561, wolne od hunków otwartych PR) i CustomerApprovalModal.decide (l.279; #21 zmienia sąsiednią l.280 – #21 i tak koliduje z main). Na main: „✓ akceptuj”/„× odrzuć” w Historii decyzji do wycen bez potwierdzenia i bez obsługi błędu (np. Kwota akceptacji nie odpowiada wycenie / decyzja już zapisana -> nieobsłużone odrzucenie, brak komunikatu), 2 kliknięcia = 2 wywołania; w trybie klienta błąd decide zostawia przyciski na zawsze wyłączone (busy bez finally) i bez komunikatu; Kopiuj hash / Otwórz folder bez obsługi błędu; nieużywany formularz add bez blokady. Bez zmian backendu, zgód i pakietu dowodowego. Czas decyzji (UTC) poza zakresem – BUG-02/#40.",
@@ -1166,9 +1166,28 @@
         "tests/approval-decision-model.test.mjs"
       ],
       "branch": "ui/approval-decision-safe",
-      "pr": null,
+      "pr": "#61",
       "depends": [],
-      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (błąd decyzji widoczny, podwójny klik = 1 wywołanie, tryb klienta odblokowany po błędzie); PR draft; następnik Codex (recenzja)."
+      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (błąd decyzji widoczny, podwójny klik = 1 wywołanie, tryb klienta odblokowany po błędzie); PR draft; następnik Codex (recenzja).",
+      "lastCommit": "128ab70",
+      "successor": "RV-23"
+    },
+    "RV-23": {
+      "title": "Recenzja PR #61 (UI-32 Akceptacje klienta: potwierdzenie i obsługa błędów decyzji)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-32",
+      "pr": "#61",
+      "branch": "ui/approval-decision-safe",
+      "scope": "Niezależna recenzja PR #61 (128ab70) bez zgody na merge: src/approval-decision-model.mjs (decisionErrorText – prefiks IPC; decisionPrompt – treść, kwota, kanał; createSingleFlight; decideThenReload – błąd zapisu vs błąd odświeżenia), src/main.jsx ApprovalPanel (confirmAction + onConfirm, blokada przycisków, Kopiuj hash/Otwórz folder) i CustomerApprovalModal.decide (useRef, komunikat, przyciski po błędzie/sukcesie). Sprawdzić czy potwierdzenie przed decyzją jest pożądane UX (decyzja ostateczna, przenosi kosztorys do realizacji) i zgodność z PWA (api.approvals.decide rzuca Error). Uruchomić npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); ścieżka błędu w trybie klienta w Electron (nieuruchomiona przez Claude). Wady -> BUG-xx.",
+      "paths": [
+        "src/approval-decision-model.mjs",
+        "tests/approval-decision-model.test.mjs"
+      ],
+      "depends": [],
+      "acceptance": "Raport recenzji w STATE.md/komentarz PR z wynikami testów; wady jako osobne zadania; brak merge."
     }
   },
   "claims": {
@@ -1192,16 +1211,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-32": {
-      "agent": "Claude",
-      "branch": "ui/approval-decision-safe",
-      "paths": [
-        "src/main.jsx",
-        "src/approval-decision-model.mjs",
-        "tests/approval-decision-model.test.mjs"
-      ],
-      "expires": "2026-12-15T19:05:37.706Z"
     }
   },
   "history": [
@@ -2799,6 +2808,20 @@
       "agent": "Claude",
       "id": "UI-32",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T18:36:14.845Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-32",
+      "detail": "PR #61 128ab70 (draft). npm test exit 0 (262+247, audyt UI OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron: podwójny klik=1 okno, błąd backendu w oknie (status PENDING), Anuluj=bez zmian, odrzucenie zapisane; na main 2 nieobsłużone odrzucenia i 0 komunikatów. merge-tree vs #25-#60 czysty (#21 – ta sama linia okna klienta, już koliduje z main). Brak CI. Następnik RV-23 (Codex)."
+    },
+    {
+      "at": "2026-12-15T18:36:14.845Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-23",
+      "detail": "Następnik UI-32 (recenzja PR #61), preferowany Codex."
     }
   ]
 }
