@@ -1,0 +1,23 @@
+/* Firma > Pracownicy – kartoteka (UI-18) */
+.employeesToolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.employeesToggle{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted,#b9a8ab);cursor:pointer;white-space:nowrap}
+.employeesToggle input{width:auto;margin:0}
+.employeesRoster{display:grid;gap:8px}
+.employeeRow{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(220px,1.4fr) auto;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line,#3a2a2e);border-radius:12px;background:var(--panel2,rgba(255,255,255,.02))}
+.employeeRow.inactive{opacity:.68;border-style:dashed}
+.employeeRowMain{display:flex;flex-direction:column;gap:3px;min-width:0}
+.employeeRowMain b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.employeeRowMain span{font-size:13px;color:var(--muted,#b9a8ab);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.employeeBadge{font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:999px;border:1px solid var(--line,#5a3a40)}
+.employeeRowStats{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted,#b9a8ab);min-width:0}
+.employeeRowStats b{color:var(--text,#f4ecec);font-weight:600}
+.employeeRowActions{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.employeeRowActions button{min-height:36px;white-space:nowrap}
+.employeeConfirmText{font-size:13px;font-weight:600}
+.employeesError{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid #8a3a44;background:rgba(207,46,59,.12)}
+.employeesLoading{padding:24px;color:var(--muted,#b9a8ab)}
+.employeeForm .fieldError{display:block;margin-top:4px;color:#ff9aa2;font-size:12px}
+.employeeForm .fieldHint{display:block;margin-top:4px;color:var(--muted,#b9a8ab);font-size:12px}
+.employeeForm input[aria-invalid="true"]{border-color:#cf2e3b}
+@media(max-width:900px){.employeeRow{grid-template-columns:1fr auto}.employeeRowStats{grid-column:1/-1;order:3}}
+@media(max-width:560px){.employeeRow{grid-template-columns:1fr}.employeeRowActions{justify-content:flex-start}}
