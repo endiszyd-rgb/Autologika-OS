@@ -610,7 +610,7 @@
       "title": "Integracja otwartych PR #25-#48 (po QA-05 doszły #42-#48): konflikty + pełne testy na połączonym drzewie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "QA-05",
       "scope": "Verification only, no app code. Since QA-05 (#25-#41) seven PRs #42-#48 were added, four touch src/main.jsx (#43? #44 #45 #48) and #48 touches src/modal-behavior.js. Pairwise git merge-tree of all 24 open PRs, octopus merge onto main ef23854 in a local throwaway branch (not pushed), npm test, vite build, test:layout, test:ui on combined tree. Register defects as tasks.",
@@ -673,14 +673,6 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
-    },
-    "QA-06": {
-      "agent": "Claude",
-      "branch": "qa/integration-all-prs",
-      "paths": [
-        "docs/qa/qa-06-integration.md"
-      ],
-      "expires": "2026-12-15T06:02:03.719Z"
     }
   },
   "history": [
@@ -1690,6 +1682,13 @@
       "agent": "Claude",
       "id": "BUG-05",
       "detail": "PR #47 9c53c4e: span plannerVisitShift without onClick (onKeyDown guard kept). #47 alone: npm test exit 0 (audit OK; before: exit 1 src/schedule.jsx:37), vite build OK, test:layout OK 44/13. QA-06 octopus #25-#48 on main ef23854 + fixes: npm test exit 0 (262+329, audit OK), vite build OK, test:layout OK 45/14, test:ui exit 0 RENDERER_ERRORS [] (ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw, xvfb). Successor: RV-09 (Codex, updated)."
+    },
+    {
+      "at": "2026-12-15T05:38:13.460Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "QA-06",
+      "detail": "Pairwise git merge-tree 276 pairs (24 PRs #25-#48): 0 textual conflicts. Combined tree found 2 defects: vite build fail duplicate countPl (#32+#46) -> BUG-04; npm test exit 1 audit schedule.jsx:37 (#47 alone too) -> BUG-05. After fixes: QA-06 octopus #25-#48 on main ef23854 + fixes: npm test exit 0 (262+329, audit OK), vite build OK, test:layout OK 45/14, test:ui exit 0 RENDERER_ERRORS [] (ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw, xvfb). Successor: none new - reviews via RV-08/RV-09; merge order unchanged #29 -> #30 -> #33 -> rest; #46 after 3150841 and #47 after 9c53c4e only."
     }
   ]
 }
