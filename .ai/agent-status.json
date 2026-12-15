@@ -1071,9 +1071,25 @@
         "tests/record-editor-model.test.mjs"
       ],
       "branch": "ui/record-editor-validation",
-      "pr": null,
+      "pr": "#59",
       "depends": [],
-      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (przebieg ze spacjami, duplikat telefonu z potwierdzeniem, duplikat rej./VIN przed zapisem, podwójny klik = 1 klient); PR draft; następnik Codex (recenzja)."
+      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (przebieg ze spacjami, duplikat telefonu z potwierdzeniem, duplikat rej./VIN przed zapisem, podwójny klik = 1 klient); PR draft; następnik Codex (recenzja).",
+      "lastCommit": "c3037cd",
+      "successor": "RV-21"
+    },
+    "RV-21": {
+      "title": "Recenzja PR #59 (UI-30 Klienci / auta: walidacja, duplikaty, przebieg w edytorach)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-30",
+      "scope": "Niezależna recenzja PR #59 (c3037cd) bez zgody na merge: record-editor-model.mjs (parseLooseNumber – spacje/km/przecinek, 1.000.000 odrzucane; reguły zgodne z electron/record-editing.cjs; phoneDigits +48/0048; findVehicleDuplicates rej. bez spacji/myślnika), CustomerEditor/VehicleEditor (blokada useRef, potwierdzenie duplikatu klienta tylko przy zmianie kontaktu, potwierdzenie zmniejszenia przebiegu, import w środku main.jsx). npm test, vite build, ui-layout-audit, ui-preview (skrypt #30), ręcznie Electron + PWA (Klienci / auta). Ocenić: czy duplikat rej. przy innym formacie (WA12345 vs WA 12345) powinien też być blokowany w backendzie Electron (UPPER(TRIM(plate)) go nie wykrywa) – ewentualny BUG z decyzją Andreasa. Wady -> BUG-xx.",
+      "paths": [],
+      "branch": "ui/record-editor-validation",
+      "pr": "#59",
+      "depends": [],
+      "done": "Recenzja/komentarz na PR #59 z wynikami testów i uwagami; wady zarejestrowane jako BUG-xx."
     }
   },
   "claims": {
