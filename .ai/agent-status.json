@@ -1061,7 +1061,7 @@
       "title": "Klienci / auta: edytory klienta i pojazdu – walidacja na bieżąco, ostrzeżenia o duplikatach, przebieg ze spacjami, cofnięcie licznika, blokada podwójnego zapisu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "CustomerEditor/VehicleEditor (src/main.jsx l.359-370, wolne od hunków otwartych PR; #50 zmienia 48 i 315-330, #57 338-353). Na main: przebieg „120 000” odrzucany jako nieprawidłowy, VIN/rok/moc walidowane dopiero po zapisie, brak ostrzeżenia o istniejącym kliencie z tym samym telefonem/e-mailem (2 rekordy), duplikat rej./VIN wykrywany tylko po zapisie w Electron (PWA bez kontroli), brak ostrzeżenia o zmniejszeniu przebiegu, wyścig podwójnego kliknięcia (setBusy). Logika w src/record-editor-model.mjs + testy; bez zmian backendu.",
@@ -1113,16 +1113,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-30": {
-      "agent": "Claude",
-      "branch": "ui/record-editor-validation",
-      "paths": [
-        "src/main.jsx",
-        "src/record-editor-model.mjs",
-        "tests/record-editor-model.test.mjs"
-      ],
-      "expires": "2026-12-15T17:01:56.950Z"
     }
   },
   "history": [
@@ -2629,6 +2619,13 @@
       "agent": "Claude",
       "id": "UI-30",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T16:39:01.205Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-30",
+      "detail": "PR #59 c3037cd ui/record-editor-validation. npm test exit 0 (262+249+audyt), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron OK (duplikat tel. z potwierdzeniem, 3 klik=1 klient, duplikat rej. zablokowany, przebieg 120 000, potwierdzenie zmniejszenia przebiegu). merge-tree vs #25-#58 czysty. Brak CI na PR (pr-checks.yml nie na main). Następnik RV-21 (Codex)."
     }
   ]
 }
