@@ -1365,7 +1365,7 @@
       "title": "Zlecenie › Stan pojazdu i Dane techniczne: bez duplikatów po podwójnym kliku, błędy zapisu widoczne, walidacja przebiegu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "scope": "VehicleFindingsPanel (src/main.jsx l.917-925) i TechnicalDataPanel (l.940-950) – hunki wolne od otwartych PR #25-#65 (sprawdzone git diff -U0). Na main: „Zapisz w historii auta” i „Zapisz parametr” bez blokady i bez catch – podwójny klik = 2 wpisy, błąd IPC = nieobsłużone odrzucenie bez komunikatu; technicalData:create {ok:false} ignorowane; zmiana statusu obserwacji bez catch; przebieg ujemny/„120 000” bez komunikatu. Logika w src/vehicle-findings-model.mjs + testy. Bez zmian backendu.",
@@ -1400,6 +1400,16 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-36": {
+      "agent": "Claude",
+      "branch": "ui/vehicle-state-safe-save",
+      "paths": [
+        "src/main.jsx",
+        "src/vehicle-findings-model.mjs",
+        "tests/vehicle-findings-model.test.mjs"
+      ],
+      "expires": "2026-12-15T21:57:52.314Z"
     }
   },
   "history": [
@@ -3200,6 +3210,13 @@
       "agent": "Claude",
       "id": "UI-36",
       "detail": "Kandydat z punktu wznowienia UI-35 (VehicleFindingsPanel, TechnicalDataPanel). Brak merge od ef23854, brak nowych komentarzy; brak kwalifikującej pracy dla Claude."
+    },
+    {
+      "at": "2026-12-15T21:27:52.314Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-36",
+      "detail": "ui/vehicle-state-safe-save src/main.jsx src/vehicle-findings-model.mjs tests/vehicle-findings-model.test.mjs"
     }
   ]
 }
