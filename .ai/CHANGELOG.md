@@ -53,3 +53,4 @@
 - 2026-12-15 Claude QA-06: integracja wszystkich otwartych PR #25-#48 – 0 konfliktów tekstowych, wykryte 2 wady łączenia/testów (BUG-04, BUG-05), po poprawkach pełny zestaw testów zielony.
 - 2026-12-15 Claude BUG-04: PR #46 (3150841) – countWithForms zamiast countPl (build po połączeniu z #32). Następnik RV-08.
 - 2026-12-15 Claude BUG-05: PR #47 (9c53c4e) – audyt UI Terminarza (npm test exit 0). Następnik RV-09.
+- 2026-12-15 Claude UI-21: PR #49 (01570e2) – przyjęcie dostawy: ochrona poprawek, numery wierszy w błędach, różnica sumy, odmiana. Następnik RV-11.
