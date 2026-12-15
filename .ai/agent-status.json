@@ -1115,9 +1115,9 @@
     },
     "RV-22": {
       "title": "Recenzja PR #60 (UI-31 Zlecenie › Kontakt z klientem)",
-      "owner": "Codex",
-      "backup": "ChatGPT",
-      "status": "TODO",
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": "UI-31",
       "pr": "#60",
@@ -1154,6 +1154,20 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "RV-22": {
+      "agent": "ChatGPT",
+      "branch": "ui/order-contact-safe",
+      "paths": [
+        "src/communication-model.mjs",
+        "src/communication-panel.jsx",
+        "src/communication-panel.css",
+        "tests/communication-model.test.mjs"
+      ],
+      "expires": "2026-12-15T18:26:31Z",
+      "pr": "#60",
+      "lastCommit": "6bb469794cabb42fe4c989f8ac4a9224ef5e1855",
+      "nextAction": "Independent model and UI review"
     }
   },
   "history": [
