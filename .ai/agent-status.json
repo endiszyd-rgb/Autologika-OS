@@ -1188,6 +1188,24 @@
       ],
       "depends": [],
       "acceptance": "Raport recenzji w STATE.md/komentarz PR z wynikami testów; wady jako osobne zadania; brak merge."
+    },
+    "UI-33": {
+      "title": "Wydanie pojazdu: WYDAJ POJAZD odporne na podwójne kliknięcie i wyjątki",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": null,
+      "scope": "CloseoutPanel.complete (src/main.jsx l.656-661; #44 dodaje linię po 665 – bez nakładania). Na main: dwa kliknięcia w tej samej klatce = 2 wywołania closeout.complete (drugie: „Zlecenie jest już zamknięte” jako błąd po udanym wydaniu), wyjątek z closeout.complete/onClosed/reload (PWA, syncCloseoutAutomation) zostawia „WYDAWANIE…” na zawsze bez komunikatu. Bez potwierdzenia (decyzja: wydanie jednym kliknięciem) i bez zmian backendu.",
+      "paths": [
+        "src/main.jsx",
+        "src/closeout-model.mjs",
+        "tests/closeout-model.test.mjs"
+      ],
+      "branch": "ui/closeout-release-safe",
+      "pr": null,
+      "depends": [],
+      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (podwójny klik = 1 wydanie bez błędu); PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -2822,6 +2840,13 @@
       "agent": "Claude",
       "id": "RV-23",
       "detail": "Następnik UI-32 (recenzja PR #61), preferowany Codex."
+    },
+    {
+      "at": "2026-12-15T18:36:51.266Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-33",
+      "detail": "Wykryte przy UI-32 (kandydat z punktu wznowienia)."
     }
   ]
 }
