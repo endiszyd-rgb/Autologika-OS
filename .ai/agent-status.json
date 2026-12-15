@@ -989,6 +989,21 @@
       "pr": "#56",
       "depends": [],
       "done": "Komentarz/recenzja na PR #56 z wynikami testów i listą uwag (lub brak uwag); wady zarejestrowane jako BUG-xx."
+    },
+    "UI-28": {
+      "title": "Stan pojazdu › Plan obsług: „Zapisz przypomnienie” bez duplikatów i z obsługą błędów",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "scope": "Zlecenie › Stan pojazdu, sekcja SERVICE FORECAST (VehicleHealthScore w src/main.jsx l.341-352, wywołanie onSchedule l.919): przycisk „Zapisz przypomnienie” przy prognozie z historii nie ma blokady (kilka kliknięć przed przeładowaniem = kilka identycznych przypomnień), błąd api.serviceReminders.add to nieobsłużone odrzucenie bez komunikatu, brak potwierdzenia zapisu. Dodać stan zapisu per wiersz (blokada wszystkich przycisków w trakcie), komunikat błędu (bez prefiksu IPC) i potwierdzenie; reload po zapisie. Bez zmian backendu.",
+      "paths": [
+        "src/main.jsx"
+      ],
+      "branch": "ui/forecast-reminder-safe",
+      "pr": "",
+      "depends": [],
+      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; sonda Electron (podwójny klik = 1 rekord, błąd jako komunikat); merge-tree czysty z otwartymi PR; PR otwarty."
     }
   },
   "claims": {
@@ -2420,6 +2435,13 @@
       "agent": "Claude",
       "id": "UI-27",
       "detail": "PR #56 55ba45b; npm test exit 0, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron OK, merge-tree czysty z PR dot. main.jsx; brak CI (pr-checks nie na main). Następnik RV-18 (Codex)."
+    },
+    {
+      "at": "2026-12-15T14:36:21.831Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-28",
+      "detail": "Wykryte przy UI-27: onSchedule w Stanie pojazdu bez blokady i obsługi błędu."
     }
   ]
 }
