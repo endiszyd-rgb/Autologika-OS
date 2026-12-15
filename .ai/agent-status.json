@@ -859,7 +859,7 @@
       "title": "Hala (Pulpit): zlecenia po terminie widoczne na stanowiskach",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "scope": "Pulpit/Hala na żywo (src/hala): termin zakończenia stanowiska (end_at wizyty lub due_at zlecenia) w przeszłości jest dziś pokazywany jak zwykła godzina/data bez ostrzeżenia. Dodać w hala-model.mjs flagę late + opis spóźnienia (minuty/godziny/dni, odmiana), chip/ramka ostrzeżenia na kafelku stanowiska i w szczegółach (aria-label), licznik aut po terminie w powitaniu; GOTOWE/PŁATNOŚĆ (czeka na odbiór) opisane jako odbiór po terminie. Testy modelu. Bez zmian backendu i OrderPicker (PR #34).",
       "paths": [
@@ -911,17 +911,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-25": {
-      "agent": "Claude",
-      "branch": "ui/hala-overdue-bays",
-      "paths": [
-        "src/hala/hala-model.mjs",
-        "src/hala/HalaPage.jsx",
-        "src/hala/hala.css",
-        "tests/hala-model.test.mjs"
-      ],
-      "expires": "2026-12-15T13:02:35.899Z"
     }
   },
   "history": [
@@ -2211,6 +2200,13 @@
       "agent": "Claude",
       "id": "RV-15",
       "detail": "Następnik UI-25 (PR #53), preferowany Codex."
+    },
+    {
+      "at": "2026-12-15T12:33:48.841Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-25",
+      "detail": "PR #53 89f83e8: npm test exit 0 (262+243), vite build OK, ui-layout-audit OK, ui-preview (skrypt #30) exit 0, sonda Playwright 1520/390 px, merge-tree z #34 czysty. Następnik RV-15 (Codex). Bez zgody na merge."
     }
   ]
 }
