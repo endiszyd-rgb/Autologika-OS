@@ -1308,7 +1308,7 @@
       "title": "Integracja otwartych PR #25-#64 (po ostatniej kontroli doszły #54-#64): konflikty + pełne testy na połączonym drzewie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "QA-06",
       "scope": "Weryfikacja bez kodu aplikacji. Od ostatniej kontroli integracji (#25-#53) doszło 11 PR #54-#64, wiele w src/main.jsx. git merge-tree parami wszystkich otwartych PR, sekwencyjny merge na main ef23854 w lokalnej gałęzi (nie pushowanej), npm test (kod wyjścia), vite build, ui-layout-audit, ui-preview. Wady rejestrować jako zadania i naprawiać w istniejących PR.",
@@ -1342,6 +1342,14 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "QA-07": {
+      "agent": "Claude",
+      "branch": "qa/integration-all-prs",
+      "paths": [
+        "docs/qa/qa-07-integration.md"
+      ],
+      "expires": "2026-12-15T20:57:06.108Z"
     }
   },
   "history": [
@@ -3072,6 +3080,13 @@
       "agent": "Claude",
       "id": "QA-07",
       "detail": "Brak kwalifikującej pracy: zadania Claude w REVIEW, RV-* Codex, CI-02/BUG-02/BUG-03 zależne od niezmergowanych PR, RV-01/RV-05 wygasłe rezerwacje ChatGPT (chronione). 11 nowych PR od ostatniej kontroli integracji."
+    },
+    {
+      "at": "2026-12-15T20:27:06.108Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "QA-07",
+      "detail": "qa/integration-all-prs docs/qa/qa-07-integration.md"
     }
   ]
 }
