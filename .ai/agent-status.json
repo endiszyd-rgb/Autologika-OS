@@ -605,6 +605,22 @@
       "pr": "#48",
       "depends": [],
       "done": "Werdykt z dowodami (polecenia + wyniki, zrzuty) w STATE; wady jako osobne zadania."
+    },
+    "QA-06": {
+      "title": "Integracja otwartych PR #25-#48 (po QA-05 doszły #42-#48): konflikty + pełne testy na połączonym drzewie",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "QA-05",
+      "scope": "Verification only, no app code. Since QA-05 (#25-#41) seven PRs #42-#48 were added, four touch src/main.jsx (#43? #44 #45 #48) and #48 touches src/modal-behavior.js. Pairwise git merge-tree of all 24 open PRs, octopus merge onto main ef23854 in a local throwaway branch (not pushed), npm test, vite build, test:layout, test:ui on combined tree. Register defects as tasks.",
+      "paths": [
+        "docs/qa/qa-06-integration.md"
+      ],
+      "branch": null,
+      "pr": null,
+      "depends": [],
+      "done": "Results in STATE/BACKLOG; defects registered as tasks; merge order recommendation updated."
     }
   },
   "claims": {
@@ -1529,6 +1545,13 @@
       "agent": "Claude",
       "id": "UI-20",
       "detail": "PR #48 a1102a3 (ui/new-order-safe-pick). npm test 262+248 OK, vite build OK, test:layout OK 44/13, test:ui (#30 script, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], Electron probe OK (no default vehicle + blocker, focus in search, PZ842KL/octavia pz -> 1, Enter selects, active order blocks until confirmed, Ctrl+Enter creates order on XC60, new vehicle owner empty + 3 blockers, narrow window no overflow). merge-tree clean vs #26/#27/#28/#32/#33/#34/#44/#45/#47. No CI (pr-checks.yml not on main). Successor RV-10 (Codex)."
+    },
+    {
+      "at": "2026-12-15T05:27:29.042Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "QA-06",
+      "detail": "No eligible Claude/unowned work: all Claude tasks REVIEW, RV-02..10/CI-02/BUG-02/BUG-03 Codex or dependency on unmerged PRs (#40/#43/#27/#29/#30), RV-01 ChatGPT expired claim unresolved. 7 PRs added since QA-05 integration."
     }
   ]
 }
