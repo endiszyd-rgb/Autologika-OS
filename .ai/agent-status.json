@@ -1326,7 +1326,7 @@
       "title": "Zlecenie › DVI: bez podwójnych obserwacji po błędzie przypomnienia, kwota z przecinkiem, obsługa błędów mediów/decyzji",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "DviPanel (src/main.jsx l.873-911, wolne od hunków otwartych PR; #27 zmienia l.870-871) -> src/dvi-panel.jsx (lazy) + src/dvi-panel-model.mjs. Na main: (1) addItem OK + vehicleFindings.create błąd => formularz zostaje, ponowny klik = druga obserwacja; (2) błąd reload po udanym zapisie wygląda jak błąd zapisu; (3) „+ Media” bez busy/catch (nieobsłużone odrzucenie); (4) busy w useState – podwójny klik w jednej klatce; (5) kwota Number()||0 – „120,50”/„1 200” => 0 bez komunikatu; (6) edycja pozycji REPAIR z decyzją klienta po cichu przywraca PENDING (dvi:updateItem) – brak ostrzeżenia; (7) Akceptuj/Odrzuć w imieniu klienta bez potwierdzenia. Bez zmian backendu.",
@@ -1383,17 +1383,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-35": {
-      "agent": "Claude",
-      "branch": "ui/order-dvi-safe",
-      "paths": [
-        "src/main.jsx",
-        "src/dvi-panel.jsx",
-        "src/dvi-panel-model.mjs",
-        "tests/dvi-panel-model.test.mjs"
-      ],
-      "expires": "2026-12-15T21:11:36.482Z"
     }
   },
   "history": [
@@ -3180,6 +3169,13 @@
       "agent": "Claude",
       "id": "RV-27",
       "detail": "Następnik UI-35 (PR #65), recenzja bez zgody na merge."
+    },
+    {
+      "at": "2026-12-15T20:46:12.562Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-35",
+      "detail": "PR #65 b229fd2 (draft, ui/order-dvi-safe). Na main sonda: blad vehicleFindings.create po addItem -> 2. klik = 2 obserwacje (duplikat). Po zmianie: npm test exit 0 (262+250, audyt OK), dvi-panel-model 8/8, vite build OK, ui-layout-audit OK, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron (1 pozycja + ostrzezenie, kwota 1250.5, potwierdzenie decyzji, ostrzezenie edycji, blad pickMedia jako komunikat). merge-tree vs #25-#64 = 0 konfliktow; main+#25..#64+#65 npm test exit 0 (269+433), vite build OK. Brak CI. Nastepnik RV-27 (Codex)."
     }
   ]
 }
