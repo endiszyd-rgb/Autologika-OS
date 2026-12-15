@@ -50,3 +50,6 @@
 - 2026-12-15 Claude UI-18: PR #46 (ui/employees-roster, b958fae) – Pracownicy: kartoteka z edycją/dezaktywacją/przywróceniem, bezpieczny formularz, stan błędu, odmiana. Następnik RV-08 (Codex).
 - 2026-12-15 Claude UI-19: PR #47 (ui/schedule-search-move, 999f70c, baza #31) – Terminarz: wyszukiwanie słowami, przenoszenie wizyty ←/→, odmiana licznika wizyt. Następnik RV-09 (Codex).
 - 2026-12-15 Claude UI-20: PR #48 (ui/new-order-safe-pick, a1102a3) – Nowe zlecenie: bez domyślnego pojazdu/klienta, wyszukiwanie słowami, Enter, powody blokady, Ctrl+Enter, odmiana; fokus autoFocus w oknach. Następnik RV-10 (Codex).
+- 2026-12-15 Claude QA-06: integracja wszystkich otwartych PR #25-#48 – 0 konfliktów tekstowych, wykryte 2 wady łączenia/testów (BUG-04, BUG-05), po poprawkach pełny zestaw testów zielony.
+- 2026-12-15 Claude BUG-04: PR #46 (3150841) – countWithForms zamiast countPl (build po połączeniu z #32). Następnik RV-08.
+- 2026-12-15 Claude BUG-05: PR #47 (9c53c4e) – audyt UI Terminarza (npm test exit 0). Następnik RV-09.
