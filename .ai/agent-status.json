@@ -699,6 +699,24 @@
       "pr": "#49",
       "depends": [],
       "done": "Werdykt z dowodami (polecenia + wyniki, zrzuty) w STATE; wady jako osobne zadania."
+    },
+    "BUG-06": {
+      "title": "PR #49 (Przyjęcie dostawy) koliduje z PR #32: konflikt w src/delivery-document-import.jsx + podwójny import countPl",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "UI-21",
+      "scope": "Kontrola 2026-12-15: git merge-tree pr/49 pr/32 -> CONFLICT (content) src/delivery-document-import.jsx (linia DONE i stopka; oba PR zmieniają te same linie). Dodatkowo po ręcznym rozwiązaniu plik importowałby countPl dwukrotnie: #32 z ./format.mjs (value,forms[]), #49 z ./delivery-import-model.mjs (n,one,few,many) -> vite build \"countPl has already been declared\" (ten sam wzorzec co BUG-04). Poprawka w #49: eksport modelu countWithForms zamiast countPl (brak kolizji nazw), sprawdzone rozwiązanie konfliktu z #32 opisane w PR (wziąć linie #49), połączone drzewo #25-#49 przetestowane. Bez nowego PR.",
+      "paths": [
+        "src/delivery-document-import.jsx",
+        "src/delivery-import-model.mjs",
+        "tests/delivery-import-model.test.mjs"
+      ],
+      "branch": "ui/delivery-import-safe-review",
+      "pr": "#49",
+      "depends": [],
+      "done": "#49 sam: npm test exit 0, vite build OK; #32+#49 po rozwiązaniu konfliktu: vite build OK; octopus #25-#49: npm test exit 0, vite build, test:layout, test:ui zielone."
     }
   },
   "claims": {
@@ -1770,6 +1788,13 @@
       "agent": "Claude",
       "id": "UI-21",
       "detail": "PR #49 01570e2 (ui/delivery-import-safe-review). npm test 262+250 OK (audit OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (#30 script, TZ=Europe/Warsaw, xvfb, ELECTRON_DISABLE_SANDBOX=1) exit 0 RENDERER_ERRORS [], Electron probe with synthetic OCR result OK (row-number blockers incl. unchecked row, backdrop ignored, Esc->discard confirm, Wroc keeps data, Anuluj->Porzuc closes, 760px no overflow, no renderer errors). No CI (pr-checks.yml not on main). Successor RV-11 (Codex)."
+    },
+    {
+      "at": "2026-12-15T07:27:32.887Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-06",
+      "detail": "Found by merge-tree check of #49 vs open PRs: textual conflict with #32 + duplicate countPl import after resolution."
     }
   ]
 }
