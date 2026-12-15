@@ -745,7 +745,7 @@
       "title": "Klienci / auta: wyszukiwanie słowami, pełna lista właścicieli w edytorze pojazdu, stan ładowania i błędu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "scope": "src/main.jsx Customers (Klienci / auta): (1) VehicleEditor dostaje customers={rows} przefiltrowane wyszukiwarką klientów – przy aktywnym wyszukiwaniu edycja/dodanie auta nie pokazuje właściciela spoza wyników (select pokazuje Bez właściciela) i nie da się wybrać innego klienta; (2) wyszukiwanie klientów po stronie SQLite LIKE (bez polskich znaków: lukasz nie znajduje Łukasz, telefon ze spacjami, brak wyszukiwania po rejestracji auta klienta); (3) wyszukiwanie pojazdów całą frazą jako jeden podciąg (golf kowalski nic nie znajduje, WA12345 vs WA 12345); (4) błąd wczytania = nieobsłużone odrzucenie, podczas ładowania Klienci (0). Zmiana: jedna lista klientów, filtrowanie po stronie klienta (słowa w dowolnej kolejności, bez polskich znaków, telefon/rejestracja/VIN bez spacji, rejestracja auta klienta), pełna lista do edytora, licznik N z M, ładowanie/błąd z ponowieniem, ignorowanie nieaktualnych odpowiedzi, Esc czyści, Enter otwiera jedyny wynik. Logika w nowym src/customers-model.mjs + testy. Bez zmian electron/PWA/danych.",
       "paths": [
@@ -781,6 +781,17 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-22": {
+      "agent": "Claude",
+      "branch": "ui/customers-search-owner",
+      "paths": [
+        "src/main.jsx",
+        "src/customers-model.mjs",
+        "tests/customers-model.test.mjs",
+        "src/customer-profile.css"
+      ],
+      "expires": "2026-12-15T09:58:07.319Z"
     }
   },
   "history": [
@@ -1916,6 +1927,13 @@
       "agent": "Claude",
       "id": "UI-22",
       "detail": "Queue: no eligible Claude/unowned work (RV-01/RV-05 expired ChatGPT claims protected; RV-02..11 Codex reviews; CI-02/BUG-02/BUG-03 blocked on unmerged PRs). Customers hunk in main.jsx free of open PR hunks."
+    },
+    {
+      "at": "2026-12-15T09:28:07.319Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-22",
+      "detail": "ui/customers-search-owner src/main.jsx src/customers-model.mjs tests/customers-model.test.mjs src/customer-profile.css"
     }
   ]
 }
