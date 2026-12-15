@@ -21,3 +21,5 @@
 .employeeForm input[aria-invalid="true"]{border-color:#cf2e3b}
 @media(max-width:900px){.employeeRow{grid-template-columns:1fr auto}.employeeRowStats{grid-column:1/-1;order:3}}
 @media(max-width:560px){.employeeRow{grid-template-columns:1fr}.employeeRowActions{justify-content:flex-start}}
+.employeeForm label{align-self:start;align-content:start}
+.employeeForm label>input{flex:0 0 auto}

@@ -1,7 +1,9 @@
-﻿import React,{useEffect,useRef,useState} from 'react'
+﻿import React,{useEffect,useState} from 'react'
 import {formatHours,formatPercent} from './format.mjs'
 
 import {effectiveHourlyRate} from './workshop-metrics.mjs'
+import {useRef} from 'react'
+import {moneyExact} from './format.mjs'
 import {notifyFeedback} from './feedback.js'
 import {countPl,employeeDraft,emptyEmployeeDraft,isActiveEmployee,rosterSummary,sortEmployees,updatePayload,validateEmployee} from './employees-model.mjs'
 import './employees.css'
@@ -54,7 +56,7 @@ export function Employees({api,Card,money,durText,Panel,Empty,Modal}){
   <Panel title="Kartoteka pracowników" action={<div className="employeesToolbar">{summary.inactive>0&&<label className="employeesToggle"><input type="checkbox" checked={showInactive} onChange={e=>setShowInactive(e.target.checked)}/> Pokaż nieaktywnych ({summary.inactive})</label>}<button className="primary" onClick={()=>setShow(true)}>+ Pracownik</button></div>}>
    {visible.length?<div className="employeesRoster" role="list">{visible.map(row=>{const active=isActiveEmployee(row),busy=busyId===row.id;return <div role="listitem" className={active?'employeeRow':'employeeRow inactive'} key={row.id}>
     <div className="employeeRowMain"><b>{row.name}</b><span>{row.role||'—'}{!active&&<em className="employeeBadge">nieaktywny</em>}</span></div>
-    <div className="employeeRowStats"><span>Koszt 1 h <b>{money(row.hourly_cost||0)}</b></span><span>Ten miesiąc <b>{durText(row.minutes_month||0)}</b> · {countPl(row.orders_month||0,'zlecenie','zlecenia','zleceń')}</span></div>
+    <div className="employeeRowStats"><span>Koszt 1 h <b>{moneyExact(row.hourly_cost||0)}</b></span><span>Ten miesiąc <b>{durText(row.minutes_month||0)}</b> · {countPl(row.orders_month||0,'zlecenie','zlecenia','zleceń')}</span></div>
     <div className="employeeRowActions">{confirmId===row.id?<><span className="employeeConfirmText">Dezaktywować?</span><button className="danger" disabled={busy} onClick={()=>setActive(row,false)}>Tak, dezaktywuj</button><button disabled={busy} onClick={()=>setConfirmId(null)}>Anuluj</button></>:<><button disabled={Boolean(busyId)} onClick={()=>setEditing(row)}>Edytuj</button>{active?<button disabled={Boolean(busyId)} onClick={()=>setConfirmId(row.id)}>Dezaktywuj</button>:<button disabled={Boolean(busyId)} onClick={()=>setActive(row,true)}>{busy?'Zapisywanie…':'Przywróć'}</button>}</>}</div>
    </div>})}</div>:<Empty text={summary.total?'Wszyscy pracownicy są nieaktywni – zaznacz „Pokaż nieaktywnych”, aby przywrócić.':'Brak pracowników. Dodaj pierwszą osobę przyciskiem „+ Pracownik”.'}/>}
   </Panel>
