@@ -607,7 +607,7 @@
         "src/contrast.css",
         "src/modal-behavior.js"
       ],
-      "expires": "2026-12-15T05:04:15.907Z"
+      "expires": "2026-12-15T05:04:46.862Z"
     }
   },
   "history": [
@@ -1498,6 +1498,13 @@
       "agent": "Claude",
       "id": "UI-20",
       "detail": "+src/modal-behavior.js: dialog stole focus from autoFocus inputs (React autoFocus sets no attribute) -> keep focus already inside dialog. No open PR touches it."
+    },
+    {
+      "at": "2026-12-15T04:34:46.862Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "UI-20",
+      "detail": ""
     }
   ]
 }
