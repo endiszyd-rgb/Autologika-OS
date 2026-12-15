@@ -835,9 +835,25 @@
         "src/confirmation-dialog.jsx"
       ],
       "branch": "ui/order-payment-safe",
-      "pr": null,
+      "pr": "#52",
       "depends": [],
-      "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron; merge-tree czysty z otwartymi PR."
+      "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron; merge-tree czysty z otwartymi PR.",
+      "last_sha": "a9fe575",
+      "successor": "RV-14"
+    },
+    "RV-14": {
+      "title": "Recenzja PR #52 (UI-24 Rozliczenie: płatności, nadpłata, dokument sprzedaży)",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "UI-24",
+      "scope": "Niezależna recenzja PR #52 (a9fe575): src/main.jsx PaymentPanel/SettlementPanel, src/payment-panel-model.mjs, src/confirmation-dialog.jsx (key kolejki). Sprawdzić: potwierdzenie usunięcia płatności, blokada podwójnego zapisu (useRef), nadpłata w panelu i podsumowaniu, przecinek w kwocie, czas UTC wpłat, moneyExact, duplikat/brak numeru dokumentu. Uruchomić npm test, vite build, ui-layout-audit, ui-preview (skrypt #30). Ewentualne wady -> nowe zadanie BUG. Bez zgody na merge.",
+      "paths": [],
+      "branch": "ui/order-payment-safe",
+      "pr": "#52",
+      "depends": [],
+      "done": "Komentarz/recenzja na PR #52 z wynikami testów i listą uwag (lub brak uwag); wady zarejestrowane jako BUG-xx."
     }
   },
   "claims": {
@@ -2112,6 +2128,13 @@
       "agent": "Claude",
       "id": "UI-24",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T11:48:32.932Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-14",
+      "detail": "Successor of UI-24 (PR #52 a9fe575), preferred owner Codex; review only, no merge authorization."
     }
   ]
 }
