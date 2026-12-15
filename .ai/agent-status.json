@@ -528,7 +528,7 @@
       "title": "Terminarz: wyszukiwanie słowami, przenoszenie wizyty bez przeciągania, odmiana licznika wizyt",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "scope": "src/schedule.jsx WorkshopSchedule + OrderVisitPicker: wyszukiwanie wizyt/zleceń słowami w dowolnej kolejności, bez polskich znaków, rejestracja bez spacji (było: jedna fraza jako podciąg); przyciski ←/→ dzień na karcie wizyty (klawiatura/dotyk, ten sam przepływ kolizji co przeciąganie, blokada podczas zapisu); odmiana 1 wizyta/2 wizyty/5 wizyt w nagłówku dnia (było \"1 wizyt\", DZISIAJ ukrywał liczbę); błąd przeniesienia jako komunikat. Helpery w schedule-model.mjs + testy. Bez zmian electron/danych. Stack na PR #31 (ui/schedule-day-load) – ten sam plik schedule.jsx.",
       "paths": [
@@ -556,6 +556,17 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
+    },
+    "UI-19": {
+      "agent": "Claude",
+      "branch": "ui/schedule-search-move",
+      "paths": [
+        "src/schedule.jsx",
+        "src/schedule-model.mjs",
+        "tests/schedule-model.test.mjs",
+        "src/schedule.css"
+      ],
+      "expires": "2026-12-15T03:57:31.058Z"
     }
   },
   "history": [
@@ -1376,6 +1387,13 @@
       "agent": "Claude",
       "id": "UI-19",
       "detail": "Queue exhausted for Claude (remaining TODO are Codex reviews of Claude PRs or have unmet deps). Terminarz priority area; follow-up ideas from UI-04."
+    },
+    {
+      "at": "2026-12-15T03:27:31.058Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-19",
+      "detail": "ui/schedule-search-move src/schedule.jsx src/schedule-model.mjs tests/schedule-model.test.mjs src/schedule.css"
     }
   ]
 }
