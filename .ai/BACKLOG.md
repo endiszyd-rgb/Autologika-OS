@@ -40,3 +40,4 @@ ChatGPT coordinates queue and reviews UX; Claude handles complex logic and archi
 
 ## Dynamic ownership
 Owner is preferred, not exclusive. Current ownership/status in agent-status.json overrides this table. Any agent may atomically claim unclaimed TODO/BLOCKED work after checking dependencies and existing PRs. Never take active or unresolved expired claims. REVIEW does not block unrelated work. Add distinct tasks when queue is exhausted.
+- UI-18 (Claude, backup Codex, P2, TODO→claim): Firma > Pracownicy – lista pracowników z edycją (imię, rola, koszt 1 h), dezaktywacja/przywrócenie przez istniejące api.employees.update, bezpieczny formularz dodawania (walidacja, blokada podwójnego kliknięcia, błędy), stan ładowania/błędu, odmiana liczników. Ścieżki: src/company-screens.jsx, src/employees-model.mjs, tests/employees-model.test.mjs, src/employees.css. Gałąź ui/employees-roster.
