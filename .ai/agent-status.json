@@ -457,13 +457,33 @@
         "src/main.jsx",
         "src/attention-center.mjs",
         "tests/attention-center.test.mjs",
-        "src/ui-polish.css"
+        "src/studio.css"
       ],
       "branch": "ui/attention-search-age",
       "depends": [],
       "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Do uwagi with synthetic data (TZ=Europe/Warsaw).",
-      "pr": "",
-      "last_sha": ""
+      "pr": "#45",
+      "last_sha": "815ccd6",
+      "successor": "RV-07"
+    },
+    "RV-07": {
+      "title": "Recenzja PR #45 (Do uwagi: wyszukiwanie, wiek UTC, błędy)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-17",
+      "scope": "Review only, no merge authorization: src/attention-center.mjs (attentionTime: SQLite text=UTC, zone-less ISO=local, invalid dates; attentionMatches: words any order, compact plate, #id exact; ageLabel/visibleLabel plurals 1/2-4/5/12-14/22-24), Notifications in src/main.jsx (load error + retry, stale responses, Załatwione busy/toast, Enter/Esc), Pulpit ageLabel via src/hala/hala-model.mjs unchanged behaviour except UTC fix, layout 1100 px and <=760 px (.attentionError). Check PWA rows (ISO with Z) still sorted.",
+      "paths": [
+        "src/attention-center.mjs",
+        "tests/attention-center.test.mjs",
+        "src/main.jsx",
+        "src/studio.css"
+      ],
+      "branch": "ui/attention-search-age",
+      "pr": "#45",
+      "depends": [],
+      "done": "Verdict with evidence (commands + results, screenshot) in STATE; defects registered as separate tasks."
     }
   },
   "claims": {
@@ -1220,6 +1240,13 @@
       "agent": "Claude",
       "id": "UI-17",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T01:35:18.427Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-07",
+      "detail": "Successor of UI-17 (PR #45 815ccd6), preferred owner Codex. Review only."
     }
   ]
 }
