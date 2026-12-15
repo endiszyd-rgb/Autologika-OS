@@ -1230,7 +1230,7 @@
       "title": "Do uwagi / Pulpit: terminy lokalne (odpowiedź klienta, ETA części) porównywane z czasem UTC – alerty 1–2 h za późno",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "UI-31 (wykryte), RV-22",
       "scope": "electron/main.cjs notifications:list (l.1145 reply_due_at, l.1147 expected_at) i licznik pulpitu (l.467): wartości z <input type=datetime-local> (czas lokalny bez strefy) porównywane z datetime('now') = UTC. Zimą (UTC+1) przypomnienie o braku odpowiedzi klienta i spóźniona część pojawiają się 1 h za późno, latem 2 h. Poprawka: wspólny fragment SQL (electron/local-due.cjs) – wartości bez strefy porównywane z datetime(now,localtime), ze strefą (Z/±hh:mm) z UTC; testy node:sqlite pod TZ UTC/Warszawa/Nowy Jork. Bez zmian schematu i danych, bez PWA (PWA new Date() = lokalnie, poprawnie).",
@@ -1240,9 +1240,30 @@
         "tests/local-due.test.cjs"
       ],
       "branch": "fix/local-due-attention",
-      "pr": null,
+      "pr": "#63",
       "depends": [],
-      "acceptance": "Odpowiedź/część z terminem lokalnym już minionym widoczna w Do uwagi i liczniku od razu; przyszła – nie; wartości ze strefą poprawnie; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex."
+      "acceptance": "Odpowiedź/część z terminem lokalnym już minionym widoczna w Do uwagi i liczniku od razu; przyszła – nie; wartości ze strefą poprawnie; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex.",
+      "lastCommit": "43ace69",
+      "successor": "RV-25",
+      "done": "PR #63 43ace69 (draft). npm test exit 0 (269+242, audyt OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], local-due testy 7/7 (TZ UTC/Warszawa/Nowy Jork/Tokio), sonda Electron TZ=Europe/Warsaw (odpowiedzi -20/+20 min): main replies [] count 2 -> PR replies [PROBE_PAST] count 1. merge-tree vs otwarte PR bez nowych konfliktów. Brak CI (pr-checks.yml nie na main). Następnik RV-25 (Codex)."
+    },
+    "RV-25": {
+      "title": "Recenzja PR #63 (BUG-09 Do uwagi: terminy lokalne vs UTC)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-09",
+      "pr": "#63",
+      "branch": "fix/local-due-attention",
+      "scope": "Niezależna recenzja PR #63 (43ace69) bez zgody na merge: electron/local-due.cjs (localDueReachedSql: bez strefy -> localtime, Z/±hh:mm -> UTC, biała lista kolumn/operatorów), electron/main.cjs notifications:list i dashboard:get notificationCount (odpowiedzi liczone wg tej samej reguły co lista – zmiana zachowania licznika). Sprawdzić inne porównania czasu lokalnego z datetime(now) (np. appointments end_at w dashboard:get l.462, vehicle_findings due_date) i sortowanie listy Do uwagi (tekstowe created_at miesza czas lokalny z UTC) – wady jako BUG-xx. npm test, vite build, ui-layout-audit, ui-preview (skrypt #30), najlepiej z TZ=Europe/Warsaw.",
+      "paths": [
+        "electron/local-due.cjs",
+        "electron/main.cjs",
+        "tests/local-due.test.cjs"
+      ],
+      "depends": [],
+      "acceptance": "Raport recenzji w STATE.md z wynikami testów; komentarz w PR #63; wady jako osobne zadania; brak merge."
     }
   },
   "claims": {
@@ -1266,16 +1287,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "BUG-09": {
-      "agent": "Claude",
-      "branch": "fix/local-due-attention",
-      "paths": [
-        "electron/main.cjs",
-        "electron/local-due.cjs",
-        "tests/local-due.test.cjs"
-      ],
-      "expires": "2026-12-15T19:59:21.624Z"
     }
   },
   "history": [
@@ -2943,6 +2954,20 @@
       "agent": "Claude",
       "id": "BUG-09",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T19:34:49.990Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-09",
+      "detail": "PR #63 43ace69 (draft). npm test exit 0 (269+242, audyt OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], local-due testy 7/7 (TZ UTC/Warszawa/Nowy Jork/Tokio), sonda Electron TZ=Europe/Warsaw (odpowiedzi -20/+20 min): main replies [] count 2 -> PR replies [PROBE_PAST] count 1. merge-tree vs otwarte PR bez nowych konfliktów. Brak CI (pr-checks.yml nie na main). Następnik RV-25 (Codex)."
+    },
+    {
+      "at": "2026-12-15T19:34:49.990Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-25",
+      "detail": "Następnik BUG-09 (recenzja PR #63), preferowany Codex."
     }
   ]
 }
