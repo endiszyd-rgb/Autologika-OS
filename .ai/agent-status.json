@@ -675,9 +675,30 @@
         "tests/delivery-import-model.test.mjs"
       ],
       "branch": "ui/delivery-import-safe-review",
-      "pr": null,
+      "pr": "#49",
       "depends": [],
-      "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron okna weryfikacji (dane syntetyczne)."
+      "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron okna weryfikacji (dane syntetyczne).",
+      "last_sha": "01570e2",
+      "successor": "RV-11"
+    },
+    "RV-11": {
+      "title": "Recenzja PR #49 (UI-21 Przyjęcie dostawy: ochrona poprawek, numery wierszy, różnica sumy)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-21",
+      "scope": "Niezależna recenzja PR #49 bez zgody na merge: deliveryRowProblems zgodne z validateDelivery (shared/delivery-review.cjs) także dla przecinków i brutto null; numery wierszy przy odznaczonych pozycjach; tło/Esc/×/Anuluj/Inny dokument pytają tylko po zmianie, Wróć zachowuje dane, w trakcie skanowania nic nie zamyka; potwierdzenie przyjęcia (confirmAction) nad oknem i przyjęcie danych syntetycznych do magazynu; różnica sumy; fokus useModalBehavior (pierwszy fokus na ×); układ 1500/1100/760 px; PWA (PwaDocumentCapture) bez zmian.",
+      "paths": [
+        "src/delivery-document-import.jsx",
+        "src/delivery-document-import.css",
+        "src/delivery-import-model.mjs",
+        "tests/delivery-import-model.test.mjs"
+      ],
+      "branch": "ui/delivery-import-safe-review",
+      "pr": "#49",
+      "depends": [],
+      "done": "Werdykt z dowodami (polecenia + wyniki, zrzuty) w STATE; wady jako osobne zadania."
     }
   },
   "claims": {
@@ -1746,6 +1767,13 @@
       "agent": "Claude",
       "id": "UI-21",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T06:35:21.278Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-11",
+      "detail": "Successor of UI-21 (PR #49 01570e2), preferred owner Codex."
     }
   ]
 }
