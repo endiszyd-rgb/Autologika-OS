@@ -740,6 +740,24 @@
       "acceptance": "Synthetic 100 total / 150 paid shows Nadpłata warning badge; exact settlement and unpaid cases unchanged; regression test and build/UI checks; update existing #43.",
       "lastCommit": "8cafebe481bc9a34f44012e54bbfc7f3c824cc57",
       "successor": "RV-05"
+    },
+    "UI-22": {
+      "title": "Klienci / auta: wyszukiwanie słowami, pełna lista właścicieli w edytorze pojazdu, stan ładowania i błędu",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "scope": "src/main.jsx Customers (Klienci / auta): (1) VehicleEditor dostaje customers={rows} przefiltrowane wyszukiwarką klientów – przy aktywnym wyszukiwaniu edycja/dodanie auta nie pokazuje właściciela spoza wyników (select pokazuje Bez właściciela) i nie da się wybrać innego klienta; (2) wyszukiwanie klientów po stronie SQLite LIKE (bez polskich znaków: lukasz nie znajduje Łukasz, telefon ze spacjami, brak wyszukiwania po rejestracji auta klienta); (3) wyszukiwanie pojazdów całą frazą jako jeden podciąg (golf kowalski nic nie znajduje, WA12345 vs WA 12345); (4) błąd wczytania = nieobsłużone odrzucenie, podczas ładowania Klienci (0). Zmiana: jedna lista klientów, filtrowanie po stronie klienta (słowa w dowolnej kolejności, bez polskich znaków, telefon/rejestracja/VIN bez spacji, rejestracja auta klienta), pełna lista do edytora, licznik N z M, ładowanie/błąd z ponowieniem, ignorowanie nieaktualnych odpowiedzi, Esc czyści, Enter otwiera jedyny wynik. Logika w nowym src/customers-model.mjs + testy. Bez zmian electron/PWA/danych.",
+      "paths": [
+        "src/main.jsx",
+        "src/customers-model.mjs",
+        "tests/customers-model.test.mjs",
+        "src/customer-profile.css"
+      ],
+      "branch": "ui/customers-search-owner",
+      "pr": null,
+      "depends": [],
+      "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron (edycja auta przy aktywnym wyszukiwaniu pokazuje właściciela); merge-tree czysty z otwartymi PR dotykającymi main.jsx."
     }
   },
   "claims": {
@@ -1891,6 +1909,13 @@
       "agent": "ChatGPT",
       "id": "RV-05",
       "detail": "Independent verification of BUG-07 fix on open PR #43"
+    },
+    {
+      "at": "2026-12-15T09:28:05.105Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-22",
+      "detail": "Queue: no eligible Claude/unowned work (RV-01/RV-05 expired ChatGPT claims protected; RV-02..11 Codex reviews; CI-02/BUG-02/BUG-03 blocked on unmerged PRs). Customers hunk in main.jsx free of open PR hunks."
     }
   ]
 }
