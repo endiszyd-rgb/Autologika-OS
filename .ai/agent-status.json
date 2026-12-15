@@ -499,9 +499,30 @@
         "src/employees.css"
       ],
       "branch": "ui/employees-roster",
-      "pr": null,
+      "pr": "#46",
       "depends": [],
-      "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Pracownicy with synthetic data (edit, deactivate, restore, add guard)."
+      "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Pracownicy with synthetic data (edit, deactivate, restore, add guard).",
+      "last_sha": "b958fae",
+      "successor": "RV-08"
+    },
+    "RV-08": {
+      "title": "Recenzja PR #46 (Pracownicy: kartoteka, edycja, dezaktywacja)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-18",
+      "scope": "Review only, no merge authorization: src/employees-model.mjs (validateEmployee: trim/duplicate case-insensitive/cost >=0 with comma; updatePayload keeps all columns since employees:update overwrites name/role/hourly_cost/active), Employees/EmployeeForm in src/company-screens.jsx (load error+retry, stale response guard, deactivate confirm, restore, double-submit guard, Enter), src/employees.css at 1500/900/700 px. Check: deactivating an employee with a running timer (work_logs ended_at NULL) - is behaviour acceptable or should UI warn/block (possible follow-up)? PWA mode: employees.update unavailable -> error toast only.",
+      "paths": [
+        "src/employees-model.mjs",
+        "tests/employees-model.test.mjs",
+        "src/company-screens.jsx",
+        "src/employees.css"
+      ],
+      "branch": "ui/employees-roster",
+      "pr": "#46",
+      "depends": [],
+      "done": "Verdict with evidence (commands + results, screenshot) in STATE; defects registered as separate tasks."
     }
   },
   "claims": {
@@ -1300,6 +1321,13 @@
       "agent": "Claude",
       "id": "UI-18",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T02:39:11.572Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-08",
+      "detail": "Successor of UI-18 (PR #46 b958fae), preferred owner Codex. Review only."
     }
   ]
 }
