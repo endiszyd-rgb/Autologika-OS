@@ -21,7 +21,8 @@ export function useModalBehavior(close,disabled=false){
    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
   }
   document.addEventListener('keydown',onKeyDown)
-  const frame=requestAnimationFrame(()=>{const preferred=dialogRef.current?.querySelector('[autofocus]');(preferred||focusable()[0]||dialogRef.current)?.focus()})
+  // React autoFocus nie zostawia atrybutu [autofocus] – pole, które już ma fokus w oknie, zostaje (nie przeskakujemy na „Zamknij”).
+  const frame=requestAnimationFrame(()=>{const dialog=dialogRef.current;if(dialog&&dialog!==document.activeElement&&dialog.contains(document.activeElement))return;const preferred=dialog?.querySelector('[autofocus]');(preferred||focusable()[0]||dialog)?.focus()})
   return()=>{cancelAnimationFrame(frame);document.removeEventListener('keydown',onKeyDown);document.body.style.overflow=overflow;previous?.focus?.()}
  },[])
  return dialogRef
