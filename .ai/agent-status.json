@@ -1225,6 +1225,24 @@
       ],
       "depends": [],
       "acceptance": "Raport recenzji (STATE.md/komentarz PR) z wynikami testów; wady jako osobne zadania; brak merge."
+    },
+    "BUG-09": {
+      "title": "Do uwagi / Pulpit: terminy lokalne (odpowiedź klienta, ETA części) porównywane z czasem UTC – alerty 1–2 h za późno",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "UI-31 (wykryte), RV-22",
+      "scope": "electron/main.cjs notifications:list (l.1145 reply_due_at, l.1147 expected_at) i licznik pulpitu (l.467): wartości z <input type=datetime-local> (czas lokalny bez strefy) porównywane z datetime('now') = UTC. Zimą (UTC+1) przypomnienie o braku odpowiedzi klienta i spóźniona część pojawiają się 1 h za późno, latem 2 h. Poprawka: wspólny fragment SQL (electron/local-due.cjs) – wartości bez strefy porównywane z datetime(now,localtime), ze strefą (Z/±hh:mm) z UTC; testy node:sqlite pod TZ UTC/Warszawa/Nowy Jork. Bez zmian schematu i danych, bez PWA (PWA new Date() = lokalnie, poprawnie).",
+      "paths": [
+        "electron/main.cjs",
+        "electron/local-due.cjs",
+        "tests/local-due.test.cjs"
+      ],
+      "branch": "fix/local-due-attention",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Odpowiedź/część z terminem lokalnym już minionym widoczna w Do uwagi i liczniku od razu; przyszła – nie; wartości ze strefą poprawnie; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -2894,6 +2912,13 @@
       "agent": "Claude",
       "id": "RV-24",
       "detail": "Następnik UI-33 (recenzja PR #62), preferowany Codex."
+    },
+    {
+      "at": "2026-12-15T19:28:16.972Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-09",
+      "detail": "Brak kwalifikującej pracy (wszystko REVIEW/zależne/zarezerwowane). Defekt potwierdzony sondą node:sqlite TZ=Europe/Warsaw: termin 20:00 lokalnie o 20:28 lokalnie nie jest uznany za miniony (porównanie z 19:28 UTC)."
     }
   ]
 }
