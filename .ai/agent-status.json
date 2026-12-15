@@ -795,9 +795,31 @@
         "tests/command-palette-model.test.mjs"
       ],
       "branch": "ui/command-palette-search",
-      "pr": "",
+      "pr": "#51",
       "depends": [],
-      "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron; merge-tree czysty z otwartymi PR."
+      "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron; merge-tree czysty z otwartymi PR.",
+      "last_sha": "9d89dc5",
+      "successor": "RV-13"
+    },
+    "RV-13": {
+      "title": "Recenzja PR #51 (UI-23 paleta Ctrl+K: wyszukiwanie słowami, moduły, błędy)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-23",
+      "scope": "Niezależna recenzja PR #51 bez zgody na merge: matchesTokens/exactRank/buildPaletteResults (polskie znaki, rejestracja/VIN/telefon bez spacji, #id, ranking dokładny→prefiks→reszta, aktywne przed archiwalnymi, WYDANE bez archived_at = ARCHIWUM), wyniki MODUŁ (także moduły ukryte w zwiniętym menu; PWA), Promise.allSettled + komunikat z ponowieniem, klawiatura (↑↓/PageUp/PageDown/Ctrl+Home/End, Enter w trakcie wczytywania), mysz nie przejmuje zaznaczenia przy przewijaniu, czytnik ekranu (combobox/listbox/aria-activedescendant), wydajność przy kilku tysiącach zleceń (filtrowanie przy każdym znaku), układ 1500/1100/700 px. Wady jako osobne zadania.",
+      "paths": [
+        "src/command-palette.jsx",
+        "src/command-palette-model.mjs",
+        "src/command-palette.css",
+        "tests/command-palette-model.test.mjs",
+        "src/main.jsx"
+      ],
+      "branch": "ui/command-palette-search",
+      "pr": "#51",
+      "depends": [],
+      "done": "werdykt z dowodami (komendy + wyniki, zrzuty) w STATE; wady jako osobne zadania; bez merge."
     }
   },
   "claims": {
@@ -2017,6 +2039,13 @@
       "agent": "Claude",
       "id": "UI-23",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T10:43:34.954Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-13",
+      "detail": "Successor of UI-23 (PR #51 9d89dc5), preferred owner Codex; review only, no merge authorization."
     }
   ]
 }
