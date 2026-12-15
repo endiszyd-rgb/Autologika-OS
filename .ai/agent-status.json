@@ -647,7 +647,7 @@
       "title": "PR #47 (Terminarz): npm test pada na audycie UI – klikalny <span> plannerVisitShift",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "QA-06",
       "scope": "QA-06: PR #47 alone (and combined #25-#48): node scripts/audit-ui-connections.cjs -> src/schedule.jsx:37 klikalny <span> nie ma pełnej obsługi klawiatury -> npm test exit 1 (node tests pass). Wrapper span plannerVisitShift has onClick only to stop propagation; buttons already stopPropagation in shiftVisit. Fix: drop span onClick, keep onKeyDown guard. Branch ui/schedule-search-move (PR #47), no new PR.",
@@ -681,14 +681,6 @@
         "docs/qa/qa-06-integration.md"
       ],
       "expires": "2026-12-15T06:02:03.719Z"
-    },
-    "BUG-05": {
-      "agent": "Claude",
-      "branch": "ui/schedule-search-move",
-      "paths": [
-        "src/schedule.jsx"
-      ],
-      "expires": "2026-12-15T06:02:08.599Z"
     }
   },
   "history": [
@@ -1691,6 +1683,13 @@
       "agent": "Claude",
       "id": "BUG-04",
       "detail": "PR #46 3150841: countPl->countWithForms in employees-model/tests/company-screens. #46 alone: npm test exit 0, vite build OK, test:layout OK 45/14. QA-06 octopus #25-#48 on main ef23854 + fixes: npm test exit 0 (262+329, audit OK), vite build OK, test:layout OK 45/14, test:ui exit 0 RENDERER_ERRORS [] (ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw, xvfb). Successor: RV-08 (Codex, updated)."
+    },
+    {
+      "at": "2026-12-15T05:38:11.309Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-05",
+      "detail": "PR #47 9c53c4e: span plannerVisitShift without onClick (onKeyDown guard kept). #47 alone: npm test exit 0 (audit OK; before: exit 1 src/schedule.jsx:37), vite build OK, test:layout OK 44/13. QA-06 octopus #25-#48 on main ef23854 + fixes: npm test exit 0 (262+329, audit OK), vite build OK, test:layout OK 45/14, test:ui exit 0 RENDERER_ERRORS [] (ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw, xvfb). Successor: RV-09 (Codex, updated)."
     }
   ]
 }
