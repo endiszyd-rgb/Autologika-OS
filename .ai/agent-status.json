@@ -450,7 +450,7 @@
       "title": "Do uwagi (Centrum priorytetów): wyszukiwanie klienta/auta, poprawny wiek spraw, obsługa błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "scope": "Notifications page (Do uwagi) in src/main.jsx + src/attention-center.mjs. Verified defects: search placeholder promises Auto/klient but filterAttention ignores customer/make/model/order id and displayed text (Czekamy na klienta); plate must match without spaces, words any order. ageLabel parses SQLite UTC CURRENT_TIMESTAMP (opened_at, decided_at, created_at) as local time (1-2 h off) and says 1 dni temu; sort mixes UTC/local strings. api.notifications.list rejection unhandled (no error/retry), Zalatwione: no busy/double-click guard, rejection unhandled; 1 widocznych plural. Enter opens single result, Esc clears. No electron/data/PWA API change.",
       "paths": [
@@ -486,19 +486,7 @@
       "done": "Verdict with evidence (commands + results, screenshot) in STATE; defects registered as separate tasks."
     }
   },
-  "claims": {
-    "UI-17": {
-      "agent": "Claude",
-      "branch": "ui/attention-search-age",
-      "paths": [
-        "src/main.jsx",
-        "src/attention-center.mjs",
-        "tests/attention-center.test.mjs",
-        "src/studio.css"
-      ],
-      "expires": "2026-12-15T01:59:08.656Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -1247,6 +1235,13 @@
       "agent": "Claude",
       "id": "RV-07",
       "detail": "Successor of UI-17 (PR #45 815ccd6), preferred owner Codex. Review only."
+    },
+    {
+      "at": "2026-12-15T01:35:20.950Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-17",
+      "detail": "PR #45 815ccd6. npm test 262+246 OK, attention tests 8/8 TZ UTC/Warsaw/NY, vite build OK, test:layout OK 44/13, test:ui (#30 script, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], one-off Electron probe OK (search customer/plate compact/#id/text, Esc, Enter opens order, age 1 min). Error state not triggered in Electron. Successor RV-07 (Codex)."
     }
   ]
 }
