@@ -28,6 +28,7 @@ const { stopWorkLog } = require('./work-time.cjs')
 const { documentHtml: renderProtocolDocument } = require('./protocol-document.cjs')
 const { customerProfile } = require('./customer-profile.cjs')
 const { listDebtors } = require('./debtors.cjs')
+const { localDueReachedSql } = require('./local-due.cjs')
 const { listServiceReminders, createServiceReminder, setServiceReminderStatus } = require('./service-reminders.cjs')
 const { buildVehicleHealth } = require('./vehicle-health.cjs')
 const { vehicleHistoryDetails } = require('./vehicle-history.cjs')
@@ -463,8 +464,8 @@ ipcMain.handle('dashboard:get',()=>{
   const active=db.prepare(`SELECT w.*,o.title,v.plate,v.make,v.model FROM work_logs w JOIN orders o ON o.id=w.order_id JOIN vehicles v ON v.id=o.vehicle_id WHERE w.ended_at IS NULL ORDER BY w.started_at DESC`).all()
   const notificationCount =
     db.prepare("SELECT COUNT(*) c FROM orders WHERE archived_at IS NULL AND status!='WYDANE' AND COALESCE(wait_state,'BRAK')!='BRAK'").get().c +
-    db.prepare("SELECT COUNT(*) c FROM communications WHERE needs_reply=1 AND resolved=0").get().c +
-    db.prepare("SELECT COUNT(*) c FROM job_part_orders WHERE expected_at IS NOT NULL AND datetime(expected_at)<datetime('now') AND status NOT IN ('ODEBRANE','ZAMONTOWANE','ZWROT_ZAKONCZONY','ANULOWANE')").get().c +
+    db.prepare(`SELECT COUNT(*) c FROM communications WHERE needs_reply=1 AND resolved=0 AND (reply_due_at IS NULL OR ${localDueReachedSql('reply_due_at')})`).get().c +
+    db.prepare(`SELECT COUNT(*) c FROM job_part_orders WHERE expected_at IS NOT NULL AND ${localDueReachedSql('expected_at','<')} AND status NOT IN ('ODEBRANE','ZAMONTOWANE','ZWROT_ZAKONCZONY','ANULOWANE')`).get().c +
     db.prepare("SELECT COUNT(*) c FROM vehicle_findings f JOIN vehicles v ON v.id=f.vehicle_id WHERE f.deleted_at IS NULL AND f.status!='RESOLVED' AND (f.severity IN ('CRITICAL','HIGH') OR (f.due_date IS NOT NULL AND date(f.due_date)<=date('now','+14 days')) OR (f.due_mileage IS NOT NULL AND v.mileage>=f.due_mileage))").get().c
   return {open,today,month:{...month,productiveRevenue:Number(productive||0),actualHours:Number(actual)/60},status,recent,sources,reminders,next,active,notificationCount}
 })
@@ -1142,9 +1143,9 @@ ipcMain.handle('notifications:list',()=>{
   const db=getDb()
   const waits=db.prepare(`${orderSelect} WHERE o.status!='WYDANE' AND COALESCE(o.wait_state,'BRAK')!='BRAK' ORDER BY o.opened_at`).all()
     .map(x=>({kind:'WAIT',order_id:x.id,plate:x.plate,make:x.make,model:x.model,customer:x.customer,title:x.title,text:x.wait_state,created_at:x.opened_at}))
-  const replies=db.prepare(`SELECT m.*,v.plate,v.make,v.model,c.name customer,o.title FROM communications m JOIN orders o ON o.id=m.order_id JOIN vehicles v ON v.id=o.vehicle_id LEFT JOIN customers c ON c.id=v.customer_id WHERE m.needs_reply=1 AND m.resolved=0 AND (m.reply_due_at IS NULL OR datetime(m.reply_due_at)<=datetime('now')) ORDER BY COALESCE(m.reply_due_at,m.created_at)`).all()
+  const replies=db.prepare(`SELECT m.*,v.plate,v.make,v.model,c.name customer,o.title FROM communications m JOIN orders o ON o.id=m.order_id JOIN vehicles v ON v.id=o.vehicle_id LEFT JOIN customers c ON c.id=v.customer_id WHERE m.needs_reply=1 AND m.resolved=0 AND (m.reply_due_at IS NULL OR ${localDueReachedSql('m.reply_due_at')}) ORDER BY COALESCE(m.reply_due_at,m.created_at)`).all()
     .map(x=>({kind:'REPLY',order_id:x.order_id,plate:x.plate,make:x.make,model:x.model,customer:x.customer,title:x.title,text:x.message,created_at:x.reply_due_at||x.created_at,communication_id:x.id}))
-  const late=db.prepare(`SELECT j.*,v.plate,v.make,v.model,c.name customer,o.title FROM job_part_orders j JOIN orders o ON o.id=j.order_id JOIN vehicles v ON v.id=o.vehicle_id LEFT JOIN customers c ON c.id=v.customer_id WHERE j.expected_at IS NOT NULL AND datetime(j.expected_at)<datetime('now') AND j.status NOT IN ('ODEBRANE','ZAMONTOWANE','ZWROT_ZAKONCZONY','ANULOWANE') ORDER BY j.expected_at`).all()
+  const late=db.prepare(`SELECT j.*,v.plate,v.make,v.model,c.name customer,o.title FROM job_part_orders j JOIN orders o ON o.id=j.order_id JOIN vehicles v ON v.id=o.vehicle_id LEFT JOIN customers c ON c.id=v.customer_id WHERE j.expected_at IS NOT NULL AND ${localDueReachedSql('j.expected_at','<')} AND j.status NOT IN ('ODEBRANE','ZAMONTOWANE','ZWROT_ZAKONCZONY','ANULOWANE') ORDER BY j.expected_at`).all()
     .map(x=>({kind:'PART_LATE',order_id:x.order_id,plate:x.plate,make:x.make,model:x.model,customer:x.customer,title:x.title,text:x.name,created_at:x.expected_at}))
   const decisions=db.prepare(`SELECT a.*,v.plate,v.make,v.model,c.name customer,o.title,o.status order_status FROM approvals a JOIN orders o ON o.id=a.order_id JOIN vehicles v ON v.id=o.vehicle_id LEFT JOIN customers c ON c.id=v.customer_id WHERE a.status IN ('APPROVED','DECLINED') AND o.status='AKCEPTACJA' ORDER BY COALESCE(a.decided_at,a.created_at) DESC`).all()
     .map(x=>({kind:'APPROVAL',order_id:x.order_id,plate:x.plate,make:x.make,model:x.model,customer:x.customer,title:x.title,text:x.status,amount:x.amount,note:x.note||'',created_at:x.decided_at||x.created_at}))
