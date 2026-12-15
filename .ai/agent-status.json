@@ -1412,9 +1412,25 @@
         "src/main.jsx"
       ],
       "branch": "fix/legacy-procedure-advice",
-      "pr": null,
+      "pr": "#67",
       "depends": [],
-      "acceptance": "Zlecenie NAPRAWA ze starszą niedokończoną procedurą: porada przechodzi do „Zarejestruj czas pracy”/QC; brak punktu „Procedura naprawy” w checklistcie procesu; test regresji; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
+      "acceptance": "Zlecenie NAPRAWA ze starszą niedokończoną procedurą: porada przechodzi do „Zarejestruj czas pracy”/QC; brak punktu „Procedura naprawy” w checklistcie procesu; test regresji; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
+      "lastCommit": "53bb8fe",
+      "successor": "RV-29"
+    },
+    "RV-29": {
+      "title": "Recenzja PR #67 (BUG-10: porada bez usuniętej checklisty procedury)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-10",
+      "scope": "Niezależna recenzja PR #67 (fix/legacy-procedure-advice, 53bb8fe): order-process.mjs, main.jsx l.645/760, testy. Sprawdzić, czy żadne inne miejsce (PWA closeout, AI coach, raporty) nie kieruje do checklisty procedur; ocenić alternatywę (przywrócenie ProcedureRuns) jako decyzję Andreasa. Bez zgody na merge.",
+      "paths": [],
+      "branch": "fix/legacy-procedure-advice",
+      "pr": "#67",
+      "depends": [],
+      "acceptance": "Komentarz recenzji na PR #67 z wynikami npm test, vite build, ui-layout-audit/ui-preview (skrypt #30) i sondą zlecenia NAPRAWA ze starszą procedurą; wykryte wady jako osobne zadania."
     }
   },
   "claims": {
@@ -3311,6 +3327,13 @@
       "agent": "Claude",
       "id": "BUG-10",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T22:35:28.155Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-29",
+      "detail": "Następnik BUG-10 (PR #67), recenzja bez zgody na merge, preferowany Codex."
     }
   ]
 }
