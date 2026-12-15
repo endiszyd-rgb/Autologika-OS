@@ -888,6 +888,24 @@
       "pr": "#53",
       "depends": [],
       "done": "Komentarz/recenzja na PR #53 z wynikami testów i listą uwag (lub brak uwag); wady zarejestrowane jako BUG-xx."
+    },
+    "UI-26": {
+      "title": "Centrum części › Zamówienia: działające „Oznacz zamówione” w Electron, wyszukiwanie, obsługa błędów",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "scope": "Centrum części > Zamówienia (Inventory w src/main.jsx l.416-424, wolne od hunków otwartych PR): „Oznacz zamówione” używa window.prompt(), którego Electron nie obsługuje -> zamiast tego okno z nr zamówienia hurtowni (+ opcjonalna ETA); wyszukiwarka (nazwa, nr części/OE/EAN, rejestracja bez spacji, #zlecenie, dostawca; słowa w dowolnej kolejności bez polskich znaków); stan ładowania, błąd wczytania z ponowieniem, ignorowanie nieaktualnych odpowiedzi przy zmianie filtra; błędy zmiany statusu (pojedynczej i zbiorczej, np. zamknięte zlecenie) jako komunikat zamiast nieobsłużonego wyjątku; blokada podwójnego kliknięcia; potwierdzenie ZAMONTOWANE także z listy statusów (przelicza zlecenie); odmiana liczników pozycji. Logika w nowym src/parts-orders-model.mjs + testy. Bez zmian backendu.",
+      "paths": [
+        "src/main.jsx",
+        "src/parts-orders-model.mjs",
+        "tests/parts-orders-model.test.mjs",
+        "src/parts-ui.css"
+      ],
+      "branch": "ui/parts-orders-safe",
+      "pr": "",
+      "depends": [],
+      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; merge-tree czysty z otwartymi PR dot. main.jsx; PR otwarty."
     }
   },
   "claims": {
@@ -2207,6 +2225,13 @@
       "agent": "Claude",
       "id": "UI-25",
       "detail": "PR #53 89f83e8: npm test exit 0 (262+243), vite build OK, ui-layout-audit OK, ui-preview (skrypt #30) exit 0, sonda Playwright 1520/390 px, merge-tree z #34 czysty. Następnik RV-15 (Codex). Bez zgody na merge."
+    },
+    {
+      "at": "2026-12-15T13:28:14.769Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-26",
+      "detail": "Brak kwalifikującej pracy (wszystkie zadania Claude w REVIEW, RV-* Codex, CI-02/BUG-02/BUG-03 zależne od niezmergowanych PR). Nowe zadanie: Centrum części › Zamówienia."
     }
   ]
 }
