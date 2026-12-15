@@ -1326,7 +1326,7 @@
       "title": "Zlecenie › DVI: bez podwójnych obserwacji po błędzie przypomnienia, kwota z przecinkiem, obsługa błędów mediów/decyzji",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "scope": "DviPanel (src/main.jsx l.873-911, wolne od hunków otwartych PR; #27 zmienia l.870-871) -> src/dvi-panel.jsx (lazy) + src/dvi-panel-model.mjs. Na main: (1) addItem OK + vehicleFindings.create błąd => formularz zostaje, ponowny klik = druga obserwacja; (2) błąd reload po udanym zapisie wygląda jak błąd zapisu; (3) „+ Media” bez busy/catch (nieobsłużone odrzucenie); (4) busy w useState – podwójny klik w jednej klatce; (5) kwota Number()||0 – „120,50”/„1 200” => 0 bez komunikatu; (6) edycja pozycji REPAIR z decyzją klienta po cichu przywraca PENDING (dvi:updateItem) – brak ostrzeżenia; (7) Akceptuj/Odrzuć w imieniu klienta bez potwierdzenia. Bez zmian backendu.",
@@ -1363,6 +1363,17 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-35": {
+      "agent": "Claude",
+      "branch": "ui/order-dvi-safe",
+      "paths": [
+        "src/main.jsx",
+        "src/dvi-panel.jsx",
+        "src/dvi-panel-model.mjs",
+        "tests/dvi-panel-model.test.mjs"
+      ],
+      "expires": "2026-12-15T21:05:30.905Z"
     }
   },
   "history": [
@@ -3121,6 +3132,13 @@
       "agent": "Claude",
       "id": "UI-35",
       "detail": "Kandydat z punktu wznowienia UI-34 (DviPanel). Hunk l.873-911 wolny od 40 otwartych PR (sprawdzone git diff -U0)."
+    },
+    {
+      "at": "2026-12-15T20:35:30.905Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-35",
+      "detail": "ui/order-dvi-safe src/main.jsx src/dvi-panel.jsx src/dvi-panel-model.mjs tests/dvi-panel-model.test.mjs"
     }
   ]
 }
