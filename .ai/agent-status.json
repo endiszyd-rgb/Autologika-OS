@@ -704,7 +704,7 @@
       "title": "PR #49 (Przyjęcie dostawy) koliduje z PR #32: konflikt w src/delivery-document-import.jsx + podwójny import countPl",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "UI-21",
       "scope": "Kontrola 2026-12-15: git merge-tree pr/49 pr/32 -> CONFLICT (content) src/delivery-document-import.jsx (linia DONE i stopka; oba PR zmieniają te same linie). Dodatkowo po ręcznym rozwiązaniu plik importowałby countPl dwukrotnie: #32 z ./format.mjs (value,forms[]), #49 z ./delivery-import-model.mjs (n,one,few,many) -> vite build \"countPl has already been declared\" (ten sam wzorzec co BUG-04). Poprawka w #49: eksport modelu countWithForms zamiast countPl (brak kolizji nazw), sprawdzone rozwiązanie konfliktu z #32 opisane w PR (wziąć linie #49), połączone drzewo #25-#49 przetestowane. Bez nowego PR.",
@@ -732,16 +732,6 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
-    },
-    "BUG-06": {
-      "agent": "Claude",
-      "branch": "ui/delivery-import-safe-review",
-      "paths": [
-        "src/delivery-document-import.jsx",
-        "src/delivery-import-model.mjs",
-        "tests/delivery-import-model.test.mjs"
-      ],
-      "expires": "2026-12-15T08:00:46.152Z"
     }
   },
   "history": [
@@ -1835,6 +1825,13 @@
       "agent": "Claude",
       "id": "RV-11",
       "detail": "Extended with BUG-06 (f8f64a6) instead of duplicate review task."
+    },
+    {
+      "at": "2026-12-15T07:32:46.420Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-06",
+      "detail": "PR #49 f8f64a6 (ui/delivery-import-safe-review): countWithForms instead of countPl. Negative: tree #25-#48 + 01570e2 vite build fails 'countPl has already been declared'. #49 alone npm test exit 0 262+250, vite build OK. Octopus #25-#48 + f8f64a6 (-X theirs for #32 conflict): npm test exit 0 262+337, vite build OK, ui-layout-audit OK 45/14, ui-preview exit 0 RENDERER_ERRORS []. No CI (pr-checks.yml not on main). Successor RV-11 (extended, Codex)."
     }
   ]
 }
