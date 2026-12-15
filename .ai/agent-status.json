@@ -665,7 +665,7 @@
       "title": "Przyjęcie dostawy (skan dokumentu): ochrona przed utratą weryfikacji, numery wierszy w błędach, odmiana",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "scope": "src/delivery-document-import.jsx (Magazyn > Skanuj dokument części, weryfikacja OCR): kliknięcie w tło / × / Anuluj / Inny dokument porzuca całą poprawioną weryfikację bez pytania; błąd walidacji podaje numer pozycji wśród zaznaczonych (\"Pozycja 3\") zamiast numeru wiersza tabeli, gdy któryś wiersz jest odznaczony; błędy dopiero po kliknięciu Przyjmij; brak różnicy sumy wybranych pozycji vs dokument przed potwierdzeniem; \"1 pozycji\", \"1 nowych kart\". Zmiana: potwierdzenie porzucenia zmienionej weryfikacji (tło ignorowane, Esc/×/Anuluj/Inny dokument pytają), problemy per wiersz (numer wiersza tabeli, aria-invalid, lista powodów blokady), różnica sumy na żywo, odmiana; logika w nowym src/delivery-import-model.mjs + testy. Bez zmian electron/shared/PWA/danych.",
       "paths": [
@@ -691,6 +691,17 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
+    },
+    "UI-21": {
+      "agent": "Claude",
+      "branch": "ui/delivery-import-safe-review",
+      "paths": [
+        "src/delivery-document-import.jsx",
+        "src/delivery-document-import.css",
+        "src/delivery-import-model.mjs",
+        "tests/delivery-import-model.test.mjs"
+      ],
+      "expires": "2026-12-15T06:57:44.411Z"
     }
   },
   "history": [
@@ -1714,6 +1725,13 @@
       "agent": "Claude",
       "id": "UI-21",
       "detail": "Queue: no eligible Claude/unowned work (RV-01 ChatGPT expired claim 03:34Z protected; RV-02..10 Codex reviews of Claude PRs; CI-02/BUG-02/BUG-03 deps unmerged; no PR merged since ef23854). Self-registered; files free of open PRs and claims."
+    },
+    {
+      "at": "2026-12-15T06:27:44.411Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-21",
+      "detail": "ui/delivery-import-safe-review src/delivery-document-import.jsx src/delivery-document-import.css src/delivery-import-model.mjs tests/delivery-import-model.test.mjs"
     }
   ]
 }
