@@ -569,7 +569,7 @@
       "title": "Nowe zlecenie: bez domyślnego pojazdu/klienta, wyszukiwanie słowami, powody blokady zapisu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "scope": "src/main.jsx NewOrderV2 (Lista i archiwum > + Nowe zlecenie): okno wstępnie wybierało pierwszy pojazd z całej bazy i pierwszego klienta (ryzyko zlecenia na złe auto/właściciela); wyszukiwanie pojazdu jako jedna fraza (\"WA12345\" nie znajduje \"WA 12345\", \"golf kowalski\" nic). Zmiana: brak wyboru domyślnego, wyszukiwanie słowami (bez polskich znaków, rejestracja/VIN bez spacji, telefon właściciela), Enter wybiera jedyny wynik, limit renderowanej listy, lista powodów blokady zapisu, Ctrl+Enter, odmiana licznika pojazdów, pusta baza -> tryb Nowy pojazd. Helpery src/new-order-model.mjs + testy. Bez zmian electron/danych/PWA API. Hunk main.jsx l.253-313 rozłączny z otwartymi PR (#27 l.761+, #44 l.663, #45 l.36/699).",
       "paths": [
@@ -595,6 +595,17 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
+    },
+    "UI-20": {
+      "agent": "Claude",
+      "branch": "ui/new-order-safe-pick",
+      "paths": [
+        "src/main.jsx",
+        "src/new-order-model.mjs",
+        "tests/new-order-model.test.mjs",
+        "src/contrast.css"
+      ],
+      "expires": "2026-12-15T04:57:51.899Z"
     }
   },
   "history": [
@@ -1464,6 +1475,13 @@
       "agent": "Claude",
       "id": "UI-20",
       "detail": "Queue: no eligible Claude/unowned work (RV-01 ChatGPT expired claim protected; RV-02..09 Codex reviews; CI-02/BUG-02/BUG-03 deps unmerged; no PR merged since ef23854). Self-registered."
+    },
+    {
+      "at": "2026-12-15T04:27:51.899Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-20",
+      "detail": "ui/new-order-safe-pick src/main.jsx src/new-order-model.mjs tests/new-order-model.test.mjs src/contrast.css"
     }
   ]
 }
