@@ -665,7 +665,7 @@
       "title": "Przyjęcie dostawy (skan dokumentu): ochrona przed utratą weryfikacji, numery wierszy w błędach, odmiana",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "scope": "src/delivery-document-import.jsx (Magazyn > Skanuj dokument części, weryfikacja OCR): kliknięcie w tło / × / Anuluj / Inny dokument porzuca całą poprawioną weryfikację bez pytania; błąd walidacji podaje numer pozycji wśród zaznaczonych (\"Pozycja 3\") zamiast numeru wiersza tabeli, gdy któryś wiersz jest odznaczony; błędy dopiero po kliknięciu Przyjmij; brak różnicy sumy wybranych pozycji vs dokument przed potwierdzeniem; \"1 pozycji\", \"1 nowych kart\". Zmiana: potwierdzenie porzucenia zmienionej weryfikacji (tło ignorowane, Esc/×/Anuluj/Inny dokument pytają), problemy per wiersz (numer wiersza tabeli, aria-invalid, lista powodów blokady), różnica sumy na żywo, odmiana; logika w nowym src/delivery-import-model.mjs + testy. Bez zmian electron/shared/PWA/danych.",
       "paths": [
@@ -712,17 +712,6 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
-    },
-    "UI-21": {
-      "agent": "Claude",
-      "branch": "ui/delivery-import-safe-review",
-      "paths": [
-        "src/delivery-document-import.jsx",
-        "src/delivery-document-import.css",
-        "src/delivery-import-model.mjs",
-        "tests/delivery-import-model.test.mjs"
-      ],
-      "expires": "2026-12-15T07:01:01.180Z"
     }
   },
   "history": [
@@ -1774,6 +1763,13 @@
       "agent": "Claude",
       "id": "RV-11",
       "detail": "Successor of UI-21 (PR #49 01570e2), preferred owner Codex."
+    },
+    {
+      "at": "2026-12-15T06:35:23.553Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-21",
+      "detail": "PR #49 01570e2 (ui/delivery-import-safe-review). npm test 262+250 OK (audit OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (#30 script, TZ=Europe/Warsaw, xvfb, ELECTRON_DISABLE_SANDBOX=1) exit 0 RENDERER_ERRORS [], Electron probe with synthetic OCR result OK (row-number blockers incl. unchecked row, backdrop ignored, Esc->discard confirm, Wroc keeps data, Anuluj->Porzuc closes, 760px no overflow, no renderer errors). No CI (pr-checks.yml not on main). Successor RV-11 (Codex)."
     }
   ]
 }
