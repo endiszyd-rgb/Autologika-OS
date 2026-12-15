@@ -528,7 +528,7 @@
       "title": "Terminarz: wyszukiwanie słowami, przenoszenie wizyty bez przeciągania, odmiana licznika wizyt",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "scope": "src/schedule.jsx WorkshopSchedule + OrderVisitPicker: wyszukiwanie wizyt/zleceń słowami w dowolnej kolejności, bez polskich znaków, rejestracja bez spacji (było: jedna fraza jako podciąg); przyciski ←/→ dzień na karcie wizyty (klawiatura/dotyk, ten sam przepływ kolizji co przeciąganie, blokada podczas zapisu); odmiana 1 wizyta/2 wizyty/5 wizyt w nagłówku dnia (było \"1 wizyt\", DZISIAJ ukrywał liczbę); błąd przeniesienia jako komunikat. Helpery w schedule-model.mjs + testy. Bez zmian electron/danych. Stack na PR #31 (ui/schedule-day-load) – ten sam plik schedule.jsx.",
       "paths": [
@@ -577,17 +577,6 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
-    },
-    "UI-19": {
-      "agent": "Claude",
-      "branch": "ui/schedule-search-move",
-      "paths": [
-        "src/schedule.jsx",
-        "src/schedule-model.mjs",
-        "tests/schedule-model.test.mjs",
-        "src/schedule.css"
-      ],
-      "expires": "2026-12-15T04:08:10.159Z"
     }
   },
   "history": [
@@ -1443,6 +1432,13 @@
       "agent": "Claude",
       "id": "RV-09",
       "detail": "Successor of UI-19 (PR #47 999f70c), preferred owner Codex. Review only."
+    },
+    {
+      "at": "2026-12-15T03:40:33.963Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-19",
+      "detail": "PR #47 999f70c (base ui/schedule-day-load #31). npm test 262+246 OK, vite build OK, test:layout OK 44/13, test:ui (#30 script, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], Electron probe OK (search golf kowalski/WA12345/lukasz klockow, -> collision warning + Anuluj no DB change, <- move keeps 10:00, 700px no overflow). Successor RV-09 (Codex)."
     }
   ]
 }
