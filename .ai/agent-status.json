@@ -1264,6 +1264,24 @@
       ],
       "depends": [],
       "acceptance": "Raport recenzji w STATE.md z wynikami testów; komentarz w PR #63; wady jako osobne zadania; brak merge."
+    },
+    "UI-34": {
+      "title": "Kontrola jakości: „Wszystko OK” nie nadpisuje uwag „Poprawa” ani „N/D”; błędy zapisu notatek i PDF widoczne",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "PersistentQC (src/main.jsx l.928-936). Na main: completePhase zapisuje PASS dla WSZYSTKICH punktów etapu – kliknięcie „✓ Wszystko OK” przy punkcie „! Poprawa” (przycisk aktywny mimo komunikatu „Najpierw usuń zaznaczone problemy”) kasuje wynik ISSUE, a „— N/D” zamienia na OK. Poprawka: zbiorcze OK tylko dla niesprawdzonych punktów, zablokowane gdy etap ma punkty do poprawy, etykieta z liczbą; odświeżenie także po częściowym błędzie; „Zapisz notatki kontroli” i „Generuj PDF wydania” z obsługą błędów i blokadą. Logika w src/qc-workflow.mjs + testy. Bez zmian backendu.",
+      "paths": [
+        "src/main.jsx",
+        "src/qc-workflow.mjs",
+        "tests/qc-workflow.test.mjs"
+      ],
+      "branch": "ui/qc-phase-safe",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Punkt ISSUE/NA nie zmienia się po zbiorczym OK; przycisk wyłączony przy problemach; błędy zapisu notatek/PDF jako komunikat; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -2968,6 +2986,13 @@
       "agent": "Claude",
       "id": "RV-25",
       "detail": "Następnik BUG-09 (recenzja PR #63), preferowany Codex."
+    },
+    {
+      "at": "2026-12-15T19:35:36.273Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-34",
+      "detail": "Z punktu wznowienia (PersistentQC). Defekt potwierdzony w kodzie: completePhase -> api.qc.set(PASS) dla każdego punktu etapu, przycisk aktywny przy issues>0."
     }
   ]
 }
