@@ -1402,7 +1402,7 @@
       "title": "Zlecenie: porada „Dokończ procedurę naprawy” prowadzi donikąd (checklisty procedur usunięte z UI w 9a02f02)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "Zlecenia ze starszymi procedurami (pre/steps/qc niepuste, sprzed 9a02f02) w statusie NAPRAWA: deriveOrderAdvice zwraca „Dokończ procedurę naprawy” z tab works, ale ProcedureRuns nie jest renderowane (martwy kod) – porada nie przechodzi dalej (czas pracy, QC). OrderCompletionPanel dodaje punkt „Procedura naprawy” -> works (ten sam ślepy zaułek); karta Naprawy w tonie warning. Nowe pakiety mają puste listy. Poprawka: porada i checklista procesu bez niewykonalnego punktu procedury; bez zmian backendu i danych; order-hub-model.mjs nietknięty (rezerwacja RV-05).",
@@ -1454,16 +1454,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "BUG-10": {
-      "agent": "Claude",
-      "branch": "fix/legacy-procedure-advice",
-      "paths": [
-        "src/order-process.mjs",
-        "tests/order-process.test.mjs",
-        "src/main.jsx"
-      ],
-      "expires": "2026-12-15T23:04:59.034Z"
     }
   },
   "history": [
@@ -3334,6 +3324,13 @@
       "agent": "Claude",
       "id": "RV-29",
       "detail": "Następnik BUG-10 (PR #67), recenzja bez zgody na merge, preferowany Codex."
+    },
+    {
+      "at": "2026-12-15T22:35:30.330Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-10",
+      "detail": "PR #67 53bb8fe (draft, fix/legacy-procedure-advice). Na main sonda Electron: zlecenie NAPRAWA ze starsza procedura 1/4 -> porada Dokoncz procedure naprawy -> zakladka works bez checklisty, porada bez zmian; przebieg 3/8 z punktem Procedura naprawy. Po zmianie: Zarejestruj czas pracy -> time, przebieg 3/7. npm test exit 0 (262+243, audyt OK), order-process 17/17 (nowy test pada na main), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], merge-tree vs #25-#66 = 0 konfliktow. Brak CI. Nastepnik RV-29 (Codex)."
     }
   ]
 }
