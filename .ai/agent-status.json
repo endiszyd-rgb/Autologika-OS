@@ -1337,9 +1337,29 @@
         "tests/dvi-panel-model.test.mjs"
       ],
       "branch": "ui/order-dvi-safe",
-      "pr": null,
+      "pr": "#65",
       "depends": [],
-      "acceptance": "Jedna obserwacja po błędzie przypomnienia (komunikat), kwota z przecinkiem/spacją, powody blokady, błędy mediów/decyzji jako komunikat, potwierdzenie decyzji i ostrzeżenie o ponownej akceptacji; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30), merge-tree bez nowych konfliktów; PR draft; następnik Codex."
+      "acceptance": "Jedna obserwacja po błędzie przypomnienia (komunikat), kwota z przecinkiem/spacją, powody blokady, błędy mediów/decyzji jako komunikat, potwierdzenie decyzji i ostrzeżenie o ponownej akceptacji; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30), merge-tree bez nowych konfliktów; PR draft; następnik Codex.",
+      "lastCommit": "b229fd2",
+      "successor": "RV-27"
+    },
+    "RV-27": {
+      "title": "Recenzja PR #65 (UI-35 Zlecenie › DVI: duplikat po błędzie przypomnienia, kwota, decyzje)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-35",
+      "pr": "#65",
+      "branch": "ui/order-dvi-safe",
+      "scope": "Niezależna recenzja PR #65 (b229fd2) bez zgody na merge: src/dvi-panel-model.mjs (parseDviAmount – przecinek/spacje/zł, ujemne; dviEditWarning zgodne z dvi:updateItem decision=PENDING; dviDecisionPrompt), src/dvi-panel.jsx (run: blokada useRef, błąd reload osobno; formularz czyszczony po addItem także przy błędzie vehicleFindings.create; + Media/Utwórz naprawę/token z komunikatem), opakowanie lazy w src/main.jsx. Ocenić: czy addDviItem powinien wołać requireEditableOrder (backend, ew. BUG-xx), PWA (api.dvi w pwa-api.js), wąski ekran 390 px.",
+      "paths": [
+        "src/dvi-panel.jsx",
+        "src/dvi-panel-model.mjs",
+        "tests/dvi-panel-model.test.mjs"
+      ],
+      "depends": [],
+      "acceptance": "Komentarz recenzji na PR #65 z wynikami npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) i ręcznej próby DVI; wykryte wady jako zadania."
     }
   },
   "claims": {
@@ -3153,6 +3173,13 @@
       "agent": "Claude",
       "id": "UI-35",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T20:46:10.146Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-27",
+      "detail": "Następnik UI-35 (PR #65), recenzja bez zgody na merge."
     }
   ]
 }
