@@ -1397,6 +1397,24 @@
       ],
       "depends": [],
       "acceptance": "Komentarz recenzji na PR #66 z wynikami npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) i ręcznej próby (wielokrotny klik, przebieg -500, duplikat tematu); wykryte wady jako osobne zadania."
+    },
+    "BUG-10": {
+      "title": "Zlecenie: porada „Dokończ procedurę naprawy” prowadzi donikąd (checklisty procedur usunięte z UI w 9a02f02)",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "Zlecenia ze starszymi procedurami (pre/steps/qc niepuste, sprzed 9a02f02) w statusie NAPRAWA: deriveOrderAdvice zwraca „Dokończ procedurę naprawy” z tab works, ale ProcedureRuns nie jest renderowane (martwy kod) – porada nie przechodzi dalej (czas pracy, QC). OrderCompletionPanel dodaje punkt „Procedura naprawy” -> works (ten sam ślepy zaułek); karta Naprawy w tonie warning. Nowe pakiety mają puste listy. Poprawka: porada i checklista procesu bez niewykonalnego punktu procedury; bez zmian backendu i danych; order-hub-model.mjs nietknięty (rezerwacja RV-05).",
+      "paths": [
+        "src/order-process.mjs",
+        "tests/order-process.test.mjs",
+        "src/main.jsx"
+      ],
+      "branch": "fix/legacy-procedure-advice",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Zlecenie NAPRAWA ze starszą niedokończoną procedurą: porada przechodzi do „Zarejestruj czas pracy”/QC; brak punktu „Procedura naprawy” w checklistcie procesu; test regresji; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -3255,6 +3273,13 @@
       "agent": "Claude",
       "id": "UI-36",
       "detail": "PR #66 96a2999 (draft, ui/vehicle-state-safe-save). Sonda Electron 3 kliki: main 3 obserwacje/3 parametry -> PR 1/1; przebieg -500 blokuje zapis z powodem. npm test exit 0 (262+248, audyt OK), vehicle-findings-model 6/6, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], merge-tree vs #25-#65 = 0 konfliktów. Brak CI (#29 nie na main). Następnik RV-28 (Codex)."
+    },
+    {
+      "at": "2026-12-15T22:28:59.498Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-10",
+      "detail": "Brak merge od ef23854, brak nowych komentarzy; brak kwalifikującej pracy. Defekt wykryty przy analizie ProcedureRuns (punkt wznowienia UI-36): komponent nieużywany od 9a02f02, porada nadal wskazuje procedurę."
     }
   ]
 }
