@@ -1,14 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {countPl,employeeDraft,isActiveEmployee,parseHourlyCost,rosterSummary,sortEmployees,updatePayload,validateEmployee} from '../src/employees-model.mjs'
+import {countWithForms,employeeDraft,isActiveEmployee,parseHourlyCost,rosterSummary,sortEmployees,updatePayload,validateEmployee} from '../src/employees-model.mjs'
 
 test('polish plurals for employee counters',()=>{
- assert.equal(countPl(1,'zlecenie','zlecenia','zleceń'),'1 zlecenie')
- assert.equal(countPl(3,'zlecenie','zlecenia','zleceń'),'3 zlecenia')
- assert.equal(countPl(12,'zlecenie','zlecenia','zleceń'),'12 zleceń')
- assert.equal(countPl(22,'termin','terminy','terminów'),'22 terminy')
- assert.equal(countPl(0,'termin','terminy','terminów'),'0 terminów')
- assert.equal(countPl(undefined,'termin','terminy','terminów'),'0 terminów')
+ assert.equal(countWithForms(1,'zlecenie','zlecenia','zleceń'),'1 zlecenie')
+ assert.equal(countWithForms(3,'zlecenie','zlecenia','zleceń'),'3 zlecenia')
+ assert.equal(countWithForms(12,'zlecenie','zlecenia','zleceń'),'12 zleceń')
+ assert.equal(countWithForms(22,'termin','terminy','terminów'),'22 terminy')
+ assert.equal(countWithForms(0,'termin','terminy','terminów'),'0 terminów')
+ assert.equal(countWithForms(undefined,'termin','terminy','terminów'),'0 terminów')
 })
 
 test('hourly cost accepts comma decimals and rejects negative or text',()=>{

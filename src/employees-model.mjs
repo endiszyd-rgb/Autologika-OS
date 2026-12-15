@@ -6,7 +6,8 @@ export function pluralPl(count,one,few,many){
  if(last>=2&&last<=4&&!(lastTwo>=12&&lastTwo<=14))return few
  return many
 }
-export const countPl=(count,one,few,many)=>`${Math.trunc(Number(count)||0)} ${pluralPl(count,one,few,many)}`
+// Nazwa inna niż countPl z format.mjs (PR #32, sygnatura z tablicą form) – oba importy trafiają do company-screens.jsx.
+export const countWithForms=(count,one,few,many)=>`${Math.trunc(Number(count)||0)} ${pluralPl(count,one,few,many)}`
 
 export const isActiveEmployee=row=>!(row?.active===0||row?.active===false||row?.active==='0')
 
