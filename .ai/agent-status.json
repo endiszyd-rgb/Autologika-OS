@@ -445,6 +445,25 @@
       "pr": "#44",
       "depends": [],
       "done": "Review verdict with evidence (commands + results, screenshots) in STATE; defects registered as separate tasks."
+    },
+    "UI-17": {
+      "title": "Do uwagi (Centrum priorytetów): wyszukiwanie klienta/auta, poprawny wiek spraw, obsługa błędów",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "scope": "Notifications page (Do uwagi) in src/main.jsx + src/attention-center.mjs. Verified defects: search placeholder promises Auto/klient but filterAttention ignores customer/make/model/order id and displayed text (Czekamy na klienta); plate must match without spaces, words any order. ageLabel parses SQLite UTC CURRENT_TIMESTAMP (opened_at, decided_at, created_at) as local time (1-2 h off) and says 1 dni temu; sort mixes UTC/local strings. api.notifications.list rejection unhandled (no error/retry), Zalatwione: no busy/double-click guard, rejection unhandled; 1 widocznych plural. Enter opens single result, Esc clears. No electron/data/PWA API change.",
+      "paths": [
+        "src/main.jsx",
+        "src/attention-center.mjs",
+        "tests/attention-center.test.mjs",
+        "src/ui-polish.css"
+      ],
+      "branch": "ui/attention-search-age",
+      "depends": [],
+      "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Do uwagi with synthetic data (TZ=Europe/Warsaw).",
+      "pr": "",
+      "last_sha": ""
     }
   },
   "claims": {},
@@ -1168,6 +1187,13 @@
       "agent": "Claude",
       "id": "UI-16",
       "detail": "PR #44 12e03dd; npm test 262+248 OK, vite build OK, test:layout OK (44/13), test:ui (#30 script) exit 0 DEBTOR_DEEP_LINK RENDERER_ERRORS [], one-off Electron functional check OK (search/filters/sort/Enter/Esc, sums 3700/3200/2300), merge-tree clean vs #26/#27/#28/#32; successor RV-06 (Codex review)"
+    },
+    {
+      "at": "2026-12-15T01:27:40.311Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-17",
+      "detail": "Queue had no eligible Claude/unowned work (RV-01..06 Codex reviews, CI-02/BUG-02/BUG-03 blocked; no PR merged since ef23854). Do uwagi screen free of open PR hunks."
     }
   ]
 }
