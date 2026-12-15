@@ -1035,9 +1035,27 @@
         "tests/job-part-edit-model.test.mjs"
       ],
       "branch": "ui/job-part-edit-safe",
-      "pr": "",
+      "pr": "#58",
       "depends": [],
       "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron: wyczyszczenie dostawcy i podwójny klik nowego dostawcy; PR draft; następnik Codex (recenzja)."
+    },
+    "RV-20": {
+      "title": "Recenzja PR #58 (UI-29 Centrum części: edycja części, nowy dostawca, status)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-29",
+      "scope": "Niezależna recenzja PR #58 (da34a51) bez zgody na merge: jobPartUpdatePayload (wyczyszczenie/zmiana dostawcy, dostawca tylko z nazwą z PWA, ceny z przecinkiem, 0 = auto), jobPartBlockers, findDuplicateSupplier (fałszywe trafienia?), blokady podwójnego zapisu, komunikaty błędów (zamknięte zlecenie), changeStatus w JobPartsPanel; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); ręcznie Electron: Części do zleceń › Edytuj (dostawca → do ustalenia), + Dostawca (duplikat, 3 kliknięcia), PWA. Wady -> BUG-xx.",
+      "paths": [
+        "src/main.jsx",
+        "src/job-part-edit-model.mjs",
+        "tests/job-part-edit-model.test.mjs"
+      ],
+      "branch": "ui/job-part-edit-safe",
+      "pr": "#58",
+      "depends": [],
+      "done": "Werdykt z dowodami w STATE; wady jako osobne zadania; bez merge."
     }
   },
   "claims": {
@@ -2542,6 +2560,13 @@
       "agent": "Claude",
       "id": "UI-29",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T15:39:57.380Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-20",
+      "detail": "Następnik UI-29 (PR #58 da34a51), preferowany właściciel Codex."
     }
   ]
 }

@@ -64,3 +64,4 @@
 - 2026-12-15 Claude BUG-08: PR #55 (cceda5d) PWA – zmiana statusu części nie kasuje nr zamówienia i ETA; test regresji; RV-17 zarejestrowane.
 - 2026-12-15 Claude UI-27: PR #56 (55ba45b) Zlecenie › Przypomnienia serwisowe – wymagany termin (data lub przebieg), ostrzeżenia z potwierdzeniem, szybkie terminy, blokada podwójnego zapisu, obsługa błędów, czytelne daty i status pilności; RV-18 zarejestrowane.
 - 2026-12-15 Claude UI-28: PR #57 (ef86e51) Stan pojazdu › Plan obsług – „Zapisz przypomnienie” bez duplikatów przy podwójnym kliknięciu, komunikat sukcesu/błędu; RV-19 zarejestrowane.
+- 2026-12-15 Claude UI-29 -> REVIEW: PR #58 da34a51 (edycja części: dostawca, błędy, podwójny zapis; nowy dostawca bez duplikatów; błąd zmiany statusu). Następnik RV-20 (Codex).
