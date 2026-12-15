@@ -1151,6 +1151,24 @@
       "depends": [],
       "scope": "After successful communications.add, reload rejection must not report failed save. Reject invalid hour/minute/second ranges in parseContactTime. Extend tests.",
       "acceptance": "Regression tests for add success/reload reject and invalid 10:60 timestamps; npm test/build/UI verification."
+    },
+    "UI-32": {
+      "title": "Akceptacje klienta: bezpieczna decyzja w historii wycen i w trybie klienta (błędy, podwójne kliknięcia, potwierdzenie)",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "ApprovalPanel (src/main.jsx l.555-561, wolne od hunków otwartych PR) i CustomerApprovalModal.decide (l.279; #21 zmienia sąsiednią l.280 – #21 i tak koliduje z main). Na main: „✓ akceptuj”/„× odrzuć” w Historii decyzji do wycen bez potwierdzenia i bez obsługi błędu (np. Kwota akceptacji nie odpowiada wycenie / decyzja już zapisana -> nieobsłużone odrzucenie, brak komunikatu), 2 kliknięcia = 2 wywołania; w trybie klienta błąd decide zostawia przyciski na zawsze wyłączone (busy bez finally) i bez komunikatu; Kopiuj hash / Otwórz folder bez obsługi błędu; nieużywany formularz add bez blokady. Bez zmian backendu, zgód i pakietu dowodowego. Czas decyzji (UTC) poza zakresem – BUG-02/#40.",
+      "paths": [
+        "src/main.jsx",
+        "src/approval-decision-model.mjs",
+        "tests/approval-decision-model.test.mjs"
+      ],
+      "branch": "ui/approval-decision-safe",
+      "pr": null,
+      "depends": [],
+      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (błąd decyzji widoczny, podwójny klik = 1 wywołanie, tryb klienta odblokowany po błędzie); PR draft; następnik Codex (recenzja)."
     }
   },
   "claims": {
@@ -2743,6 +2761,13 @@
       "agent": "Claude",
       "id": "BUG-CONTACT-01",
       "detail": "PR #60 c4a2144; testy modelu 8/8, npm test 262+250 OK, vite build OK, layout 44/13 OK, ui-preview (#30) exit 0; komentarz PR 7744744119; następnik: istniejące RV-22 (ponowna weryfikacja na c4a2144)"
+    },
+    {
+      "at": "2026-12-15T18:28:37.679Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-32",
+      "detail": "Brak kwalifikującej pracy Claude; nowe usprawnienie ergonomii (Akceptacje klienta)."
     }
   ]
 }
