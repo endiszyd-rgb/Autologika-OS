@@ -954,6 +954,25 @@
       "pr": "#55",
       "depends": [],
       "done": "Recenzja na PR #55 z wynikami testów; ewentualne wady jako BUG-xx."
+    },
+    "UI-27": {
+      "title": "Zlecenie › Przypomnienia serwisowe: walidacja, szybkie terminy, obsługa błędów, czytelne daty",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "scope": "Zakładka zlecenia Przypomnienia (ReminderPanel w src/main.jsx l.630-633, wolne od hunków otwartych PR) przeniesiona do src/service-reminder-panel.jsx: dodanie bez nazwy lub bez daty i przebiegu blokowane z podanym powodem (było: zapis bez terminu, błąd backendu jako nieobsłużony wyjątek); przebieg niższy niż aktualny / data w przeszłości – ostrzeżenie; szybkie terminy (+6 mies., +1 rok, +2 lata, +10/15/30 tys. km); blokada podwójnego kliknięcia; komunikat błędu i potwierdzenie zapisu; formularz czyszczony po dodaniu; daty dd.mm.rrrr, status po terminie / wkrótce / zaplanowane (także PWA bez pola urgency), sortowanie; oznaczanie wykonania z busy i obsługą błędu; odmiana licznika. Logika w src/service-reminder-model.mjs + testy. Klasy serviceReminder/reminderList zachowane (ui-preview bez zmian). Bez zmian backendu.",
+      "paths": [
+        "src/main.jsx",
+        "src/service-reminder-panel.jsx",
+        "src/service-reminder-model.mjs",
+        "src/service-reminder-panel.css",
+        "tests/service-reminder-model.test.mjs"
+      ],
+      "branch": "ui/order-service-reminders",
+      "pr": "",
+      "depends": [],
+      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; sonda Electron zakładki Przypomnienia; merge-tree czysty z otwartymi PR; PR otwarty."
     }
   },
   "claims": {
@@ -2343,6 +2362,13 @@
       "agent": "Claude",
       "id": "BUG-08",
       "detail": "PR #55 cceda5d: tests/pwa-job-parts.test.mjs 2/2 (0/2 na starym kodzie), npm test 262+244 OK, vite build OK, check-pwa-build OK, pwa-browser-smoke OK; merge-tree vs #25-#54 czysty. Następnik RV-17 (Codex). Bez zgody na merge."
+    },
+    {
+      "at": "2026-12-15T14:28:16.841Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-27",
+      "detail": "Brak kwalifikującej pracy: wszystkie zadania Claude w REVIEW, RV-01/RV-05 wygasłe rezerwacje ChatGPT, RV-* recenzje Codex, CI-02/BUG-02/BUG-03 zależne od niezmergowanych PR (main ef23854)."
     }
   ]
 }
