@@ -1138,7 +1138,7 @@
       "title": "Kontakt: odróżnienie błędu odświeżenia od zapisu i walidacja czasu",
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "RV-22",
       "branch": "ui/order-contact-safe",
@@ -1174,16 +1174,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "BUG-CONTACT-01": {
-      "agent": "Claude",
-      "branch": "ui/order-contact-safe",
-      "paths": [
-        "src/communication-model.mjs",
-        "src/communication-panel.jsx",
-        "tests/communication-model.test.mjs"
-      ],
-      "expires": "2026-12-15T18:27:31.066Z"
     }
   },
   "history": [
@@ -2746,6 +2736,13 @@
       "agent": "Claude",
       "id": "BUG-CONTACT-01",
       "detail": "ui/order-contact-safe src/communication-model.mjs src/communication-panel.jsx tests/communication-model.test.mjs"
+    },
+    {
+      "at": "2026-12-15T18:02:04.183Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CONTACT-01",
+      "detail": "PR #60 c4a2144; testy modelu 8/8, npm test 262+250 OK, vite build OK, layout 44/13 OK, ui-preview (#30) exit 0; komentarz PR 7744744119; następnik: istniejące RV-22 (ponowna weryfikacja na c4a2144)"
     }
   ]
 }
