@@ -725,7 +725,7 @@
     "BUG-07": {
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "RV-05",
       "branch": "ui/order-hub-counters-overpaid",
@@ -753,16 +753,6 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
-    },
-    "BUG-07": {
-      "agent": "Claude",
-      "branch": "ui/order-hub-counters-overpaid",
-      "paths": [
-        "src/order-hub.jsx",
-        "src/order-hub-model.mjs",
-        "tests/order-hub-model.test.mjs"
-      ],
-      "expires": "2026-12-15T08:56:49.048Z"
     }
   },
   "history": [
@@ -1877,6 +1867,13 @@
       "agent": "Claude",
       "id": "RV-05",
       "detail": "Dependency BUG-07 fixed (#43 8cafebe); RV-05 BLOCKED -> TODO for runtime verification; reused as BUG-07 successor (no duplicate Codex task)."
+    },
+    {
+      "at": "2026-12-15T08:31:34.547Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-07",
+      "detail": "PR #43 8cafebe financeBadge; npm test exit 0 (262+248), vite build OK, ui-layout-audit OK 44/13, ui-preview (#30 script) exit 0 RENDERER_ERRORS []; successor RV-05 (existing, unblocked to TODO)"
     }
   ]
 }
