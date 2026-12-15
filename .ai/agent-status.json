@@ -1402,7 +1402,7 @@
       "title": "Zlecenie: porada „Dokończ procedurę naprawy” prowadzi donikąd (checklisty procedur usunięte z UI w 9a02f02)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "scope": "Zlecenia ze starszymi procedurami (pre/steps/qc niepuste, sprzed 9a02f02) w statusie NAPRAWA: deriveOrderAdvice zwraca „Dokończ procedurę naprawy” z tab works, ale ProcedureRuns nie jest renderowane (martwy kod) – porada nie przechodzi dalej (czas pracy, QC). OrderCompletionPanel dodaje punkt „Procedura naprawy” -> works (ten sam ślepy zaułek); karta Naprawy w tonie warning. Nowe pakiety mają puste listy. Poprawka: porada i checklista procesu bez niewykonalnego punktu procedury; bez zmian backendu i danych; order-hub-model.mjs nietknięty (rezerwacja RV-05).",
@@ -1438,6 +1438,16 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "BUG-10": {
+      "agent": "Claude",
+      "branch": "fix/legacy-procedure-advice",
+      "paths": [
+        "src/order-process.mjs",
+        "tests/order-process.test.mjs",
+        "src/main.jsx"
+      ],
+      "expires": "2026-12-15T22:59:02.080Z"
     }
   },
   "history": [
@@ -3280,6 +3290,13 @@
       "agent": "Claude",
       "id": "BUG-10",
       "detail": "Brak merge od ef23854, brak nowych komentarzy; brak kwalifikującej pracy. Defekt wykryty przy analizie ProcedureRuns (punkt wznowienia UI-36): komponent nieużywany od 9a02f02, porada nadal wskazuje procedurę."
+    },
+    {
+      "at": "2026-12-15T22:29:02.080Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-10",
+      "detail": "fix/legacy-procedure-advice src/order-process.mjs tests/order-process.test.mjs src/main.jsx"
     }
   ]
 }
