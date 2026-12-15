@@ -820,6 +820,23 @@
       "pr": "#51",
       "depends": [],
       "done": "werdykt z dowodami (komendy + wyniki, zrzuty) w STATE; wady jako osobne zadania; bez merge."
+    },
+    "UI-24": {
+      "title": "Rozliczenie zlecenia > Płatność: bezpieczny zapis i usuwanie wpłat, nadpłata, dokument sprzedaży",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "scope": "PaymentPanel + SettlementPanel (src/main.jsx l.570-614, zakładka Rozliczenie): (1) usuń płatność bez potwierdzenia i bez obsługi błędu (nieobsłużone odrzucenie); (2) podwójne kliknięcie Zapisz płatność = podwójna wpłata; (3) nadpłata ukryta (Pozostało/Do rozliczenia 0 zł) i brak ostrzeżenia przy kwocie większej od należności; (4) referencja/uwagi zostają po zapisie i trafiają do kolejnej wpłaty; (5) kwota z przecinkiem / >2 miejsc bez czytelnego powodu blokady; (6) dokument sprzedaży: brak obsługi błędu, podwójny zapis, formularz nie czyszczony, duplikat numeru bez ostrzeżenia; (7) czas wpłaty z SQLite (UTC) pokazywany jako lokalny; (8) formy płatności wielkimi literami bez polskich znaków. Logika w src/payment-panel-model.mjs + testy. Bez zmian backendu. Tekst przycisku Zapisz płatność i .settlementSummary data-paid zachowane (ui-preview).",
+      "paths": [
+        "src/main.jsx",
+        "src/payment-panel-model.mjs",
+        "tests/payment-panel-model.test.mjs"
+      ],
+      "branch": "ui/order-payment-safe",
+      "pr": null,
+      "depends": [],
+      "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron; merge-tree czysty z otwartymi PR."
     }
   },
   "claims": {
@@ -2041,6 +2058,13 @@
       "agent": "Claude",
       "id": "UI-23",
       "detail": "PR #51 9d89dc5; npm test exit 0 (262+254, audyt UI OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (#30 script) exit 0 RENDERER_ERRORS [], Electron probe OK (word order, compact plate/phone, #id, MODUŁ nav, keyboard scroll, knowledge:list failure notice+retry, no console errors), merge-tree clean vs #25-#50, integration main+#25..#51 build+npm test OK; successor RV-13 (Codex)"
+    },
+    {
+      "at": "2026-12-15T11:28:53.390Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-24",
+      "detail": "No eligible Claude/unowned work (RV-* Codex reviews, CI-02/BUG-02/BUG-03 wait for merges, RV-01/RV-05 expired ChatGPT claims protected). main.jsx l.570-614 free of open-PR hunks."
     }
   ]
 }
