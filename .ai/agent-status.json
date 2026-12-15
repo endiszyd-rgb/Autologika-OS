@@ -994,7 +994,7 @@
       "title": "Stan pojazdu › Plan obsług: „Zapisz przypomnienie” bez duplikatów i z obsługą błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "scope": "Zlecenie › Stan pojazdu, sekcja SERVICE FORECAST (VehicleHealthScore w src/main.jsx l.341-352, wywołanie onSchedule l.919): przycisk „Zapisz przypomnienie” przy prognozie z historii nie ma blokady (kilka kliknięć przed przeładowaniem = kilka identycznych przypomnień), błąd api.serviceReminders.add to nieobsłużone odrzucenie bez komunikatu, brak potwierdzenia zapisu. Dodać stan zapisu per wiersz (blokada wszystkich przycisków w trakcie), komunikat błędu (bez prefiksu IPC) i potwierdzenie; reload po zapisie. Bez zmian backendu.",
       "paths": [
@@ -1043,14 +1043,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-28": {
-      "agent": "Claude",
-      "branch": "ui/forecast-reminder-safe",
-      "paths": [
-        "src/main.jsx"
-      ],
-      "expires": "2026-12-15T15:07:50.871Z"
     }
   },
   "history": [
@@ -2487,6 +2479,13 @@
       "agent": "Claude",
       "id": "RV-19",
       "detail": "Następnik UI-28 (PR #57)"
+    },
+    {
+      "at": "2026-12-15T14:42:22.299Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-28",
+      "detail": "PR #57 ef86e51; npm test exit 0, vite build OK, ui-layout-audit OK, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron: podwójny klik = 1 rekord (main: 2), komunikat błędu; merge-tree czysty; brak CI. Następnik RV-19 (Codex)."
     }
   ]
 }
