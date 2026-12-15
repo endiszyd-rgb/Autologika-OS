@@ -13,7 +13,8 @@ export function pluralPl(count,one,few,many){
  if(last>=2&&last<=4&&!(lastTwo>=12&&lastTwo<=14))return few
  return many
 }
-export const countPl=(count,one,few,many)=>`${Number(count||0).toLocaleString('pl-PL')} ${pluralPl(count,one,few,many)}`
+// Not named countPl: PR #32 imports countPl(value,forms[]) from format.mjs into the same screen (BUG-06).
+export const countWithForms=(count,one,few,many)=>`${Number(count||0).toLocaleString('pl-PL')} ${pluralPl(count,one,few,many)}`
 
 // Mirrors validateDelivery() in shared/delivery-review.cjs, but reports every problem of one
 // table row (with the field it belongs to) instead of throwing on the first one.
@@ -62,7 +63,7 @@ export function deliveryTotalDifference(documentGross,items=[]){
 
 export function doneSummary(result){
  const created=Number(result?.created||0),updated=Number(result?.updated||0)
- const createdText=`${countPl(created,'nową kartę części','nowe karty części','nowych kart części')}`,updatedText=`${countPl(updated,'istniejącej karty','istniejących kart','istniejących kart')}`
+ const createdText=`${countWithForms(created,'nową kartę części','nowe karty części','nowych kart części')}`,updatedText=`${countWithForms(updated,'istniejącej karty','istniejących kart','istniejących kart')}`
  const detail=created&&updated?`Utworzono ${createdText} i zwiększono stan ${updatedText}.`:created?`Utworzono ${createdText}.`:updated?`Zwiększono stan ${updatedText}.`:'Stany magazynowe nie zmieniły się.'
- return {headline:`${countPl(result?.item_count,'pozycja trafiła','pozycje trafiły','pozycji trafiło')} do magazynu`,detail}
+ return {headline:`${countWithForms(result?.item_count,'pozycja trafiła','pozycje trafiły','pozycji trafiło')} do magazynu`,detail}
 }

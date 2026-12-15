@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
-import {pluralPl,countPl,deliveryRowProblems,deliveryReview,deliveryTotalDifference,doneSummary,MAX_DELIVERY_ITEMS} from '../src/delivery-import-model.mjs'
+import {pluralPl,countWithForms,deliveryRowProblems,deliveryReview,deliveryTotalDifference,doneSummary,MAX_DELIVERY_ITEMS} from '../src/delivery-import-model.mjs'
 
 const require=createRequire(import.meta.url)
 const review=require('../shared/delivery-review.cjs')
@@ -15,7 +15,7 @@ test('pluralPl handles Polish forms including 12-14 and 22-24',()=>{
  assert.equal(pluralPl(12,'pozycja','pozycje','pozycji'),'pozycji')
  assert.equal(pluralPl(22,'pozycja','pozycje','pozycji'),'pozycje')
  assert.equal(pluralPl(0,'pozycja','pozycje','pozycji'),'pozycji')
- assert.equal(countPl(12345,'szt.','szt.','szt.').replace(/\s/g,' '),'12 345 szt.')
+ assert.equal(countWithForms(12345,'szt.','szt.','szt.').replace(/\s/g,' '),'12 345 szt.')
 })
 
 test('valid row has no problems; disabled rows are ignored',()=>{
