@@ -57,9 +57,9 @@
       "status": "REVIEW"
     },
     "RV-01": {
-      "owner": "Codex",
-      "backup": "ChatGPT",
-      "status": "TODO",
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
       "predecessor": "UI-03",
       "priority": "P1",
       "pr": "#28",
@@ -525,7 +525,19 @@
       "done": "Verdict with evidence (commands + results, screenshot) in STATE; defects registered as separate tasks."
     }
   },
-  "claims": {},
+  "claims": {
+    "RV-01": {
+      "agent": "ChatGPT",
+      "branch": "feature/vehicle-intake-quick-search",
+      "paths": [
+        "src/quick-intake-screen.jsx",
+        "src/quick-intake-model.js",
+        "src/quick-intake.css",
+        "scripts/ui-preview.cjs"
+      ],
+      "expires": "2026-12-15T03:34:04Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -1323,6 +1335,20 @@
       "agent": "Claude",
       "id": "UI-18",
       "detail": "PR #46 b958fae. npm test 262+247 OK, vite build OK, test:layout OK 45/14, test:ui (#30 script, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], Electron probe OK (validation, double-click guard, edit, deactivate/restore in DB, 700px no overflow), merge-tree clean vs #25-#45. Successor RV-08 (Codex)."
+    },
+    {
+      "at": "2026-12-15T03:04:04.000Z",
+      "action": "reassign",
+      "agent": "ChatGPT",
+      "id": "RV-01",
+      "detail": "Previous owner: Codex"
+    },
+    {
+      "at": "2026-12-15T03:04:04.000Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "RV-01",
+      "detail": "feature/vehicle-intake-quick-search src/quick-intake-screen.jsx src/quick-intake-model.js src/quick-intake.css scripts/ui-preview.cjs"
     }
   ]
 }
