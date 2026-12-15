@@ -63,3 +63,4 @@
 - 2026-12-15 Claude UI-26: PR #54 (9dff981) Centrum części › Zamówienia – „Oznacz zamówione” bez window.prompt (Electron), wyszukiwarka, obsługa błędów; RV-16 i BUG-08 zarejestrowane.
 - 2026-12-15 Claude BUG-08: PR #55 (cceda5d) PWA – zmiana statusu części nie kasuje nr zamówienia i ETA; test regresji; RV-17 zarejestrowane.
 - 2026-12-15 Claude UI-27: PR #56 (55ba45b) Zlecenie › Przypomnienia serwisowe – wymagany termin (data lub przebieg), ostrzeżenia z potwierdzeniem, szybkie terminy, blokada podwójnego zapisu, obsługa błędów, czytelne daty i status pilności; RV-18 zarejestrowane.
+- 2026-12-15 Claude UI-28: PR #57 (ef86e51) Stan pojazdu › Plan obsług – „Zapisz przypomnienie” bez duplikatów przy podwójnym kliknięciu, komunikat sukcesu/błędu; RV-19 zarejestrowane.

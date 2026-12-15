@@ -1001,9 +1001,25 @@
         "src/main.jsx"
       ],
       "branch": "ui/forecast-reminder-safe",
-      "pr": "",
+      "pr": "#57",
       "depends": [],
-      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; sonda Electron (podwójny klik = 1 rekord, błąd jako komunikat); merge-tree czysty z otwartymi PR; PR otwarty."
+      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; sonda Electron (podwójny klik = 1 rekord, błąd jako komunikat); merge-tree czysty z otwartymi PR; PR otwarty.",
+      "last_sha": "ef86e51",
+      "successor": "RV-19"
+    },
+    "RV-19": {
+      "title": "Recenzja PR #57 (UI-28 Stan pojazdu › Zapisz przypomnienie z prognozy)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-28",
+      "scope": "Niezależna recenzja PR #57 (ef86e51) bez zgody na merge: VehicleHealthScore w src/main.jsx – blokada scheduleLock/useState przed wczesnym return (kolejność hooków), komunikat sukcesu/błędu, zachowanie w modalu pojazdu (bez onSchedule). Uruchomić npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) i ręcznie Zlecenie › Stan pojazdu z historią (zlecenie WYDANE „Wymiana oleju”): podwójny klik = 1 przypomnienie; PWA. Wady -> nowe zadanie BUG.",
+      "paths": [],
+      "branch": "ui/forecast-reminder-safe",
+      "pr": "#57",
+      "depends": [],
+      "done": "Komentarz/recenzja na PR #57 z wynikami testów i listą uwag (lub brak uwag); wady zarejestrowane jako BUG-xx."
     }
   },
   "claims": {
@@ -2464,6 +2480,13 @@
       "agent": "Claude",
       "id": "UI-28",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T14:42:17.929Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-19",
+      "detail": "Następnik UI-28 (PR #57)"
     }
   ]
 }
