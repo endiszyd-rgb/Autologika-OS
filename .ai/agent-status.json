@@ -1275,7 +1275,7 @@
         "electron/local-due.cjs",
         "tests/local-due.test.cjs"
       ],
-      "expires": "2026-12-15T19:58:19.463Z"
+      "expires": "2026-12-15T19:59:21.624Z"
     }
   },
   "history": [
@@ -2936,6 +2936,13 @@
       "agent": "Claude",
       "id": "BUG-09",
       "detail": "fix/local-due-attention electron/main.cjs electron/local-due.cjs tests/local-due.test.cjs"
+    },
+    {
+      "at": "2026-12-15T19:29:21.624Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-09",
+      "detail": ""
     }
   ]
 }
