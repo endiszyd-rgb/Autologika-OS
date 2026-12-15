@@ -660,6 +660,24 @@
       "done": "npm test exit 0 on #47 and combined tree; vite build, test:layout, test:ui green.",
       "last_sha": "9c53c4e",
       "successor": "RV-09"
+    },
+    "UI-21": {
+      "title": "Przyjęcie dostawy (skan dokumentu): ochrona przed utratą weryfikacji, numery wierszy w błędach, odmiana",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "scope": "src/delivery-document-import.jsx (Magazyn > Skanuj dokument części, weryfikacja OCR): kliknięcie w tło / × / Anuluj / Inny dokument porzuca całą poprawioną weryfikację bez pytania; błąd walidacji podaje numer pozycji wśród zaznaczonych (\"Pozycja 3\") zamiast numeru wiersza tabeli, gdy któryś wiersz jest odznaczony; błędy dopiero po kliknięciu Przyjmij; brak różnicy sumy wybranych pozycji vs dokument przed potwierdzeniem; \"1 pozycji\", \"1 nowych kart\". Zmiana: potwierdzenie porzucenia zmienionej weryfikacji (tło ignorowane, Esc/×/Anuluj/Inny dokument pytają), problemy per wiersz (numer wiersza tabeli, aria-invalid, lista powodów blokady), różnica sumy na żywo, odmiana; logika w nowym src/delivery-import-model.mjs + testy. Bez zmian electron/shared/PWA/danych.",
+      "paths": [
+        "src/delivery-document-import.jsx",
+        "src/delivery-document-import.css",
+        "src/delivery-import-model.mjs",
+        "tests/delivery-import-model.test.mjs"
+      ],
+      "branch": "ui/delivery-import-safe-review",
+      "pr": null,
+      "depends": [],
+      "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron okna weryfikacji (dane syntetyczne)."
     }
   },
   "claims": {
@@ -1689,6 +1707,13 @@
       "agent": "Claude",
       "id": "QA-06",
       "detail": "Pairwise git merge-tree 276 pairs (24 PRs #25-#48): 0 textual conflicts. Combined tree found 2 defects: vite build fail duplicate countPl (#32+#46) -> BUG-04; npm test exit 1 audit schedule.jsx:37 (#47 alone too) -> BUG-05. After fixes: QA-06 octopus #25-#48 on main ef23854 + fixes: npm test exit 0 (262+329, audit OK), vite build OK, test:layout OK 45/14, test:ui exit 0 RENDERER_ERRORS [] (ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw, xvfb). Successor: none new - reviews via RV-08/RV-09; merge order unchanged #29 -> #30 -> #33 -> rest; #46 after 3150841 and #47 after 9c53c4e only."
+    },
+    {
+      "at": "2026-12-15T06:27:42.032Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-21",
+      "detail": "Queue: no eligible Claude/unowned work (RV-01 ChatGPT expired claim 03:34Z protected; RV-02..10 Codex reviews of Claude PRs; CI-02/BUG-02/BUG-03 deps unmerged; no PR merged since ef23854). Self-registered; files free of open PRs and claims."
     }
   ]
 }
