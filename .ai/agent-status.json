@@ -1436,7 +1436,7 @@
       "title": "Zlecenie › + Część: błąd wczytania dostawców/magazynu widoczny, częściowe dane zachowane",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": null,
       "scope": "CenterNewPart (src/main.jsx l.960-963, hunki wolne od otwartych PR #25-#67): Promise.all bez catch – błąd api.suppliers.list albo api.inventory.list = pusty formularz bez komunikatu i nieobsłużone odrzucenie; jedna awaria kasuje też drugą listę. Poprawka: allSettled + komunikat (notifyFeedback) + zachowanie listy, która się wczytała. Logika w src/center-new-part-model.mjs + test.",
@@ -1488,16 +1488,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-37": {
-      "agent": "Claude",
-      "branch": "ui/center-new-part-load-errors",
-      "paths": [
-        "src/main.jsx",
-        "src/center-new-part-model.mjs",
-        "tests/center-new-part-model.test.mjs"
-      ],
-      "expires": "2026-12-15T23:10:29.153Z"
     }
   },
   "history": [
@@ -3410,6 +3400,13 @@
       "agent": "Claude",
       "id": "RV-30",
       "detail": "Następnik UI-37 (PR #68), recenzja bez zgody na merge, preferowany Codex."
+    },
+    {
+      "at": "2026-12-15T22:42:36.072Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-37",
+      "detail": "PR #68 4c20ea7 (draft, ui/center-new-part-load-errors). Sonda Electron (suppliers:list rzuca): main brak komunikatu + Uncaught (in promise) -> PR komunikat bledu, RENDERER_ERRORS []. npm test exit 0 (262+247, audyt OK), center-new-part-model 5/5, vite build OK, ui-layout-audit OK, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], merge-tree vs #25-#67 = 0 konfliktow. Brak CI. Nastepnik RV-30 (Codex)."
     }
   ]
 }
