@@ -1095,7 +1095,7 @@
       "title": "Zlecenie › Kontakt z klientem: blokada podwójnego zapisu, błędy, brak telefonu, czas UTC, termin odpowiedzi",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "scope": "CommunicationPanel (src/main.jsx l.518-534, wolne od hunków otwartych PR) -> src/communication-panel.jsx (lazy) + src/communication-model.mjs + testy. Na main: 2 kliknięcia „Zapisz kontakt” = 2 rekordy + 2 zdarzenia, błędy API jako nieobsłużone odrzucenia, „✓ odpowiedź otrzymana” bez blokady, przyciski telefon/SMS bez telefonu nic nie robią (PWA: tel:undefined), created_at z SQLite (UTC) pokazywany jako czas lokalny (1 h wcześniej zimą), termin odpowiedzi w przeszłości bez ostrzeżenia, pusty „Zapisz kontakt” bez komunikatu. Bez zmian backendu i scripts/ui-preview.cjs.",
@@ -1133,6 +1133,18 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-31": {
+      "agent": "Claude",
+      "branch": "ui/order-contact-safe",
+      "paths": [
+        "src/main.jsx",
+        "src/communication-panel.jsx",
+        "src/communication-panel.css",
+        "src/communication-model.mjs",
+        "tests/communication-model.test.mjs"
+      ],
+      "expires": "2026-12-15T18:02:23.357Z"
     }
   },
   "history": [
@@ -2653,6 +2665,13 @@
       "agent": "Claude",
       "id": "UI-31",
       "detail": "Brak kwalifikującej pracy; QA integracji #25-#59 zielone; nowy obszar wolny od otwartych PR"
+    },
+    {
+      "at": "2026-12-15T17:32:23.357Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-31",
+      "detail": "ui/order-contact-safe src/main.jsx src/communication-panel.jsx src/communication-panel.css src/communication-model.mjs tests/communication-model.test.mjs"
     }
   ]
 }
