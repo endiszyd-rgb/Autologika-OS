@@ -784,7 +784,7 @@
       "title": "Paleta poleceń Ctrl+K: wyszukiwanie słowami, przejście do modułów, odporność na błędy, klawiatura",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "scope": "CommandPalette (src/main.jsx l.171-191, Ctrl+K / Szukaj w pasku górnym): (1) całe zapytanie jako jeden podciąg – golf kowalski / kowalski golf, PO3WN90 vs PO 3WN90, telefon ze spacjami nic nie znajdują; (2) brak rankingu – dokładna rejestracja/VIN/#id nie jest pierwsza, wynik może wypaść poza limit 8; (3) Promise.all – błąd jednego źródła (np. knowledge.list) = nieobsłużone odrzucenie i fałszywe Brak wyników; (4) wyświetlane skróty N/T/W/!/D/F nie działają; (5) nie da się przejść do modułu po nazwie (terminarz, finanse) ani do modułów ukrytych w zwiniętym menu; (6) strzałki nie przewijają aktywnego wyniku, brak semantyki listbox; (7) zlecenie WYDANE bez archived_at oznaczone ZLECENIE. Zmiana: paleta w leniwym src/command-palette.jsx + logika w src/command-palette-model.mjs (testy), w main.jsx tylko wrapper + prop pages. Klasy .commandPalette/.paletteKind/.paletteResults zachowane (ui-preview bez zmian).",
       "paths": [
@@ -821,6 +821,18 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-23": {
+      "agent": "Claude",
+      "branch": "ui/command-palette-search",
+      "paths": [
+        "src/main.jsx",
+        "src/command-palette.jsx",
+        "src/command-palette-model.mjs",
+        "src/command-palette.css",
+        "tests/command-palette-model.test.mjs"
+      ],
+      "expires": "2026-12-15T11:02:28.203Z"
     }
   },
   "history": [
@@ -1984,6 +1996,13 @@
       "agent": "Claude",
       "id": "UI-23",
       "detail": "Queue: no eligible Claude/unowned work (RV-01/RV-05 expired ChatGPT claims protected; RV-02..12 Codex reviews; CI-02/BUG-02/BUG-03 blocked on unmerged PRs). QA: integration main+#25..#50 green (npm test exit 0 262+345, vite build, layout 45/14, ui-preview exit 0). CommandPalette hunk in main.jsx free of open PR hunks."
+    },
+    {
+      "at": "2026-12-15T10:32:28.203Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-23",
+      "detail": "ui/command-palette-search src/main.jsx src/command-palette.jsx src/command-palette-model.mjs src/command-palette.css tests/command-palette-model.test.mjs"
     }
   ]
 }
