@@ -1470,7 +1470,7 @@
       "title": "Zlecenie › Dodaj pracę z katalogu: błąd wczytania cennika widoczny, blokada dodania bez stawek warsztatu, błędy bez ✓",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "scope": "WorkCatalogModalV2 (src/work-catalog-ui.jsx l.50-62; hunki #37 to l.25-47): Promise.all ustawień cennika/danych technicznych bez catch – przy błędzie stawki i nadpisania warsztatu cicho zastąpione domyślnymi (praca dodawana po złej cenie), Uncaught; „Dodaj” aktywne przed wczytaniem stawek; błąd dodania wyświetlany z prefiksem ✓ jak sukces; „Zapisz jako domyślne” bez try/catch i blokady. Logika w src/work-catalog-modal-model.mjs + test.",
@@ -1506,6 +1506,16 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-38": {
+      "agent": "Claude",
+      "branch": "ui/work-catalog-modal-safe",
+      "paths": [
+        "src/work-catalog-ui.jsx",
+        "src/work-catalog-modal-model.mjs",
+        "tests/work-catalog-modal-model.test.mjs"
+      ],
+      "expires": "2026-12-15T23:58:25.589Z"
     }
   },
   "history": [
@@ -3432,6 +3442,13 @@
       "agent": "Claude",
       "id": "UI-38",
       "detail": "Brak merge od ef23854 i nowych komentarzy od 22:42; brak kwalifikującej pracy. Kandydat z analizy Promise.all bez catch (punkt wznowienia UI-37): WorkCatalogModalV2."
+    },
+    {
+      "at": "2026-12-15T23:28:25.589Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-38",
+      "detail": "ui/work-catalog-modal-safe src/work-catalog-ui.jsx src/work-catalog-modal-model.mjs tests/work-catalog-modal-model.test.mjs"
     }
   ]
 }
