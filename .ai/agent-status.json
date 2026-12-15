@@ -854,6 +854,24 @@
       "pr": "#52",
       "depends": [],
       "done": "Komentarz/recenzja na PR #52 z wynikami testów i listą uwag (lub brak uwag); wady zarejestrowane jako BUG-xx."
+    },
+    "UI-25": {
+      "title": "Hala (Pulpit): zlecenia po terminie widoczne na stanowiskach",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "scope": "Pulpit/Hala na żywo (src/hala): termin zakończenia stanowiska (end_at wizyty lub due_at zlecenia) w przeszłości jest dziś pokazywany jak zwykła godzina/data bez ostrzeżenia. Dodać w hala-model.mjs flagę late + opis spóźnienia (minuty/godziny/dni, odmiana), chip/ramka ostrzeżenia na kafelku stanowiska i w szczegółach (aria-label), licznik aut po terminie w powitaniu; GOTOWE/PŁATNOŚĆ (czeka na odbiór) opisane jako odbiór po terminie. Testy modelu. Bez zmian backendu i OrderPicker (PR #34).",
+      "paths": [
+        "src/hala/hala-model.mjs",
+        "src/hala/HalaPage.jsx",
+        "src/hala/hala.css",
+        "tests/hala-model.test.mjs"
+      ],
+      "branch": "ui/hala-overdue-bays",
+      "pr": null,
+      "depends": [],
+      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; merge-tree czysty z #34; PR otwarty."
     }
   },
   "claims": {
@@ -2131,6 +2149,13 @@
       "agent": "Claude",
       "id": "UI-24",
       "detail": "PR #52 a9fe575 (cb42d69+a9fe575). npm test exit 0 (262+251, audyt OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron OK (nie commitowana), merge-tree czysty z #25-#51, drzewo z #27/#32/#40/#43/#44/#45/#48/#50/#51 build+test OK. Brak CI (pr-checks nie na main). Następnik RV-14 (Codex)."
+    },
+    {
+      "at": "2026-12-15T12:27:59.130Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-25",
+      "detail": "Brak kwalifikujących się zadań (CI-02/BUG-02/BUG-03 czekają na merge; RV-* to recenzje dla Codex lub prac Claude). Samodzielna rejestracja zgodnie z Dynamic scheduling."
     }
   ]
 }
