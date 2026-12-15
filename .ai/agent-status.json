@@ -893,7 +893,7 @@
       "title": "Centrum części › Zamówienia: działające „Oznacz zamówione” w Electron, wyszukiwanie, obsługa błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "scope": "Centrum części > Zamówienia (Inventory w src/main.jsx l.416-424, wolne od hunków otwartych PR): „Oznacz zamówione” używa window.prompt(), którego Electron nie obsługuje -> zamiast tego okno z nr zamówienia hurtowni (+ opcjonalna ETA); wyszukiwarka (nazwa, nr części/OE/EAN, rejestracja bez spacji, #zlecenie, dostawca; słowa w dowolnej kolejności bez polskich znaków); stan ładowania, błąd wczytania z ponowieniem, ignorowanie nieaktualnych odpowiedzi przy zmianie filtra; błędy zmiany statusu (pojedynczej i zbiorczej, np. zamknięte zlecenie) jako komunikat zamiast nieobsłużonego wyjątku; blokada podwójnego kliknięcia; potwierdzenie ZAMONTOWANE także z listy statusów (przelicza zlecenie); odmiana liczników pozycji. Logika w nowym src/parts-orders-model.mjs + testy. Bez zmian backendu.",
       "paths": [
@@ -961,17 +961,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-26": {
-      "agent": "Claude",
-      "branch": "ui/parts-orders-safe",
-      "paths": [
-        "src/main.jsx",
-        "src/parts-orders-model.mjs",
-        "tests/parts-orders-model.test.mjs",
-        "src/parts-ui.css"
-      ],
-      "expires": "2026-12-15T14:00:48.426Z"
     }
   },
   "history": [
@@ -2303,6 +2292,13 @@
       "agent": "Claude",
       "id": "BUG-08",
       "detail": "Wada PWA wykryta przy UI-26."
+    },
+    {
+      "at": "2026-12-15T13:37:41.045Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-26",
+      "detail": "PR #54 9dff981: npm test 262+252 OK, vite build OK, ui-layout-audit OK, ui-preview (skrypt #30) exit 0, sonda Electron (Oznacz zamówione zapisuje ZAMOWIONE+nr+ETA, błąd zamkniętego zlecenia jako komunikat, potwierdzenie ZAMONTOWANE), merge-tree vs #25-#53 czysty. Następnik RV-16 (Codex). Bez zgody na merge."
     }
   ]
 }
