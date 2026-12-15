@@ -1095,7 +1095,7 @@
       "title": "Zlecenie › Kontakt z klientem: blokada podwójnego zapisu, błędy, brak telefonu, czas UTC, termin odpowiedzi",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "CommunicationPanel (src/main.jsx l.518-534, wolne od hunków otwartych PR) -> src/communication-panel.jsx (lazy) + src/communication-model.mjs + testy. Na main: 2 kliknięcia „Zapisz kontakt” = 2 rekordy + 2 zdarzenia, błędy API jako nieobsłużone odrzucenia, „✓ odpowiedź otrzymana” bez blokady, przyciski telefon/SMS bez telefonu nic nie robią (PWA: tel:undefined), created_at z SQLite (UTC) pokazywany jako czas lokalny (1 h wcześniej zimą), termin odpowiedzi w przeszłości bez ostrzeżenia, pusty „Zapisz kontakt” bez komunikatu. Bez zmian backendu i scripts/ui-preview.cjs.",
@@ -1154,18 +1154,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-31": {
-      "agent": "Claude",
-      "branch": "ui/order-contact-safe",
-      "paths": [
-        "src/main.jsx",
-        "src/communication-panel.jsx",
-        "src/communication-panel.css",
-        "src/communication-model.mjs",
-        "tests/communication-model.test.mjs"
-      ],
-      "expires": "2026-12-15T18:04:21.855Z"
     }
   },
   "history": [
@@ -2707,6 +2695,13 @@
       "agent": "Claude",
       "id": "RV-22",
       "detail": "Następnik UI-31 (recenzja PR #60)"
+    },
+    {
+      "at": "2026-12-15T17:40:19.966Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-31",
+      "detail": "PR #60 6bb4697; npm test 262+248 OK, vite build OK, layout 44/13 OK, ui-preview (#30) exit 0, sonda Electron OK; QA integracji #25-#59 zielone; następnik RV-22 (Codex)"
     }
   ]
 }
