@@ -1436,7 +1436,7 @@
       "title": "Zlecenie › + Część: błąd wczytania dostawców/magazynu widoczny, częściowe dane zachowane",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": null,
       "scope": "CenterNewPart (src/main.jsx l.960-963, hunki wolne od otwartych PR #25-#67): Promise.all bez catch – błąd api.suppliers.list albo api.inventory.list = pusty formularz bez komunikatu i nieobsłużone odrzucenie; jedna awaria kasuje też drugą listę. Poprawka: allSettled + komunikat (notifyFeedback) + zachowanie listy, która się wczytała. Logika w src/center-new-part-model.mjs + test.",
@@ -1472,6 +1472,16 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-37": {
+      "agent": "Claude",
+      "branch": "ui/center-new-part-load-errors",
+      "paths": [
+        "src/main.jsx",
+        "src/center-new-part-model.mjs",
+        "tests/center-new-part-model.test.mjs"
+      ],
+      "expires": "2026-12-15T23:06:05.464Z"
     }
   },
   "history": [
@@ -3356,6 +3366,13 @@
       "agent": "Claude",
       "id": "UI-37",
       "detail": "Kandydat z punktu wznowienia BUG-10 (ta sama sesja). Brak innej kwalifikującej pracy dla Claude."
+    },
+    {
+      "at": "2026-12-15T22:36:05.464Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-37",
+      "detail": "ui/center-new-part-load-errors src/main.jsx src/center-new-part-model.mjs tests/center-new-part-model.test.mjs"
     }
   ]
 }
