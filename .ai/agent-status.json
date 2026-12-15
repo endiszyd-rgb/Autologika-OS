@@ -409,7 +409,7 @@
       "title": "Należności: wyszukiwarka, wiek należności, filtry i obsługa błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "scope": "Należności (page debtors): screen moved from main.jsx to src/debtors-screen.jsx (main.jsx: import only). Loading/error state with retry (was unhandled rejection + Brak należności while loading), search (customer/phone/plate compact/order #/title, words any order, no diacritics), age since closed_at/opened_at (UTC SQLite text), status Gotowe (auto w warsztacie) vs Wydane, chips Wszystkie/Wydane/Ponad 30 dni with counts+sums, sort by balance/age. Helpers src/debtors-model.mjs + tests. No data/electron change; PWA debtors.list compatible.",
       "paths": [
@@ -425,7 +425,21 @@
       "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Należności with synthetic data."
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-16": {
+      "agent": "Claude",
+      "branch": "ui/debtors-aging-search",
+      "paths": [
+        "src/debtors-screen.jsx",
+        "src/debtors-model.mjs",
+        "tests/debtors-model.test.mjs",
+        "src/debtors.css",
+        "src/main.jsx",
+        "scripts/ui-preview.cjs"
+      ],
+      "expires": "2026-12-15T00:57:51.419Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -1111,6 +1125,13 @@
       "agent": "Claude",
       "id": "UI-16",
       "detail": "Queue had no eligible Claude/unowned work (RV-01..05 Codex reviews, CI-02/BUG-02/BUG-03 blocked on unmerged PRs; no PR merged since ef23854). Finance/Należności screen has no search, aging or error handling."
+    },
+    {
+      "at": "2026-12-15T00:27:51.419Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-16",
+      "detail": "ui/debtors-aging-search src/debtors-screen.jsx src/debtors-model.mjs tests/debtors-model.test.mjs src/debtors.css src/main.jsx scripts/ui-preview.cjs"
     }
   ]
 }
