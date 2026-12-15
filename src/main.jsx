@@ -63,6 +63,7 @@ import {partStatusTone} from './parts-model.mjs'
 import {OrderFinanceSummary,OrderPhotoDocs,OrderPreview as OrderSummaryPreview,OrderProgress,OrderSectionTiles,PlateBadge,VehicleSpecChips,orderFinance,orderSections} from './order-hub.jsx'
 import {readUiPreference,writeUiPreference,applyUiShell} from './design-system/ui-preferences.mjs'
 import {ConfirmationHost,confirmAction} from './confirmation-dialog.jsx'
+import {PAYMENT_METHOD_OPTIONS,SALES_DOCUMENT_TYPES,duplicateSalesRef,overpaymentFor,paymentIssues,paymentMethodLabel,paymentPayload,paymentState,salesDocumentLabel,storedTimeText} from './payment-panel-model.mjs'
 
 const api=ensurePlatformApi()
 const pwaMode=Boolean(window.autologika?.platform?.isPwa)
@@ -568,14 +569,36 @@ function Timeline({rows}){
 
 
 function PaymentPanel({order,rows,refs,reload}){
- const paid=rows.reduce((s,x)=>s+Number(x.amount||0),0), balance=Math.max(0,Number(order.total||0)-paid)
- const[d,setD]=useState({amount:balance,method:'KARTA',reference:'',note:''}),[doc,setDoc]=useState({document_type:'PARAGON',document_no:'',note:''})
- const[error,setError]=useState('')
- useEffect(()=>setD(x=>({...x,amount:balance})),[balance])
- const addPayment=async()=>{setError('');try{await api.payments.add(order.id,d);await reload()}catch(reason){setError(errorText(reason))}}
+ const state=paymentState(order.total,rows),balance=state.balance
+ const[d,setD]=useState({amount:balance>0?String(balance):'',method:'KARTA',reference:'',note:''}),[doc,setDoc]=useState({document_type:'PARAGON',document_no:'',note:''})
+ const[error,setError]=useState(''),[docError,setDocError]=useState(''),[busy,setBusy]=useState(false),[docBusy,setDocBusy]=useState(false)
+ useEffect(()=>setD(x=>({...x,amount:balance>0?String(balance):''})),[balance])
+ const issues=paymentIssues(d),excess=issues.length?0:overpaymentFor(state,d.amount)
+ const addPayment=async()=>{
+  if(busy||issues.length)return
+  const payload=paymentPayload(d)
+  setBusy(true);setError('')
+  if(excess>0&&!await confirmAction({title:'Zapisać wpłatę większą niż należność?',message:`${money(payload.amount)} · ${paymentMethodLabel(payload.method)}`,details:[`Pozostało do zapłaty: ${money(balance)}`,`Nadpłata po zapisie: ${money(state.overpaid+excess)}`,'Sprawdź kwotę – nadpłatę trzeba będzie zwrócić klientowi lub rozliczyć.'],confirmLabel:'Zapisz z nadpłatą',tone:'warning'})){setBusy(false);return}
+  try{await api.payments.add(order.id,payload);setD(x=>({...x,reference:'',note:''}));notifyFeedback('Płatność zapisana',`Zlecenie #${order.id} · ${money(payload.amount)} · ${paymentMethodLabel(payload.method)}`);await reload()}
+  catch(reason){setError(errorText(reason))}
+  finally{setBusy(false)}
+ }
+ const[removing,setRemoving]=useState(null)
+ const removePayment=x=>{if(removing)return;setRemoving(x.id);confirmAction({title:'Usunąć płatność?',message:`${money(x.amount)} · ${paymentMethodLabel(x.method)}`,details:[`Data wpłaty: ${storedTimeText(x.paid_at)}`,x.reference&&`Referencja: ${x.reference}`,'Należność zlecenia zostanie przeliczona, a usunięcie trafi na oś czasu.'].filter(Boolean),confirmLabel:'Usuń płatność',onConfirm:async()=>{await api.payments.remove(x.id);notifyFeedback('Płatność usunięta',`${money(x.amount)} · zlecenie #${order.id}`);await reload()}}).finally(()=>setRemoving(null))}
+ const docDuplicate=duplicateSalesRef(refs,doc)
+ const addDocument=async()=>{
+  if(docBusy)return
+  setDocBusy(true);setDocError('')
+  if(docDuplicate&&!await confirmAction({title:'Ten dokument jest już zapisany',message:`${salesDocumentLabel(doc.document_type)} ${doc.document_no.trim()}`,details:[`Zapisano: ${storedTimeText(docDuplicate.issued_at)}`,'Zapisać go ponownie?'],confirmLabel:'Zapisz ponownie',tone:'warning'})){setDocBusy(false);return}
+  if(!doc.document_no.trim()&&!await confirmAction({title:'Zapisać dokument bez numeru?',message:salesDocumentLabel(doc.document_type),details:['Numer można sprawdzić w systemie kasowym lub fakturowym.'],confirmLabel:'Zapisz bez numeru',tone:'warning'})){setDocBusy(false);return}
+  try{await api.salesRefs.add(order.id,{...doc,document_no:doc.document_no.trim(),note:doc.note.trim()});setDoc(x=>({...x,document_no:'',note:''}));notifyFeedback('Numer dokumentu zapisany',`${salesDocumentLabel(doc.document_type)} ${doc.document_no.trim()||'bez numeru'}`);await reload()}
+  catch(reason){setDocError(errorText(reason))}
+  finally{setDocBusy(false)}
+ }
+ const submitOnEnter=(event,action)=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();action()}}
  return <div className="centerGrid">
-   <Panel title="Płatność"><div className="paymentHero"><div><span>Do zapłaty</span><b>{money(order.total)}</b></div><div><span>Zapłacono</span><b>{money(paid)}</b></div><div className={balance>0?'due':'paid'}><span>Pozostało</span><b>{money(balance)}</b></div></div><div className="formgrid"><label>Kwota<input type="number" min="0.01" step="0.01" value={d.amount} onChange={e=>setD({...d,amount:e.target.value})}/></label><label>Forma<select value={d.method} onChange={e=>setD({...d,method:e.target.value})}><option>KARTA</option><option>GOTOWKA</option><option>PRZELEW</option><option>BLIK</option><option>INNA</option></select></label><label>Referencja<input value={d.reference} onChange={e=>setD({...d,reference:e.target.value})} placeholder="np. nr transakcji"/></label><label className="wide">Uwagi<input value={d.note} onChange={e=>setD({...d,note:e.target.value})}/></label></div>{error&&<div className="warnbox">Nie udało się zapisać płatności: {error}</div>}<button className="primary" disabled={!Number.isFinite(Number(d.amount))||Number(d.amount)<=0} onClick={addPayment}>+ Zapisz płatność</button><div className="paymentList">{rows.map(x=><div className="paymentRow" key={x.id}><div><b>{money(x.amount)}</b><span>{x.method} · {new Date(x.paid_at).toLocaleString('pl-PL')}</span></div><button className="danger" onClick={()=>api.payments.remove(x.id).then(reload)}>usuń</button></div>)}</div></Panel>
-   <Panel title="Dokument sprzedaży — numer referencyjny"><p className="muted">To tylko ewidencja numeru dokumentu wystawionego w zewnętrznym systemie kasowym/fakturowym. Autologika OS nie wystawia tu dokumentu fiskalnego.</p><div className="formgrid"><label>Typ<select value={doc.document_type} onChange={e=>setDoc({...doc,document_type:e.target.value})}><option>PARAGON</option><option>FAKTURA</option><option>INNY</option></select></label><label>Numer<input value={doc.document_no} onChange={e=>setDoc({...doc,document_no:e.target.value})}/></label><label className="wide">Uwagi<input value={doc.note} onChange={e=>setDoc({...doc,note:e.target.value})}/></label></div><button className="primary" onClick={()=>api.salesRefs.add(order.id,doc).then(reload)}>Zapisz numer dokumentu</button>{refs.map(x=><div className="docRef" key={x.id}><b>{x.document_type} {x.document_no||'bez numeru'}</b><span>{new Date(x.issued_at).toLocaleString('pl-PL')}</span></div>)}</Panel>
+   <Panel title="Płatność"><div className="paymentHero"><div><span>Do zapłaty</span><b>{money(order.total)}</b></div><div><span>Zapłacono</span><b>{money(state.paid)}</b></div>{state.overpaid>0?<div className="due" data-overpaid={state.overpaid.toFixed(2)}><span>Nadpłata</span><b>{money(state.overpaid)}</b></div>:<div className={balance>0?'due':'paid'}><span>Pozostało</span><b>{money(balance)}</b></div>}</div><div className="formgrid"><label>Kwota [zł]<input type="text" inputMode="decimal" autoComplete="off" aria-invalid={issues.length?'true':'false'} value={d.amount} onChange={e=>setD({...d,amount:e.target.value})} onKeyDown={e=>submitOnEnter(e,addPayment)} placeholder="np. 150,50"/></label><label>Forma<select value={d.method} onChange={e=>setD({...d,method:e.target.value})}>{PAYMENT_METHOD_OPTIONS.map(x=><option key={x.value} value={x.value}>{x.label}</option>)}</select></label><label>Referencja<input value={d.reference} onChange={e=>setD({...d,reference:e.target.value})} onKeyDown={e=>submitOnEnter(e,addPayment)} placeholder="np. nr transakcji"/></label><label className="wide">Uwagi<input value={d.note} onChange={e=>setD({...d,note:e.target.value})} onKeyDown={e=>submitOnEnter(e,addPayment)}/></label></div>{issues.length>0&&String(d.amount).trim()!==''&&<p className="muted" role="status">{issues[0]}</p>}{excess>0&&<div className="warnbox" role="status">Kwota przekracza pozostałą należność o {money(excess)} – po zapisie powstanie nadpłata.</div>}{error&&<div className="warnbox" role="alert">Nie udało się zapisać płatności: {error}</div>}<button className="primary" disabled={busy||issues.length>0} onClick={addPayment}>{busy?'Zapisywanie płatności…':'+ Zapisz płatność'}</button><div className="paymentList">{rows.map(x=><div className="paymentRow" key={x.id}><div><b>{money(x.amount)}</b><span>{paymentMethodLabel(x.method)} · {storedTimeText(x.paid_at)}{x.reference?` · ${x.reference}`:''}</span></div><button className="danger" disabled={Boolean(removing)} aria-label={`Usuń płatność ${money(x.amount)}`} onClick={()=>removePayment(x)}>usuń</button></div>)}</div></Panel>
+   <Panel title="Dokument sprzedaży — numer referencyjny"><p className="muted">To tylko ewidencja numeru dokumentu wystawionego w zewnętrznym systemie kasowym/fakturowym. Autologika OS nie wystawia tu dokumentu fiskalnego.</p><div className="formgrid"><label>Typ<select value={doc.document_type} onChange={e=>setDoc({...doc,document_type:e.target.value})}>{SALES_DOCUMENT_TYPES.map(x=><option key={x.value} value={x.value}>{x.label}</option>)}</select></label><label>Numer<input value={doc.document_no} onChange={e=>setDoc({...doc,document_no:e.target.value})} onKeyDown={e=>submitOnEnter(e,addDocument)}/></label><label className="wide">Uwagi<input value={doc.note} onChange={e=>setDoc({...doc,note:e.target.value})} onKeyDown={e=>submitOnEnter(e,addDocument)}/></label></div>{docDuplicate&&<p className="muted" role="status">Ten numer dokumentu jest już zapisany przy zleceniu.</p>}{docError&&<div className="warnbox" role="alert">Nie udało się zapisać numeru dokumentu: {docError}</div>}<button className="primary" disabled={docBusy} onClick={addDocument}>{docBusy?'Zapisywanie…':'Zapisz numer dokumentu'}</button>{refs.map(x=><div className="docRef" key={x.id}><b>{salesDocumentLabel(x.document_type)} {x.document_no||'bez numeru'}</b><span>{storedTimeText(x.issued_at)}{x.note?` · ${x.note}`:''}</span></div>)}</Panel>
  </div>
 }
 
@@ -589,15 +612,14 @@ function FinalPriceEditor({order,reload}){
 
 function SettlementPanel({order,rows,refs,items,actualMinutes,reload,locked=false}){
  const[editingItem,setEditingItem]=useState(null)
- const paid=rows.reduce((sum,row)=>sum+Number(row.amount||0),0)
+ const{paid,balance,overpaid,coverage}=paymentState(order.total,rows)
  const total=Number(order.total||0), costs=Number(order.parts_cost||0)+Number(order.other_cost||0)
- const balance=Math.max(0,total-paid), coverage=total>0?Math.min(100,Math.round(paid/total*100)):100
  const cashResult=paid-costs
  return <div className="settlementFlow">
    <div className="settlementSummary" data-paid={paid.toFixed(2)} data-balance={balance.toFixed(2)}>
      <div><span>Sprzedaż zlecenia</span><b>{money(total)}</b><small>wartość wykonanych prac</small></div>
      <div><span>Wpłaty klienta</span><b>{money(paid)}</b><small>{coverage}% rozliczone</small></div>
-     <div className={balance>0.01?'due':'paid'}><span>Do rozliczenia</span><b>{money(balance)}</b><small>{balance>0.01?'należność pozostanie do rozliczenia':'płatność rozliczona'}</small></div>
+     {overpaid>0?<div className="due" data-overpaid={overpaid.toFixed(2)}><span>Nadpłata</span><b>{money(overpaid)}</b><small>wpłaty przekraczają sprzedaż – do zwrotu lub rozliczenia</small></div>:<div className={balance>0.01?'due':'paid'}><span>Do rozliczenia</span><b>{money(balance)}</b><small>{balance>0.01?'należność pozostanie do rozliczenia':'płatność rozliczona'}</small></div>}
      <div><span>Marża zlecenia</span><b>{money(order.contribution)}</b><small>sprzedaż minus koszty</small></div>
    </div>
    <div className="settlementProgress"><i style={{width:`${coverage}%`}}/><span>{coverage}%</span></div>
