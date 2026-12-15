@@ -1193,19 +1193,38 @@
       "title": "Wydanie pojazdu: WYDAJ POJAZD odporne na podwójne kliknięcie i wyjątki",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": null,
-      "scope": "CloseoutPanel.complete (src/main.jsx l.656-661; #44 dodaje linię po 665 – bez nakładania). Na main: dwa kliknięcia w tej samej klatce = 2 wywołania closeout.complete (drugie: „Zlecenie jest już zamknięte” jako błąd po udanym wydaniu), wyjątek z closeout.complete/onClosed/reload (PWA, syncCloseoutAutomation) zostawia „WYDAWANIE…” na zawsze bez komunikatu. Bez potwierdzenia (decyzja: wydanie jednym kliknięciem) i bez zmian backendu.",
+      "scope": "CloseoutPanel.complete (src/main.jsx l.656-661; #44 dodaje linię po 665 – bez nakładania). Na main: dwa kliknięcia w tej samej klatce = 2 wywołania closeout.complete (drugie: „Zlecenie jest już zamknięte” jako błąd po udanym wydaniu), wyjątek z closeout.complete/onClosed/reload (PWA, syncCloseoutAutomation) zostawia „WYDAWANIE…” na zawsze bez komunikatu. Bez potwierdzenia (decyzja: wydanie jednym kliknięciem) i bez zmian backendu. Uwaga: podwójny klik na main nie odtworzył się (React wyłącza przycisk synchronicznie) – useRef tylko jako zabezpieczenie; potwierdzony defekt: wyjątek = „WYDAWANIE…” na zawsze.",
       "paths": [
         "src/main.jsx",
         "src/closeout-model.mjs",
         "tests/closeout-model.test.mjs"
       ],
       "branch": "ui/closeout-release-safe",
-      "pr": null,
+      "pr": "#62",
       "depends": [],
-      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (podwójny klik = 1 wydanie bez błędu); PR draft; następnik Codex."
+      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (podwójny klik = 1 wydanie bez błędu); PR draft; następnik Codex.",
+      "lastCommit": "dd5f06a",
+      "successor": "RV-24"
+    },
+    "RV-24": {
+      "title": "Recenzja PR #62 (UI-33 Wydanie pojazdu: WYDAJ POJAZD po błędzie)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-33",
+      "pr": "#62",
+      "branch": "ui/closeout-release-safe",
+      "scope": "Niezależna recenzja PR #62 (dd5f06a) bez zgody na merge: src/closeout-model.mjs (runRelease: wyjątek / odmowa {ok:false} z odświeżeniem / błąd onClosed po wydaniu), CloseoutPanel (useRef, closingRef=released, role=alert). Ocenić czy electron/main.cjs closeout:complete powinien objąć syncCloseoutAutomation try/catch (osobny BUG-xx, backend). npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PWA closeout.complete przy braku sieci.",
+      "paths": [
+        "src/closeout-model.mjs",
+        "tests/closeout-model.test.mjs"
+      ],
+      "depends": [],
+      "acceptance": "Raport recenzji (STATE.md/komentarz PR) z wynikami testów; wady jako osobne zadania; brak merge."
     }
   },
   "claims": {
@@ -1229,16 +1248,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-33": {
-      "agent": "Claude",
-      "branch": "ui/closeout-release-safe",
-      "paths": [
-        "src/main.jsx",
-        "src/closeout-model.mjs",
-        "tests/closeout-model.test.mjs"
-      ],
-      "expires": "2026-12-15T19:07:35.549Z"
     }
   },
   "history": [
@@ -2871,6 +2880,20 @@
       "agent": "Claude",
       "id": "UI-33",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T18:42:38.665Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-33",
+      "detail": "PR #62 dd5f06a (draft). npm test exit 0 (262+247, audyt OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron z wymuszonym wyjątkiem closeout:complete: przycisk aktywny + komunikat (main: WYDAWANIE… disabled, 2× Uncaught); podwójny klik = 1 ORDER_RELEASED. merge-tree vs #25-#61 bez nowych konfliktów. Brak CI. Następnik RV-24 (Codex)."
+    },
+    {
+      "at": "2026-12-15T18:42:38.665Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-24",
+      "detail": "Następnik UI-33 (recenzja PR #62), preferowany Codex."
     }
   ]
 }
