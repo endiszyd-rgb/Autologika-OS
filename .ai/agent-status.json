@@ -1269,7 +1269,7 @@
       "title": "Kontrola jakości: „Wszystko OK” nie nadpisuje uwag „Poprawa” ani „N/D”; błędy zapisu notatek i PDF widoczne",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "scope": "PersistentQC (src/main.jsx l.928-936). Na main: completePhase zapisuje PASS dla WSZYSTKICH punktów etapu – kliknięcie „✓ Wszystko OK” przy punkcie „! Poprawa” (przycisk aktywny mimo komunikatu „Najpierw usuń zaznaczone problemy”) kasuje wynik ISSUE, a „— N/D” zamienia na OK. Poprawka: zbiorcze OK tylko dla niesprawdzonych punktów, zablokowane gdy etap ma punkty do poprawy, etykieta z liczbą; odświeżenie także po częściowym błędzie; „Zapisz notatki kontroli” i „Generuj PDF wydania” z obsługą błędów i blokadą. Logika w src/qc-workflow.mjs + testy. Bez zmian backendu.",
@@ -1305,6 +1305,16 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-34": {
+      "agent": "Claude",
+      "branch": "ui/qc-phase-safe",
+      "paths": [
+        "src/main.jsx",
+        "src/qc-workflow.mjs",
+        "tests/qc-workflow.test.mjs"
+      ],
+      "expires": "2026-12-15T20:05:38.667Z"
     }
   },
   "history": [
@@ -2993,6 +3003,13 @@
       "agent": "Claude",
       "id": "UI-34",
       "detail": "Z punktu wznowienia (PersistentQC). Defekt potwierdzony w kodzie: completePhase -> api.qc.set(PASS) dla każdego punktu etapu, przycisk aktywny przy issues>0."
+    },
+    {
+      "at": "2026-12-15T19:35:38.667Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-34",
+      "detail": "ui/qc-phase-safe src/main.jsx src/qc-workflow.mjs tests/qc-workflow.test.mjs"
     }
   ]
 }
