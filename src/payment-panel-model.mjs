@@ -83,3 +83,10 @@ export function storedTimeText(value){
  const date=parseStoredTime(value)
  return date?date.toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—'
 }
+
+// Kwoty wpłat z groszami (money() w aplikacji zaokrągla do pełnych złotych: 100,50 -> „101 zł”)
+export function moneyExact(value){
+ const amount=round2(value)
+ const whole=Number.isInteger(amount)
+ return `${amount.toLocaleString('pl-PL',{minimumFractionDigits:whole?0:2,maximumFractionDigits:2,useGrouping:'always'})} zł`.replace(/ | /g,' ')
+}

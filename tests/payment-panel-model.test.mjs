@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {duplicateSalesRef,overpaymentFor,parseMoneyInput,parseStoredTime,paymentIssues,paymentMethodLabel,paymentPayload,paymentState,salesDocumentLabel,storedTimeText} from '../src/payment-panel-model.mjs'
+import {moneyExact,duplicateSalesRef,overpaymentFor,parseMoneyInput,parseStoredTime,paymentIssues,paymentMethodLabel,paymentPayload,paymentState,salesDocumentLabel,storedTimeText} from '../src/payment-panel-model.mjs'
 
 test('parseMoneyInput accepts Polish decimal comma and spaces',()=>{
  assert.equal(parseMoneyInput('150,50'),150.5)
@@ -74,4 +74,11 @@ test('stored SQLite timestamps are UTC, ISO strings keep their offset',()=>{
  assert.equal(parseStoredTime('nonsense'),null)
  assert.equal(storedTimeText(null),'—')
  assert.match(storedTimeText('2026-12-15 10:00:00'),/2026/)
+})
+
+test('moneyExact keeps grosze for payments',()=>{
+ assert.equal(moneyExact(100.5),'100,50 zł')
+ assert.equal(moneyExact(2450),'2 450 zł')
+ assert.equal(moneyExact('1234.567'),'1 234,57 zł')
+ assert.equal(moneyExact(null),'0 zł')
 })
