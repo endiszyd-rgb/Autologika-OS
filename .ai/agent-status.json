@@ -935,9 +935,25 @@
         "tests/pwa-job-parts.test.mjs"
       ],
       "branch": "fix/pwa-job-parts-batch",
-      "pr": "",
+      "pr": "#55",
       "depends": [],
-      "done": "Test regresji pokazuje zachowanie nr zamówienia/ETA; npm test, vite build zielone; PR otwarty."
+      "done": "Test regresji pokazuje zachowanie nr zamówienia/ETA; npm test, vite build zielone; PR otwarty.",
+      "last_sha": "cceda5d",
+      "successor": "RV-17"
+    },
+    "RV-17": {
+      "title": "Recenzja PR #55 (BUG-08 PWA: status części zachowuje nr zamówienia i ETA)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-08",
+      "scope": "Niezależna recenzja PR #55 (cceda5d) bez zgody na merge: src/platform/pwa-api.js jobPartStatusPatch/status/batchStatus (parytet z electron/main.cjs jobParts:status/batchStatus, upsertMany wszystko-albo-nic, nieznane id, ordered_at tylko raz), tests/pwa-job-parts.test.mjs. Uruchomić npm test, vite build, check-pwa-build, run-pwa-browser-smoke. Ocenić osobno lukę: PWA nie dolicza części do zlecenia przy ZAMONTOWANE (Electron syncJobPartBilling) – jeśli potwierdzona, zarejestrować BUG z decyzją dla Andreasa.",
+      "paths": [],
+      "branch": "fix/pwa-job-parts-batch",
+      "pr": "#55",
+      "depends": [],
+      "done": "Recenzja na PR #55 z wynikami testów; ewentualne wady jako BUG-xx."
     }
   },
   "claims": {
@@ -2322,6 +2338,13 @@
       "agent": "Claude",
       "id": "BUG-08",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T13:39:38.613Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-17",
+      "detail": "Następnik BUG-08 (PR #55), preferowany Codex."
     }
   ]
 }
