@@ -739,7 +739,7 @@
         "src/delivery-import-model.mjs",
         "tests/delivery-import-model.test.mjs"
       ],
-      "expires": "2026-12-15T07:57:35.397Z"
+      "expires": "2026-12-15T07:58:30.802Z"
     }
   },
   "history": [
@@ -1812,6 +1812,13 @@
       "agent": "Claude",
       "id": "BUG-06",
       "detail": "ui/delivery-import-safe-review src/delivery-document-import.jsx src/delivery-import-model.mjs tests/delivery-import-model.test.mjs"
+    },
+    {
+      "at": "2026-12-15T07:28:30.802Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-06",
+      "detail": ""
     }
   ]
 }
