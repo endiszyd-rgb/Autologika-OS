@@ -704,7 +704,7 @@
       "title": "PR #49 (Przyjęcie dostawy) koliduje z PR #32: konflikt w src/delivery-document-import.jsx + podwójny import countPl",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "UI-21",
       "scope": "Kontrola 2026-12-15: git merge-tree pr/49 pr/32 -> CONFLICT (content) src/delivery-document-import.jsx (linia DONE i stopka; oba PR zmieniają te same linie). Dodatkowo po ręcznym rozwiązaniu plik importowałby countPl dwukrotnie: #32 z ./format.mjs (value,forms[]), #49 z ./delivery-import-model.mjs (n,one,few,many) -> vite build \"countPl has already been declared\" (ten sam wzorzec co BUG-04). Poprawka w #49: eksport modelu countWithForms zamiast countPl (brak kolizji nazw), sprawdzone rozwiązanie konfliktu z #32 opisane w PR (wziąć linie #49), połączone drzewo #25-#49 przetestowane. Bez nowego PR.",
@@ -730,6 +730,16 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
+    },
+    "BUG-06": {
+      "agent": "Claude",
+      "branch": "ui/delivery-import-safe-review",
+      "paths": [
+        "src/delivery-document-import.jsx",
+        "src/delivery-import-model.mjs",
+        "tests/delivery-import-model.test.mjs"
+      ],
+      "expires": "2026-12-15T07:57:35.397Z"
     }
   },
   "history": [
@@ -1795,6 +1805,13 @@
       "agent": "Claude",
       "id": "BUG-06",
       "detail": "Found by merge-tree check of #49 vs open PRs: textual conflict with #32 + duplicate countPl import after resolution."
+    },
+    {
+      "at": "2026-12-15T07:27:35.397Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-06",
+      "detail": "ui/delivery-import-safe-review src/delivery-document-import.jsx src/delivery-import-model.mjs tests/delivery-import-model.test.mjs"
     }
   ]
 }
