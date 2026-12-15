@@ -869,9 +869,25 @@
         "tests/hala-model.test.mjs"
       ],
       "branch": "ui/hala-overdue-bays",
-      "pr": null,
+      "pr": "#53",
       "depends": [],
-      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; merge-tree czysty z #34; PR otwarty."
+      "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; merge-tree czysty z #34; PR otwarty.",
+      "last_sha": "89f83e8",
+      "successor": "RV-15"
+    },
+    "RV-15": {
+      "title": "Recenzja PR #53 (UI-25 Hala: stanowiska po terminie)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-25",
+      "scope": "Niezależna recenzja PR #53 (89f83e8) bez zgody na merge: src/hala/hala-model.mjs bayDeadline/lateLabel/carsLabel (wizyta vs due_at, GOTOWE/PŁATNOŚĆ tylko odbiór, UTC z SQLite, zła data, granica = teraz), greeting.lateCount; HalaPage.jsx kafelek/szczegóły/powitanie i aria-label; hala.css (ramka .late, ellipsis, 390 px). Uruchomić npm test, vite build, ui-layout-audit, ui-preview (skrypt #30). Wady -> nowe zadanie BUG.",
+      "paths": [],
+      "branch": "ui/hala-overdue-bays",
+      "pr": "#53",
+      "depends": [],
+      "done": "Komentarz/recenzja na PR #53 z wynikami testów i listą uwag (lub brak uwag); wady zarejestrowane jako BUG-xx."
     }
   },
   "claims": {
@@ -2188,6 +2204,13 @@
       "agent": "Claude",
       "id": "UI-25",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T12:33:46.632Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-15",
+      "detail": "Następnik UI-25 (PR #53), preferowany Codex."
     }
   ]
 }
