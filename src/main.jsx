@@ -871,47 +871,9 @@ function RepairEstimatePanel({repairs,estimate,locked,reload,onAdd}){
 }
 
 function DviPanel({order,inspections,repairs,locked,reload}){
- const initial=inspections.find(row=>row.status!=='COMPLETED')||inspections[0]
- const[inspectionId,setInspectionId]=useState(initial?.id||null)
- const[form,setForm]=useState({area:'',description:'',status:'OBSERVATION',amount:'',remindNext:false})
- const[editing,setEditing]=useState(null),[busy,setBusy]=useState(false),[message,setMessage]=useState('')
- useEffect(()=>{const active=inspections.find(row=>row.status!=='COMPLETED')||inspections[0];if(active&&!inspections.some(row=>row.id===Number(inspectionId)))setInspectionId(active.id)},[inspections,inspectionId])
- const current=inspections.find(row=>row.id===Number(inspectionId))||inspections.find(row=>row.status!=='COMPLETED')||inspections[0]
- const reset=()=>{setEditing(null);setForm({area:'',description:'',status:'OBSERVATION',amount:'',remindNext:false})}
- const ensureInspection=async()=>{const active=inspections.find(row=>row.status!=='COMPLETED');if(active){setInspectionId(active.id);return active.id}const result=await api.dvi.create(order.id,'Użytkownik');setInspectionId(result.id);return result.id}
- const run=async callback=>{if(busy)return;setBusy(true);setMessage('');try{await callback();await reload()}catch(error){setMessage(String(error?.message||error))}finally{setBusy(false)}}
- const save=()=>run(async()=>{
-  if(!form.area.trim()||!form.description.trim())throw new Error('Wpisz obszar i opis.')
-  if(editing){
-   await api.dvi.updateItem(editing,{...form,amount:Number(form.amount)||0})
-   setMessage('Zaktualizowano obserwację.')
-  }else{
-   const id=await ensureInspection()
-   await api.dvi.addItem(id,{...form,amount:Number(form.amount)||0,author:'Użytkownik'})
-   if(form.remindNext)await api.vehicleFindings.create(order.vehicle_id,order.id,{category:'ZALECENIE',title:'DVI: '+form.area.trim(),details:form.description.trim(),severity:form.status==='REPAIR'?'HIGH':'MEDIUM',status:'OPEN'})
-   setMessage(form.remindNext?'Zapisano DVI i przypomnienie na kolejną wizytę.':'Dodano obserwację.')
-  }
-  reset()
- })
- const edit=item=>{setEditing(item.id);setForm({area:item.area||'',description:item.description||'',status:item.status||'OBSERVATION',amount:String(item.proposed_amount??0),remindNext:false})}
- const remove=item=>confirmAction({title:'Usunąć obserwację DVI?',message:item.area+' — '+item.description,details:['Usunięcie jest nieodwracalne.','Nie można usuwać obserwacji powiązanych z naprawą.'],confirmLabel:'Usuń obserwację',onConfirm:()=>run(async()=>{await api.dvi.removeItem(item.id);if(Number(editing)===Number(item.id))reset()})})
- const createLink=()=>run(async()=>{const active=inspections.find(row=>row.status!=='COMPLETED');if(!active)throw new Error('Brak aktywnej inspekcji DVI.');const result=await api.dvi.createToken(active.id,72);await api.system.copyText(result.token);setMessage('Token DVI skopiowany do schowka.')})
- const statusLabels={OK:'Naprawione / OK',OBSERVATION:'Obserwacja',REPAIR:'Do naprawy'}
- return <Panel title="Cyfrowa inspekcja pojazdu (DVI)" action={<button disabled={locked||busy} onClick={createLink}>Utwórz token 72 h</button>}>
-  <p className="muted">Zapisuj wykryte usterki i zalecenia. Zaznacz przypomnienie, aby temat wrócił podczas następnego przyjęcia tego auta.</p>
-  {current&&<div className="workspaceStrip"><span>Inspekcja #{current.id}</span><b>{current.status==='COMPLETED'?'Zakończona':current.status==='AWAITING_DECISION'?'Czeka na klienta':'Robocza'}</b></div>}
-  {message&&<div className="okbox" role="status">{message}</div>}
-  <div className="dviComposer orderDviComposer">
-   <label>Obszar<input value={form.area} onChange={e=>setForm({...form,area:e.target.value})} placeholder="np. Hamulce przód"/></label>
-   <label>Status<select value={form.status} onChange={e=>setForm({...form,status:e.target.value})}><option value="OBSERVATION">Obserwacja</option><option value="REPAIR">Do naprawy</option><option value="OK">Naprawione / OK</option></select></label>
-   <label>Proponowana kwota<input type="number" min="0" step="0.01" value={form.amount} onChange={e=>setForm({...form,amount:e.target.value})}/></label>
-   <label className="wide">Opis<textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label>
-   {!editing&&<label className="wide orderDviReminder"><input type="checkbox" checked={form.remindNext} onChange={e=>setForm({...form,remindNext:e.target.checked})}/><span>Przypomnij przy następnym przyjęciu tego auta</span></label>}
-   <div className="wide orderDviButtons">{editing&&<button type="button" onClick={reset}>Anuluj</button>}<button type="button" className="primary" disabled={locked||busy||!form.area.trim()||!form.description.trim()} onClick={save}>{busy?'Zapisywanie…':editing?'Zapisz zmiany':'Dodaj obserwację'}</button></div>
-  </div>
-  <div className="dviList">{(current?.items||[]).map(item=><article key={item.id} className={String(item.status).toLowerCase()}><span>{statusLabels[item.status]||item.status}</span><div><small>{item.area}</small><b>{item.description}</b><em>{item.media_count||0} plików · {money(item.proposed_amount)}</em></div><strong>{item.status==='REPAIR'?item.decision==='APPROVED'?'Zaakceptowane':item.decision==='DECLINED'?'Odrzucone':'Oczekuje na decyzję':'Zapisane'}</strong><div className="orderDviItemActions"><button disabled={locked||busy||Boolean(item.repair_operation_id)} onClick={()=>edit(item)}>Edytuj</button><button className="danger" disabled={locked||busy||Boolean(item.repair_operation_id)} onClick={()=>remove(item)}>Usuń</button><button disabled={locked||busy} onClick={()=>api.dvi.pickMedia(order.id,item.id).then(reload)}>+ Media</button>{item.status==='REPAIR'&&item.decision==='APPROVED'&&!item.repair_operation_id&&<button disabled={locked||busy} onClick={()=>run(()=>api.dvi.convertToRepair(item.id,{rate:Number(item.proposed_amount)||0}))}>Utwórz naprawę</button>}{item.repair_operation_id&&<span className="repairLinkState">Naprawa #{item.repair_operation_id}</span>}{item.status==='REPAIR'&&item.decision==='PENDING'&&<><button disabled={locked||busy} onClick={()=>run(()=>api.dvi.decide(item.id,'APPROVED','Klient'))}>Akceptuj</button><button disabled={locked||busy} onClick={()=>run(()=>api.dvi.decide(item.id,'DECLINED','Klient'))}>Odrzuć</button></>}</div></article>)}{!current?.items?.length&&<Empty text="Brak pozycji DVI dla tego zlecenia."/>}</div>
- </Panel>
+ return <React.Suspense fallback={<Loading label="Wczytuję DVI…" compact/>}><DviPanelView order={order} inspections={inspections} repairs={repairs} locked={locked} reload={reload} api={api} Panel={Panel} Empty={Empty} money={money} confirmAction={confirmAction}/></React.Suspense>
 }
+const DviPanelView=lazyNamed(()=>import('./dvi-panel.jsx'),'DviPanel')
 
  function VehicleFindingsPanel({order,findings,health,reload}){
  const blank={category:'USTERKA',title:'',details:'',severity:'MEDIUM',status:'OPEN',due_date:'',due_mileage:''}
