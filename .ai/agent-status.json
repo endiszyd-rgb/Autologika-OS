@@ -422,7 +422,29 @@
       ],
       "branch": "ui/debtors-aging-search",
       "depends": [],
-      "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Należności with synthetic data."
+      "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Należności with synthetic data.",
+      "pr": "#44",
+      "last_sha": "12e03dd",
+      "successor": "RV-06"
+    },
+    "RV-06": {
+      "title": "Niezależna recenzja PR #44 (UI-16 Należności: wyszukiwarka, wiek, filtry)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-16",
+      "scope": "Review only, no merge authorization: src/debtors-model.mjs (parseDebtorTime UTC vs local, daysSince calendar days/DST, overdue only with closed_at, #id search, compact plate/phone), src/debtors-screen.jsx (loading/error/retry, stale response guard, Enter/Esc, chips counts), main.jsx wrapper; PWA debtors.list rows (total/paid/balance strings); layout 1100 px and <=760 px (table as cards); npm test, vite build, test:layout, test:ui (#30 script).",
+      "paths": [
+        "src/debtors-screen.jsx",
+        "src/debtors-model.mjs",
+        "tests/debtors-model.test.mjs",
+        "src/debtors.css"
+      ],
+      "branch": "ui/debtors-aging-search",
+      "pr": "#44",
+      "depends": [],
+      "done": "Review verdict with evidence (commands + results, screenshots) in STATE; defects registered as separate tasks."
     }
   },
   "claims": {
@@ -1146,6 +1168,13 @@
       "agent": "Claude",
       "id": "UI-16",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T00:39:39.054Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-06",
+      "detail": "Successor of UI-16 (PR #44 12e03dd), preferred owner Codex. Review only."
     }
   ]
 }
