@@ -1090,6 +1090,26 @@
       "pr": "#59",
       "depends": [],
       "done": "Recenzja/komentarz na PR #59 z wynikami testów i uwagami; wady zarejestrowane jako BUG-xx."
+    },
+    "UI-31": {
+      "title": "Zlecenie › Kontakt z klientem: blokada podwójnego zapisu, błędy, brak telefonu, czas UTC, termin odpowiedzi",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "CommunicationPanel (src/main.jsx l.518-534, wolne od hunków otwartych PR) -> src/communication-panel.jsx (lazy) + src/communication-model.mjs + testy. Na main: 2 kliknięcia „Zapisz kontakt” = 2 rekordy + 2 zdarzenia, błędy API jako nieobsłużone odrzucenia, „✓ odpowiedź otrzymana” bez blokady, przyciski telefon/SMS bez telefonu nic nie robią (PWA: tel:undefined), created_at z SQLite (UTC) pokazywany jako czas lokalny (1 h wcześniej zimą), termin odpowiedzi w przeszłości bez ostrzeżenia, pusty „Zapisz kontakt” bez komunikatu. Bez zmian backendu i scripts/ui-preview.cjs.",
+      "paths": [
+        "src/main.jsx",
+        "src/communication-panel.jsx",
+        "src/communication-panel.css",
+        "src/communication-model.mjs",
+        "tests/communication-model.test.mjs"
+      ],
+      "branch": "ui/order-contact-safe",
+      "pr": null,
+      "depends": [],
+      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (podwójny klik = 1 kontakt, brak telefonu, czas UTC); PR draft; następnik Codex (recenzja)."
     }
   },
   "claims": {
@@ -2626,6 +2646,13 @@
       "agent": "Claude",
       "id": "UI-30",
       "detail": "PR #59 c3037cd ui/record-editor-validation. npm test exit 0 (262+249+audyt), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron OK (duplikat tel. z potwierdzeniem, 3 klik=1 klient, duplikat rej. zablokowany, przebieg 120 000, potwierdzenie zmniejszenia przebiegu). merge-tree vs #25-#58 czysty. Brak CI na PR (pr-checks.yml nie na main). Następnik RV-21 (Codex)."
+    },
+    {
+      "at": "2026-12-15T17:32:20.624Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-31",
+      "detail": "Brak kwalifikującej pracy; QA integracji #25-#59 zielone; nowy obszar wolny od otwartych PR"
     }
   ]
 }
