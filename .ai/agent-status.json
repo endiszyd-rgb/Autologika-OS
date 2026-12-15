@@ -831,7 +831,8 @@
       "paths": [
         "src/main.jsx",
         "src/payment-panel-model.mjs",
-        "tests/payment-panel-model.test.mjs"
+        "tests/payment-panel-model.test.mjs",
+        "src/confirmation-dialog.jsx"
       ],
       "branch": "ui/order-payment-safe",
       "pr": null,
@@ -867,9 +868,10 @@
       "paths": [
         "src/main.jsx",
         "src/payment-panel-model.mjs",
-        "tests/payment-panel-model.test.mjs"
+        "tests/payment-panel-model.test.mjs",
+        "src/confirmation-dialog.jsx"
       ],
-      "expires": "2026-12-15T12:00:31.332Z"
+      "expires": "2026-12-15T12:05:18.375Z"
     }
   },
   "history": [
@@ -2089,6 +2091,13 @@
       "agent": "Claude",
       "id": "UI-24",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T11:35:18.375Z",
+      "action": "extend",
+      "agent": "Claude",
+      "id": "UI-24",
+      "detail": "+src/confirmation-dialog.jsx: queued confirmations inherited busy state (stuck Wykonywanie…); no open PR touches the file"
     }
   ]
 }
