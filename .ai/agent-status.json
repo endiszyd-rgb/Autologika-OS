@@ -580,9 +580,31 @@
         "src/modal-behavior.js"
       ],
       "branch": "ui/new-order-safe-pick",
-      "pr": "",
+      "pr": "#48",
       "depends": [],
-      "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron: brak domyślnego pojazdu, wyszukiwanie WA12345/golf kowalski, Enter, blokady, Ctrl+Enter."
+      "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron: brak domyślnego pojazdu, wyszukiwanie WA12345/golf kowalski, Enter, blokady, Ctrl+Enter.",
+      "last_sha": "a1102a3",
+      "successor": "RV-10"
+    },
+    "RV-10": {
+      "title": "Recenzja PR #48 (UI-20 Nowe zlecenie: bez domyślnego pojazdu, wyszukiwanie, blokady)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-20",
+      "scope": "Niezależna recenzja PR #48, bez zgody na merge: filterVehicles/vehicleForEnter (polskie znaki, telefon właściciela, VIN bez spacji, wiele wyników = brak wyboru), newOrderBlockers zgodne z walidacją orders:createComplete w electron/main.cjs, brak domyślnego pojazdu/właściciela w obu trybach, aktywne zlecenie + Utwórz osobne/Anuluj, Enter i Ctrl+Enter, limit 60 + Pokaż wszystkie przy dużej bazie, zmiana useModalBehavior (fokus pola autoFocus) w innych oknach: Tab-pułapka, Esc, powrót fokusu, układ 1500/1100/760 px.",
+      "paths": [
+        "src/main.jsx",
+        "src/new-order-model.mjs",
+        "tests/new-order-model.test.mjs",
+        "src/contrast.css",
+        "src/modal-behavior.js"
+      ],
+      "branch": "ui/new-order-safe-pick",
+      "pr": "#48",
+      "depends": [],
+      "done": "Werdykt z dowodami (polecenia + wyniki, zrzuty) w STATE; wady jako osobne zadania."
     }
   },
   "claims": {
@@ -1505,6 +1527,13 @@
       "agent": "Claude",
       "id": "UI-20",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T04:39:01.960Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-10",
+      "detail": "Successor of UI-20 (PR #48 a1102a3), preferred owner Codex. Review only."
     }
   ]
 }
