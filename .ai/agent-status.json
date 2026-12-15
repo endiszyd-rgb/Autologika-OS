@@ -502,7 +502,7 @@
       "pr": "#46",
       "depends": [],
       "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Pracownicy with synthetic data (edit, deactivate, restore, add guard).",
-      "last_sha": "b958fae",
+      "last_sha": "3150841",
       "successor": "RV-08"
     },
     "RV-08": {
@@ -511,8 +511,8 @@
       "backup": "ChatGPT",
       "status": "TODO",
       "priority": "P2",
-      "predecessor": "UI-18",
-      "scope": "Review only, no merge authorization: src/employees-model.mjs (validateEmployee: trim/duplicate case-insensitive/cost >=0 with comma; updatePayload keeps all columns since employees:update overwrites name/role/hourly_cost/active), Employees/EmployeeForm in src/company-screens.jsx (load error+retry, stale response guard, deactivate confirm, restore, double-submit guard, Enter), src/employees.css at 1500/900/700 px. Check: deactivating an employee with a running timer (work_logs ended_at NULL) - is behaviour acceptable or should UI warn/block (possible follow-up)? PWA mode: employees.update unavailable -> error toast only.",
+      "predecessor": "UI-18, BUG-04",
+      "scope": "Review only, no merge authorization: src/employees-model.mjs (validateEmployee: trim/duplicate case-insensitive/cost >=0 with comma; updatePayload keeps all columns since employees:update overwrites name/role/hourly_cost/active), Employees/EmployeeForm in src/company-screens.jsx (load error+retry, stale response guard, deactivate confirm, restore, double-submit guard, Enter), src/employees.css at 1500/900/700 px. Check: deactivating an employee with a running timer (work_logs ended_at NULL) - is behaviour acceptable or should UI warn/block (possible follow-up)? PWA mode: employees.update unavailable -> error toast only. UPDATE 2026-12-15 (BUG-04): review HEAD 3150841 - employees-model export renamed countPl->countWithForms so #46 and #32 can both merge (vite build failed on duplicate import in combined tree).",
       "paths": [
         "src/employees-model.mjs",
         "tests/employees-model.test.mjs",
@@ -543,7 +543,7 @@
         "PR #31 (baza gałęzi; po merge #31 zmienić bazę PR na main)"
       ],
       "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron: wyszukiwanie \"golf kowalski\"/\"WA12345\", przeniesienie przyciskiem z ostrzeżeniem kolizji.",
-      "last_sha": "999f70c",
+      "last_sha": "9c53c4e",
       "successor": "RV-09"
     },
     "RV-09": {
@@ -552,8 +552,8 @@
       "backup": "ChatGPT",
       "status": "TODO",
       "priority": "P2",
-      "predecessor": "UI-19",
-      "scope": "Niezależna recenzja PR #47 (baza ui/schedule-day-load / #31), bez zgody na merge: matchesScheduleSearch (słowa, polskie znaki, rejestracja bez spacji, #nr tylko z order_id), visitCountLabel (0,1,2-4,12-14,22-24,112), shiftByDays przez zmianę czasu (TZ=Europe/Warsaw), przycisk ←/→ nie otwiera edytora (klik/Enter), ostrzeżenie kolizji i Anuluj bez zapisu, blokada równoległych przeniesień, wizyta wielodniowa i wizyta poza widocznym tygodniem po przeniesieniu, układ 1500/1100/700 px i dotyk (36 px).",
+      "predecessor": "UI-19, BUG-05",
+      "scope": "Niezależna recenzja PR #47 (baza ui/schedule-day-load / #31), bez zgody na merge: matchesScheduleSearch (słowa, polskie znaki, rejestracja bez spacji, #nr tylko z order_id), visitCountLabel (0,1,2-4,12-14,22-24,112), shiftByDays przez zmianę czasu (TZ=Europe/Warsaw), przycisk ←/→ nie otwiera edytora (klik/Enter), ostrzeżenie kolizji i Anuluj bez zapisu, blokada równoległych przeniesień, wizyta wielodniowa i wizyta poza widocznym tygodniem po przeniesieniu, układ 1500/1100/700 px i dotyk (36 px). UPDATE 2026-12-15 (BUG-05): review HEAD 9c53c4e - wrapper span plannerVisitShift lost onClick (audit-ui-connections failed -> npm test exit 1); check click in 4px gap between ←/→ (now opens editor) and Enter on buttons (onKeyDown guard kept).",
       "paths": [
         "src/schedule.jsx",
         "src/schedule-model.mjs",
@@ -620,7 +620,8 @@
       "branch": null,
       "pr": null,
       "depends": [],
-      "done": "Results in STATE/BACKLOG; defects registered as tasks; merge order recommendation updated."
+      "done": "Results in STATE/BACKLOG; defects registered as tasks; merge order recommendation updated.",
+      "successor": "none (defects BUG-04/BUG-05 fixed; reviews via existing RV-08/RV-09)"
     },
     "BUG-04": {
       "title": "Kompilacja po połączeniu PR #32 i #46: podwójny import countPl w src/company-screens.jsx",
@@ -638,7 +639,9 @@
       "branch": "ui/employees-roster",
       "pr": "#46",
       "depends": [],
-      "done": "#46 alone and octopus #25-#48: npm test, vite build, test:layout, test:ui green."
+      "done": "#46 alone and octopus #25-#48: npm test, vite build, test:layout, test:ui green.",
+      "last_sha": "3150841",
+      "successor": "RV-08"
     },
     "BUG-05": {
       "title": "PR #47 (Terminarz): npm test pada na audycie UI – klikalny <span> plannerVisitShift",
@@ -654,7 +657,9 @@
       "branch": "ui/schedule-search-move",
       "pr": "#47",
       "depends": [],
-      "done": "npm test exit 0 on #47 and combined tree; vite build, test:layout, test:ui green."
+      "done": "npm test exit 0 on #47 and combined tree; vite build, test:layout, test:ui green.",
+      "last_sha": "9c53c4e",
+      "successor": "RV-09"
     }
   },
   "claims": {
@@ -1675,6 +1680,20 @@
       "agent": "Claude",
       "id": "BUG-05",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T05:38:06.810Z",
+      "action": "update",
+      "agent": "Claude",
+      "id": "RV-08",
+      "detail": "Reused as successor of BUG-04 (new HEAD 3150841)."
+    },
+    {
+      "at": "2026-12-15T05:38:06.810Z",
+      "action": "update",
+      "agent": "Claude",
+      "id": "RV-09",
+      "detail": "Reused as successor of BUG-05 (new HEAD 9c53c4e)."
     }
   ]
 }
