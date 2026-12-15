@@ -1061,7 +1061,7 @@
       "title": "Klienci / auta: edytory klienta i pojazdu – walidacja na bieżąco, ostrzeżenia o duplikatach, przebieg ze spacjami, cofnięcie licznika, blokada podwójnego zapisu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "scope": "CustomerEditor/VehicleEditor (src/main.jsx l.359-370, wolne od hunków otwartych PR; #50 zmienia 48 i 315-330, #57 338-353). Na main: przebieg „120 000” odrzucany jako nieprawidłowy, VIN/rok/moc walidowane dopiero po zapisie, brak ostrzeżenia o istniejącym kliencie z tym samym telefonem/e-mailem (2 rekordy), duplikat rej./VIN wykrywany tylko po zapisie w Electron (PWA bez kontroli), brak ostrzeżenia o zmniejszeniu przebiegu, wyścig podwójnego kliknięcia (setBusy). Logika w src/record-editor-model.mjs + testy; bez zmian backendu.",
@@ -1097,6 +1097,16 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-30": {
+      "agent": "Claude",
+      "branch": "ui/record-editor-validation",
+      "paths": [
+        "src/main.jsx",
+        "src/record-editor-model.mjs",
+        "tests/record-editor-model.test.mjs"
+      ],
+      "expires": "2026-12-15T16:58:06.366Z"
     }
   },
   "history": [
@@ -2589,6 +2599,13 @@
       "agent": "Claude",
       "id": "UI-30",
       "detail": "No eligible Claude work: own tasks in REVIEW, RV-xx are Codex reviews, CI-02/BUG-02/BUG-03 depend on unmerged PRs; no merges since ef23854."
+    },
+    {
+      "at": "2026-12-15T16:28:06.366Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-30",
+      "detail": "ui/record-editor-validation src/main.jsx src/record-editor-model.mjs tests/record-editor-model.test.mjs"
     }
   ]
 }
