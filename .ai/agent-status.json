@@ -994,7 +994,7 @@
       "title": "Stan pojazdu › Plan obsług: „Zapisz przypomnienie” bez duplikatów i z obsługą błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "scope": "Zlecenie › Stan pojazdu, sekcja SERVICE FORECAST (VehicleHealthScore w src/main.jsx l.341-352, wywołanie onSchedule l.919): przycisk „Zapisz przypomnienie” przy prognozie z historii nie ma blokady (kilka kliknięć przed przeładowaniem = kilka identycznych przypomnień), błąd api.serviceReminders.add to nieobsłużone odrzucenie bez komunikatu, brak potwierdzenia zapisu. Dodać stan zapisu per wiersz (blokada wszystkich przycisków w trakcie), komunikat błędu (bez prefiksu IPC) i potwierdzenie; reload po zapisie. Bez zmian backendu.",
       "paths": [
@@ -1027,6 +1027,14 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-28": {
+      "agent": "Claude",
+      "branch": "ui/forecast-reminder-safe",
+      "paths": [
+        "src/main.jsx"
+      ],
+      "expires": "2026-12-15T15:06:24.053Z"
     }
   },
   "history": [
@@ -2442,6 +2450,13 @@
       "agent": "Claude",
       "id": "UI-28",
       "detail": "Wykryte przy UI-27: onSchedule w Stanie pojazdu bez blokady i obsługi błędu."
+    },
+    {
+      "at": "2026-12-15T14:36:24.053Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-28",
+      "detail": "ui/forecast-reminder-safe src/main.jsx"
     }
   ]
 }
