@@ -564,6 +564,24 @@
       "pr": "#47",
       "depends": [],
       "done": "Werdykt z dowodami (polecenia + wyniki, zrzuty) w STATE; wady jako osobne zadania."
+    },
+    "UI-20": {
+      "title": "Nowe zlecenie: bez domyślnego pojazdu/klienta, wyszukiwanie słowami, powody blokady zapisu",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "scope": "src/main.jsx NewOrderV2 (Lista i archiwum > + Nowe zlecenie): okno wstępnie wybierało pierwszy pojazd z całej bazy i pierwszego klienta (ryzyko zlecenia na złe auto/właściciela); wyszukiwanie pojazdu jako jedna fraza (\"WA12345\" nie znajduje \"WA 12345\", \"golf kowalski\" nic). Zmiana: brak wyboru domyślnego, wyszukiwanie słowami (bez polskich znaków, rejestracja/VIN bez spacji, telefon właściciela), Enter wybiera jedyny wynik, limit renderowanej listy, lista powodów blokady zapisu, Ctrl+Enter, odmiana licznika pojazdów, pusta baza -> tryb Nowy pojazd. Helpery src/new-order-model.mjs + testy. Bez zmian electron/danych/PWA API. Hunk main.jsx l.253-313 rozłączny z otwartymi PR (#27 l.761+, #44 l.663, #45 l.36/699).",
+      "paths": [
+        "src/main.jsx",
+        "src/new-order-model.mjs",
+        "tests/new-order-model.test.mjs",
+        "src/contrast.css"
+      ],
+      "branch": "ui/new-order-safe-pick",
+      "pr": "",
+      "depends": [],
+      "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron: brak domyślnego pojazdu, wyszukiwanie WA12345/golf kowalski, Enter, blokady, Ctrl+Enter."
     }
   },
   "claims": {
@@ -1439,6 +1457,13 @@
       "agent": "Claude",
       "id": "UI-19",
       "detail": "PR #47 999f70c (base ui/schedule-day-load #31). npm test 262+246 OK, vite build OK, test:layout OK 44/13, test:ui (#30 script, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], Electron probe OK (search golf kowalski/WA12345/lukasz klockow, -> collision warning + Anuluj no DB change, <- move keeps 10:00, 700px no overflow). Successor RV-09 (Codex)."
+    },
+    {
+      "at": "2026-12-15T04:27:49.716Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-20",
+      "detail": "Queue: no eligible Claude/unowned work (RV-01 ChatGPT expired claim protected; RV-02..09 Codex reviews; CI-02/BUG-02/BUG-03 deps unmerged; no PR merged since ef23854). Self-registered."
     }
   ]
 }
