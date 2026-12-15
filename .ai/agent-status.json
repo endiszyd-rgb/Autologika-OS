@@ -1025,7 +1025,7 @@
       "title": "Centrum części: bezpieczna edycja części (dostawca, błędy, podwójny zapis), nowy dostawca bez duplikatów, błędy zmiany statusu w zleceniu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "EditJobPart (Magazyn › części do zleceń): wyczyszczenie/zmiana dostawcy działa (było: stara supplier_name zostaje i nadal pokazuje poprzedniego dostawcę), blokada podwójnego zapisu, komunikat błędu (zamknięte zlecenie) zamiast nieobsłużonego odrzucenia, walidacja ilości/cen z powodami. NewSupplier: blokada podwójnego kliknięcia (2 klik = 2 dostawców), ostrzeżenie o istniejącym dostawcy o tej samej nazwie, błąd zapisu. JobPartsPanel (Centrum zlecenia): błąd zmiany statusu części widoczny. Logika w src/job-part-edit-model.mjs + testy. Hunki main.jsx l.430-431 i 622-628 wolne od otwartych PR (#54 zmienia 417-428).",
@@ -1079,16 +1079,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-29": {
-      "agent": "Claude",
-      "branch": "ui/job-part-edit-safe",
-      "paths": [
-        "src/main.jsx",
-        "src/job-part-edit-model.mjs",
-        "tests/job-part-edit-model.test.mjs"
-      ],
-      "expires": "2026-12-15T16:08:21.095Z"
     }
   },
   "history": [
@@ -2567,6 +2557,13 @@
       "agent": "Claude",
       "id": "RV-20",
       "detail": "Następnik UI-29 (PR #58 da34a51), preferowany właściciel Codex."
+    },
+    {
+      "at": "2026-12-15T15:40:00.541Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-29",
+      "detail": "PR #58 da34a51: npm test exit 0, vite build OK, ui-layout-audit OK 44/13, ui-preview (#30) exit 0 RENDERER_ERRORS [], sonda Electron przed/po (supplier_name, 3 klik=1 dostawca, błąd zamkniętego zlecenia), merge-tree #25-#57 0 konfliktów. Następnik RV-20 (Codex)."
     }
   ]
 }
