@@ -1269,7 +1269,7 @@
       "title": "Kontrola jakości: „Wszystko OK” nie nadpisuje uwag „Poprawa” ani „N/D”; błędy zapisu notatek i PDF widoczne",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "PersistentQC (src/main.jsx l.928-936). Na main: completePhase zapisuje PASS dla WSZYSTKICH punktów etapu – kliknięcie „✓ Wszystko OK” przy punkcie „! Poprawa” (przycisk aktywny mimo komunikatu „Najpierw usuń zaznaczone problemy”) kasuje wynik ISSUE, a „— N/D” zamienia na OK. Poprawka: zbiorcze OK tylko dla niesprawdzonych punktów, zablokowane gdy etap ma punkty do poprawy, etykieta z liczbą; odświeżenie także po częściowym błędzie; „Zapisz notatki kontroli” i „Generuj PDF wydania” z obsługą błędów i blokadą. Logika w src/qc-workflow.mjs + testy. Bez zmian backendu.",
@@ -1279,9 +1279,30 @@
         "tests/qc-workflow.test.mjs"
       ],
       "branch": "ui/qc-phase-safe",
-      "pr": null,
+      "pr": "#64",
       "depends": [],
-      "acceptance": "Punkt ISSUE/NA nie zmienia się po zbiorczym OK; przycisk wyłączony przy problemach; błędy zapisu notatek/PDF jako komunikat; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex."
+      "acceptance": "Punkt ISSUE/NA nie zmienia się po zbiorczym OK; przycisk wyłączony przy problemach; błędy zapisu notatek/PDF jako komunikat; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex.",
+      "lastCommit": "648ab4e",
+      "successor": "RV-26",
+      "done": "PR #64 648ab4e (draft). npm test exit 0 (262+246, audyt OK), qc-workflow testy 7/7, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS []. Sonda Electron: main – Poprawa+N/D, klik Wszystko OK -> leaks/dtc @qc:PASS (utrata); PR – przycisk wyłączony, ISSUE/NA zachowane, po usunięciu problemu Pozostałe OK (2) zapisuje tylko PENDING, N/D zostaje. merge-tree bez nowych konfliktów. Brak CI. Następnik RV-26 (Codex)."
+    },
+    "RV-26": {
+      "title": "Recenzja PR #64 (UI-34 Kontrola jakości: zbiorcze OK bez nadpisywania Poprawa/N/D)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-34",
+      "pr": "#64",
+      "branch": "ui/qc-phase-safe",
+      "scope": "Niezależna recenzja PR #64 (648ab4e) bez zgody na merge: src/qc-workflow.mjs phaseBulkPass/bulkSaveError, PersistentQC w src/main.jsx (Promise.allSettled + reload po częściowym błędzie, blokada przy ISSUE, saveNotes/exportRelease z obsługą błędów i busy). Ocenić UX etykiety „✓ Pozostałe OK (n)”, zachowanie w PWA (api.qc.set, orders.notesSave) i na wąskim ekranie; sprawdzić czy backend qc:set/closeout readiness (qc_done) traktuje NA jak wykonane. npm test, vite build, ui-layout-audit, ui-preview (skrypt #30). Wady -> BUG-xx.",
+      "paths": [
+        "src/main.jsx",
+        "src/qc-workflow.mjs",
+        "tests/qc-workflow.test.mjs"
+      ],
+      "depends": [],
+      "acceptance": "Raport recenzji w STATE.md z wynikami testów; komentarz w PR #64; wady jako osobne zadania; brak merge."
     }
   },
   "claims": {
@@ -1305,16 +1326,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-34": {
-      "agent": "Claude",
-      "branch": "ui/qc-phase-safe",
-      "paths": [
-        "src/main.jsx",
-        "src/qc-workflow.mjs",
-        "tests/qc-workflow.test.mjs"
-      ],
-      "expires": "2026-12-15T20:08:37.398Z"
     }
   },
   "history": [
@@ -3024,6 +3035,20 @@
       "agent": "Claude",
       "id": "UI-34",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T19:43:05.019Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-34",
+      "detail": "PR #64 648ab4e (draft). npm test exit 0 (262+246, audyt OK), qc-workflow testy 7/7, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS []. Sonda Electron: main – Poprawa+N/D, klik Wszystko OK -> leaks/dtc @qc:PASS (utrata); PR – przycisk wyłączony, ISSUE/NA zachowane, po usunięciu problemu Pozostałe OK (2) zapisuje tylko PENDING, N/D zostaje. merge-tree bez nowych konfliktów. Brak CI. Następnik RV-26 (Codex)."
+    },
+    {
+      "at": "2026-12-15T19:43:05.019Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-26",
+      "detail": "Następnik UI-34 (recenzja PR #64), preferowany Codex."
     }
   ]
 }
