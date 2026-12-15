@@ -1193,7 +1193,7 @@
       "title": "Wydanie pojazdu: WYDAJ POJAZD odporne na podwójne kliknięcie i wyjątki",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": null,
       "scope": "CloseoutPanel.complete (src/main.jsx l.656-661; #44 dodaje linię po 665 – bez nakładania). Na main: dwa kliknięcia w tej samej klatce = 2 wywołania closeout.complete (drugie: „Zlecenie jest już zamknięte” jako błąd po udanym wydaniu), wyjątek z closeout.complete/onClosed/reload (PWA, syncCloseoutAutomation) zostawia „WYDAWANIE…” na zawsze bez komunikatu. Bez potwierdzenia (decyzja: wydanie jednym kliknięciem) i bez zmian backendu.",
@@ -1229,6 +1229,16 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-33": {
+      "agent": "Claude",
+      "branch": "ui/closeout-release-safe",
+      "paths": [
+        "src/main.jsx",
+        "src/closeout-model.mjs",
+        "tests/closeout-model.test.mjs"
+      ],
+      "expires": "2026-12-15T19:06:53.733Z"
     }
   },
   "history": [
@@ -2847,6 +2857,13 @@
       "agent": "Claude",
       "id": "UI-33",
       "detail": "Wykryte przy UI-32 (kandydat z punktu wznowienia)."
+    },
+    {
+      "at": "2026-12-15T18:36:53.733Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-33",
+      "detail": "ui/closeout-release-safe src/main.jsx src/closeout-model.mjs tests/closeout-model.test.mjs"
     }
   ]
 }
