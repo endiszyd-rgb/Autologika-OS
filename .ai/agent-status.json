@@ -610,7 +610,7 @@
       "title": "Integracja otwartych PR #25-#48 (po QA-05 doszły #42-#48): konflikty + pełne testy na połączonym drzewie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "QA-05",
       "scope": "Verification only, no app code. Since QA-05 (#25-#41) seven PRs #42-#48 were added, four touch src/main.jsx (#43? #44 #45 #48) and #48 touches src/modal-behavior.js. Pairwise git merge-tree of all 24 open PRs, octopus merge onto main ef23854 in a local throwaway branch (not pushed), npm test, vite build, test:layout, test:ui on combined tree. Register defects as tasks.",
@@ -634,6 +634,14 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
+    },
+    "QA-06": {
+      "agent": "Claude",
+      "branch": "qa/integration-all-prs",
+      "paths": [
+        "docs/qa/qa-06-integration.md"
+      ],
+      "expires": "2026-12-15T05:57:31.590Z"
     }
   },
   "history": [
@@ -1552,6 +1560,13 @@
       "agent": "Claude",
       "id": "QA-06",
       "detail": "No eligible Claude/unowned work: all Claude tasks REVIEW, RV-02..10/CI-02/BUG-02/BUG-03 Codex or dependency on unmerged PRs (#40/#43/#27/#29/#30), RV-01 ChatGPT expired claim unresolved. 7 PRs added since QA-05 integration."
+    },
+    {
+      "at": "2026-12-15T05:27:31.590Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "QA-06",
+      "detail": "qa/integration-all-prs docs/qa/qa-06-integration.md"
     }
   ]
 }
