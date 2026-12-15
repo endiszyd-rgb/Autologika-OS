@@ -61,3 +61,33 @@ test('day load counts booked minutes within opening hours against bay capacity',
  assert.equal(dayLoad(rows,day,{bays:[],openingHour:8,closingHour:18}).level,'none')
  assert.equal(dayLoad(rows,day,{bays:['A'],openingHour:18,closingHour:8}).capacityMinutes,0)
 })
+
+test('schedule search matches words in any order, without Polish diacritics and compact plates',async()=>{
+ const {matchesScheduleSearch}=await import('../src/schedule-model.mjs')
+ const row={title:'Wymiana klocków',plate:'WA 12345',make:'Volkswagen',model:'Golf',customer:'Łukasz Kowalski',order_id:17,work_summary:'Hamulce przód'}
+ for(const q of ['','golf kowalski','kowalski golf','lukasz','WA12345','wa 12345','klockow','#17','hamulce przod'])assert.equal(matchesScheduleSearch(row,q),true,q)
+ for(const q of ['passat','golf nowak','WA99999','#18'])assert.equal(matchesScheduleSearch(row,q),false,q)
+ assert.equal(matchesScheduleSearch({title:'Rezerwacja'},'rezerwacja'),true)
+ assert.equal(matchesScheduleSearch({title:'Rezerwacja'},'-'),false)
+ assert.equal(matchesScheduleSearch({id:5,order_id:9,title:'Olej'},'#5'),false,'appointment id is not an order number')
+ assert.equal(matchesScheduleSearch({id:5,order_id:9,title:'Olej'},'#9'),true)
+})
+
+test('visit counter uses Polish plural forms',async()=>{
+ const {visitCountLabel}=await import('../src/schedule-model.mjs')
+ const cases={0:'0 wizyt',1:'1 wizyta',2:'2 wizyty',4:'4 wizyty',5:'5 wizyt',12:'12 wizyt',14:'14 wizyt',22:'22 wizyty',25:'25 wizyt',112:'112 wizyt',124:'124 wizyty'}
+ for(const [n,label] of Object.entries(cases))assert.equal(visitCountLabel(Number(n)),label)
+})
+
+test('shiftByDays moves to the adjacent day keeping local time and duration',async()=>{
+ const {shiftByDays}=await import('../src/schedule-model.mjs')
+ const start=new Date(2026,9,23,9,30),end=new Date(2026,9,23,11,0)
+ const next=shiftByDays({id:1,bay:'A',start_at:start.toISOString(),end_at:end.toISOString()},1),prev=shiftByDays({start_at:start.toISOString(),end_at:end.toISOString()},-1)
+ assert.equal(new Date(next.start_at).getDate(),24);assert.equal(new Date(next.start_at).getHours(),9);assert.equal(new Date(next.end_at)-new Date(next.start_at),end-start)
+ assert.equal(next.id,1);assert.equal(next.bay,'A')
+ assert.equal(new Date(prev.start_at).getDate(),22);assert.equal(new Date(prev.start_at).getHours(),9)
+ assert.equal(shiftByDays({start_at:'x',end_at:end.toISOString()},1),null)
+ // across DST change (Europe/Warsaw 2026-10-25): wall-clock start is kept
+ const dst=shiftByDays({start_at:new Date(2026,9,24,9,0).toISOString(),end_at:new Date(2026,9,24,10,0).toISOString()},1)
+ assert.equal(new Date(dst.start_at).getHours(),9)
+})
