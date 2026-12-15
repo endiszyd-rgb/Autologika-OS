@@ -969,7 +969,7 @@
         "src/platform/pwa-api.js",
         "tests/pwa-job-parts.test.mjs"
       ],
-      "expires": "2026-12-15T14:07:47.161Z"
+      "expires": "2026-12-15T14:09:05.641Z"
     }
   },
   "history": [
@@ -2315,6 +2315,13 @@
       "agent": "Claude",
       "id": "BUG-08",
       "detail": "fix/pwa-job-parts-batch src/platform/pwa-api.js tests/pwa-job-parts.test.mjs"
+    },
+    {
+      "at": "2026-12-15T13:39:05.641Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-08",
+      "detail": ""
     }
   ]
 }
