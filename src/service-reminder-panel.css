@@ -1,0 +1,19 @@
+/* Zakładka „Przypomnienia” w zleceniu (src/service-reminder-panel.jsx) */
+.reminderForm{margin-bottom:12px}
+.reminderPresets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 10px}
+.reminderPresets>span{font-size:11px;color:var(--text2)}
+.reminderPresets button{min-height:32px;padding:4px 10px;font-size:12px}
+.reminderPresets button.active{border-color:var(--gold);color:var(--gold);font-weight:700}
+.reminderPresets button:disabled{opacity:.5;cursor:not-allowed}
+.reminderPresets .reminderClear{background:transparent;border-style:dashed}
+.reminderIssues,.reminderWarnings{margin:6px 0;padding:9px 11px 9px 26px;font-size:12px}
+.reminderWarnings{border:1px solid var(--line);border-radius:9px;color:var(--orange,#f5b544)}
+.reminderForm input[aria-invalid="true"]{border-color:var(--red)}
+.reminderCount{font-size:12px}
+.serviceReminder .reminderUrgency{font-style:normal;font-weight:700}
+.serviceReminder.urgency-overdue{border-left:3px solid var(--red);padding-left:9px}
+.serviceReminder.urgency-overdue .reminderUrgency{color:var(--red)}
+.serviceReminder.urgency-soon{border-left:3px solid var(--orange,#f5b544);padding-left:9px}
+.serviceReminder.urgency-soon .reminderUrgency{color:var(--orange,#f5b544)}
+.serviceReminder button{flex-shrink:0;min-height:36px}
+@media (max-width:640px){.reminderPresets button{min-height:40px}.serviceReminder{flex-wrap:wrap}.serviceReminder button{width:100%}}
