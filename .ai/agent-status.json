@@ -627,7 +627,7 @@
       "title": "Kompilacja po połączeniu PR #32 i #46: podwójny import countPl w src/company-screens.jsx",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "QA-06",
       "scope": "QA-06 octopus merge #25-#48 on main ef23854: npm test green but vite build fails: src/company-screens.jsx (8:8) The symbol countPl has already been declared. #32 (UI-05) imports countPl(value,forms[]) from format.mjs, #46 (UI-18) imports countPl(count,one,few,many) from employees-model.mjs. Each PR builds alone; whichever merges second breaks main build. Fix in PR #46 (branch ui/employees-roster, no new PR): rename employees-model export to countWithForms (+tests, company-screens usages).",
@@ -681,16 +681,6 @@
         "docs/qa/qa-06-integration.md"
       ],
       "expires": "2026-12-15T06:02:03.719Z"
-    },
-    "BUG-04": {
-      "agent": "Claude",
-      "branch": "ui/employees-roster",
-      "paths": [
-        "src/employees-model.mjs",
-        "tests/employees-model.test.mjs",
-        "src/company-screens.jsx"
-      ],
-      "expires": "2026-12-15T06:02:06.458Z"
     },
     "BUG-05": {
       "agent": "Claude",
@@ -1694,6 +1684,13 @@
       "agent": "Claude",
       "id": "RV-09",
       "detail": "Reused as successor of BUG-05 (new HEAD 9c53c4e)."
+    },
+    {
+      "at": "2026-12-15T05:38:08.906Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-04",
+      "detail": "PR #46 3150841: countPl->countWithForms in employees-model/tests/company-screens. #46 alone: npm test exit 0, vite build OK, test:layout OK 45/14. QA-06 octopus #25-#48 on main ef23854 + fixes: npm test exit 0 (262+329, audit OK), vite build OK, test:layout OK 45/14, test:ui exit 0 RENDERER_ERRORS [] (ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw, xvfb). Successor: RV-08 (Codex, updated)."
     }
   ]
 }
