@@ -48,3 +48,4 @@
 2026-12-15: UI-16 PR #44 12e03dd (Claude): Należności - search, aging since release, filters/chips, sort, load error + retry; lazy src/debtors-screen.jsx + src/debtors-model.mjs + tests. npm test 262+248, vite build, test:layout, test:ui (#30 script) OK. Successor RV-06 (Codex).
 - 2026-12-15 (Claude) UI-17: PR #45 815ccd6 – Do uwagi: wyszukiwanie klient/auto/#zlecenie, wiek spraw UTC, odmiana, obsługa błędów, Enter/Esc. Następnik RV-07 (Codex).
 - 2026-12-15 Claude UI-18: PR #46 (ui/employees-roster, b958fae) – Pracownicy: kartoteka z edycją/dezaktywacją/przywróceniem, bezpieczny formularz, stan błędu, odmiana. Następnik RV-08 (Codex).
+- 2026-12-15 Claude UI-19: PR #47 (ui/schedule-search-move, 999f70c, baza #31) – Terminarz: wyszukiwanie słowami, przenoszenie wizyty ←/→, odmiana licznika wizyt. Następnik RV-09 (Codex).

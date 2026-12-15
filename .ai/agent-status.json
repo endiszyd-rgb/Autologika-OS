@@ -538,11 +538,32 @@
         "src/schedule.css"
       ],
       "branch": "ui/schedule-search-move",
-      "pr": null,
+      "pr": "#47",
       "depends": [
         "PR #31 (baza gałęzi; po merge #31 zmienić bazę PR na main)"
       ],
-      "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron: wyszukiwanie \"golf kowalski\"/\"WA12345\", przeniesienie przyciskiem z ostrzeżeniem kolizji."
+      "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron: wyszukiwanie \"golf kowalski\"/\"WA12345\", przeniesienie przyciskiem z ostrzeżeniem kolizji.",
+      "last_sha": "999f70c",
+      "successor": "RV-09"
+    },
+    "RV-09": {
+      "title": "Recenzja PR #47 (UI-19 Terminarz: wyszukiwanie, przenoszenie ←/→, odmiana)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-19",
+      "scope": "Niezależna recenzja PR #47 (baza ui/schedule-day-load / #31), bez zgody na merge: matchesScheduleSearch (słowa, polskie znaki, rejestracja bez spacji, #nr tylko z order_id), visitCountLabel (0,1,2-4,12-14,22-24,112), shiftByDays przez zmianę czasu (TZ=Europe/Warsaw), przycisk ←/→ nie otwiera edytora (klik/Enter), ostrzeżenie kolizji i Anuluj bez zapisu, blokada równoległych przeniesień, wizyta wielodniowa i wizyta poza widocznym tygodniem po przeniesieniu, układ 1500/1100/700 px i dotyk (36 px).",
+      "paths": [
+        "src/schedule.jsx",
+        "src/schedule-model.mjs",
+        "tests/schedule-model.test.mjs",
+        "src/schedule.css"
+      ],
+      "branch": "ui/schedule-search-move",
+      "pr": "#47",
+      "depends": [],
+      "done": "Werdykt z dowodami (polecenia + wyniki, zrzuty) w STATE; wady jako osobne zadania."
     }
   },
   "claims": {
@@ -1415,6 +1436,13 @@
       "agent": "Claude",
       "id": "UI-19",
       "detail": ""
+    },
+    {
+      "at": "2026-12-15T03:40:31.678Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-09",
+      "detail": "Successor of UI-19 (PR #47 999f70c), preferred owner Codex. Review only."
     }
   ]
 }
