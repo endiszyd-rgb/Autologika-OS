@@ -1318,7 +1318,9 @@
       "branch": null,
       "pr": null,
       "depends": [],
-      "acceptance": "Wynik w STATE/BACKLOG; wady zarejestrowane/naprawione; kolejność merge zaktualizowana."
+      "acceptance": "Wynik w STATE/BACKLOG; wady zarejestrowane/naprawione; kolejność merge zaktualizowana.",
+      "successor": "none (brak wady; recenzje RV-11..RV-26 Codex istnieja, CI-02 czeka na #29/#30)",
+      "lastCommit": "qa/integration-all-prs 242b59d (lokalnie)"
     }
   },
   "claims": {

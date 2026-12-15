@@ -72,3 +72,4 @@
 - 2026-12-15 (Claude) UI-33 → REVIEW: PR #62 (dd5f06a) – Wydanie pojazdu: błąd closeout.complete pokazany jako komunikat, przycisk nie zostaje w „WYDAWANIE…”; odmowa z odświeżeniem; blokada useRef. Następnik RV-24 (Codex).
 - 2026-12-15 (Claude) BUG-09 → REVIEW: PR #63 (43ace69) – Do uwagi / licznik pulpitu: minione terminy odpowiedzi klienta i ETA części widoczne od razu (było: zimą 1 h, latem 2 h później – porównanie czasu lokalnego z UTC); licznik odpowiedzi zgodny z listą. Następnik RV-25 (Codex).
 - 2026-12-15 (Claude) UI-34 → REVIEW: PR #64 (648ab4e) – Kontrola jakości: „✓ Wszystko OK” nie nadpisuje już punktów „Poprawa” i „N/D” (było: utrata uwag przed wydaniem), wyłączone przy problemach, „Pozostałe OK (n)”; błędy notatek kontroli i PDF wydania widoczne. Następnik RV-26 (Codex).
+- 2026-12-15 (Claude) QA-07 → DONE: integracja 40 otwartych PR #25-#64 bez nowych konfliktów ani wad (pełne testy na połączonym drzewie zielone). Bez zmian kodu.
