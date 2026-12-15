@@ -450,7 +450,7 @@
       "title": "Do uwagi (Centrum priorytetów): wyszukiwanie klienta/auta, poprawny wiek spraw, obsługa błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "scope": "Notifications page (Do uwagi) in src/main.jsx + src/attention-center.mjs. Verified defects: search placeholder promises Auto/klient but filterAttention ignores customer/make/model/order id and displayed text (Czekamy na klienta); plate must match without spaces, words any order. ageLabel parses SQLite UTC CURRENT_TIMESTAMP (opened_at, decided_at, created_at) as local time (1-2 h off) and says 1 dni temu; sort mixes UTC/local strings. api.notifications.list rejection unhandled (no error/retry), Zalatwione: no busy/double-click guard, rejection unhandled; 1 widocznych plural. Enter opens single result, Esc clears. No electron/data/PWA API change.",
       "paths": [
@@ -466,7 +466,19 @@
       "last_sha": ""
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-17": {
+      "agent": "Claude",
+      "branch": "ui/attention-search-age",
+      "paths": [
+        "src/main.jsx",
+        "src/attention-center.mjs",
+        "tests/attention-center.test.mjs",
+        "src/studio.css"
+      ],
+      "expires": "2026-12-15T01:57:46.866Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -1194,6 +1206,13 @@
       "agent": "Claude",
       "id": "UI-17",
       "detail": "Queue had no eligible Claude/unowned work (RV-01..06 Codex reviews, CI-02/BUG-02/BUG-03 blocked; no PR merged since ef23854). Do uwagi screen free of open PR hunks."
+    },
+    {
+      "at": "2026-12-15T01:27:46.866Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-17",
+      "detail": "ui/attention-search-age src/main.jsx src/attention-center.mjs tests/attention-center.test.mjs src/studio.css"
     }
   ]
 }
