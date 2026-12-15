@@ -12,6 +12,8 @@ export function cleanApiError(reason){
 
 const pad=value=>String(value).padStart(2,'0')
 const validDate=date=>date instanceof Date&&!Number.isNaN(date.getTime())?date:null
+// Date normalizuje 10:60 do 11:00 – zakres sprawdzamy przed utworzeniem daty
+const validClock=(h,mi,s)=>+h<=23&&+mi<=59&&+s<=59
 
 // SQLite CURRENT_TIMESTAMP („2026-12-15 17:05:00”) jest w UTC; ISO ze strefą (PWA) bez zmian;
 // „2026-12-15T18:30” z pola datetime-local (termin odpowiedzi) oraz sama data – czas lokalny.
@@ -22,16 +24,19 @@ export function parseContactTime(value){
  let match=text.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/)
  if(match){
   const[,y,mo,d,h,mi,s='0']=match
+  if(!validClock(h,mi,s))return null
   const date=new Date(Date.UTC(+y,+mo-1,+d,+h,+mi,+s))
   return date.getUTCFullYear()===+y&&date.getUTCMonth()===+mo-1&&date.getUTCDate()===+d?date:null
  }
  match=text.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2}))?)?$/)
  if(match){
   const[,y,mo,d,h='0',mi='0',s='0']=match
+  if(!validClock(h,mi,s))return null
   const date=new Date(+y,+mo-1,+d,+h,+mi,+s)
   return date.getFullYear()===+y&&date.getMonth()===+mo-1&&date.getDate()===+d?date:null
  }
- if(/^\d{4}-\d{2}-\d{2}T.*(Z|[+-]\d{2}:?\d{2})$/i.test(text))return validDate(new Date(text))
+ match=text.match(/^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/i)
+ if(match)return validClock(match[1],match[2],match[3]||'0')?validDate(new Date(text)):null
  return null
 }
 
@@ -110,4 +115,11 @@ export function pendingRepliesLabel(count){
  if(n===1)return '1 kontakt czeka na odpowiedź'
  if(last>=2&&last<=4&&!(lastTwo>=12&&lastTwo<=14))return `${n} kontakty czekają na odpowiedź`
  return `${n} kontaktów czeka na odpowiedź`
+}
+
+// Zapis i odświeżenie listy to dwa kroki: błąd odświeżenia po udanym zapisie nie może wyglądać jak niezapisany kontakt
+export async function saveThenReload(save,reload){
+ const result=await save()
+ try{await reload();return {saved:true,result,refreshError:null}}
+ catch(reason){return {saved:true,result,refreshError:cleanApiError(reason)}}
 }

@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react'
 import {confirmAction} from './confirmation-dialog.jsx'
 import {formatPhone} from './format.mjs'
-import {CHANNELS,CHANNEL_LABELS,REPLY_PRESETS,cleanApiError,contactTimeIso,emptyContactDraft,fillTemplate,formatContactTime,hasPhone,pendingRepliesLabel,replyPreset,replyState,sortContacts,validateContactDraft} from './communication-model.mjs'
+import {CHANNELS,CHANNEL_LABELS,REPLY_PRESETS,cleanApiError,contactTimeIso,emptyContactDraft,fillTemplate,formatContactTime,hasPhone,pendingRepliesLabel,replyPreset,replyState,saveThenReload,sortContacts,validateContactDraft} from './communication-model.mjs'
 import './communication-panel.css'
 
 // Zakładka „Kontakt” w Centrum zlecenia – Windows i PWA (api.communications, api.templates, api.system)
@@ -31,11 +31,11 @@ export function CommunicationPanel({api,order,rows,reload,Panel,Empty,money=valu
   apply()
  }
  const persist=async()=>{
-  await api.communications.add(order.id,check.data)
+  const outcome=await saveThenReload(()=>api.communications.add(order.id,check.data),reload)
   setD(value=>({...emptyContactDraft(order),direction:value.direction,channel:value.channel,contact_name:value.contact_name}))
   setTemplateId('');setTried(false)
   setMessage(`Zapisano kontakt${check.data.needs_reply?' – czekamy na odpowiedź':''}`)
-  await reload()
+  if(outcome.refreshError)setError(`Kontakt zapisany, ale nie odświeżono listy: ${outcome.refreshError}. Przełącz zakładkę, aby wczytać ponownie.`)
  }
  const save=async event=>{
   event?.preventDefault?.()
@@ -52,7 +52,7 @@ export function CommunicationPanel({api,order,rows,reload,Panel,Empty,money=valu
  const resolve=async row=>{
   if(resolving.current.has(row.id))return
   resolving.current.add(row.id);setBusyId(row.id);setError('');setMessage('')
-  try{await api.communications.resolve(row.id);await reload()}
+  try{const outcome=await saveThenReload(()=>api.communications.resolve(row.id),reload);if(outcome.refreshError)setError(`Odpowiedź oznaczona, ale nie odświeżono listy: ${outcome.refreshError}`)}
   catch(reason){setError(`Nie oznaczono odpowiedzi: ${cleanApiError(reason)}`)}
   finally{resolving.current.delete(row.id);setBusyId(null)}
  }

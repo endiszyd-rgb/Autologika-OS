@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {cleanApiError,fillTemplate,formatContactTime,hasPhone,parseContactTime,pendingRepliesLabel,replyPreset,replyState,sortContacts,validateContactDraft} from '../src/communication-model.mjs'
+import {saveThenReload,cleanApiError,fillTemplate,formatContactTime,hasPhone,parseContactTime,pendingRepliesLabel,replyPreset,replyState,sortContacts,validateContactDraft} from '../src/communication-model.mjs'
 
 test('SQLite created_at is UTC, datetime-local reply term is local, ISO with zone kept', () => {
   assert.equal(parseContactTime('2026-12-15 17:05:00').toISOString(), '2026-12-15T17:05:00.000Z')
@@ -63,4 +63,23 @@ test('template placeholders, sorting, plural and IPC error text', () => {
   assert.equal(cleanApiError(new Error("Error invoking remote method 'communications:add': Error: SQLITE_BUSY")), 'SQLITE_BUSY')
   assert.match(replyPreset('tomorrow', new Date(2026, 11, 31, 22, 0)), /^2027-01-01T09:00$/)
   assert.match(replyPreset('2h', new Date(2026, 11, 15, 12, 30)), /^2026-12-15T14:30$/)
+})
+
+test('out-of-range clock values are rejected, not normalized (RV-22)', () => {
+  for (const bad of ['2026-12-15T10:60', '2026-12-15T24:00', '2026-12-15T10:00:60', '2026-12-15 10:60:00', '2026-12-15 24:00:00', '2026-12-15 10:59:60', '2026-12-15T10:60:00Z', '2026-12-15T25:00:00+01:00']) assert.equal(parseContactTime(bad), null, bad)
+  assert.equal(parseContactTime('2026-12-15 23:59:59').toISOString(), '2026-12-15T23:59:59.000Z')
+  assert.equal(parseContactTime('2026-12-15T00:00').getHours(), 0)
+  const now = new Date(2026, 11, 15, 12, 0)
+  assert.equal(validateContactDraft({ message: 'x', channel: 'SMS', needs_reply: true, reply_due_at: '2026-12-15T10:60' }, { now }).ok, false)
+})
+
+test('save succeeded but reload failed is reported as saved (RV-22)', async () => {
+  const calls = []
+  const outcome = await saveThenReload(async () => { calls.push('add'); return { id: 7 } }, async () => { calls.push('reload'); throw new Error("Error invoking remote method 'communications:list': Error: SQLITE_BUSY") })
+  assert.deepEqual(calls, ['add', 'reload'])
+  assert.deepEqual(outcome, { saved: true, result: { id: 7 }, refreshError: 'SQLITE_BUSY' })
+  assert.deepEqual(await saveThenReload(async () => 1, async () => {}), { saved: true, result: 1, refreshError: null })
+  let reloaded = false
+  await assert.rejects(saveThenReload(async () => { throw new Error('zamknięte zlecenie') }, async () => { reloaded = true }), /zamknięte zlecenie/)
+  assert.equal(reloaded, false)
 })
