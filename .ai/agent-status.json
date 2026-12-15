@@ -569,7 +569,7 @@
       "title": "Nowe zlecenie: bez domyślnego pojazdu/klienta, wyszukiwanie słowami, powody blokady zapisu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "scope": "src/main.jsx NewOrderV2 (Lista i archiwum > + Nowe zlecenie): okno wstępnie wybierało pierwszy pojazd z całej bazy i pierwszego klienta (ryzyko zlecenia na złe auto/właściciela); wyszukiwanie pojazdu jako jedna fraza (\"WA12345\" nie znajduje \"WA 12345\", \"golf kowalski\" nic). Zmiana: brak wyboru domyślnego, wyszukiwanie słowami (bez polskich znaków, rejestracja/VIN bez spacji, telefon właściciela), Enter wybiera jedyny wynik, limit renderowanej listy, lista powodów blokady zapisu, Ctrl+Enter, odmiana licznika pojazdów, pusta baza -> tryb Nowy pojazd. Helpery src/new-order-model.mjs + testy. Bez zmian electron/danych/PWA API. Hunk main.jsx l.253-313 rozłączny z otwartymi PR (#27 l.761+, #44 l.663, #45 l.36/699).",
       "paths": [
@@ -618,18 +618,6 @@
         "scripts/ui-preview.cjs"
       ],
       "expires": "2026-12-15T03:34:04Z"
-    },
-    "UI-20": {
-      "agent": "Claude",
-      "branch": "ui/new-order-safe-pick",
-      "paths": [
-        "src/main.jsx",
-        "src/new-order-model.mjs",
-        "tests/new-order-model.test.mjs",
-        "src/contrast.css",
-        "src/modal-behavior.js"
-      ],
-      "expires": "2026-12-15T05:04:46.862Z"
     }
   },
   "history": [
@@ -1534,6 +1522,13 @@
       "agent": "Claude",
       "id": "RV-10",
       "detail": "Successor of UI-20 (PR #48 a1102a3), preferred owner Codex. Review only."
+    },
+    {
+      "at": "2026-12-15T04:39:04.668Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-20",
+      "detail": "PR #48 a1102a3 (ui/new-order-safe-pick). npm test 262+248 OK, vite build OK, test:layout OK 44/13, test:ui (#30 script, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], Electron probe OK (no default vehicle + blocker, focus in search, PZ842KL/octavia pz -> 1, Enter selects, active order blocks until confirmed, Ctrl+Enter creates order on XC60, new vehicle owner empty + 3 blockers, narrow window no overflow). merge-tree clean vs #26/#27/#28/#32/#33/#34/#44/#45/#47. No CI (pr-checks.yml not on main). Successor RV-10 (Codex)."
     }
   ]
 }
