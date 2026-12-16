@@ -1689,6 +1689,24 @@
       "paths": [],
       "depends": [],
       "acceptance": "Raport recenzji w komentarzu PR #74 z wynikami testów; wykryte wady zarejestrowane jako BUG-xx; brak merge."
+    },
+    "UI-43": {
+      "title": "Zlecenie › Diagnoza › Copilot: przeniesienie hipotez bez nadpisywania pracy mechanika, wyniki nieaktualnego zlecenia, błędy",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "DiagnosticAssistant (src/main.jsx l.673-695, poza hunkami otwartych PR). Na main: „Przenieś hipotezy i testy do karty” bez ostrzeżenia nadpisuje wpisane ręcznie pola Hipotezy i plan testów oraz Zalecenie (utrata pracy mechanika); wynik analizy uruchomionej dla poprzedniego zlecenia może trafić do nowo otwartego; brak blokady podwójnego uruchomienia; błąd analizy z prefiksem IPC.",
+      "paths": [
+        "src/main.jsx",
+        "src/diagnostic-assistant.mjs",
+        "tests/diagnostic-assistant.test.mjs"
+      ],
+      "branch": "ui/diagnostic-copilot-safe-apply",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Puste pola: wypełnienie jak dotąd; niepuste i różne: potwierdzenie, wynik dopisany pod istniejącym tekstem (nic nie znika), anulowanie = brak zmian; ponowne kliknięcie nie dubluje; wynik po zmianie zlecenia odrzucony; komunikat błędu bez prefiksu IPC; testy modelu; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -3925,6 +3943,13 @@
       "agent": "Claude",
       "id": "UI-42",
       "detail": "PR #74 d0439cd (ui/order-diagnosis-safe-save, draft). npm test exit 0 (262+248), order-diagnosis-model 6/6, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron main->PR: wyjątek zapisu Uncaught->alert, podwójny klik 2->1 zapis, knowledge {ok:false} cisza->alert, 3 kliknięcia 3->1 wpis, niezapisane zmiany blokują bazę wiedzy, wyjątek timera Uncaught->toast. merge-tree vs #3,#25-#73: 0 konfliktów (tylko #21 – do zamknięcia). Brak CI. Następnik RV-36."
+    },
+    {
+      "at": "2026-12-16T06:27:58.444Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-43",
+      "detail": "Brak kwalifikującej pracy; punkt wznowienia UI-42 (DiagnosticAssistant)"
     }
   ]
 }
