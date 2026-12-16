@@ -1620,6 +1620,24 @@
       "paths": [],
       "depends": [],
       "acceptance": "Komentarz recenzji na PR #72 z wynikami testów i sondą błędu workTemplates:list/create; wady zarejestrowane osobno; brak merge."
+    },
+    "UI-41": {
+      "title": "Wycena (QuoteModal): wysyłka do akceptacji i zapis decyzji z obsługą odmów i błędów, błąd wczytania z ponowieniem",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "QuoteModal w src/main.jsx l.294-313 (Zlecenie › Wycena; wolne od hunków otwartych PR: #61 kończy się na l.285, #50 zaczyna od l.315): load() bez catch – błąd quotes.get = wieczne ładowanie; „Wyślij ten zakres do akceptacji” ignoruje {ok:false,reason:EMPTY_QUOTE} (fałszywy sukces) i nie łapie wyjątków (requireEditableOrder; w PWA quotes.requestApproval = unavailable -> Uncaught (in promise) bez komunikatu); „✓ Zapisz decyzję w zleceniu” bez catch (assertApprovalQuoteAmount rzuca) i bez blokady; Kopiuj link bez catch; błędy z prefiksem IPC i bez role=alert. Logika w src/quote-modal-model.mjs + test.",
+      "paths": [
+        "src/main.jsx",
+        "src/quote-modal-model.mjs",
+        "tests/quote-modal-model.test.mjs"
+      ],
+      "branch": "ui/quote-modal-safe",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Błąd quotes.get: komunikat role=alert + Spróbuj ponownie zamiast wiecznego ładowania; requestApproval {ok:false}/wyjątek: czytelny komunikat, brak fałszywego sukcesu i brak Uncaught (także PWA – komunikat o aplikacji Windows); accept: blokada podwójnego kliknięcia, komunikat przy wyjątku/odmowie; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -3772,6 +3790,13 @@
       "agent": "Claude",
       "id": "UI-40",
       "detail": "PR #72 04ced89 (draft). npm test exit 0 (262+253), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron (list rzuca/create opóźniony i rzuca): alert+ponowienie, 1 create po podwójnym kliknięciu, potwierdzenie duplikatu, błąd w oknie, 1,5/220,50 zapisane; merge-tree z #35/#37 0 konfliktów. Brak CI. Następnik RV-34 (Codex)."
+    },
+    {
+      "at": "2026-12-16T04:28:19.708Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-41",
+      "detail": "Brak merge od ef23854 i brak kwalifikującej pracy; nowe usprawnienie poza hunkami otwartych PR"
     }
   ]
 }
