@@ -1731,7 +1731,7 @@
       "title": "Wydanie AutoLogika OS PC 1.1.23 z aktualnego main",
       "owner": "Codex",
       "backup": "Claude",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P1",
       "scope": "Explicit Andreas request: publish PC update from ten merged commits since v1.1.22; no unrelated draft PR merges. Bump version, release notes, verify tests/build, publish matching Windows installer/blockmap/latest.yml. Add a controlled release branch entrypoint if connector cannot create tag.",
       "paths": [
@@ -1742,22 +1742,34 @@
       ],
       "branch": "release/windows-pc",
       "depends": [],
-      "acceptance": "Windows release CI success; v1.1.23 EXE, blockmap and latest.yml match version; evidence + Claude follow-up in workflow registry."
-    }
-  },
-  "claims": {
-    "REL-PC-20261216": {
-      "agent": "Codex",
-      "branch": "release/windows-pc",
+      "acceptance": "Windows release CI success; v1.1.23 EXE, blockmap and latest.yml match version; evidence + Claude follow-up in workflow registry.",
+      "last_commit": "ad4954513ede520a81d05ee06034967a5813828f",
+      "release": "v1.1.23",
+      "workflow_run": 49804234887,
+      "evidence": "Published v1.1.23 commit ad4954513ede520a81d05ee06034967a5813828f; Windows CI https://github.com/endiszyd-rgb/Autologika-OS/actions/runs/49804234887 success, 262 CJS + 242 MJS tests, Vite build and UI connections audit success. Assets: EXE 127820045 bytes, blockmap 133164 bytes, latest.yml 1061 bytes. main fast-forwarded to release commit. Source: ten merged commits since v1.1.22; no draft PR merges. Follow-up QA-PC-1.1.23 for Claude: independent installed Windows update test. Local Electron installation failed with socket hang up; authoritative complete tests/build ran on Windows CI.",
+      "successor": "QA-PC-1.1.23",
+      "next_action": "Andreas can update in Settings or download installer; independent installed updater QA assigned to Claude."
+    },
+    "QA-PC-1.1.23": {
+      "title": "Niezależna weryfikacja instalowanej aktualizacji PC 1.1.22 -> 1.1.23",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "REL-PC-20261216",
+      "scope": "Independent post-release test on Windows with a synthetic workshop database: install 1.1.22, preserve customers/orders/settings through update to 1.1.23, verify update notice, release notes, pre-update backup and startup. Verify DVI, VIN copy, repair hours and attention notes in installed app. No production customer data or new release authorization.",
       "paths": [
-        "package.json",
-        "package-lock.json",
-        "CHANGELOG.md",
-        ".github/workflows/release.yml"
+        "RELEASE_TEST.md"
       ],
-      "expires": "2026-12-16T13:37:18.605Z"
+      "branch": "release/windows-pc",
+      "pr": null,
+      "depends": [
+        "v1.1.23 published (satisfied)"
+      ],
+      "acceptance": "Record installer versions, test environment, commands/screenshots and results in STATE. Any defect as separate task/PR. Do not claim real-user PC was tested."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4046,6 +4058,13 @@
       "agent": "Codex",
       "id": "REL-PC-20261216",
       "detail": "User explicitly requested PC update; main ef23854, latest stable v1.1.22; no active path overlaps."
+    },
+    {
+      "at": "2026-12-16T13:12:46.646Z",
+      "action": "done",
+      "agent": "Codex",
+      "id": "REL-PC-20261216",
+      "detail": "Published v1.1.23 commit ad4954513ede520a81d05ee06034967a5813828f; Windows CI https://github.com/endiszyd-rgb/Autologika-OS/actions/runs/49804234887 success, 262 CJS + 242 MJS tests, Vite build and UI connections audit success. Assets: EXE 127820045 bytes, blockmap 133164 bytes, latest.yml 1061 bytes. main fast-forwarded to release commit. Source: ten merged commits since v1.1.22; no draft PR merges. Follow-up QA-PC-1.1.23 for Claude: independent installed Windows update test. Local Electron installation failed with socket hang up; authoritative complete tests/build ran on Windows CI."
     }
   ]
 }
