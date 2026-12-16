@@ -1555,7 +1555,7 @@
       "title": "Lista i archiwum zleceń: archiwizacja w PWA zgłaszana jako błąd; nieobsłużone błędy wczytania, archiwizacji i usuwania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "scope": "Orders w src/main.jsx l.226-239 (wolne od hunków otwartych PR): w PWA api.orders.archive zwraca rekord bez pola ok -> !result.ok = toast „Nie udało się zarchiwizować” mimo udanej archiwizacji i brak odświeżenia; w Electron wyjątek archive/deletePreview/orders.list = Uncaught (in promise) bez komunikatu, błąd wczytania = pusta lista jak brak zleceń. Poprawka: src/order-archive-model.mjs (archiveOutcome, loadOrderLists) + test; pwa-api orders.archive zwraca {ok} z tą samą regułą statusu co electron/order-lifecycle.cjs (l.154, poza hunkami #21/#55); komunikat błędu z „Spróbuj ponownie”.",
@@ -1592,6 +1592,17 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "BUG-11": {
+      "agent": "Claude",
+      "branch": "fix/orders-archive-errors",
+      "paths": [
+        "src/main.jsx",
+        "src/order-archive-model.mjs",
+        "tests/order-archive-model.test.mjs",
+        "src/platform/pwa-api.js"
+      ],
+      "expires": "2026-12-16T02:59:29.313Z"
     }
   },
   "history": [
@@ -3630,6 +3641,13 @@
       "agent": "Claude",
       "id": "BUG-11",
       "detail": "Defekt z analizy Orders (main.jsx l.237 + pwa-api orders.archive)"
+    },
+    {
+      "at": "2026-12-16T02:29:29.313Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-11",
+      "detail": "fix/orders-archive-errors src/main.jsx src/order-archive-model.mjs tests/order-archive-model.test.mjs src/platform/pwa-api.js"
     }
   ]
 }
