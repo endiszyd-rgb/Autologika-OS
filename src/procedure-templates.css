@@ -72,3 +72,16 @@
 @media (max-width: 900px) { .ptHero { grid-template-columns: 1fr; } .ptStats { grid-row: auto; } .ptToolbar { grid-template-columns: 1fr; } .ptCatalogGrid, .ptCustomGrid, .ptPreviewGrid { grid-template-columns: 1fr; } .ptPreviewList.warning { grid-column: auto; } }
 @media (prefers-reduced-motion: reduce) { .procedureTemplates * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; } }
 .catalogResultHint{margin:10px 0;padding:10px 12px;border:1px solid #3d4c3c;border-radius:9px;background:#1e0d11;color:#aab8a7;font-size:11px}
+
+/* UI-40: błędy wczytania i zapisu, komunikaty, powody blokady zapisu, wyszukiwanie w moich szablonach */
+.ptToolbar.ptCustomToolbar { grid-template-columns: minmax(280px, 1fr) auto; }
+.ptAlert, .ptNotice { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid rgba(239, 98, 98, .45); border-radius: 12px; background: rgba(120, 24, 32, .22); color: #f3d6d8; font-size: 13px; }
+.ptAlert > span { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(239, 98, 98, .2); color: #ff8a8a; font-weight: 900; }
+.ptAlert > b, .ptNotice > b { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.ptAlert > button, .ptNotice > button { flex: none; }
+.ptAlert.inModal { margin-top: 12px; }
+.ptNotice.ok { border-color: rgba(150, 214, 104, .4); background: rgba(70, 120, 40, .16); color: #dcefcf; }
+.ptNotice > button { min-width: 32px; padding: 4px 8px; }
+.ptBlockers { margin: 12px 0 0; padding: 10px 14px 10px 30px; border: 1px solid rgba(232, 180, 80, .35); border-radius: 10px; background: rgba(110, 80, 20, .14); color: #ecd9b0; font-size: 12px; line-height: 1.6; }
+.ptNoResults { grid-column: 1 / -1; margin: 0; padding: 18px; color: #8b9ba0; font-size: 13px; text-align: center; }
+@media (max-width: 900px) { .ptToolbar.ptCustomToolbar { grid-template-columns: 1fr; } .ptAlert, .ptNotice { flex-wrap: wrap; } }
