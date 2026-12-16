@@ -1694,7 +1694,7 @@
       "title": "Zlecenie › Diagnoza › Copilot: przeniesienie hipotez bez nadpisywania pracy mechanika, wyniki nieaktualnego zlecenia, błędy",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "DiagnosticAssistant (src/main.jsx l.673-695, poza hunkami otwartych PR). Na main: „Przenieś hipotezy i testy do karty” bez ostrzeżenia nadpisuje wpisane ręcznie pola Hipotezy i plan testów oraz Zalecenie (utrata pracy mechanika); wynik analizy uruchomionej dla poprzedniego zlecenia może trafić do nowo otwartego; brak blokady podwójnego uruchomienia; błąd analizy z prefiksem IPC.",
@@ -1749,16 +1749,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-43": {
-      "agent": "Claude",
-      "branch": "ui/diagnostic-copilot-safe-apply",
-      "paths": [
-        "src/main.jsx",
-        "src/diagnostic-assistant.mjs",
-        "tests/diagnostic-assistant.test.mjs"
-      ],
-      "expires": "2026-12-16T07:04:28.017Z"
     }
   },
   "history": [
@@ -4021,6 +4011,13 @@
       "agent": "Claude",
       "id": "RV-37",
       "detail": "Następnik UI-43 (PR #75)"
+    },
+    {
+      "at": "2026-12-16T06:35:20.979Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-43",
+      "detail": "PR #75 f656bf1; npm test 262+248 OK, vite build OK, ui-layout-audit OK 44/13, ui-preview (#30) exit 0 RENDERER_ERRORS [], sonda Electron main->PR (nadpisanie -> zachowanie + potwierdzenie, bez duplikatu); merge-tree 0 nowych konfliktow; nastepnik RV-37 (Codex)"
     }
   ]
 }
