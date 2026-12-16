@@ -52,6 +52,27 @@ export function whenLabel(value,now=new Date()){
  return `${String(date.getDate()).padStart(2,'0')}.${String(date.getMonth()+1).padStart(2,'0')}`
 }
 
+const plural=(n,[one,few,many])=>{const last=n%10,lastTwo=n%100;return n===1?one:last>=2&&last<=4&&(lastTwo<12||lastTwo>14)?few:many}
+// Czas po terminie: „5 min”, „1 h 52 min”, „3 h”, „1 dzień”, „4 dni” (pełne dni od 24 h)
+export function lateLabel(minutes){
+ const value=Math.max(0,Math.floor(Number(minutes)||0))
+ if(value<60)return`${value} min`
+ if(value<24*60){const hours=Math.floor(value/60),rest=value%60;return rest?`${hours} h ${rest} min`:`${hours} h`}
+ const days=Math.floor(value/(24*60));return`${days} ${plural(days,['dzień','dni','dni'])}`
+}
+export const carsLabel=count=>`${count} ${plural(count,['auto','auta','aut'])}`
+
+// Termin stanowiska: w pracy/czeka – koniec wizyty z terminarza lub termin zlecenia;
+// gotowe/płatność – auto skończone, liczy się tylko termin odbioru (due_at) zlecenia.
+export function bayDeadline(order,visit,now=new Date()){
+ if(!order)return{late:false,lateMinutes:0,lateText:''}
+ const done=['GOTOWE','PLATNOSC'].includes(order.status)
+ const end=done?toDate(order.due_at):toDate(visit?.end_at)||toDate(order.due_at)
+ const lateMinutes=end&&end<now?Math.floor((now-end)/60000):0
+ if(lateMinutes<1)return{late:false,lateMinutes:0,lateText:''}
+ return{late:true,lateMinutes,lateText:`${done?'odbiór po terminie':'po terminie'} · ${lateLabel(lateMinutes)}`}
+}
+
 export function orderProgress(status){
  const index=ORDER_STAGES.indexOf(status)
  if(index<0)return 0
@@ -98,7 +119,7 @@ export function buildBays({bayNames=[],settings={},orders=[],appointments=[],act
    nextAt:upcoming?whenLabel(upcoming.start_at,now):'',
    stale:Boolean(assignment&&!order)
   }
-  if(!order)return{...base,kind:'free',free:true,status:'Wolne',car:'Stanowisko wolne',plate:'',job:'Kliknij, aby przypisać zlecenie',pct:0,eta:'—',mech:'',ini:'',story:base.stale?'Przypisane zlecenie zostało wydane lub zarchiwizowane. Wybierz kolejne z Centrum zlecenia.':'Na tym stanowisku nie ma teraz zlecenia. Wybierz je z Centrum zlecenia.',body:'#3A2A30',tail:'#5A3A44',orderId:null}
+  if(!order)return{...base,kind:'free',free:true,status:'Wolne',car:'Stanowisko wolne',plate:'',job:'Kliknij, aby przypisać zlecenie',pct:0,eta:'—',mech:'',ini:'',late:false,lateMinutes:0,lateText:'',story:base.stale?'Przypisane zlecenie zostało wydane lub zarchiwizowane. Wybierz kolejne z Centrum zlecenia.':'Na tym stanowisku nie ma teraz zlecenia. Wybierz je z Centrum zlecenia.',body:'#3A2A30',tail:'#5A3A44',orderId:null}
   const kind=orderKind(order)
   const log=active.find(row=>String(row.order_id)===String(order.id))
   const visit=appointments.filter(row=>String(row.order_id)===String(order.id)).sort((a,b)=>(a.bay===name?0:1)-(b.bay===name?0:1)||toDate(a.start_at)-toDate(b.start_at))[0]
@@ -111,6 +132,7 @@ export function buildBays({bayNames=[],settings={},orders=[],appointments=[],act
    job:text(order.title)||'Zlecenie bez tytułu',
    pct:orderProgress(order.status),
    eta:visit?.end_at?whenLabel(visit.end_at,now):order.due_at?whenLabel(order.due_at,now):'—',
+   ...bayDeadline(order,visit,now),
    mech:log?text(log.worker):'',
    ini:log?initials(log.worker):'',
    story:text(order.complaint)||text(order.items_summary)||'Brak opisu usterki w zleceniu.',
@@ -139,7 +161,7 @@ export function bayView(bay,{t=1,picked=false}={}){
 export function greeting({settings={},bays=[],orders=[],closedToday=[],now=new Date()}={}){
  const name=text(settings.greetingName)
  const hello=now.getHours()>=18?'Dobry wieczór':'Dzień dobry'
- const busy=bays.filter(bay=>!bay.free).length
+ const busy=bays.filter(bay=>!bay.free).length,lateCount=bays.filter(bay=>bay.late).length
  const occupancy=!bays.length?'Brak stanowisk w ustawieniach':busy===0?'Wszystkie stanowiska wolne':busy===bays.length?(bays.length===2?'Oba stanowiska zajęte':'Wszystkie stanowiska zajęte'):`Zajęte ${busy} z ${bays.length} stanowisk`
  const pickup=orders
   .map(row=>toDate(row.due_at))
@@ -151,6 +173,8 @@ export function greeting({settings={},bays=[],orders=[],closedToday=[],now=new D
   workshop:(text(settings.workshopName)||'AutoLogika').toLocaleUpperCase('pl-PL'),
   occupancy,
   nextPickup:pickup?clock(pickup):null,
+  lateCount,
+  late:lateCount?`${carsLabel(lateCount)} po terminie`:'',
   revenue
  }
 }
