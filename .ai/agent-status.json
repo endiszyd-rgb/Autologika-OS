@@ -1659,7 +1659,7 @@
       "title": "Zlecenie › Diagnoza: bezpieczny zapis diagnozy, przypadek w bazie wiedzy bez duplikatów i cichych błędów, timer diagnostyki",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "scope": "DiagnosisEditor (src/main.jsx l.371-395) i zakładka Diagnoza w OrderCenter (l.822; wolne od hunków otwartych PR poza zamykanym #21). Na main: „Zapisz diagnozę” bez catch (requireEditableOrder / błąd chmury PWA = Uncaught (in promise), brak komunikatu), bez blokady podwójnego kliknięcia i bez potwierdzenia zapisu; „Zapisz diagnozę jako przypadek w bazie wiedzy” ignoruje {ok:false,error}, w PWA rzuca (unavailable) bez komunikatu, każde kliknięcie tworzy duplikat knowledge_cases, zapisuje ostatnią ZAPISANĄ diagnozę mimo niezapisanych zmian; start/stop timera diagnostyki bez catch.",
@@ -1696,6 +1696,17 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-42": {
+      "agent": "Claude",
+      "branch": "ui/order-diagnosis-safe-save",
+      "paths": [
+        "src/main.jsx",
+        "src/order-diagnosis-model.mjs",
+        "tests/order-diagnosis-model.test.mjs",
+        "src/diagnostic-assistant.css"
+      ],
+      "expires": "2026-12-16T05:58:31.660Z"
     }
   },
   "history": [
@@ -3874,6 +3885,13 @@
       "agent": "Claude",
       "id": "UI-42",
       "detail": "Brak kwalifikującej pracy; nowe zadanie (Diagnoza zlecenia)"
+    },
+    {
+      "at": "2026-12-16T05:28:31.660Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-42",
+      "detail": "ui/order-diagnosis-safe-save src/main.jsx src/order-diagnosis-model.mjs tests/order-diagnosis-model.test.mjs src/diagnostic-assistant.css"
     }
   ]
 }
