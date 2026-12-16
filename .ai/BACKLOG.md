@@ -116,4 +116,6 @@ Owner is preferred, not exclusive. Current ownership/status in agent-status.json
 
 | QA-PC-1.1.23 | P1 | Claude | Codex | TODO | Predecessor REL-PC-20261216; independent installed updater test 1.1.22 -> 1.1.23 with synthetic DB, notes/backup/data preservation/startup. RELEASE_TEST.md; release/windows-pc; no production data, no additional release authorization. |
 
-| CAT-AT-20261216 | P1 | Codex | Claude | IN_PROGRESS | Remont AT, tarczki, przekładki, hydraulika, konwerter, DSG/CVT; katalog i wyszukiwanie; testy i wydanie PC 1.1.24; release/windows-pc. |
+| CAT-AT-20261216 | P1 | Codex | Claude | DONE | v1.1.24 published; 46 jobs/96 variants, 3065 prior variants unchanged, Windows CI 49809914050 green (507 tests); successor RV-CAT-AT-20261216. |
+
+| RV-CAT-AT-20261216 | P1 | Claude | Codex | TODO | Predecessor CAT-AT-20261216; independent UI/catalog/quote check: friction/steels/valve body/DSG/CVT search, workshop rates, package exclusions and labor double-counting; use synthetic orders. Paths src/work-catalog-automatic.js + tests/work-catalog-automatic.test.mjs; release/windows-pc. |

@@ -1773,7 +1773,7 @@
       "owner": "Codex",
       "backup": "Claude",
       "priority": "P1",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "branch": "release/windows-pc",
       "paths": [
         "src/work-catalog.js",
@@ -1785,24 +1785,35 @@
       ],
       "depends": [],
       "scope": "Explicit Andreas request: add complete automatic transmission overhaul and component jobs (frictions/steels/valve body/solenoids/converter/seals/pump/DSG/CVT), searchable in repair catalog and price book; preserve existing IDs and prices, clearly mark estimated times; test and publish PC 1.1.24.",
-      "acceptance": "Coverage and search tests, all existing catalog IDs unchanged, full Windows release CI green, EXE/blockmap/latest.yml published."
-    }
-  },
-  "claims": {
-    "CAT-AT-20261216": {
-      "agent": "Codex",
-      "branch": "release/windows-pc",
+      "acceptance": "Coverage and search tests, all existing catalog IDs unchanged, full Windows release CI green, EXE/blockmap/latest.yml published.",
+      "last_commit": "7ce77130a7504c4098daec5f68a546e1695f2287",
+      "release": "v1.1.24",
+      "workflow_run": 49809914050,
+      "evidence": "Published PC v1.1.24 commit 7ce77130a7504c4098daec5f68a546e1695f2287; Windows CI https://github.com/endiszyd-rgb/Autologika-OS/actions/runs/49809914050 success: 262 CJS + 245 MJS tests, Vite build and UI connections audit. Added 46 operations/96 variants to automatic transmission group; 3065 existing variants unchanged (IDs, hours, prices, descriptions). Local targeted catalog tests 14/14; full MJS 245/245; check-pwa-build success. Stable EXE 127829745 bytes, blockmap 132951 bytes, latest.yml version/path/size/release notes verified. main and v1.1.24 point at release commit. Successor RV-CAT-AT-20261216 preferred Claude.",
+      "successor": "RV-CAT-AT-20261216",
+      "next_action": "Andreas can update PC; Claude independently verifies catalog UX and quote/labor scope without double counting."
+    },
+    "RV-CAT-AT-20261216": {
+      "title": "Niezależna weryfikacja katalogu remontów automatu 1.1.24",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "CAT-AT-20261216",
+      "scope": "Independent post-release review: in catalog and price book find friction/steel/valve body/DSG/CVT jobs using Polish and ASCII; add overhaul package and standalone labor to synthetic order; verify workshop-rate calculation, editable times, saved price overrides, clear exclusions and no inadvertent duplicate package charges. No OEM book-time claim; distinguish CVT from hybrid e-CVT and external converter-service coordination time. Existing QA-PC-1.1.23 covers installed updater; reuse it for upgrade checks rather than duplicate. No customer data. Defects as separate task/PR, no automatic new release.",
       "paths": [
-        "src/work-catalog.js",
         "src/work-catalog-automatic.js",
-        "tests/work-catalog-automatic.test.mjs",
-        "package.json",
-        "package-lock.json",
-        "CHANGELOG.md"
+        "tests/work-catalog-automatic.test.mjs"
       ],
-      "expires": "2026-12-16T14:03:14.736Z"
+      "branch": "release/windows-pc",
+      "pr": null,
+      "depends": [
+        "v1.1.24 published (satisfied)"
+      ],
+      "acceptance": "Record independent catalog/quote UI verdict and evidence in STATE; edge cases as tests or defect tasks; do not claim installed Windows or live customer data was tested unless actually verified."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4105,6 +4116,13 @@
       "id": "CAT-AT-20261216",
       "action": "claim",
       "detail": "Explicit catalog addition + PC update request. main ad495451 (1.1.23). No overlapping claims."
+    },
+    {
+      "at": "2026-12-16T13:42:29.074Z",
+      "action": "done",
+      "agent": "Codex",
+      "id": "CAT-AT-20261216",
+      "detail": "Published PC v1.1.24 commit 7ce77130a7504c4098daec5f68a546e1695f2287; Windows CI https://github.com/endiszyd-rgb/Autologika-OS/actions/runs/49809914050 success: 262 CJS + 245 MJS tests, Vite build and UI connections audit. Added 46 operations/96 variants to automatic transmission group; 3065 existing variants unchanged (IDs, hours, prices, descriptions). Local targeted catalog tests 14/14; full MJS 245/245; check-pwa-build success. Stable EXE 127829745 bytes, blockmap 132951 bytes, latest.yml version/path/size/release notes verified. main and v1.1.24 point at release commit. Successor RV-CAT-AT-20261216 preferred Claude."
     }
   ]
 }
