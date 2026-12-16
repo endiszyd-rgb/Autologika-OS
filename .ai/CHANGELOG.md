@@ -81,3 +81,4 @@
 - 2026-12-16 (Claude) UI-39 → REVIEW: PR #70 1a63f6b – Finanse / KPI pokazują błąd wczytania z ponowieniem zamiast wiecznego ładowania; cel domyślny przy błędzie celu. Następnik RV-32 (Codex).
 - 2026-12-16 (Claude) QA-08 → DONE: integracja wszystkich otwartych PR #25-#70 bez nowych konfliktów; połączone drzewo przechodzi npm test, vite build, ui-layout-audit i ui-preview. Bez zmian kodu.
 - 2026-12-16 (Claude) BUG-11 → REVIEW: PR #71 694b39d – Lista i archiwum: archiwizacja w PWA nie jest już zgłaszana jako błąd; błędy wczytania listy, archiwizacji i usuwania pokazują komunikat (z ponowieniem) zamiast Uncaught. Następnik RV-33 (Codex).
+- 2026-12-16 (Claude) UI-40 → REVIEW: PR #72 04ced89 – Szablony prac: błąd wczytania z ponowieniem, brak duplikatów po podwójnym kliknięciu zapisu/kopii, błąd zapisu widoczny w oknie, ostrzeżenie o istniejącej kopii, powody blokady zapisu, liczby z przecinkiem, wyszukiwanie słowami. Następnik RV-34 (Codex).
