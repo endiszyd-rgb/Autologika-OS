@@ -58,6 +58,16 @@ const protectedRemove=entity=>unavailable(`Bezpieczne usuwanie ${entity} wraz z 
 
 async function rows(entity,predicate=()=>true){return (await pwaCloud.list(entity)).filter(predicate).sort(byNewest)}
 async function patch(entity,id,data){return pwaCloud.upsert(entity,data,String(id))}
+// Zmiana statusu części jak w Electron (jobParts:status / jobParts:batchStatus): nr zamówienia i ETA
+// nadpisujemy tylko podanymi wartościami, ordered_at tylko przy pierwszym zamówieniu (BUG-08).
+const JOB_PART_STAMPS={ZAMOWIONE:'ordered_at',ODEBRANE:'received_at',ZAMONTOWANE:'installed_at',ZWROT_ZAKONCZONY:'returned_at'}
+function jobPartStatusPatch(part,status,{external_order_no='',expected_at=null}={}){
+ const data={status},stamp=JOB_PART_STAMPS[status],orderNo=String(external_order_no??'').trim()
+ if(orderNo)data.external_order_no=orderNo
+ if(expected_at)data.expected_at=expected_at
+ if(stamp&&!(status==='ZAMOWIONE'&&part?.ordered_at))data[stamp]=now()
+ return data
+}
 async function linkedOrder(order,items=null,payments=null){
   if(!order)return null
   const vehicle=await pwaCloud.get('vehicles',order.vehicle_id)
@@ -174,7 +184,7 @@ export function createPwaApi(){
     payments:{list:payments.list,add:(orderId,data)=>payments.create(orderId,{...data,amount:finitePositive(data.amount,'Kwota płatności'),paid_at:data.paid_at||now(),method:data.method||'GOTOWKA'}),remove:payments.remove},
     salesRefs:{list:salesRefs.list,add:(orderId,data)=>salesRefs.create(orderId,data)},
     items:{list:items.list,create:(orderId,data)=>items.create(orderId,normalizeItem(data)),update:async(id,data)=>{const current=await pwaCloud.get('order_items',id);const merged={...current,...data};if(data.qty!==undefined&&data.labor_hours===undefined)merged.labor_hours=data.qty;if(data.unit_price!==undefined&&data.labor_rate===undefined)merged.labor_rate=data.unit_price;return items.update(id,normalizeItem(merged))},updateDescription:(id,description)=>items.update(id,{description}),remove:items.remove},
-    jobParts:{list:async(filter='OTWARTE')=>{let list=await rows('job_part_orders');if(filter==='OTWARTE')list=list.filter(x=>!['ZAMONTOWANE','ZWROT_ZAKONCZONY','ANULOWANE'].includes(x.status));else if(filter!=='WSZYSTKIE')list=list.filter(x=>x.status===filter);return list},forOrder:jobParts.list,create:data=>pwaCloud.upsert('job_part_orders',{...data,qty:wholeQuantity(data.qty??1),order_cloud_id:String(data.order_id),created_at:now()}),update:(id,data)=>jobParts.update(id,data.qty==null?data:{...data,qty:wholeQuantity(data.qty)}),remove:jobParts.remove,status:(id,status)=>patch('job_part_orders',id,{status}),batchStatus:async(ids,status,external_order_no='',expected_at=null)=>{await Promise.all(ids.map(id=>patch('job_part_orders',id,{status,external_order_no,expected_at})));return{ok:true,count:ids.length}}},
+    jobParts:{list:async(filter='OTWARTE')=>{let list=await rows('job_part_orders');if(filter==='OTWARTE')list=list.filter(x=>!['ZAMONTOWANE','ZWROT_ZAKONCZONY','ANULOWANE'].includes(x.status));else if(filter!=='WSZYSTKIE')list=list.filter(x=>x.status===filter);return list},forOrder:jobParts.list,create:data=>pwaCloud.upsert('job_part_orders',{...data,qty:wholeQuantity(data.qty??1),order_cloud_id:String(data.order_id),created_at:now()}),update:(id,data)=>jobParts.update(id,data.qty==null?data:{...data,qty:wholeQuantity(data.qty)}),remove:jobParts.remove,status:async(id,status)=>patch('job_part_orders',id,jobPartStatusPatch(await pwaCloud.get('job_part_orders',id),status)),batchStatus:async(ids,status,external_order_no='',expected_at=null)=>{const clean=[...new Set((ids||[]).map(String).filter(Boolean))],found=(await Promise.all(clean.map(async id=>[id,await pwaCloud.get('job_part_orders',id)]))).filter(([,part])=>part);if(!found.length)return{ok:false,count:0};await pwaCloud.upsertMany(found.map(([id,part])=>({entity:'job_part_orders',payload:jobPartStatusPatch(part,status,{external_order_no,expected_at}),cloudId:id})));return{ok:true,count:found.length}}},
     diagnostics:{get:async id=>(await listFor('diagnostics','order_id',id))[0]||{},save:async(id,data)=>{const current=(await listFor('diagnostics','order_id',id))[0];return pwaCloud.upsert('diagnostics',{...data,order_cloud_id:String(id)},current?.id)}},
     vehicleFindings:{list:findings.list,create:(vehicleId,orderId,data)=>pwaCloud.upsert('vehicle_findings',{...data,vehicle_cloud_id:String(vehicleId),order_cloud_id:orderId?String(orderId):null,created_at:now()}),setStatus:(id,status)=>patch('vehicle_findings',id,{status})},
     vehicleHealth:{get:async vehicleId=>buildVehicleHealth({vehicle:await pwaCloud.get('vehicles',String(vehicleId)),orders:(await orderList()).filter(o=>sameId(o.vehicle_id,vehicleId)),findings:await findings.list(vehicleId),reminders:await api.serviceReminders.listForVehicle(vehicleId),diagnostics:await rows('diagnostics')})},
