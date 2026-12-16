@@ -32,3 +32,11 @@ export function formatPhone(value){
  const local=match[2].replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3')
  return match[1]?`+48 ${local}`:local
 }
+// Polska odmiana po liczebniku: forms = [1, 2–4 (bez 12–14), pozostałe], np. ['zlecenie','zlecenia','zleceń']
+export function pluralPl(value,forms){
+ const n=Math.abs(Math.trunc(toNumber(value))),last=n%10,lastTwo=n%100
+ if(n===1)return forms[0]
+ return last>=2&&last<=4&&(lastTwo<12||lastTwo>14)?forms[1]:forms[2]
+}
+// Liczba z odmienionym rzeczownikiem: „1 zlecenie”, „3 zlecenia”, „12 zleceń”
+export const countPl=(value,forms)=>`${formatNumber(value)} ${pluralPl(value,forms)}`
