@@ -1625,7 +1625,7 @@
       "title": "Wycena (QuoteModal): wysyłka do akceptacji i zapis decyzji z obsługą odmów i błędów, błąd wczytania z ponowieniem",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "QuoteModal w src/main.jsx l.294-313 (Zlecenie › Wycena; wolne od hunków otwartych PR: #61 kończy się na l.285, #50 zaczyna od l.315): load() bez catch – błąd quotes.get = wieczne ładowanie; „Wyślij ten zakres do akceptacji” ignoruje {ok:false,reason:EMPTY_QUOTE} (fałszywy sukces) i nie łapie wyjątków (requireEditableOrder; w PWA quotes.requestApproval = unavailable -> Uncaught (in promise) bez komunikatu); „✓ Zapisz decyzję w zleceniu” bez catch (assertApprovalQuoteAmount rzuca) i bez blokady; Kopiuj link bez catch; błędy z prefiksem IPC i bez role=alert. Logika w src/quote-modal-model.mjs + test.",
@@ -1677,16 +1677,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-41": {
-      "agent": "Claude",
-      "branch": "ui/quote-modal-safe",
-      "paths": [
-        "src/main.jsx",
-        "src/quote-modal-model.mjs",
-        "tests/quote-modal-model.test.mjs"
-      ],
-      "expires": "2026-12-16T05:01:21.177Z"
     }
   },
   "history": [
@@ -3851,6 +3841,13 @@
       "agent": "Claude",
       "id": "RV-35",
       "detail": "Następnik UI-41 (recenzja PR #73)"
+    },
+    {
+      "at": "2026-12-16T04:35:42.248Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-41",
+      "detail": "PR #73 02a676b (ui/quote-modal-safe, draft). npm test exit 0 (262+246), quote-modal-model 4/4, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron przed/po (requestApproval wyjątek/EMPTY_QUOTE, quotes.get błąd, ścieżka poprawna 1 akceptacja). merge-tree vs #25-#72 = 0 konfliktów. Brak CI. Następnik RV-35 (Codex)."
     }
   ]
 }
