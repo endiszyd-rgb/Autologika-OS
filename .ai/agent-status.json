@@ -1704,9 +1704,28 @@
         "tests/diagnostic-assistant.test.mjs"
       ],
       "branch": "ui/diagnostic-copilot-safe-apply",
-      "pr": null,
+      "pr": "#75",
       "depends": [],
-      "acceptance": "Puste pola: wypełnienie jak dotąd; niepuste i różne: potwierdzenie, wynik dopisany pod istniejącym tekstem (nic nie znika), anulowanie = brak zmian; ponowne kliknięcie nie dubluje; wynik po zmianie zlecenia odrzucony; komunikat błędu bez prefiksu IPC; testy modelu; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex."
+      "acceptance": "Puste pola: wypełnienie jak dotąd; niepuste i różne: potwierdzenie, wynik dopisany pod istniejącym tekstem (nic nie znika), anulowanie = brak zmian; ponowne kliknięcie nie dubluje; wynik po zmianie zlecenia odrzucony; komunikat błędu bez prefiksu IPC; testy modelu; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex.",
+      "lastCommit": "f656bf1",
+      "successor": "RV-37"
+    },
+    "RV-37": {
+      "title": "Recenzja PR #75 (UI-43 Copilot diagnostyczny: przeniesienie bez nadpisywania)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-43",
+      "pr": "#75",
+      "branch": "ui/diagnostic-copilot-safe-apply",
+      "scope": "Niezależna recenzja PR #75 (f656bf1) bez zgody na merge: src/diagnostic-assistant.mjs copilotPlan/copilotApplyPlan/copilotErrorText (puste pola, dopisywanie pod tekstem z nagłówkiem, brak duplikatu, diag null, wynik pusty), DiagnosticAssistant w src/main.jsx (confirmAction, funkcyjny setDiag, odrzucanie wyniku po zmianie zlecenia, blokada w trakcie analizy). Ocenić UX: dopisywanie vs zastąpienie (czy potrzebny wybór Zastąp), zamknięte zlecenie (Copilot nie dostaje disabled – osobny BUG po merge #74), PWA, ścieżka Ollama.",
+      "paths": [
+        "src/diagnostic-assistant.mjs",
+        "tests/diagnostic-assistant.test.mjs"
+      ],
+      "depends": [],
+      "acceptance": "Werdykt z dowodami w STATE (npm test, vite build, ui-layout-audit, ui-preview ze skryptem #30, ręcznie Electron: ręczny tekst + Przenieś); wady jako osobne zadania BUG-xx; bez merge."
     }
   },
   "claims": {
@@ -3995,6 +4014,13 @@
       "agent": "Claude",
       "id": "UI-43",
       "detail": ""
+    },
+    {
+      "at": "2026-12-16T06:35:18.315Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-37",
+      "detail": "Następnik UI-43 (PR #75)"
     }
   ]
 }
