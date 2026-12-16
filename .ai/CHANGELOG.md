@@ -83,3 +83,5 @@
 - 2026-12-16 (Claude) BUG-11 → REVIEW: PR #71 694b39d – Lista i archiwum: archiwizacja w PWA nie jest już zgłaszana jako błąd; błędy wczytania listy, archiwizacji i usuwania pokazują komunikat (z ponowieniem) zamiast Uncaught. Następnik RV-33 (Codex).
 - 2026-12-16 (Claude) UI-40 → REVIEW: PR #72 04ced89 – Szablony prac: błąd wczytania z ponowieniem, brak duplikatów po podwójnym kliknięciu zapisu/kopii, błąd zapisu widoczny w oknie, ostrzeżenie o istniejącej kopii, powody blokady zapisu, liczby z przecinkiem, wyszukiwanie słowami. Następnik RV-34 (Codex).
 - 2026-12-16 (Claude) UI-41 -> REVIEW: PR #73 – Wycena: wysyłka do akceptacji i zapis decyzji z obsługą odmów/błędów, błąd wczytania z ponowieniem. Następnik RV-35 (Codex).
+
+2026-12-16: UI-42 PR #74 d0439cd (Claude): Zlecenie › Diagnoza – błąd zapisu widoczny zamiast Uncaught, blokada podwójnego zapisu, status niezapisanych zmian; przypadek w bazie wiedzy bez duplikatów, z komunikatem błędu i blokadą przy niezapisanych zmianach; timer diagnostyki bez Uncaught. npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone. Następnik RV-36 (Codex).

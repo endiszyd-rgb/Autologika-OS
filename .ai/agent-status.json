@@ -1659,7 +1659,7 @@
       "title": "Zlecenie › Diagnoza: bezpieczny zapis diagnozy, przypadek w bazie wiedzy bez duplikatów i cichych błędów, timer diagnostyki",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "DiagnosisEditor (src/main.jsx l.371-395) i zakładka Diagnoza w OrderCenter (l.822; wolne od hunków otwartych PR poza zamykanym #21). Na main: „Zapisz diagnozę” bez catch (requireEditableOrder / błąd chmury PWA = Uncaught (in promise), brak komunikatu), bez blokady podwójnego kliknięcia i bez potwierdzenia zapisu; „Zapisz diagnozę jako przypadek w bazie wiedzy” ignoruje {ok:false,error}, w PWA rzuca (unavailable) bez komunikatu, każde kliknięcie tworzy duplikat knowledge_cases, zapisuje ostatnią ZAPISANĄ diagnozę mimo niezapisanych zmian; start/stop timera diagnostyki bez catch.",
@@ -1670,9 +1670,25 @@
         "src/diagnostic-assistant.css"
       ],
       "branch": "ui/order-diagnosis-safe-save",
-      "pr": null,
+      "pr": "#74",
       "depends": [],
-      "acceptance": "Błąd zapisu diagnozy: komunikat role=alert bez prefiksu IPC, brak Uncaught; 1 zapis po podwójnym kliknięciu; widoczne potwierdzenie/niezapisane zmiany; przypadek w bazie wiedzy: blokada przy niezapisanych zmianach, komunikat {ok:false}/wyjątku (PWA), brak duplikatu po ponownym kliknięciu, potwierdzenie z numerem; timer bez Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
+      "acceptance": "Błąd zapisu diagnozy: komunikat role=alert bez prefiksu IPC, brak Uncaught; 1 zapis po podwójnym kliknięciu; widoczne potwierdzenie/niezapisane zmiany; przypadek w bazie wiedzy: blokada przy niezapisanych zmianach, komunikat {ok:false}/wyjątku (PWA), brak duplikatu po ponownym kliknięciu, potwierdzenie z numerem; timer bez Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
+      "lastCommit": "d0439cd",
+      "successor": "RV-36"
+    },
+    "RV-36": {
+      "title": "Recenzja PR #74 (UI-42 Zlecenie › Diagnoza: bezpieczny zapis, przypadek w bazie wiedzy, timer)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-42",
+      "pr": "#74",
+      "branch": "ui/order-diagnosis-safe-save",
+      "scope": "Niezależna recenzja PR #74 (d0439cd) bez zgody na merge: src/order-diagnosis-model.mjs (diagnosisSnapshot/diagnosisDirty – wersja bazowa po recordKey/id/updated_at, knowledgeCaseState, knowledgeCaseOutcome, cleanDiagnosisError), DiagnosisEditor w src/main.jsx (save z useRef, onSaved=reload oddzielone od zapisu, addKnowledge, runTimer), OrderCenter l.~830. Sprawdzić: PWA (knowledge.fromOrder = unavailable -> komunikat; diagnostics.save w chmurze), czy ochrona przed duplikatem w bazie wiedzy po ponownym otwarciu zlecenia jest wystarczająca (stan tylko w komponencie), wygląd .diagnosisError/.diagnosisKnowledgeAction na 1100px i mobile. npm test, vite build, ui-layout-audit, ui-preview (skrypt #30). Wady -> BUG-xx.",
+      "paths": [],
+      "depends": [],
+      "acceptance": "Raport recenzji w komentarzu PR #74 z wynikami testów; wykryte wady zarejestrowane jako BUG-xx; brak merge."
     }
   },
   "claims": {
@@ -1696,17 +1712,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-42": {
-      "agent": "Claude",
-      "branch": "ui/order-diagnosis-safe-save",
-      "paths": [
-        "src/main.jsx",
-        "src/order-diagnosis-model.mjs",
-        "tests/order-diagnosis-model.test.mjs",
-        "src/diagnostic-assistant.css"
-      ],
-      "expires": "2026-12-16T06:06:06.576Z"
     }
   },
   "history": [
@@ -3906,6 +3911,20 @@
       "agent": "Claude",
       "id": "UI-42",
       "detail": ""
+    },
+    {
+      "at": "2026-12-16T05:36:45.591Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-36",
+      "detail": "Następnik UI-42 (recenzja PR #74)"
+    },
+    {
+      "at": "2026-12-16T05:36:45.591Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-42",
+      "detail": "PR #74 d0439cd (ui/order-diagnosis-safe-save, draft). npm test exit 0 (262+248), order-diagnosis-model 6/6, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron main->PR: wyjątek zapisu Uncaught->alert, podwójny klik 2->1 zapis, knowledge {ok:false} cisza->alert, 3 kliknięcia 3->1 wpis, niezapisane zmiany blokują bazę wiedzy, wyjątek timera Uncaught->toast. merge-tree vs #3,#25-#73: 0 konfliktów (tylko #21 – do zamknięcia). Brak CI. Następnik RV-36."
     }
   ]
 }
