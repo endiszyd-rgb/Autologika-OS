@@ -1,3 +1,12 @@
+## 1.1.24 — 2026-12-16
+
+- Katalog „Skrzynie automatyczne / DSG” rozszerzony o 46 operacji i 96 wariantów napraw automatycznych skrzyń.
+- Pełny remont oraz osobne operacje: tarczki cierne, przekładki stalowe, luzy pakietów, uszczelnienia, tłoki, bębny, taśmy, tulejki, łożyska, przekładnie planetarne i pompy oleju.
+- Hydraulika: sprawdzenie i czyszczenie bloku, vacuum test, gniazda zaworów, płyty separacyjne, kulki, sprężyny, akumulatory i elektrozawory.
+- Konwerter, obieg chłodzenia ATF, napełnienie, pomiary i próba po remoncie; oddzielne zakresy DSG/DCT oraz CVT.
+- Opisy wyjaśniają zakres pakietu i osobnych operacji. Czasy są orientacyjne; nowe ceny pozostają do ustawienia w cenniku warsztatu.
+- Wyszukiwanie rozpoznaje m.in. „tarczki cierne”, „przekladki”, „stalki” i „valve body”; poprawiono dopasowanie litery ł.
+
 ## 1.1.23 — 2026-12-16
 
 - DVI: edycja i usuwanie obserwacji, status naprawy oraz przypomnienie przy kolejnym przyjęciu pojazdu.

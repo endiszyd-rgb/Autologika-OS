@@ -1,3 +1,4 @@
+import {WORK_CATALOG_AUTOMATIC} from './work-catalog-automatic.js'
 import {WORK_CATALOG_EXPANSION} from './work-catalog-expansion.js'
 import {expandCatalogDiagnostics} from './work-catalog-diagnostics.js'
 import {expandCatalogSpecialists} from './work-catalog-specialist.js'
@@ -2583,7 +2584,8 @@ const RAW_WORK_CATALOG=expandCatalogSpecialists(expandCatalogDiagnostics(mergeWo
   ...WORK_CATALOG_EXPANSION,
   ...WORK_CATALOG_WORKSHOP_EXTRA,
   ...WORK_CATALOG_WORKSHOP_V2,
-  ...WORK_CATALOG_WORKSHOP_V3
+  ...WORK_CATALOG_WORKSHOP_V3,
+  ...WORK_CATALOG_AUTOMATIC
 ])))
 
 const slug=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,42)||'pozycja'
@@ -2647,12 +2649,12 @@ export const WORK_CATALOG=RAW_WORK_CATALOG.map(group=>({
 
 export const variantName=variant=>typeof variant==='string'?variant:variant?.name||''
 export const variantFor=(workId,variantId)=>WORK_CATALOG.flatMap(group=>group.jobs).find(job=>job.id===workId)?.variants.find(variant=>variant.id===variantId)||null
-const searchKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pl').replace(/[^a-z0-9]+/g,' ').trim()
+const searchKey=value=>String(value||'').replace(/[Łł]/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pl').replace(/[^a-z0-9]+/g,' ').trim()
 const tokenHit=(value,token)=>value.includes(token)||(token.length>=4&&value.includes(token.slice(0,-1)))
 const CATALOG_ROWS=WORK_CATALOG.flatMap(group=>group.jobs.flatMap(job=>job.variants.map(variant=>({group:group.group,job,variant}))))
 const CATALOG_SEARCH_INDEX=CATALOG_ROWS.map(row=>{
   const group=searchKey(row.group),work=searchKey(row.job.name),variant=searchKey(row.variant.name)
-  const details=searchKey(`${row.variant.customer_description||''} ${row.variant.technical_description||''}`)
+  const details=searchKey(`${row.variant.customer_description||''} ${row.variant.technical_description||''} ${row.job.searchTerms||''}`)
   return {...row,search:{group,work,variant,content:`${group} ${work} ${variant} ${details}`}}
 })
 export const catalogRows=()=>CATALOG_ROWS
