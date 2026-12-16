@@ -27,7 +27,7 @@ export function matchesTokens(text,tokens){
  return tokens.every(token=>haystack.includes(token))
 }
 
-export const catalogEntryText=entry=>[entry?.group,entry?.job?.name,entry?.variant?.name,entry?.variant?.customer_description,entry?.job?.scope].filter(Boolean).join(' ')
+export const catalogEntryText=entry=>[entry?.group,entry?.job?.name,entry?.variant?.name,entry?.variant?.customer_description].filter(Boolean).join(' ')
 export const customTemplateText=row=>[row?.group_name,row?.name,row?.variant,row?.scope].filter(Boolean).join(' ')
 
 export function filterCatalog(catalog,{query='',group='WSZYSTKIE'}={}){

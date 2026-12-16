@@ -70,7 +70,7 @@ export function ProcedureTemplates({api,money,Modal}){
   setPreview(null);setMode('CUSTOM');setNotice({tone:'ok',text:`Utworzono własną kopię: ${draft.name}`});if(!await load())setNotice({tone:'error',text:'Kopia została zapisana, ale nie udało się odświeżyć listy. Użyj „Spróbuj ponownie”.'})})
  const saveTemplate=()=>runExclusive('save',async()=>{const blockers=templateSaveBlockers(edit);if(blockers.length)return;setSaveError('');const p=normalizeTemplateNumbers(payload(edit))
   try{const outcome=saveOutcome(edit.id?await api.workTemplates.update(edit.id,p):await api.workTemplates.create(p));if(!outcome.ok){setSaveError(outcome.error);return}}catch(error){setSaveError('Nie udało się zapisać szablonu: '+templateErrorText(error));return}
-  setEdit(null);setMode('CUSTOM');setNotice({tone:'ok',text:`Zapisano szablon: ${p.name}`});if(!await load())setNotice({tone:'error',text:'Szablon został zapisany, ale nie udało się odświeżyć listy. Użyj „Spróbuj ponownie”.'})})
+  setEdit(null);setMode('CUSTOM');setQuery('');setNotice({tone:'ok',text:`Zapisano szablon: ${p.name}`});if(!await load())setNotice({tone:'error',text:'Szablon został zapisany, ale nie udało się odświeżyć listy. Użyj „Spróbuj ponownie”.'})})
  const editBlockers=edit?templateSaveBlockers(edit):[]
  const closeEdit=()=>{if(busy==='save')return;setEdit(null);setSaveError('')}
  const removeTemplate=x=>confirmAction({title:'Usunąć własny szablon?',message:x.name,details:['Szablon zostanie usunięty z Twojej biblioteki.','Gotowy katalog Autologiki pozostanie bez zmian.'],confirmLabel:'Usuń szablon',onConfirm:async()=>{await api.workTemplates.remove(x.id);await load()}})
