@@ -1539,7 +1539,7 @@
       "title": "Integracja otwartych PR #25-#70 (po QA-07 doszły #65-#70): konflikty + pełne testy na połączonym drzewie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "QA-07",
       "scope": "Weryfikacja bez kodu aplikacji. Od QA-07 (#25-#64) doszło 6 PR #65-#70 (4 w src/main.jsx, #70 w src/company-screens.jsx). git merge-tree parami wszystkich otwartych PR, sekwencyjny merge na main ef23854 w lokalnej gałęzi (nie pushowanej), npm test (kod wyjścia), vite build, ui-layout-audit, ui-preview. Wady rejestrować jako zadania i naprawiać w istniejących PR.",
@@ -1573,6 +1573,14 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "QA-08": {
+      "agent": "Claude",
+      "branch": "qa/integration-all-prs",
+      "paths": [
+        "docs/qa/qa-08-integration.md"
+      ],
+      "expires": "2026-12-16T01:57:43.513Z"
     }
   },
   "history": [
@@ -3590,6 +3598,13 @@
       "agent": "Claude",
       "id": "QA-08",
       "detail": "No eligible work; 6 PRs #65-#70 since last integration check QA-07"
+    },
+    {
+      "at": "2026-12-16T01:27:43.513Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "QA-08",
+      "detail": "qa/integration-all-prs docs/qa/qa-08-integration.md"
     }
   ]
 }
