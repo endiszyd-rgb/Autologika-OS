@@ -1555,7 +1555,7 @@
       "title": "Lista i archiwum zleceń: archiwizacja w PWA zgłaszana jako błąd; nieobsłużone błędy wczytania, archiwizacji i usuwania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "scope": "Orders w src/main.jsx l.226-239 (wolne od hunków otwartych PR): w PWA api.orders.archive zwraca rekord bez pola ok -> !result.ok = toast „Nie udało się zarchiwizować” mimo udanej archiwizacji i brak odświeżenia; w Electron wyjątek archive/deletePreview/orders.list = Uncaught (in promise) bez komunikatu, błąd wczytania = pusta lista jak brak zleceń. Poprawka: src/order-archive-model.mjs (archiveOutcome, loadOrderLists) + test; pwa-api orders.archive zwraca {ok} z tą samą regułą statusu co electron/order-lifecycle.cjs (l.154, poza hunkami #21/#55); komunikat błędu z „Spróbuj ponownie”.",
@@ -1608,17 +1608,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "BUG-11": {
-      "agent": "Claude",
-      "branch": "fix/orders-archive-errors",
-      "paths": [
-        "src/main.jsx",
-        "src/order-archive-model.mjs",
-        "tests/order-archive-model.test.mjs",
-        "src/platform/pwa-api.js"
-      ],
-      "expires": "2026-12-16T03:06:05.903Z"
     }
   },
   "history": [
@@ -3685,6 +3674,13 @@
       "agent": "Claude",
       "id": "RV-33",
       "detail": "Następnik BUG-11 (PR #71)"
+    },
+    {
+      "at": "2026-12-16T02:37:10.237Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-11",
+      "detail": "PR #71 694b39d (fix/orders-archive-errors, draft). npm test exit 0 (262+247, audyt OK), nowy test 5/5, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron main vs PR (Uncaught -> komunikat+ponowienie), PWA browser smoke OK, merge-tree vs #25-#70 bez konfliktow. Brak CI. Nastepnik RV-33 (Codex)."
     }
   ]
 }
