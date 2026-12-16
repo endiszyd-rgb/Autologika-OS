@@ -433,3 +433,12 @@ html.ui2.workshopOutdoor .partsWorkspace .stockCard{border-color:var(--ui-border
  html.ui2 .partsWorkspace .stockCard,html.ui2 .partsWorkspace .stockMetrics>button.stockMetric{transition:none}
  html.ui2 .partsWorkspace .stockCard:hover,html.ui2 .partsWorkspace .stockMetrics>button.stockMetric:hover{transform:none}
 }
+
+/* Centrum części › Zamówienia: wyszukiwarka, błąd wczytania, okno „Oznacz zamówione” (UI-26) */
+html.ui2 .partsCenter2>.toolbar>input.partsOrderSearch{flex:1 1 260px;min-width:0;max-width:440px;min-height:44px}
+html.ui2 .partsCenter2 .partsOrderSearchInfo{margin:0;color:var(--ui-text-3);font-size:var(--ui-text-sm)}
+html.ui2 .partsCenter2 .partsOrderError{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+html.ui2 .partsCenter2 .partsOrderError span{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+html.ui2 .partsCenter2 .partsOrderLate{color:var(--ui-danger-text)}
+html.ui2 .partsOrderedLead{margin:0 0 12px;color:var(--ui-text-2);overflow-wrap:anywhere}
+@media (max-width:640px){html.ui2 .partsCenter2>.toolbar>input.partsOrderSearch{flex-basis:100%;max-width:none}}
