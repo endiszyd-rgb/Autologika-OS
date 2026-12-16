@@ -86,12 +86,19 @@ test('postęp procedury obejmuje wyłącznie istniejące punkty checklisty',()=>
  assert.deepEqual(progress,{completed:3,total:4,remaining:1,percent:75,complete:false})
 })
 
-test('niedokończona procedura prowadzi do wykonanych prac przed czasem pracy',()=>{
+test('starsza niedokończona checklista procedury nie blokuje kolejnego kroku (brak checklisty w UI)',()=>{
  const procedures=[{pre:['Sprawdź pojazd'],steps:['Wykonaj naprawę'],qc:['Zweryfikuj efekt'],progress:{'pre:0':true}}]
  const advice=deriveOrderAdvice({...base,procedures})
- assert.equal(advice.tab,'works')
- assert.match(advice.title,/procedurę/i)
- assert.match(advice.detail,/2 punktów/i)
+ assert.doesNotMatch(advice.title,/procedur/i)
+ assert.equal(advice.title,'Zarejestruj czas pracy')
+ assert.equal(advice.tab,'time')
+ const logged=deriveOrderAdvice({...base,procedures,logs:[{ended_at:'2026-09-22 10:00:00',duration_minutes:45}]})
+ assert.equal(logged.status,'QC_NAPRAWY')
+})
+
+test('pakiet procedury bez pozycji robocizny nadal liczy się jako zakres prac',()=>{
+ const advice=deriveOrderAdvice({...base,items:[],procedures:[{pre:['A'],steps:[],qc:[],progress:{}}]})
+ assert.notEqual(advice.title,'Dodaj zakres wykonanych prac')
 })
 
 test('podsumowanie procedur łączy postęp kilku pakietów naprawy',()=>{

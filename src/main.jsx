@@ -642,7 +642,7 @@ const completionSteps=[
  ['release_notes_done','Wydanie','Zapisane zalecenia dla klienta','release']
 ]
 function OrderCompletionPanel({data,setTab}){
- const steps=data?.procedures_present?[...completionSteps.slice(0,3),['procedures_done','Procedura naprawy','Wykonane punkty procedury i jej QC','works'],...completionSteps.slice(3)]:completionSteps
+ const steps=completionSteps
  const done=steps.filter(([key])=>Boolean(data?.[key])).length,percent=Math.round(done/steps.length*100),currentIndex=steps.findIndex(([key])=>!data?.[key]),next=currentIndex>=0?steps[currentIndex]:null
  return <div className="orderReadiness"><Panel title="Przebieg zlecenia" action={<b className={done===steps.length?'readinessScore ready':'readinessScore'}>{done}/{steps.length} · {percent}%</b>}><div className="readinessTop"><div><small>OPCJONALNA CHECKLISTA PROCESU</small><b>{done===steps.length?'Dokumentacja kompletna':`${steps.length-done} punktów opcjonalnych`}</b><span>{next?`Sugerowany kolejny krok: ${next[1]}`:'Możesz przejść do zamknięcia i wydania pojazdu.'}</span></div></div><div className="readinessBar"><i style={{width:`${percent}%`}}/></div><details className="readinessDetails"><summary><span>Pokaż wszystkie punkty</span><b>{next?`Sugestia: ${next[1]}`:'Wszystkie uzupełnione'}</b></summary><div className="readinessSteps">{steps.map(([key,title,detail,tab],index)=>{const state=data?.[key]?'done':index===currentIndex?'current':'locked';return <button key={key} className={state} onClick={()=>setTab(tab)}><i>{state==='done'?'✓':state==='current'?'→':'·'}</i><span><b>{title}</b><small>{state==='done'?'Uzupełniono':detail}</small></span><em>{state==='done'?'gotowe':'opcjonalne'}</em></button>})}</div></details></Panel></div>
 }
@@ -757,7 +757,7 @@ function OrderCenter({changed,refreshToken,initialId,openManual,openIntake}){
  const completionData={...(closeout||{}),procedures_present:procedureSummary.runs>0,procedures_done:procedureSummary.complete}
  const advice=deriveOrderAdvice({order:o,diagnosis:diag,items,parts,approvals,payments,qcRows,logs,procedures})
  const quoteApproval=latestQuoteApproval(approvals),quoteApprovalState=approvalLinkState(quoteApproval)
- const finance=orderFinance({order:o,items,payments}),sections=orderSections({repairs,items,parts,files,finance,procedures:procedureSummary})
+ const finance=orderFinance({order:o,items,payments}),sections=orderSections({repairs,items,parts,files,finance})
  const openOrderFile=file=>api.attachments.open(file.id).catch(error=>notifyFeedback('Nie udało się otworzyć pliku',errorText(error),'error'))
  const applyAdvice=async()=>{if(advice.status)await api.orders.updateStatus(o.id,advice.status);if(advice.wait)await api.orders.updateWait(o.id,advice.wait);if(advice.tab)setTab(advice.tab);await reload()}
  const tabs=[['overview','Przegląd'],['vehicle','Stan pojazdu'],['dvi','DVI'],['works','Zakres napraw'],['tech','Dane techniczne'],['diagnosis','Diagnostyka'],['quote','Wycena / akceptacja'],['parts','Części'],['time','Czas pracy'],['docs','Dokumentacja'],['contact','Kontakt'],['settlement','Płatność / wynik'],['reminders','Przypomnienia'],['timeline','Oś czasu'],['release','Kontrola i wydanie']]
