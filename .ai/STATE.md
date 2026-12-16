@@ -182,3 +182,5 @@ PR #27 f4724d0b89306bf0381bfa2a867ea93e4357dbc4; adapted UI smoke test to flat 1
 
 2026-12-16T13:12:46.646Z (Codex) REL-PC-20261216 DONE: Published v1.1.23 commit ad4954513ede520a81d05ee06034967a5813828f; Windows CI https://github.com/endiszyd-rgb/Autologika-OS/actions/runs/49804234887 success, 262 CJS + 242 MJS tests, Vite build and UI connections audit success. Assets: EXE 127820045 bytes, blockmap 133164 bytes, latest.yml 1061 bytes. main fast-forwarded to release commit. Source: ten merged commits since v1.1.22; no draft PR merges. Follow-up QA-PC-1.1.23 for Claude: independent installed Windows update test. Local Electron installation failed with socket hang up; authoritative complete tests/build ran on Windows CI.
 Successor QA-PC-1.1.23: Claude / backup Codex, TODO P1, independent installed update test using RELEASE_TEST.md; published-release dependency satisfied. Registration does not launch an external agent.
+
+2026-12-16T13:33:14.736Z Codex CAT-AT-20261216 IN_PROGRESS until 2026-12-16T14:03:14.736Z: automatic gearbox overhaul catalog + PC 1.1.24; existing catalog IDs/prices preserved; package/catalog files only. Explicit user release request.

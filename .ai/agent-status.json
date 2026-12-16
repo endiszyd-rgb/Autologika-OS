@@ -1767,9 +1767,42 @@
         "v1.1.23 published (satisfied)"
       ],
       "acceptance": "Record installer versions, test environment, commands/screenshots and results in STATE. Any defect as separate task/PR. Do not claim real-user PC was tested."
+    },
+    "CAT-AT-20261216": {
+      "title": "Katalog remontów skrzyń automatycznych i wydanie PC 1.1.24",
+      "owner": "Codex",
+      "backup": "Claude",
+      "priority": "P1",
+      "status": "IN_PROGRESS",
+      "branch": "release/windows-pc",
+      "paths": [
+        "src/work-catalog.js",
+        "src/work-catalog-automatic.js",
+        "tests/work-catalog-automatic.test.mjs",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md"
+      ],
+      "depends": [],
+      "scope": "Explicit Andreas request: add complete automatic transmission overhaul and component jobs (frictions/steels/valve body/solenoids/converter/seals/pump/DSG/CVT), searchable in repair catalog and price book; preserve existing IDs and prices, clearly mark estimated times; test and publish PC 1.1.24.",
+      "acceptance": "Coverage and search tests, all existing catalog IDs unchanged, full Windows release CI green, EXE/blockmap/latest.yml published."
     }
   },
-  "claims": {},
+  "claims": {
+    "CAT-AT-20261216": {
+      "agent": "Codex",
+      "branch": "release/windows-pc",
+      "paths": [
+        "src/work-catalog.js",
+        "src/work-catalog-automatic.js",
+        "tests/work-catalog-automatic.test.mjs",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md"
+      ],
+      "expires": "2026-12-16T14:03:14.736Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4065,6 +4098,13 @@
       "agent": "Codex",
       "id": "REL-PC-20261216",
       "detail": "Published v1.1.23 commit ad4954513ede520a81d05ee06034967a5813828f; Windows CI https://github.com/endiszyd-rgb/Autologika-OS/actions/runs/49804234887 success, 262 CJS + 242 MJS tests, Vite build and UI connections audit success. Assets: EXE 127820045 bytes, blockmap 133164 bytes, latest.yml 1061 bytes. main fast-forwarded to release commit. Source: ten merged commits since v1.1.22; no draft PR merges. Follow-up QA-PC-1.1.23 for Claude: independent installed Windows update test. Local Electron installation failed with socket hang up; authoritative complete tests/build ran on Windows CI."
+    },
+    {
+      "at": "2026-12-16T13:33:14.736Z",
+      "agent": "Codex",
+      "id": "CAT-AT-20261216",
+      "action": "claim",
+      "detail": "Explicit catalog addition + PC update request. main ad495451 (1.1.23). No overlapping claims."
     }
   ]
 }
