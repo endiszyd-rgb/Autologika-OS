@@ -1654,6 +1654,25 @@
       "paths": [],
       "depends": [],
       "acceptance": "Raport recenzji w komentarzu PR #73 z wynikami testów; wykryte wady zarejestrowane jako BUG-xx; brak merge."
+    },
+    "UI-42": {
+      "title": "Zlecenie › Diagnoza: bezpieczny zapis diagnozy, przypadek w bazie wiedzy bez duplikatów i cichych błędów, timer diagnostyki",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "DiagnosisEditor (src/main.jsx l.371-395) i zakładka Diagnoza w OrderCenter (l.822; wolne od hunków otwartych PR poza zamykanym #21). Na main: „Zapisz diagnozę” bez catch (requireEditableOrder / błąd chmury PWA = Uncaught (in promise), brak komunikatu), bez blokady podwójnego kliknięcia i bez potwierdzenia zapisu; „Zapisz diagnozę jako przypadek w bazie wiedzy” ignoruje {ok:false,error}, w PWA rzuca (unavailable) bez komunikatu, każde kliknięcie tworzy duplikat knowledge_cases, zapisuje ostatnią ZAPISANĄ diagnozę mimo niezapisanych zmian; start/stop timera diagnostyki bez catch.",
+      "paths": [
+        "src/main.jsx",
+        "src/order-diagnosis-model.mjs",
+        "tests/order-diagnosis-model.test.mjs",
+        "src/diagnostic-assistant.css"
+      ],
+      "branch": "ui/order-diagnosis-safe-save",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Błąd zapisu diagnozy: komunikat role=alert bez prefiksu IPC, brak Uncaught; 1 zapis po podwójnym kliknięciu; widoczne potwierdzenie/niezapisane zmiany; przypadek w bazie wiedzy: blokada przy niezapisanych zmianach, komunikat {ok:false}/wyjątku (PWA), brak duplikatu po ponownym kliknięciu, potwierdzenie z numerem; timer bez Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -3848,6 +3867,13 @@
       "agent": "Claude",
       "id": "UI-41",
       "detail": "PR #73 02a676b (ui/quote-modal-safe, draft). npm test exit 0 (262+246), quote-modal-model 4/4, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron przed/po (requestApproval wyjątek/EMPTY_QUOTE, quotes.get błąd, ścieżka poprawna 1 akceptacja). merge-tree vs #25-#72 = 0 konfliktów. Brak CI. Następnik RV-35 (Codex)."
+    },
+    {
+      "at": "2026-12-16T05:28:29.228Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-42",
+      "detail": "Brak kwalifikującej pracy; nowe zadanie (Diagnoza zlecenia)"
     }
   ]
 }
