@@ -1585,6 +1585,25 @@
       "pr": "#71",
       "depends": [],
       "acceptance": "Raport recenzji w komentarzu PR #71 z wynikami testów; wady zarejestrowane jako zadania; bez merge."
+    },
+    "UI-40": {
+      "title": "Szablony prac: bezpieczny zapis i kopiowanie (błędy, podwójne kliknięcia, duplikaty kopii), błąd wczytania z ponowieniem, wyszukiwanie słowami, powody blokady zapisu",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": null,
+      "scope": "ProcedureTemplates w src/operations-screens.jsx l.51-69 (strona Szablony prac): load() bez catch (Uncaught, pusta lista bez komunikatu), „Zapisz szablon” i „＋ Kopia własna” bez try/catch i blokady – podwójne kliknięcie tworzy duplikaty, błąd zapisu bez komunikatu; ponowna kopia tego samego wariantu bez ostrzeżenia; wyszukiwanie tylko ciągłym podciągiem; przycisk zapisu wyłączony bez powodu (np. czas 0 lub stawka pusta). Logika w src/procedure-templates-model.mjs + test. Hunk PR #35 (l.6-8, 70+) nietknięty.",
+      "paths": [
+        "src/operations-screens.jsx",
+        "src/procedure-templates-model.mjs",
+        "tests/procedure-templates-model.test.mjs",
+        "src/procedure-templates.css"
+      ],
+      "branch": "ui/procedure-templates-safe",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Błąd workTemplates.list: komunikat role=alert + Spróbuj ponownie, brak Uncaught; błąd zapisu/kopii: komunikat, brak zamknięcia modala, brak duplikatu po podwójnym kliknięciu; ostrzeżenie o istniejącej kopii; wyszukiwanie słowami w dowolnej kolejności; powody blokady zapisu; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -3681,6 +3700,13 @@
       "agent": "Claude",
       "id": "BUG-11",
       "detail": "PR #71 694b39d (fix/orders-archive-errors, draft). npm test exit 0 (262+247, audyt OK), nowy test 5/5, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron main vs PR (Uncaught -> komunikat+ponowienie), PWA browser smoke OK, merge-tree vs #25-#70 bez konfliktow. Brak CI. Nastepnik RV-33 (Codex)."
+    },
+    {
+      "at": "2026-12-16T03:28:00.933Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-40",
+      "detail": "Brak kwalifikującej pracy; nowe zadanie (Szablony prac, pliki wolne od hunków otwartych PR)"
     }
   ]
 }
