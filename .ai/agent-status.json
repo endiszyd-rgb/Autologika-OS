@@ -1550,6 +1550,25 @@
       "pr": null,
       "depends": [],
       "acceptance": "Wynik w STATE/BACKLOG; wady zarejestrowane/naprawione; kolejność merge zaktualizowana."
+    },
+    "BUG-11": {
+      "title": "Lista i archiwum zleceń: archiwizacja w PWA zgłaszana jako błąd; nieobsłużone błędy wczytania, archiwizacji i usuwania",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "Orders w src/main.jsx l.226-239 (wolne od hunków otwartych PR): w PWA api.orders.archive zwraca rekord bez pola ok -> !result.ok = toast „Nie udało się zarchiwizować” mimo udanej archiwizacji i brak odświeżenia; w Electron wyjątek archive/deletePreview/orders.list = Uncaught (in promise) bez komunikatu, błąd wczytania = pusta lista jak brak zleceń. Poprawka: src/order-archive-model.mjs (archiveOutcome, loadOrderLists) + test; pwa-api orders.archive zwraca {ok} z tą samą regułą statusu co electron/order-lifecycle.cjs (l.154, poza hunkami #21/#55); komunikat błędu z „Spróbuj ponownie”.",
+      "paths": [
+        "src/main.jsx",
+        "src/order-archive-model.mjs",
+        "tests/order-archive-model.test.mjs",
+        "src/platform/pwa-api.js"
+      ],
+      "branch": "fix/orders-archive-errors",
+      "pr": null,
+      "depends": [],
+      "acceptance": "PWA: archiwizacja GOTOWE = sukces + odświeżenie, status inny = komunikat; Electron: wyjątki archive/deletePreview/list z komunikatem, brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) bez regresji; merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -3604,6 +3623,13 @@
       "agent": "Claude",
       "id": "QA-08",
       "detail": "Integracja #25-#70 (46 PR, bez #3/#21 – inna baza): merge-tree 1035 par, 1 konflikt = znany #32/#49 (BUG-06, -X theirs). Sekwencyjny merge #29->#30->#33->#25..#70 na ef23854 (lokalnie qa/integration-all-prs c1fa74a, niepushowane): npm test exit 0 (269+462, audyt UI OK), vite build OK, ui-layout-audit OK 45/14, ui-preview exit 0 RENDERER_ERRORS [] (xvfb, ELECTRON_DISABLE_SANDBOX=1, TZ=Europe/Warsaw). #65-#70 osobno: npm test 0 + vite build 0. Brak CI (pr-checks.yml nie na main). Bez zmian kodu. Następnik: brak – nie wykryto wady, recenzje RV-27..RV-32 (Codex) już istnieją."
+    },
+    {
+      "at": "2026-12-16T02:29:26.943Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-11",
+      "detail": "Defekt z analizy Orders (main.jsx l.237 + pwa-api orders.archive)"
     }
   ]
 }
