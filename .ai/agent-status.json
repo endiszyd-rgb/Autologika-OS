@@ -1499,6 +1499,25 @@
       "pr": "#69",
       "depends": [],
       "acceptance": "Komentarz recenzji na PR #69 z wynikami npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) i sondą błędu settings:getCatalogOverrides; wady jako osobne zadania; brak merge."
+    },
+    "UI-39": {
+      "title": "Finanse / KPI: błąd wczytania danych zamiast nieskończonego „Wczytywanie”, ponowienie, ochrona przed starą odpowiedzią",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "scope": "Finance w src/company-screens.jsx l.8: Promise.all([dashboard, finance.analytics, settings.monthlyTarget]) bez catch – błąd dowolnego wywołania = ekran Finanse na zawsze w <Loading/> i Uncaught (in promise); błąd samego celu miesięcznego blokuje cały ekran; brak ochrony przed starą odpowiedzią przy refresh. Logika w src/finance-screen-model.mjs (allSettled, cel domyślny z ostrzeżeniem) + test; hunki #32 (l.1-5, 15-28) i #46 (l.2-7) nietknięte.",
+      "paths": [
+        "src/company-screens.jsx",
+        "src/finance-screen-model.mjs",
+        "tests/finance-screen-model.test.mjs",
+        "src/finance.css"
+      ],
+      "branch": "ui/finance-load-errors",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Błąd dashboard/analytics: komunikat role=alert + Spróbuj ponownie, brak Uncaught; błąd celu: ekran działa z celem 50 000 zł i ostrzeżeniem; stare odpowiedzi ignorowane; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
     }
   },
   "claims": {
@@ -3490,6 +3509,13 @@
       "agent": "Claude",
       "id": "UI-38",
       "detail": "PR #69 304cc7a (draft, ui/work-catalog-modal-safe). Sonda Electron (settings:getCatalogOverrides rzuca): main brak komunikatu, Dodaj aktywne, podsumowanie 0,00 zl, Uncaught -> PR komunikat+Sprobuj ponownie, Dodaj zablokowane z powodem, po ponowieniu odblokowane, RENDERER_ERRORS []. Takze bez awarii main pokazywal Robocizna do dodania 0,00 zl przy kalkulacji 220 zl (naprawione). npm test exit 0 (262+250, audyt OK), work-catalog-modal-model 8/8, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS []; merge-tree vs otwarte PR bez nowych konfliktow. Brak CI na PR (pr-checks nie na main). Nastepnik RV-31 (Codex)."
+    },
+    {
+      "at": "2026-12-16T00:28:07.005Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-39",
+      "detail": "Brak kwalifikującej pracy (brak merge od ef23854, #21,#25-#69 otwarte); Finanse/KPI Promise.all bez catch (punkt wznowienia UI-38)."
     }
   ]
 }
