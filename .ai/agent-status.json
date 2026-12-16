@@ -1726,9 +1726,38 @@
       ],
       "depends": [],
       "acceptance": "Werdykt z dowodami w STATE (npm test, vite build, ui-layout-audit, ui-preview ze skryptem #30, ręcznie Electron: ręczny tekst + Przenieś); wady jako osobne zadania BUG-xx; bez merge."
+    },
+    "REL-PC-20261216": {
+      "title": "Wydanie AutoLogika OS PC 1.1.23 z aktualnego main",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "IN_PROGRESS",
+      "priority": "P1",
+      "scope": "Explicit Andreas request: publish PC update from ten merged commits since v1.1.22; no unrelated draft PR merges. Bump version, release notes, verify tests/build, publish matching Windows installer/blockmap/latest.yml. Add a controlled release branch entrypoint if connector cannot create tag.",
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        ".github/workflows/release.yml"
+      ],
+      "branch": "release/windows-pc",
+      "depends": [],
+      "acceptance": "Windows release CI success; v1.1.23 EXE, blockmap and latest.yml match version; evidence + Claude follow-up in workflow registry."
     }
   },
-  "claims": {},
+  "claims": {
+    "REL-PC-20261216": {
+      "agent": "Codex",
+      "branch": "release/windows-pc",
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        ".github/workflows/release.yml"
+      ],
+      "expires": "2026-12-16T13:37:18.605Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4010,6 +4039,13 @@
       "agent": "ChatGPT",
       "id": "RV-05",
       "detail": "Expired own reservation 2026-12-15T09:25:20Z; previous ChatGPT session ended, no renewal since lease; checked open PR #43, branch ui/order-hub-counters-overpaid, HEAD 8cafebe481bc9a34f44012e54bbfc7f3c824cc57, PR updated 2026-12-15T08:31:08Z before expiry. Released with recover semantics; no application edits or tests in this recovery. BUG-07 correction at this HEAD; resume independent runtime verification (100/150 overpayment badge, desktop/mobile, tests). Codex backup can claim."
+    },
+    {
+      "at": "2026-12-16T13:07:18.605Z",
+      "action": "claim",
+      "agent": "Codex",
+      "id": "REL-PC-20261216",
+      "detail": "User explicitly requested PC update; main ef23854, latest stable v1.1.22; no active path overlaps."
     }
   ]
 }
