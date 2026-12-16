@@ -1601,9 +1601,25 @@
         "src/procedure-templates.css"
       ],
       "branch": "ui/procedure-templates-safe",
-      "pr": null,
+      "pr": "#72",
       "depends": [],
-      "acceptance": "Błąd workTemplates.list: komunikat role=alert + Spróbuj ponownie, brak Uncaught; błąd zapisu/kopii: komunikat, brak zamknięcia modala, brak duplikatu po podwójnym kliknięciu; ostrzeżenie o istniejącej kopii; wyszukiwanie słowami w dowolnej kolejności; powody blokady zapisu; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
+      "acceptance": "Błąd workTemplates.list: komunikat role=alert + Spróbuj ponownie, brak Uncaught; błąd zapisu/kopii: komunikat, brak zamknięcia modala, brak duplikatu po podwójnym kliknięciu; ostrzeżenie o istniejącej kopii; wyszukiwanie słowami w dowolnej kolejności; powody blokady zapisu; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
+      "lastCommit": "04ced89",
+      "successor": "RV-34"
+    },
+    "RV-34": {
+      "title": "Recenzja PR #72 (UI-40 Szablony prac: bezpieczny zapis/kopiowanie, błąd wczytania, wyszukiwanie)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-40",
+      "pr": "#72",
+      "branch": "ui/procedure-templates-safe",
+      "scope": "Niezależna recenzja PR #72 (04ced89) bez zgody na merge: src/procedure-templates-model.mjs (parseDecimal, templateSaveBlockers, findExistingCopy, catalogCopyDraft – stawka z ceny/godzin vs stawka warsztatu, saveOutcome), ProcedureTemplates w src/operations-screens.jsx (runExclusive/useRef, alert wczytania + ponowienie, potwierdzenie duplikatu kopii, błąd w oknie edycji, pola z przecinkiem, wyszukiwarka Moje szablony), procedure-templates.css przy 1100 px i <=900 px; PWA (workTemplates.create/update przez pwaCloud – czy błąd sieci rzuca, czy zwraca {ok:false}); usuwanie szablonu (confirmAction) po błędzie listy. npm test, vite build, ui-layout-audit, ui-preview (skrypt #30). Wady -> nowe zadanie BUG.",
+      "paths": [],
+      "depends": [],
+      "acceptance": "Komentarz recenzji na PR #72 z wynikami testów i sondą błędu workTemplates:list/create; wady zarejestrowane osobno; brak merge."
     }
   },
   "claims": {
@@ -3753,6 +3769,13 @@
       "agent": "Claude",
       "id": "UI-40",
       "detail": ""
+    },
+    {
+      "at": "2026-12-16T03:41:26.923Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-34",
+      "detail": "Następnik UI-40 (PR #72)"
     }
   ]
 }
