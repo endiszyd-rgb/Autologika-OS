@@ -2,6 +2,8 @@ name: Windows release
 
 on:
   push:
+    branches:
+      - 'release/windows-pc'
     tags:
       - 'v*.*.*'
 
@@ -25,10 +27,16 @@ jobs:
         shell: pwsh
         run: |
           $packageVersion = (Get-Content package.json | ConvertFrom-Json).version
-          $tagVersion = $env:GITHUB_REF_NAME.TrimStart('v')
-          if ($packageVersion -ne $tagVersion) {
-            throw "Tag $tagVersion nie odpowiada wersji package.json $packageVersion"
+          if ($packageVersion -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+            throw "Nieprawidłowa wersja $packageVersion"
           }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $tagVersion = $env:GITHUB_REF_NAME.TrimStart('v')
+            if ($packageVersion -ne $tagVersion) {
+              throw "Tag $tagVersion nie odpowiada wersji package.json $packageVersion"
+            }
+          }
+          "RELEASE_VERSION=$packageVersion" >> $env:GITHUB_ENV
 
       - name: Zainstaluj zależności
         run: npm ci
@@ -42,14 +50,39 @@ jobs:
       - name: Vite production build
         run: npm run build
 
+      - name: Przygotuj opis aktualizacji dla aplikacji
+        shell: pwsh
+        run: |
+          $changelog = Get-Content CHANGELOG.md -Raw
+          $notes = [regex]::Match($changelog, '(?s)\A.*?(?=\r?\n## |\z)').Value.Trim()
+          if (-not $notes.Contains($env:RELEASE_VERSION)) { throw "Brak opisu aktualnej wersji" }
+          Set-Content -Path build/release-notes.md -Value $notes -Encoding utf8
+
+      - name: Utwórz zgodny tag po testach gałęzi wydania
+        if: ${{ github.ref_type == 'branch' }}
+        shell: pwsh
+        run: |
+          $tag = "v$env:RELEASE_VERSION"
+          $remoteTag = git ls-remote --tags origin "refs/tags/$tag"
+          if ($LASTEXITCODE -ne 0) { throw "Nie udało się sprawdzić taga $tag" }
+          if ($remoteTag) {
+            $remoteSha = ($remoteTag -split '\s+')[0]
+            if ($remoteSha -ne $env:GITHUB_SHA) { throw "Tag $tag wskazuje inny commit; nie zostanie nadpisany" }
+          } else {
+            git tag $tag $env:GITHUB_SHA
+            if ($LASTEXITCODE -ne 0) { throw "Nie udało się utworzyć taga $tag" }
+            git push origin "refs/tags/$tag"
+            if ($LASTEXITCODE -ne 0) { throw "Nie udało się opublikować taga $tag" }
+          }
+
       - name: Zbuduj i opublikuj wydanie stabilne
-        if: ${{ !contains(github.ref_name, '-') }}
+        if: ${{ !contains(env.RELEASE_VERSION, '-') }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --win nsis --publish always
 
       - name: Zbuduj i opublikuj wydanie beta
-        if: ${{ contains(github.ref_name, '-') }}
+        if: ${{ contains(env.RELEASE_VERSION, '-') }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --win nsis --publish always --config.publish.releaseType=prerelease
@@ -57,7 +90,7 @@ jobs:
       - name: Zachowaj artefakty workflow
         uses: actions/upload-artifact@v4
         with:
-          name: Autologika-OS-${{ github.ref_name }}
+          name: Autologika-OS-v${{ env.RELEASE_VERSION }}
           path: |
             release/Autologika-Setup-*.exe
             release/latest*.yml

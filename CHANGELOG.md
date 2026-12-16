@@ -1,3 +1,13 @@
+## 1.1.23 — 2026-12-16
+
+- DVI: edycja i usuwanie obserwacji, status naprawy oraz przypomnienie przy kolejnym przyjęciu pojazdu.
+- Przyjęcie powracającego auta pokazuje wcześniejsze obserwacje DVI wymagające uwagi.
+- Centrum zlecenia: czytelniejszy przegląd i ręczne uwagi zapisywane w historii.
+- Kopiowanie VIN przyciskiem w zleceniach, profilach pojazdów i formularzach.
+- Podsumowanie realizacji sumuje godziny z dodanych napraw; ręczny timer jest w zaawansowanej diagnostyce.
+- Uproszczone dodawanie robocizny bez automatycznych checklist i procedur.
+- Zachowane usprawnienia wspólnego interfejsu i dekodera AZTEC dostarczone w scalonych commitach.
+
 ## 1.1.21 — lepsze wyszukiwanie zeskanowanych części
 
 - Uodporniono odczyt wyników wyszukiwarek na różne układy HTML oraz wyszukiwanie po numerze części.
