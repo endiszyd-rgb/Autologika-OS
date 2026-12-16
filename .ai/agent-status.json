@@ -1515,9 +1515,25 @@
         "src/finance.css"
       ],
       "branch": "ui/finance-load-errors",
-      "pr": null,
+      "pr": "#70",
       "depends": [],
-      "acceptance": "Błąd dashboard/analytics: komunikat role=alert + Spróbuj ponownie, brak Uncaught; błąd celu: ekran działa z celem 50 000 zł i ostrzeżeniem; stare odpowiedzi ignorowane; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
+      "acceptance": "Błąd dashboard/analytics: komunikat role=alert + Spróbuj ponownie, brak Uncaught; błąd celu: ekran działa z celem 50 000 zł i ostrzeżeniem; stare odpowiedzi ignorowane; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
+      "lastCommit": "1a63f6b",
+      "successor": "RV-32"
+    },
+    "RV-32": {
+      "title": "Recenzja PR #70 (UI-39 Finanse / KPI: błąd wczytania, ponowienie, cel domyślny)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-39",
+      "pr": "#70",
+      "branch": "ui/finance-load-errors",
+      "scope": "Niezależna recenzja PR #70 (1a63f6b) bez zgody na merge: src/finance-screen-model.mjs (loadFinanceData – osobne źródła, niepełna odpowiedź = błąd, monthTargetValue 0/ujemne/NaN, latestOnly), Finance w src/company-screens.jsx (panel błędu role=alert + ponowienie, baner przy błędzie odświeżenia z zachowaniem danych, ostrzeżenie celu), finance.css przy 1100 px i <=760 px; PWA (api.dashboard/finance.analytics offline). Ocenić analogiczny problem: Employees (company-screens.jsx l.~41) i FinanceBreakdownModal (analytics.details brak). npm test, vite build, ui-layout-audit, ui-preview (skrypt #30). Wady -> nowe zadanie BUG.",
+      "paths": [],
+      "depends": [],
+      "acceptance": "Komentarz recenzji na PR #70 z wynikami testów i sondą błędu finance:analytics; wady zarejestrowane osobno; brak merge."
     }
   },
   "claims": {
@@ -3548,6 +3564,13 @@
       "agent": "Claude",
       "id": "UI-39",
       "detail": ""
+    },
+    {
+      "at": "2026-12-16T00:33:34.764Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-32",
+      "detail": "Następnik UI-39 (PR #70), recenzja bez zgody na merge, preferowany Codex."
     }
   ]
 }
