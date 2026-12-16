@@ -1504,7 +1504,7 @@
       "title": "Finanse / KPI: błąd wczytania danych zamiast nieskończonego „Wczytywanie”, ponowienie, ochrona przed starą odpowiedzią",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "scope": "Finance w src/company-screens.jsx l.8: Promise.all([dashboard, finance.analytics, settings.monthlyTarget]) bez catch – błąd dowolnego wywołania = ekran Finanse na zawsze w <Loading/> i Uncaught (in promise); błąd samego celu miesięcznego blokuje cały ekran; brak ochrony przed starą odpowiedzią przy refresh. Logika w src/finance-screen-model.mjs (allSettled, cel domyślny z ostrzeżeniem) + test; hunki #32 (l.1-5, 15-28) i #46 (l.2-7) nietknięte.",
@@ -1541,6 +1541,17 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
+    },
+    "UI-39": {
+      "agent": "Claude",
+      "branch": "ui/finance-load-errors",
+      "paths": [
+        "src/company-screens.jsx",
+        "src/finance-screen-model.mjs",
+        "tests/finance-screen-model.test.mjs",
+        "src/finance.css"
+      ],
+      "expires": "2026-12-16T00:58:09.664Z"
     }
   },
   "history": [
@@ -3516,6 +3527,13 @@
       "agent": "Claude",
       "id": "UI-39",
       "detail": "Brak kwalifikującej pracy (brak merge od ef23854, #21,#25-#69 otwarte); Finanse/KPI Promise.all bez catch (punkt wznowienia UI-38)."
+    },
+    {
+      "at": "2026-12-16T00:28:09.664Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-39",
+      "detail": "ui/finance-load-errors src/company-screens.jsx src/finance-screen-model.mjs tests/finance-screen-model.test.mjs src/finance.css"
     }
   ]
 }
