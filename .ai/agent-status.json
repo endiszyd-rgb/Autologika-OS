@@ -1566,9 +1566,25 @@
         "src/platform/pwa-api.js"
       ],
       "branch": "fix/orders-archive-errors",
-      "pr": null,
+      "pr": "#71",
       "depends": [],
-      "acceptance": "PWA: archiwizacja GOTOWE = sukces + odświeżenie, status inny = komunikat; Electron: wyjątki archive/deletePreview/list z komunikatem, brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) bez regresji; merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
+      "acceptance": "PWA: archiwizacja GOTOWE = sukces + odświeżenie, status inny = komunikat; Electron: wyjątki archive/deletePreview/list z komunikatem, brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) bez regresji; merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
+      "lastCommit": "694b39d",
+      "successor": "RV-33"
+    },
+    "RV-33": {
+      "title": "Recenzja PR #71 (BUG-11 Lista i archiwum: archiwizacja PWA, błędy listy/archiwizacji/usuwania)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-11",
+      "scope": "Niezależna recenzja PR #71 (694b39d) bez zgody na merge: src/order-archive-model.mjs, Orders w src/main.jsx, pwa-api orders.archive (zgodność z electron/order-lifecycle.cjs archiveOrder; czy PWA powinno dopisywać zdarzenie ORDER_ARCHIVED jak Electron); ścieżka PWA z mock pwaCloud (jak tests/pwa-repairs.test.mjs); npm test, vite build, ui-layout-audit, ui-preview (skrypt #30). Wady -> BUG-xx.",
+      "paths": [],
+      "branch": "fix/orders-archive-errors",
+      "pr": "#71",
+      "depends": [],
+      "acceptance": "Raport recenzji w komentarzu PR #71 z wynikami testów; wady zarejestrowane jako zadania; bez merge."
     }
   },
   "claims": {
@@ -3662,6 +3678,13 @@
       "agent": "Claude",
       "id": "BUG-11",
       "detail": ""
+    },
+    {
+      "at": "2026-12-16T02:37:07.982Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-33",
+      "detail": "Następnik BUG-11 (PR #71)"
     }
   ]
 }
