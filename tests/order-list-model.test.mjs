@@ -22,3 +22,11 @@ test('buduje opcje filtrów tylko z dostępnych zleceń',()=>{
  assert.deepEqual(orderFilterOptions(rows,'status'),['DIAGNOZA','PRZYJETE'])
  assert.deepEqual(orderFilterOptions(rows,'priority'),['PILNY','NORMALNY'])
 })
+
+test('Pulpit: wybór zlecenia na stanowisko - słowa w dowolnej kolejności i rejestracja bez spacji',()=>{
+ const hala=[{id:31,plate:'WA 12345',make:'Volkswagen',model:'Golf',customer:'Jan Kowalski',title:'Hamulce'},{id:32,plate:'WA 12346',make:'Opel',model:'Astra',customer:'Ewa Golf',title:'Olej'}]
+ assert.deepEqual(filterOrderRows(hala,{query:'kowalski golf'}).map(row=>row.id),[31])
+ assert.deepEqual(filterOrderRows(hala,{query:'WA12345'}).map(row=>row.id),[31])
+ assert.deepEqual(filterOrderRows(hala,{query:'wa 1234'}).map(row=>row.id),[31,32])
+ assert.deepEqual(filterOrderRows(hala,{query:'32'}).map(row=>row.id),[32])
+})
