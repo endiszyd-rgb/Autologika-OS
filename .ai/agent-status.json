@@ -1534,6 +1534,22 @@
       "paths": [],
       "depends": [],
       "acceptance": "Komentarz recenzji na PR #70 z wynikami testów i sondą błędu finance:analytics; wady zarejestrowane osobno; brak merge."
+    },
+    "QA-08": {
+      "title": "Integracja otwartych PR #25-#70 (po QA-07 doszły #65-#70): konflikty + pełne testy na połączonym drzewie",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "QA-07",
+      "scope": "Weryfikacja bez kodu aplikacji. Od QA-07 (#25-#64) doszło 6 PR #65-#70 (4 w src/main.jsx, #70 w src/company-screens.jsx). git merge-tree parami wszystkich otwartych PR, sekwencyjny merge na main ef23854 w lokalnej gałęzi (nie pushowanej), npm test (kod wyjścia), vite build, ui-layout-audit, ui-preview. Wady rejestrować jako zadania i naprawiać w istniejących PR.",
+      "paths": [
+        "docs/qa/qa-08-integration.md"
+      ],
+      "branch": null,
+      "pr": null,
+      "depends": [],
+      "acceptance": "Wynik w STATE/BACKLOG; wady zarejestrowane/naprawione; kolejność merge zaktualizowana."
     }
   },
   "claims": {
@@ -3567,6 +3583,13 @@
       "agent": "Claude",
       "id": "UI-39",
       "detail": "PR #70 1a63f6b: npm test exit 0 (262+251), finance-screen-model 9/9, vite build OK, ui-layout-audit OK, ui-preview (#30) exit 0 RENDERER_ERRORS [], sonda Electron błędu finance:analytics/celu OK, merge-tree #32/#46 bez konfliktów. Następnik RV-32 (Codex)."
+    },
+    {
+      "at": "2026-12-16T01:27:41.004Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "QA-08",
+      "detail": "No eligible work; 6 PRs #65-#70 since last integration check QA-07"
     }
   ]
 }
