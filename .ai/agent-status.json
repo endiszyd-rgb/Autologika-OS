@@ -1635,9 +1635,25 @@
         "tests/quote-modal-model.test.mjs"
       ],
       "branch": "ui/quote-modal-safe",
-      "pr": null,
+      "pr": "#73",
       "depends": [],
-      "acceptance": "Błąd quotes.get: komunikat role=alert + Spróbuj ponownie zamiast wiecznego ładowania; requestApproval {ok:false}/wyjątek: czytelny komunikat, brak fałszywego sukcesu i brak Uncaught (także PWA – komunikat o aplikacji Windows); accept: blokada podwójnego kliknięcia, komunikat przy wyjątku/odmowie; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex."
+      "acceptance": "Błąd quotes.get: komunikat role=alert + Spróbuj ponownie zamiast wiecznego ładowania; requestApproval {ok:false}/wyjątek: czytelny komunikat, brak fałszywego sukcesu i brak Uncaught (także PWA – komunikat o aplikacji Windows); accept: blokada podwójnego kliknięcia, komunikat przy wyjątku/odmowie; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
+      "lastCommit": "02a676b",
+      "successor": "RV-35"
+    },
+    "RV-35": {
+      "title": "Recenzja PR #73 (UI-41 Wycena: wysyłka do akceptacji, zapis decyzji, błąd wczytania)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-41",
+      "pr": "#73",
+      "branch": "ui/quote-modal-safe",
+      "scope": "Niezależna recenzja PR #73 (02a676b) bez zgody na merge: src/quote-modal-model.mjs (requestApprovalOutcome/acceptOutcome – mapowanie reason EMPTY_QUOTE, APPROVAL_REQUIRED, QUOTE_NOT_LINKED; cleanQuoteError), QuoteModal w src/main.jsx (runAction z useRef, load bez wyjątków, baner nieaktualnej wyceny, changed->reload OrderCenter po wysłaniu). Sprawdzić w Electron niezweryfikowaną ścieżkę wyjątku quotes:accept (np. assertApprovalQuoteAmount) oraz PWA (quotes.requestApproval = unavailable -> komunikat). npm test, vite build, ui-layout-audit, ui-preview (skrypt #30). Wady -> BUG-xx.",
+      "paths": [],
+      "depends": [],
+      "acceptance": "Raport recenzji w komentarzu PR #73 z wynikami testów; wykryte wady zarejestrowane jako BUG-xx; brak merge."
     }
   },
   "claims": {
@@ -3828,6 +3844,13 @@
       "agent": "Claude",
       "id": "UI-41",
       "detail": ""
+    },
+    {
+      "at": "2026-12-16T04:35:40.034Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-35",
+      "detail": "Następnik UI-41 (recenzja PR #73)"
     }
   ]
 }
