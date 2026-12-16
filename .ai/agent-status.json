@@ -1590,7 +1590,7 @@
       "title": "Szablony prac: bezpieczny zapis i kopiowanie (błędy, podwójne kliknięcia, duplikaty kopii), błąd wczytania z ponowieniem, wyszukiwanie słowami, powody blokady zapisu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": null,
       "scope": "ProcedureTemplates w src/operations-screens.jsx l.51-69 (strona Szablony prac): load() bez catch (Uncaught, pusta lista bez komunikatu), „Zapisz szablon” i „＋ Kopia własna” bez try/catch i blokady – podwójne kliknięcie tworzy duplikaty, błąd zapisu bez komunikatu; ponowna kopia tego samego wariantu bez ostrzeżenia; wyszukiwanie tylko ciągłym podciągiem; przycisk zapisu wyłączony bez powodu (np. czas 0 lub stawka pusta). Logika w src/procedure-templates-model.mjs + test. Hunk PR #35 (l.6-8, 70+) nietknięty.",
@@ -1643,17 +1643,6 @@
         "tests/order-hub-model.test.mjs"
       ],
       "expires": "2026-12-15T09:25:20Z"
-    },
-    "UI-40": {
-      "agent": "Claude",
-      "branch": "ui/procedure-templates-safe",
-      "paths": [
-        "src/operations-screens.jsx",
-        "src/procedure-templates-model.mjs",
-        "tests/procedure-templates-model.test.mjs",
-        "src/procedure-templates.css"
-      ],
-      "expires": "2026-12-16T04:09:11.271Z"
     }
   },
   "history": [
@@ -3776,6 +3765,13 @@
       "agent": "Claude",
       "id": "RV-34",
       "detail": "Następnik UI-40 (PR #72)"
+    },
+    {
+      "at": "2026-12-16T03:41:29.241Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-40",
+      "detail": "PR #72 04ced89 (draft). npm test exit 0 (262+253), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS [], sonda Electron (list rzuca/create opóźniony i rzuca): alert+ponowienie, 1 create po podwójnym kliknięciu, potwierdzenie duplikatu, błąd w oknie, 1,5/220,50 zapisane; merge-tree z #35/#37 0 konfliktów. Brak CI. Następnik RV-34 (Codex)."
     }
   ]
 }
