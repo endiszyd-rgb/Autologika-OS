@@ -1637,7 +1637,7 @@
         "tests/procedure-templates-model.test.mjs",
         "src/procedure-templates.css"
       ],
-      "expires": "2026-12-16T03:58:03.280Z"
+      "expires": "2026-12-16T04:00:07.761Z"
     }
   },
   "history": [
@@ -3725,6 +3725,13 @@
       "agent": "Claude",
       "id": "UI-40",
       "detail": "ui/procedure-templates-safe src/operations-screens.jsx src/procedure-templates-model.mjs tests/procedure-templates-model.test.mjs src/procedure-templates.css"
+    },
+    {
+      "at": "2026-12-16T03:30:07.761Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "UI-40",
+      "detail": ""
     }
   ]
 }
