@@ -97,3 +97,4 @@ td,th{border-color:var(--line);padding:13px 10px;font-size:12px}th{background:#1
 .pricingHero{position:relative;margin:0 0 16px;padding:24px 26px;border:1px solid rgba(255,255,255,.08);border-radius:24px;overflow:hidden}
 .pricingHero h2{margin:6px 0 8px}
 .pricingHero p{margin:0}
+.attentionError{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid #713c3c;border-radius:12px;background:#260e14}.attentionError>div{display:grid;gap:3px}.attentionError b{color:#ffb4ad;font-size:13px}.attentionError small{color:#c49c98;font-size:11px}.attentionEmpty button{margin-top:6px}@media(max-width:760px){.attentionError{align-items:stretch;flex-direction:column}}
