@@ -848,6 +848,11 @@ code{background:#0f080a;border:1px solid #412129;color:#e9dfe2}
 .diagnosticsOrderPicker b{font-size:14px}
 .diagnosticsOrderPicker select{min-height:44px;border-color:#59404a;background:#11090b}
 .diagnosticsOrderPicker select:focus{border-color:#a64e59;box-shadow:0 0 0 3px rgba(255,70,81,.11)}
+.diagnosticsOrderControls{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.6fr);gap:10px;min-width:0}
+.diagnosticsOrderControls>:only-child{grid-column:1/-1}
+.diagnosticsOrderControls select{min-width:0;width:100%}
+.diagnosticsOrderSearch{min-height:44px;min-width:0;border-color:#59404a;background:#11090b}
+.diagnosticsOrderPicker .diagnosticsOrderCount{color:#a99ba0;font-size:11px;font-weight:600;letter-spacing:0}
 .diagnosticsPage>.panel{border-color:#45323a!important;background:linear-gradient(145deg,#1d0f13,#130a0c)!important}
 .diagnosisIntro{
   border-color:#5d3d46!important;
@@ -1097,6 +1102,7 @@ code{background:#0f080a;border:1px solid #412129;color:#e9dfe2}
 
 @media(max-width:850px){
   .diagnosticsOrderPicker{grid-template-columns:1fr}
+  .diagnosticsOrderControls{grid-template-columns:1fr}
 }
 
 @keyframes androidDesktopPageIn{
