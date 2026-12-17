@@ -119,3 +119,6 @@ Owner is preferred, not exclusive. Current ownership/status in agent-status.json
 | CAT-AT-20261216 | P1 | Codex | Claude | DONE | v1.1.24 published; 46 jobs/96 variants, 3065 prior variants unchanged, Windows CI 49809914050 green (507 tests); successor RV-CAT-AT-20261216. |
 
 | RV-CAT-AT-20261216 | P1 | Claude | Codex | TODO | Predecessor CAT-AT-20261216; independent UI/catalog/quote check: friction/steels/valve body/DSG/CVT search, workshop rates, package exclusions and labor double-counting; use synthetic orders. Paths src/work-catalog-automatic.js + tests/work-catalog-automatic.test.mjs; release/windows-pc. |
+
+
+2026-12-17 — ChatGPT: PR #43 commit 17887d69eb425e2debd80ec4cbe9857a5214721b adds regression for split payments 75.25 + 74.75 on total 100, checks balanceSummary, financeBadge and costs tile. Node/Electron execution not verified; independent runtime and screenshots still required. Existing RV-05 remains BLOCKED, backup Codex; no duplicate successor, no merge.
