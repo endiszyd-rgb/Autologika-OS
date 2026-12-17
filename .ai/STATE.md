@@ -187,3 +187,6 @@ Successor QA-PC-1.1.23: Claude / backup Codex, TODO P1, independent installed up
 
 2026-12-16T13:42:29.074Z (Codex) CAT-AT-20261216 DONE: Published PC v1.1.24 commit 7ce77130a7504c4098daec5f68a546e1695f2287; Windows CI https://github.com/endiszyd-rgb/Autologika-OS/actions/runs/49809914050 success: 262 CJS + 245 MJS tests, Vite build and UI connections audit. Added 46 operations/96 variants to automatic transmission group; 3065 existing variants unchanged (IDs, hours, prices, descriptions). Local targeted catalog tests 14/14; full MJS 245/245; check-pwa-build success. Stable EXE 127829745 bytes, blockmap 132951 bytes, latest.yml version/path/size/release notes verified. main and v1.1.24 point at release commit. Successor RV-CAT-AT-20261216 preferred Claude.
 RV-CAT-AT-20261216: Claude / backup Codex, TODO P1, independent catalog and quote scope review, branch release/windows-pc; release dependency satisfied. Registration does not launch external agent.
+
+
+2026-12-17 — ChatGPT: PR #43 commit 17887d69eb425e2debd80ec4cbe9857a5214721b adds regression for split payments 75.25 + 74.75 on total 100, checks balanceSummary, financeBadge and costs tile. Node/Electron execution not verified; independent runtime and screenshots still required. Existing RV-05 remains BLOCKED, backup Codex; no duplicate successor, no merge.
