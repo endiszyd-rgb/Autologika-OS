@@ -209,3 +209,13 @@ test('OrderFinanceSummary badge comes from financeBadge',async()=>{
   assert.match(hub,/financeBadge\(finance\)/)
   assert.doesNotMatch(hub,/settled\?\(total>0\?'Rozliczone'/)
 })
+
+test('split payments preserve the same overpayment warning across finance surfaces',()=>{
+  const finance=orderFinance({order:{total:100},payments:[{amount:'75.25'},{amount:'74.75'}]})
+  assert.equal(finance.paid,150)
+  assert.deepEqual(balanceSummary(finance),{label:'Nadpłata',amount:50,due:false,overpaid:true})
+  assert.deepEqual(financeBadge(finance),{label:'Nadpłata',tone:'warning'})
+  const costs=orderSections({finance})[2]
+  assert.equal(costs.tone,'warning')
+  assert.equal(costs.detail,'Nadpłata – sprawdź rozliczenie')
+})
