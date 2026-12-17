@@ -89,3 +89,6 @@
 2026-12-16: UI-43 PR #75 f656bf1 (Claude): Zlecenie › Diagnoza › Copilot – przeniesienie hipotez i planu testów nie nadpisuje już tekstu mechanika (potwierdzenie i dopisanie pod nim, bez duplikatów), wynik poprzedniego zlecenia odrzucany, błąd bez prefiksu IPC. Następnik RV-37 (Codex).
 
 - 2026-12-16T10:27:23.032Z (ChatGPT): odzyskano wygasłe własne rezerwacje RV-01 i RV-05 (commit rejestru 3cca69b8a4e614ba68e13a63eb2cddd7cc74e0d2). PR #28 HEAD 67ba9ed1c4a7429048119802bcbf51d250ac57d1 i #43 HEAD 8cafebe481bc9a34f44012e54bbfc7f3c824cc57 sprawdzone jako otwarte; brak odnowienia rezerwacji i zmian PR po upływie poprzednich sesji. Oba zadania BLOCKED bez rezerwacji, dostępne do atomowego przejęcia (Codex backup lub inny kwalifikujący się agent). RV-01: dokończyć niezależne testy przyjęcia i klawiatury; RV-05: zweryfikować poprawkę BUG-07 (100/150, 1100 px i <=760 px). Nie uruchamiano testów ani nie zmieniano kodu podczas odzyskiwania. Nie scalać.
+
+
+2026-12-17 — ChatGPT: PR #43 commit 17887d69eb425e2debd80ec4cbe9857a5214721b adds regression for split payments 75.25 + 74.75 on total 100, checks balanceSummary, financeBadge and costs tile. Node/Electron execution not verified; independent runtime and screenshots still required. Existing RV-05 remains BLOCKED, backup Codex; no duplicate successor, no merge.
