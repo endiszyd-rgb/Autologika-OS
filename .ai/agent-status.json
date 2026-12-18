@@ -1949,7 +1949,25 @@
         "tests/operations-tools.test.mjs",
         "tests/operations-planner.test.mjs",
         "tests/operations-inventory.test.mjs",
-        "tests/operations-assistant.test.mjs"
+        "tests/operations-assistant.test.mjs",
+        "package.json",
+        "package-lock.json",
+        "src/platform/pwa-delivery-ocr.mjs",
+        "src/platform/pwa-document-capture.jsx",
+        "src/platform/pwa-delivery-review.jsx",
+        "scripts/verify-operations.mjs",
+        "scripts/test-pr-compatibility.mjs",
+        "tests/operations-portal.test.mjs",
+        "vite.config.js",
+        "tests/mobile-operations.test.mjs",
+        "tests/operations-sync.test.mjs",
+        "tests/operations-storage.test.mjs",
+        "src/order-hub.jsx",
+        "src/order-hub.css",
+        "src/order-hub-model.mjs",
+        "src/platform/pwa-shell.jsx",
+        "src/platform/pwa.css",
+        "scripts/pwa-audit-fixture.cjs"
       ],
       "pr": null,
       "predecessor": "CLEAN-01",
@@ -2002,7 +2020,25 @@
         "tests/operations-tools.test.mjs",
         "tests/operations-planner.test.mjs",
         "tests/operations-inventory.test.mjs",
-        "tests/operations-assistant.test.mjs"
+        "tests/operations-assistant.test.mjs",
+        "package.json",
+        "package-lock.json",
+        "src/platform/pwa-delivery-ocr.mjs",
+        "src/platform/pwa-document-capture.jsx",
+        "src/platform/pwa-delivery-review.jsx",
+        "scripts/verify-operations.mjs",
+        "scripts/test-pr-compatibility.mjs",
+        "tests/operations-portal.test.mjs",
+        "vite.config.js",
+        "tests/mobile-operations.test.mjs",
+        "tests/operations-sync.test.mjs",
+        "tests/operations-storage.test.mjs",
+        "src/order-hub.jsx",
+        "src/order-hub.css",
+        "src/order-hub-model.mjs",
+        "src/platform/pwa-shell.jsx",
+        "src/platform/pwa.css",
+        "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
     }
@@ -4449,6 +4485,13 @@
       "agent": "Codex",
       "id": "OS2-01",
       "detail": "feature/workshop-operations-2 src/operations src/main.jsx src/hala/HalaPage.jsx tests/operations tests/operations.test.mjs docs/ROADMAP-2.md scripts/check-integration.mjs scripts/operations-browser.mjs src/platform/pwa-api.js src/platform/pwa-client.js src/platform/pwa-sync.mjs supabase/migrations/20261219_workshop_operations.sql src/parts-workspace.jsx tests/pwa-operations.test.mjs electron/operations.cjs electron/main.cjs electron/preload.cjs tests/operations.test.cjs src/platform/pwa-operations.mjs shared/operations.cjs scripts/ui-preview.cjs scripts/ui-layout-audit.cjs src/operations-screens.jsx docs/approval/index.html supabase/functions/approval tests/portal-operations.test.mjs src/technical-manual.jsx tests/technical-import.test.mjs src/technical-import.mjs src/technical-import.jsx src/technical-import.css src/technical-pdf-worker.js docs/operations scripts/test-operations.mjs tests/operations-finance.test.mjs tests/operations-diagnostics.test.mjs tests/operations-tools.test.mjs tests/operations-planner.test.mjs tests/operations-inventory.test.mjs tests/operations-assistant.test.mjs"
+    },
+    {
+      "at": "2026-12-18T23:16:47.605Z",
+      "id": "OS2-01",
+      "action": "update",
+      "agent": "Codex",
+      "detail": "Scope extended with package.json package-lock.json src/platform/pwa-delivery-ocr.mjs src/platform/pwa-document-capture.jsx src/platform/pwa-delivery-review.jsx scripts/verify-operations.mjs scripts/test-pr-compatibility.mjs tests/operations-portal.test.mjs vite.config.js tests/mobile-operations.test.mjs tests/operations-sync.test.mjs tests/operations-storage.test.mjs src/order-hub.jsx src/order-hub.css src/order-hub-model.mjs src/platform/pwa-shell.jsx src/platform/pwa.css scripts/pwa-audit-fixture.cjs"
     }
   ]
 }
