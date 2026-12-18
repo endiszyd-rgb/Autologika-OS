@@ -1120,7 +1120,7 @@
       "title": "Recenzja PR #60 (UI-31 Zlecenie › Kontakt z klientem)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "priority": "P2",
       "predecessor": "UI-31",
       "pr": "#60",
@@ -1135,7 +1135,8 @@
       "depends": [],
       "acceptance": "Raport recenzji w STATE.md z wynikami testów; wykryte wady zarejestrowane jako osobne zadania; brak merge.",
       "successor": "BUG-CONTACT-01",
-      "note": "Static review 6bb4697, PR comment 7744611178; two defects registered BUG-CONTACT-01. Independent npm/Electron verification remains outstanding."
+      "note": "2026-12-18 ChatGPT RV-22: PR #60 a2a6e192 fixes ISO calendar rollover; a53e5a537 adds regression for invalid February/April dates and valid leap year. Node/Electron execution not verified; existing RV-22 BLOCKED, Codex backup for independent runtime review, no duplicate successor or merge.",
+      "lastCommit": "a53e5a537b3cd24c22b266d034218fd3b983ca10"
     },
     "BUG-CONTACT-01": {
       "title": "Kontakt: odróżnienie błędu odświeżenia od zapisu i walidacja czasu",
@@ -1816,19 +1817,7 @@
       "acceptance": "Record independent catalog/quote UI verdict and evidence in STATE; edge cases as tests or defect tasks; do not claim installed Windows or live customer data was tested unless actually verified."
     }
   },
-  "claims": {
-    "RV-22": {
-      "agent": "ChatGPT",
-      "branch": "ui/order-contact-safe",
-      "paths": [
-        "src/communication-model.mjs",
-        "src/communication-panel.jsx",
-        "src/communication-panel.css",
-        "tests/communication-model.test.mjs"
-      ],
-      "expires": "2026-12-18T17:26:17.549Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4187,6 +4176,13 @@
       "agent": "ChatGPT",
       "id": "RV-22",
       "detail": "PR #60 c4a2144: ISO invalid calendar dates regression"
+    },
+    {
+      "at": "2026-12-18T16:56:43.096Z",
+      "action": "handoff",
+      "agent": "ChatGPT",
+      "id": "RV-22",
+      "detail": "2026-12-18 ChatGPT RV-22: PR #60 a2a6e192 fixes ISO calendar rollover; a53e5a537 adds regression for invalid February/April dates and valid leap year. Node/Electron execution not verified; existing RV-22 BLOCKED, Codex backup for independent runtime review, no duplicate successor or merge."
     }
   ]
 }
