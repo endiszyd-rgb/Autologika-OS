@@ -372,7 +372,7 @@
       "title": "Niezależna recenzja PR #43 (UI-15 nadpłata i odmiana liczników w Centrum zlecenia)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "priority": "P2",
       "predecessor": "UI-15",
       "scope": "Review only, no merge authorization: balanceSummary/pluralForm/countLabel/documentationLabel in src/order-hub-model.mjs, OrderPreview totals + OrderFinanceSummary + photo card in src/order-hub.jsx, Koszty tile overpaid tone; edge cases (overpaid <0,01, 12-14/22-24 forms, 0 counts); npm test, vite build, test:layout, test:ui (#30 script); layout 1100 px and <=760 px.",
@@ -386,8 +386,8 @@
       "depends": [],
       "done": "Review comment/report with findings and test results; defects registered as tasks.",
       "successor": "BUG-07",
-      "note": "ChatGPT: PR #43 commit 17887d69eb425e2debd80ec4cbe9857a5214721b adds regression for split payments 75.25 + 74.75 on total 100, checks balanceSummary, financeBadge and costs tile. Node/Electron execution not verified; independent runtime and screenshots still required. Existing RV-05 remains BLOCKED, backup Codex; no duplicate successor, no merge.",
-      "lastCommit": "17887d69eb425e2debd80ec4cbe9857a5214721b"
+      "note": "2026-12-18 ChatGPT: PR #43 commit f15f3e318a07a447a1b40a36cda96cd737a387ef adds regression for 0.01 vs 0.02 PLN overpayment across summary, badge and costs tile. git clone failed: Could not resolve host: github.com; Node/Electron tests not run. RV-05 BLOCKED, existing backup Codex for runtime verification, no duplicate successor; no merge.",
+      "lastCommit": "f15f3e318a07a447a1b40a36cda96cd737a387ef"
     },
     "BUG-03": {
       "title": "Nagłówek Centrum zlecenia (main.jsx): nadpłata pokazywana jako \"rozliczone\"",
@@ -1814,18 +1814,7 @@
       "acceptance": "Record independent catalog/quote UI verdict and evidence in STATE; edge cases as tests or defect tasks; do not claim installed Windows or live customer data was tested unless actually verified."
     }
   },
-  "claims": {
-    "RV-05": {
-      "agent": "ChatGPT",
-      "branch": "ui/order-hub-counters-overpaid",
-      "paths": [
-        "src/order-hub.jsx",
-        "src/order-hub-model.mjs",
-        "tests/order-hub-model.test.mjs"
-      ],
-      "expires": "2026-12-18T03:34:37.312Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4156,6 +4145,13 @@
       "agent": "ChatGPT",
       "id": "RV-05",
       "detail": "Verify existing regression and add tolerance boundary coverage; PR #43 HEAD 17887d69"
+    },
+    {
+      "at": "2026-12-18T03:05:01.187Z",
+      "action": "handoff",
+      "agent": "ChatGPT",
+      "id": "RV-05",
+      "detail": "2026-12-18 ChatGPT: PR #43 commit f15f3e318a07a447a1b40a36cda96cd737a387ef adds regression for 0.01 vs 0.02 PLN overpayment across summary, badge and costs tile. git clone failed: Could not resolve host: github.com; Node/Electron tests not run. RV-05 BLOCKED, existing backup Codex for runtime verification, no duplicate successor; no merge."
     }
   ]
 }
