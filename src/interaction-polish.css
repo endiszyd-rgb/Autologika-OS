@@ -206,7 +206,7 @@ textarea{resize:vertical}
 .statusBadge i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,var(--status-color) 15%,transparent)}
 .statusBadge.info{--status-color:#eb7baa}.statusBadge.warning{--status-color:#e7bd59}.statusBadge.violet{--status-color:#e89db0}.statusBadge.active{--status-color:#ee966a}.statusBadge.success{--status-color:#aeea72}.statusBadge.danger{--status-color:#ff8b7e}.statusBadge.neutral{--status-color:#9da8a2}
 
-:where(.panel,.metric,.workspaceCard,.case,.kanCol,.centerPart,.orderrow,.attentionItem){
+:where(.panel,.metric,.case,.kanCol,.centerPart,.orderrow,.attentionItem){
   transition:
     background-color .18s ease,
     border-color .18s ease,
@@ -214,7 +214,7 @@ textarea{resize:vertical}
     transform .2s var(--interaction-ease);
 }
 
-:where(.workspaceCard,.case,.centerPart,.orderrow,.attentionItem):hover{
+:where(.case,.centerPart,.orderrow,.attentionItem):hover{
   border-color:var(--interaction-border-hover);
 }
 
@@ -317,13 +317,13 @@ textarea{resize:vertical}
 }
 
 @media (prefers-reduced-motion:no-preference){
-  :where(.workspaceContent,.studioDashboard,.workflowPage,.customerVehiclesPage) > :where(.panel,.metric,.workspaceCard,.centerHero,.workflowSummary,.kanban){
+  :where(.workspaceContent,.workflowPage,.customerVehiclesPage) > :where(.panel,.metric,.centerHero,.workflowSummary,.kanban){
     animation:interactionPanelIn .28s var(--interaction-ease) both;
   }
 
-  :where(.workspaceContent,.studioDashboard,.workflowPage,.customerVehiclesPage) > :where(.panel,.metric,.workspaceCard,.centerHero,.workflowSummary,.kanban):nth-child(2){animation-delay:35ms}
-  :where(.workspaceContent,.studioDashboard,.workflowPage,.customerVehiclesPage) > :where(.panel,.metric,.workspaceCard,.centerHero,.workflowSummary,.kanban):nth-child(3){animation-delay:70ms}
-  :where(.workspaceContent,.studioDashboard,.workflowPage,.customerVehiclesPage) > :where(.panel,.metric,.workspaceCard,.centerHero,.workflowSummary,.kanban):nth-child(4){animation-delay:105ms}
+  :where(.workspaceContent,.workflowPage,.customerVehiclesPage) > :where(.panel,.metric,.centerHero,.workflowSummary,.kanban):nth-child(2){animation-delay:35ms}
+  :where(.workspaceContent,.workflowPage,.customerVehiclesPage) > :where(.panel,.metric,.centerHero,.workflowSummary,.kanban):nth-child(3){animation-delay:70ms}
+  :where(.workspaceContent,.workflowPage,.customerVehiclesPage) > :where(.panel,.metric,.centerHero,.workflowSummary,.kanban):nth-child(4){animation-delay:105ms}
 }
 
 @keyframes interactionBackdropIn{

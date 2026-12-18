@@ -11,7 +11,7 @@
 
 /* Awaryjny powrót do starego wyglądu (autologika.ui = legacy): elementy dodane przez UI 2.0 znikają. */
 html:not(.ui2) :is(.brandMark2,.sidebarToggle,.sideStatusIcon svg,.titleBlock>.eyebrow){display:none!important}
-html:not(.ui2) :is(.sideModeButtons button svg,.kpiIcon){display:none}
+html:not(.ui2) .sideModeButtons button svg{display:none}
 
 /* ---------- Podstawa typograficzna ---------- */
 html.ui2,html.ui2 body{background:var(--ui-bg);color:var(--ui-text)}
