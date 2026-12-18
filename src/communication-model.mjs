@@ -36,7 +36,13 @@ export function parseContactTime(value){
   return date.getFullYear()===+y&&date.getMonth()===+mo-1&&date.getDate()===+d?date:null
  }
  match=text.match(/^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/i)
- if(match)return validClock(match[1],match[2],match[3]||'0')?validDate(new Date(text)):null
+ if(match){
+  const [y,mo,d]=text.slice(0,10).split('-').map(Number)
+  const calendar=new Date(0)
+  calendar.setUTCFullYear(y,mo-1,d)
+  if(calendar.getUTCFullYear()!==y||calendar.getUTCMonth()!==mo-1||calendar.getUTCDate()!==d)return null
+  return validClock(match[1],match[2],match[3]||'0')?validDate(new Date(text)):null
+ }
  return null
 }
 
