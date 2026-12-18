@@ -1120,7 +1120,7 @@
       "title": "Recenzja PR #60 (UI-31 Zlecenie › Kontakt z klientem)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": "UI-31",
       "pr": "#60",
@@ -1816,7 +1816,19 @@
       "acceptance": "Record independent catalog/quote UI verdict and evidence in STATE; edge cases as tests or defect tasks; do not claim installed Windows or live customer data was tested unless actually verified."
     }
   },
-  "claims": {},
+  "claims": {
+    "RV-22": {
+      "agent": "ChatGPT",
+      "branch": "ui/order-contact-safe",
+      "paths": [
+        "src/communication-model.mjs",
+        "src/communication-panel.jsx",
+        "src/communication-panel.css",
+        "tests/communication-model.test.mjs"
+      ],
+      "expires": "2026-12-18T17:26:17.549Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4168,6 +4180,13 @@
       "agent": "ChatGPT",
       "id": "RV-01",
       "detail": "2026-12-18 ChatGPT: PR #28 commit 5650e77a693fecc6b71c45560bfcdd9780eb31a6 adds exact registration ranking regression with partial match first, hyphen normalization and limit=1. Node v22.16.0 available; git ls-remote failed Could not resolve host: github.com; full tests/UI pending. Existing RV-01 remains BLOCKED with Codex backup; no duplicate follow-up or merge."
+    },
+    {
+      "at": "2026-12-18T16:56:17.549Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "RV-22",
+      "detail": "PR #60 c4a2144: ISO invalid calendar dates regression"
     }
   ]
 }
