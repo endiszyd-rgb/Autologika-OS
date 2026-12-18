@@ -1820,11 +1820,11 @@
       "title": "Usunięcie nieużywanych widoków i naprawa odwołań po migracji na Halę i Centrum zlecenia",
       "owner": "Codex",
       "backup": "Claude",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "QA-04",
       "branch": "chore/cleanup-unused-ui",
-      "pr": null,
+      "pr": "#76",
       "paths": [
         ".github/workflows/vehicle-photos.yml",
         "src/dashboard.jsx",
@@ -1855,12 +1855,20 @@
       ],
       "depends": [],
       "scope": "Audit all tracked main files and PR overlap. Remove confirmed dead code and obsolete startup guide, update affected checks, selectors and docs. Preserve active UX and data. Align catalog audit with existing price policy.",
-      "acceptance": "No broken active references. Verify Node 22 tests, Vite, PWA, photo checks and compatibility with #32/#33. Independent review before merge."
-    }
-  },
-  "claims": {
-    "CLEAN-01": {
-      "agent": "Codex",
+      "acceptance": "No broken active references. Verify Node 22 tests, Vite, PWA, photo checks and compatibility with #32/#33. Independent review before merge.",
+      "successor": "RV-CLEAN-01",
+      "evidence": "PR #76 ec30486590cb4f5f5bf8de4220babef6d7e3fd91 · Audyt 368 plików main. Usunięto trzy nieużywane pliki UI i instrukcję MVP, poprawiono style, testy, dokumentację i audyt cennika. Node 22: 262 CJS + 245 MJS, UI connections, Vite, PWA, 3161 wariantów i dwie próby negatywne OK. Chromium z syntetycznym Supabase: 23 ekrany przy 430 i 1100 px. CI https://github.com/endiszyd-rgb/Autologika-OS/actions/runs/50407671341 OK. Lokalna próba z #32 (pozostawiono usunięcie src/order-workspace.jsx) i #33: 513 testów oraz build/PWA OK. #21 też zmienia usunięty plik i koliduje w pwa-pages.yml. Xvfb nie otworzył gniazd, Electron headless exit 139 przed testem. Następca RV-CLEAN-01 dla Claude. Bez merge i wydania.",
+      "lastCommit": "ec30486590cb4f5f5bf8de4220babef6d7e3fd91",
+      "next_action": "RV-CLEAN-01 · test Electron na Windows i niezależna weryfikacja PR #76."
+    },
+    "RV-CLEAN-01": {
+      "title": "Niezależna kontrola porządków i działania Hali w Electron",
+      "owner": "Claude",
+      "backup": "Codex",
+      "priority": "P1",
+      "status": "TODO",
+      "predecessor": "CLEAN-01",
+      "pr": "#76",
       "branch": "chore/cleanup-unused-ui",
       "paths": [
         ".github/workflows/vehicle-photos.yml",
@@ -1890,9 +1898,12 @@
         "tests/design-system.test.mjs",
         "scripts/audit-work-catalog.mjs"
       ],
-      "expires": "2026-12-18T23:29:43.949Z"
+      "depends": [],
+      "scope": "Sprawdź ec30486590cb4f5f5bf8de4220babef6d7e3fd91 w PR #76 na odizolowanym profilu Windows. Osobno zweryfikuj współpracę z #32 (zachować usunięcie order-workspace.jsx) i #33 (po usunięciu plików zbędna jest lista wyjątków).",
+      "acceptance": "W STATE zapisz wersję Electron, wyniki test:layout i test:ui, prób skanowania dostawy, anulowania i pojedynczego zapisu oraz perf-probe na Hali. Sprawdź bieżący podgląd pojazdu, Workshop LIVE i tryb warsztatowy. Udokumentuj wynik integracji #32/#33 i wady jako osobne zadania. Bez merge i wdrożeń."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4307,6 +4318,20 @@
       "id": "CLEAN-01",
       "agent": "Codex",
       "detail": "Include scripts/audit-work-catalog.mjs after confirming obsolete expectation vs tests/repair-pricing.test.mjs."
+    },
+    {
+      "at": "2026-12-18T23:09:12.752Z",
+      "action": "register",
+      "agent": "Codex",
+      "id": "RV-CLEAN-01",
+      "detail": "RV-CLEAN-01 · po CLEAN-01 · Claude / Codex · TODO P1 · chore/cleanup-unused-ui · #76 · bez zależności blokujących · Sprawdź ec30486590cb4f5f5bf8de4220babef6d7e3fd91 w PR #76 na odizolowanym profilu Windows. Osobno zweryfikuj współpracę z #32 (zachować usunięcie order-workspace.jsx) i #33 (po usunięciu plików zbędna jest lista wyjątków). W STATE zapisz wersję Electron, wyniki test:layout i test:ui, prób skanowania dostawy, anulowania i pojedynczego zapisu oraz perf-probe na Hali. Sprawdź bieżący podgląd pojazdu, Workshop LIVE i tryb warsztatowy. Udokumentuj wynik integracji #32/#33 i wady jako osobne zadania. Bez merge i wdrożeń."
+    },
+    {
+      "at": "2026-12-18T23:09:12.752Z",
+      "action": "review",
+      "id": "CLEAN-01",
+      "agent": "Codex",
+      "detail": "PR #76 ec30486590cb4f5f5bf8de4220babef6d7e3fd91 · Audyt 368 plików main. Usunięto trzy nieużywane pliki UI i instrukcję MVP, poprawiono style, testy, dokumentację i audyt cennika. Node 22: 262 CJS + 245 MJS, UI connections, Vite, PWA, 3161 wariantów i dwie próby negatywne OK. Chromium z syntetycznym Supabase: 23 ekrany przy 430 i 1100 px. CI https://github.com/endiszyd-rgb/Autologika-OS/actions/runs/50407671341 OK. Lokalna próba z #32 (pozostawiono usunięcie src/order-workspace.jsx) i #33: 513 testów oraz build/PWA OK. #21 też zmienia usunięty plik i koliduje w pwa-pages.yml. Xvfb nie otworzył gniazd, Electron headless exit 139 przed testem. Następca RV-CLEAN-01 dla Claude. Bez merge i wydania."
     }
   ]
 }
