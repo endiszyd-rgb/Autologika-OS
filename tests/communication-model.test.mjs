@@ -83,3 +83,8 @@ test('save succeeded but reload failed is reported as saved (RV-22)', async () =
   await assert.rejects(saveThenReload(async () => { throw new Error('zamknięte zlecenie') }, async () => { reloaded = true }), /zamknięte zlecenie/)
   assert.equal(reloaded, false)
 })
+
+test('ISO zone does not normalize impossible calendar dates', () => {
+  for (const bad of ['2026-02-29T10:00:00Z', '2026-04-31T10:00:00+02:00', '2026-02-30T10:00:00Z']) assert.equal(parseContactTime(bad), null, bad)
+  assert.equal(parseContactTime('2028-02-29T10:00:00+01:00').toISOString(), '2028-02-29T09:00:00.000Z')
+})
