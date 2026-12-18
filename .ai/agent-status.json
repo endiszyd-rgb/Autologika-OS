@@ -59,7 +59,7 @@
     "RV-01": {
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "predecessor": "UI-03",
       "priority": "P1",
       "pr": "#28",
@@ -1814,7 +1814,20 @@
       "acceptance": "Record independent catalog/quote UI verdict and evidence in STATE; edge cases as tests or defect tasks; do not claim installed Windows or live customer data was tested unless actually verified."
     }
   },
-  "claims": {},
+  "claims": {
+    "RV-01": {
+      "agent": "ChatGPT",
+      "branch": "feature/vehicle-intake-quick-search",
+      "paths": [
+        "src/quick-intake-screen.jsx",
+        "src/quick-intake-model.js",
+        "src/quick-intake.css",
+        "scripts/ui-preview.cjs",
+        "tests/quick-intake-model.test.mjs"
+      ],
+      "expires": "2026-12-18T07:27:54.880Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4152,6 +4165,13 @@
       "agent": "ChatGPT",
       "id": "RV-05",
       "detail": "2026-12-18 ChatGPT: PR #43 commit f15f3e318a07a447a1b40a36cda96cd737a387ef adds regression for 0.01 vs 0.02 PLN overpayment across summary, badge and costs tile. git clone failed: Could not resolve host: github.com; Node/Electron tests not run. RV-05 BLOCKED, existing backup Codex for runtime verification, no duplicate successor; no merge."
+    },
+    {
+      "at": "2026-12-18T06:57:54.880Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "RV-01",
+      "detail": "PR #28 open; intake model regression"
     }
   ]
 }
