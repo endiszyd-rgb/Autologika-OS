@@ -197,3 +197,5 @@ RV-CAT-AT-20261216: Claude / backup Codex, TODO P1, independent catalog and quot
 - RV-01: 2026-12-18 ChatGPT: PR #28 commit 5650e77a693fecc6b71c45560bfcdd9780eb31a6 adds exact registration ranking regression with partial match first, hyphen normalization and limit=1. Node v22.16.0 available; git ls-remote failed Could not resolve host: github.com; full tests/UI pending. Existing RV-01 remains BLOCKED with Codex backup; no duplicate follow-up or merge.
 
 - 2026-12-18 ChatGPT RV-22: PR #60 a2a6e192 fixes ISO calendar rollover; a53e5a537 adds regression for invalid February/April dates and valid leap year. Node/Electron execution not verified; existing RV-22 BLOCKED, Codex backup for independent runtime review, no duplicate successor or merge.
+
+- 2026-12-18 ChatGPT RV-05: PR #43 ddb052d8f3e2fa15452f1f884605f04a824835f8 adds outstanding balance tolerance regression (99.99/99.98 PLN paid on 100 PLN), checking settled, summary, badge and costs tile. PR HEAD confirmed. Node v22.16.0; git ls-remote exit 128 Could not resolve host: github.com; full tests/UI not executed. Existing RV-05 BLOCKED, Codex backup for runtime verification; no duplicate successor or merge.
