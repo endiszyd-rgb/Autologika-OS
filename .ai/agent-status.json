@@ -374,7 +374,7 @@
       "title": "Niezależna recenzja PR #43 (UI-15 nadpłata i odmiana liczników w Centrum zlecenia)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "priority": "P2",
       "predecessor": "UI-15",
       "scope": "Review only, no merge authorization: balanceSummary/pluralForm/countLabel/documentationLabel in src/order-hub-model.mjs, OrderPreview totals + OrderFinanceSummary + photo card in src/order-hub.jsx, Koszty tile overpaid tone; edge cases (overpaid <0,01, 12-14/22-24 forms, 0 counts); npm test, vite build, test:layout, test:ui (#30 script); layout 1100 px and <=760 px.",
@@ -388,8 +388,8 @@
       "depends": [],
       "done": "Review comment/report with findings and test results; defects registered as tasks.",
       "successor": "BUG-07",
-      "note": "2026-12-18 ChatGPT: PR #43 commit f15f3e318a07a447a1b40a36cda96cd737a387ef adds regression for 0.01 vs 0.02 PLN overpayment across summary, badge and costs tile. git clone failed: Could not resolve host: github.com; Node/Electron tests not run. RV-05 BLOCKED, existing backup Codex for runtime verification, no duplicate successor; no merge.",
-      "lastCommit": "f15f3e318a07a447a1b40a36cda96cd737a387ef"
+      "note": "2026-12-18 ChatGPT RV-05: PR #43 ddb052d8f3e2fa15452f1f884605f04a824835f8 adds outstanding balance tolerance regression (99.99/99.98 PLN paid on 100 PLN), checking settled, summary, badge and costs tile. PR HEAD confirmed. Node v22.16.0; git ls-remote exit 128 Could not resolve host: github.com; full tests/UI not executed. Existing RV-05 BLOCKED, Codex backup for runtime verification; no duplicate successor or merge.",
+      "lastCommit": "ddb052d8f3e2fa15452f1f884605f04a824835f8"
     },
     "BUG-03": {
       "title": "Nagłówek Centrum zlecenia (main.jsx): nadpłata pokazywana jako \"rozliczone\"",
@@ -1817,18 +1817,7 @@
       "acceptance": "Record independent catalog/quote UI verdict and evidence in STATE; edge cases as tests or defect tasks; do not claim installed Windows or live customer data was tested unless actually verified."
     }
   },
-  "claims": {
-    "RV-05": {
-      "agent": "ChatGPT",
-      "branch": "ui/order-hub-counters-overpaid",
-      "paths": [
-        "src/order-hub.jsx",
-        "src/order-hub-model.mjs",
-        "tests/order-hub-model.test.mjs"
-      ],
-      "expires": "2026-12-18T23:26:00.000Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4201,6 +4190,13 @@
       "agent": "ChatGPT",
       "id": "RV-05",
       "detail": "PR #43 f15f3e318: verify model and regression for underpayment tolerance"
+    },
+    {
+      "at": "2026-12-18T22:57:00Z",
+      "action": "handoff",
+      "agent": "ChatGPT",
+      "id": "RV-05",
+      "detail": "2026-12-18 ChatGPT RV-05: PR #43 ddb052d8f3e2fa15452f1f884605f04a824835f8 adds outstanding balance tolerance regression (99.99/99.98 PLN paid on 100 PLN), checking settled, summary, badge and costs tile. PR HEAD confirmed. Node v22.16.0; git ls-remote exit 128 Could not resolve host: github.com; full tests/UI not executed. Existing RV-05 BLOCKED, Codex backup for runtime verification; no duplicate successor or merge."
     }
   ]
 }
