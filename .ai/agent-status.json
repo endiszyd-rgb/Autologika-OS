@@ -1848,7 +1848,8 @@
         "src/theme-bordo.css",
         "src/ui-polish.css",
         "src/vehicle-photo.css",
-        "src/workshop-ergonomics.css"
+        "src/workshop-ergonomics.css",
+        "scripts/delivery-ui-smoke.cjs"
       ],
       "depends": [],
       "scope": "Audit all tracked main files and PR overlap. Remove confirmed dead code and obsolete startup guide, update affected checks, selectors and docs. Preserve active UX and data.",
@@ -1882,7 +1883,8 @@
         "src/theme-bordo.css",
         "src/ui-polish.css",
         "src/vehicle-photo.css",
-        "src/workshop-ergonomics.css"
+        "src/workshop-ergonomics.css",
+        "scripts/delivery-ui-smoke.cjs"
       ],
       "expires": "2026-12-18T23:29:43.949Z"
     }
@@ -4280,6 +4282,13 @@
       "agent": "Codex",
       "id": "CLEAN-01",
       "detail": "chore/cleanup-unused-ui .github/workflows/vehicle-photos.yml src/dashboard.jsx src/order-workspace.jsx src/order-workspace.css tests/voice-entry.test.mjs scripts/perf-probe.cjs JUTRO_START_HERE.txt DEVELOPMENT.md README.md src/settings-screen.jsx src/analytics-shell.css src/android-parity.css src/contrast.css src/design-system/components.css src/design-system/shell.css src/interaction-polish.css src/platform/pwa.css src/studio.css src/styles.css src/theme-bordo.css src/ui-polish.css src/vehicle-photo.css src/workshop-ergonomics.css"
+    },
+    {
+      "at": "2026-12-18T23:01:26.701Z",
+      "action": "update",
+      "id": "CLEAN-01",
+      "agent": "Codex",
+      "detail": "Include scripts/delivery-ui-smoke.cjs which also uses the retired dashboard selector."
     }
   ]
 }
