@@ -96,3 +96,13 @@ test('powody blokady zapisu są jawne i w ustalonej kolejności',async()=>{
  assert.deepEqual(intakeSaveBlockers({customer_name:'Anna',plate:'WA1',title:'X'},{activeOrder:{id:7},mileageInvalid:true}).map(row=>row.field),['mileage','duplicate'])
  assert.deepEqual(intakeSaveBlockers({customer_name:'Anna',plate:'WA1',title:'X'},{activeOrder:{id:7},allowDuplicate:true}),[])
 })
+
+test('dokładna rejestracja ma pierwszeństwo przed częściowym wynikiem nawet przy limicie 1',async()=>{
+ const {searchIntakeRecords}=await import('../src/quick-intake-model.js')
+ const records=[{id:30,customer_id:2,plate:'WA 12345'},...vehicles]
+ const result=searchIntakeRecords(customers,records,'wa-1234',1)
+ assert.equal(result.total,2)
+ assert.deepEqual(result.vehicles.map(row=>row.vehicle.id),[10])
+ assert.equal(result.vehicles[0].exact,true)
+ assert.equal(result.vehicles[0].owner.id,1)
+})
