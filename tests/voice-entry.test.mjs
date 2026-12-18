@@ -35,11 +35,11 @@ test('keeps hands-free notes available in intake and schedule workflows',async()
 })
 
 test('keeps the vehicle identity hierarchy and dialog controls consistent',async()=>{
- const [workspace,manual]=await Promise.all([
-  readFile(new URL('../src/order-workspace.jsx',import.meta.url),'utf8'),
+ const [hub,manual]=await Promise.all([
+  readFile(new URL('../src/order-hub.jsx',import.meta.url),'utf8'),
   readFile(new URL('../src/technical-manual.jsx',import.meta.url),'utf8')
  ])
- assert.match(workspace,/join\(' '\)\|\|'Pojazd bez opisu'/)
- assert.match(workspace,/<span>\{order\.plate\|\|'Bez rejestracji'\}<\/span>/)
+ assert.match(hub,/<b>\{vehicleTitle\(order\)\}<\/b>\s*<PlateBadge plate=\{order\.plate\}\/>/)
+ assert.match(hub,/<span className="plateBadge empty">bez rejestracji<\/span>/)
  assert.match(manual,/aria-label=\{'Zamknij: '\+title\}[^>]*>&times;<\/button>/)
 })

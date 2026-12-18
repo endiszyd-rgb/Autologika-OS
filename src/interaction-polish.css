@@ -57,8 +57,7 @@ body{
 
 .navSection button>span,
 .navSection button>span svg,
-.primary svg,
-.studioTextButton svg{
+.primary svg{
   transition:color .16s ease,transform .18s var(--interaction-ease);
 }
 

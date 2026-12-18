@@ -1,4 +1,5 @@
 import {WORK_CATALOG,catalogRows} from '../src/work-catalog.js'
+import {calculateLabor} from '../src/repair-pricing.mjs'
 import {procedureFor} from '../src/work-procedures.js'
 
 const rows=catalogRows()
@@ -19,7 +20,14 @@ const duplicateVariants=WORK_CATALOG.flatMap(group=>group.jobs.flatMap(job=>{
  return [...new Set(keys.filter((key,index)=>keys.indexOf(key)!==index))].map(key=>`${group.group} / ${job.name}: ${key}`)
 }))
 const missingHours=rows.filter(({variant})=>!(Number(variant.hours)>0))
-const missingPrice=rows.filter(({variant})=>!(Number(variant.price)>0))
+// Cennik bazowy nie ustala cen warsztatu. Stawka 100 zł/h służy wyłącznie do próby obliczeń.
+const bundledPrice=rows.filter(({variant})=>variant.price!==null)
+const unpriceable=rows.filter(({variant})=>{
+ try{
+  const {total}=calculateLabor({hours:variant.hours,hourlyRate:100})
+  return !Number.isFinite(total)||total<=0
+ }catch{return true}
+})
 const missingDescription=rows.filter(({variant})=>!String(variant.customer_description||'').trim())
 const shortDescription=rows.filter(({variant})=>String(variant.customer_description||'').trim().length<80)
 const repeatedDescriptions=[...counts].filter(([,count])=>count>=5)
@@ -34,13 +42,14 @@ const report={
  duplicate_work_names_in_group:duplicateWorks.length,
  duplicate_variant_names_in_work:duplicateVariants.length,
  variants_without_hours:missingHours.length,
- variants_without_price:missingPrice.length,
+ variants_with_bundled_price:bundledPrice.length,
+ variants_without_labor_calculation:unpriceable.length,
  variants_without_customer_description:missingDescription.length,
  suspiciously_short_descriptions:shortDescription.length,
  descriptions_reused_at_least_5_times:repeatedDescriptions.length,
  variants_without_procedure_or_fallback:missingProcedure.length
 }
 console.log(JSON.stringify(report,null,2))
-for(const [label,list] of Object.entries({missingId,duplicateIds,duplicateGroups,duplicateWorks,duplicateVariants,missingHours,missingPrice,missingDescription,shortDescription,repeatedDescriptions,missingProcedure}))if(list.length)console.log(`\n${label}:`,list.slice(0,20).map(item=>item.variant?.id||item[0]||item).join('\n'))
-const failures=missingId.length+duplicateIds.length+duplicateGroups.length+duplicateWorks.length+duplicateVariants.length+missingHours.length+missingPrice.length+missingDescription.length+repeatedDescriptions.length+missingProcedure.length
+for(const [label,list] of Object.entries({missingId,duplicateIds,duplicateGroups,duplicateWorks,duplicateVariants,missingHours,bundledPrice,unpriceable,missingDescription,shortDescription,repeatedDescriptions,missingProcedure}))if(list.length)console.log(`\n${label}:`,list.slice(0,20).map(item=>item.variant?.id||item[0]||item).join('\n'))
+const failures=missingId.length+duplicateIds.length+duplicateGroups.length+duplicateWorks.length+duplicateVariants.length+missingHours.length+bundledPrice.length+unpriceable.length+missingDescription.length+repeatedDescriptions.length+missingProcedure.length
 if(failures)process.exitCode=1

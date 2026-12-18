@@ -26,7 +26,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 .titleBlock h1{font-size:24px;letter-spacing:-.5px}
 .titleBlock p{display:block;margin:4px 0 0;color:#8f9c92;font-size:11px;line-height:1.35}
-.panel,.metric,.workspaceCard{border-color:#48574b;box-shadow:0 1px 0 #ffffff0a,0 16px 38px #00000033}
+.panel,.metric{border-color:#48574b;box-shadow:0 1px 0 #ffffff0a,0 16px 38px #00000033}
 .panelhead{padding-bottom:12px;border-bottom-color:#465249}
 .panelhead h2,.panel h2{font-size:14px;line-height:1.35;letter-spacing:0}
 .muted{color:#b4beb6;font-size:12px;line-height:1.7}
