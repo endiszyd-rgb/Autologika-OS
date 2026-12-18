@@ -1815,9 +1815,78 @@
         "v1.1.24 published (satisfied)"
       ],
       "acceptance": "Record independent catalog/quote UI verdict and evidence in STATE; edge cases as tests or defect tasks; do not claim installed Windows or live customer data was tested unless actually verified."
+    },
+    "CLEAN-01": {
+      "title": "Usunięcie nieużywanych widoków i naprawa odwołań po migracji na Halę i Centrum zlecenia",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "IN_PROGRESS",
+      "priority": "P1",
+      "predecessor": "QA-04",
+      "branch": "chore/cleanup-unused-ui",
+      "pr": null,
+      "paths": [
+        ".github/workflows/vehicle-photos.yml",
+        "src/dashboard.jsx",
+        "src/order-workspace.jsx",
+        "src/order-workspace.css",
+        "tests/voice-entry.test.mjs",
+        "scripts/perf-probe.cjs",
+        "JUTRO_START_HERE.txt",
+        "DEVELOPMENT.md",
+        "README.md",
+        "src/settings-screen.jsx",
+        "src/analytics-shell.css",
+        "src/android-parity.css",
+        "src/contrast.css",
+        "src/design-system/components.css",
+        "src/design-system/shell.css",
+        "src/interaction-polish.css",
+        "src/platform/pwa.css",
+        "src/studio.css",
+        "src/styles.css",
+        "src/theme-bordo.css",
+        "src/ui-polish.css",
+        "src/vehicle-photo.css",
+        "src/workshop-ergonomics.css"
+      ],
+      "depends": [],
+      "scope": "Audit all tracked main files and PR overlap. Remove confirmed dead code and obsolete startup guide, update affected checks, selectors and docs. Preserve active UX and data.",
+      "acceptance": "No broken active references. Verify Node 22 tests, Vite, PWA, photo checks and compatibility with #32/#33. Independent review before merge."
     }
   },
-  "claims": {},
+  "claims": {
+    "CLEAN-01": {
+      "agent": "Codex",
+      "branch": "chore/cleanup-unused-ui",
+      "paths": [
+        ".github/workflows/vehicle-photos.yml",
+        "src/dashboard.jsx",
+        "src/order-workspace.jsx",
+        "src/order-workspace.css",
+        "tests/voice-entry.test.mjs",
+        "scripts/perf-probe.cjs",
+        "JUTRO_START_HERE.txt",
+        "DEVELOPMENT.md",
+        "README.md",
+        "src/settings-screen.jsx",
+        "src/analytics-shell.css",
+        "src/android-parity.css",
+        "src/contrast.css",
+        "src/design-system/components.css",
+        "src/design-system/shell.css",
+        "src/interaction-polish.css",
+        "src/platform/pwa.css",
+        "src/studio.css",
+        "src/styles.css",
+        "src/theme-bordo.css",
+        "src/ui-polish.css",
+        "src/vehicle-photo.css",
+        "src/workshop-ergonomics.css"
+      ],
+      "expires": "2026-12-18T23:29:43.949Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4197,6 +4266,20 @@
       "agent": "ChatGPT",
       "id": "RV-05",
       "detail": "2026-12-18 ChatGPT RV-05: PR #43 ddb052d8f3e2fa15452f1f884605f04a824835f8 adds outstanding balance tolerance regression (99.99/99.98 PLN paid on 100 PLN), checking settled, summary, badge and costs tile. PR HEAD confirmed. Node v22.16.0; git ls-remote exit 128 Could not resolve host: github.com; full tests/UI not executed. Existing RV-05 BLOCKED, Codex backup for runtime verification; no duplicate successor or merge."
+    },
+    {
+      "at": "2026-12-18T22:59:43.949Z",
+      "action": "register",
+      "agent": "Codex",
+      "id": "CLEAN-01",
+      "detail": "User requests repository cleanup after QA-04. Separate from #33 reachability test."
+    },
+    {
+      "at": "2026-12-18T22:59:43.949Z",
+      "action": "claim",
+      "agent": "Codex",
+      "id": "CLEAN-01",
+      "detail": "chore/cleanup-unused-ui .github/workflows/vehicle-photos.yml src/dashboard.jsx src/order-workspace.jsx src/order-workspace.css tests/voice-entry.test.mjs scripts/perf-probe.cjs JUTRO_START_HERE.txt DEVELOPMENT.md README.md src/settings-screen.jsx src/analytics-shell.css src/android-parity.css src/contrast.css src/design-system/components.css src/design-system/shell.css src/interaction-polish.css src/platform/pwa.css src/studio.css src/styles.css src/theme-bordo.css src/ui-polish.css src/vehicle-photo.css src/workshop-ergonomics.css"
     }
   ]
 }
