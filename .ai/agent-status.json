@@ -1850,10 +1850,11 @@
         "src/vehicle-photo.css",
         "src/workshop-ergonomics.css",
         "scripts/delivery-ui-smoke.cjs",
-        "tests/design-system.test.mjs"
+        "tests/design-system.test.mjs",
+        "scripts/audit-work-catalog.mjs"
       ],
       "depends": [],
-      "scope": "Audit all tracked main files and PR overlap. Remove confirmed dead code and obsolete startup guide, update affected checks, selectors and docs. Preserve active UX and data.",
+      "scope": "Audit all tracked main files and PR overlap. Remove confirmed dead code and obsolete startup guide, update affected checks, selectors and docs. Preserve active UX and data. Align catalog audit with existing price policy.",
       "acceptance": "No broken active references. Verify Node 22 tests, Vite, PWA, photo checks and compatibility with #32/#33. Independent review before merge."
     }
   },
@@ -1886,7 +1887,8 @@
         "src/vehicle-photo.css",
         "src/workshop-ergonomics.css",
         "scripts/delivery-ui-smoke.cjs",
-        "tests/design-system.test.mjs"
+        "tests/design-system.test.mjs",
+        "scripts/audit-work-catalog.mjs"
       ],
       "expires": "2026-12-18T23:29:43.949Z"
     }
@@ -4298,6 +4300,13 @@
       "id": "CLEAN-01",
       "agent": "Codex",
       "detail": "Include tests/design-system.test.mjs to verify outdoor touch targets on Hala instead of the retired dashboard."
+    },
+    {
+      "at": "2026-12-18T23:05:21.756Z",
+      "action": "update",
+      "id": "CLEAN-01",
+      "agent": "Codex",
+      "detail": "Include scripts/audit-work-catalog.mjs after confirming obsolete expectation vs tests/repair-pricing.test.mjs."
     }
   ]
 }
