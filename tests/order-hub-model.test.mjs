@@ -219,3 +219,15 @@ test('split payments preserve the same overpayment warning across finance surfac
   assert.equal(costs.tone,'warning')
   assert.equal(costs.detail,'Nadpłata – sprawdź rozliczenie')
 })
+
+test('finance surfaces agree at the one-cent tolerance boundary',()=>{
+  for(const [amount,warning] of [[100.01,false],[100.02,true]]){
+    const finance=orderFinance({order:{total:100},payments:[{amount:String(amount)}]})
+    assert.equal(finance.overpaid,Number((amount-100).toFixed(2)))
+    assert.equal(balanceSummary(finance).overpaid,warning)
+    assert.equal(financeBadge(finance).tone,warning?'warning':'success')
+    const costs=orderSections({finance})[2]
+    assert.equal(costs.tone,warning?'warning':'success')
+    assert.equal(costs.detail,warning?'Nadpłata – sprawdź rozliczenie':'Rozliczone')
+  }
+})
