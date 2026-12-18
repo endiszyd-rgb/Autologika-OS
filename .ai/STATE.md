@@ -190,3 +190,6 @@ RV-CAT-AT-20261216: Claude / backup Codex, TODO P1, independent catalog and quot
 
 
 2026-12-17 — ChatGPT: PR #43 commit 17887d69eb425e2debd80ec4cbe9857a5214721b adds regression for split payments 75.25 + 74.75 on total 100, checks balanceSummary, financeBadge and costs tile. Node/Electron execution not verified; independent runtime and screenshots still required. Existing RV-05 remains BLOCKED, backup Codex; no duplicate successor, no merge.
+
+
+2026-12-18 ChatGPT: PR #43 commit f15f3e318a07a447a1b40a36cda96cd737a387ef adds regression for 0.01 vs 0.02 PLN overpayment across summary, badge and costs tile. git clone failed: Could not resolve host: github.com; Node/Electron tests not run. RV-05 BLOCKED, existing backup Codex for runtime verification, no duplicate successor; no merge.
