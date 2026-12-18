@@ -231,3 +231,17 @@ test('finance surfaces agree at the one-cent tolerance boundary',()=>{
     assert.equal(costs.detail,warning?'Nadpłata – sprawdź rozliczenie':'Rozliczone')
   }
 })
+
+test('finance surfaces agree at the one-cent outstanding balance boundary',()=>{
+  for(const [amount,due] of [[99.99,false],[99.98,true]]){
+    const finance=orderFinance({order:{total:100},payments:[{amount:String(amount)}]})
+    assert.equal(finance.balance,Number((100-amount).toFixed(2)))
+    assert.equal(finance.settled,!due)
+    assert.equal(balanceSummary(finance).due,due)
+    assert.equal(balanceSummary(finance).overpaid,false)
+    assert.equal(financeBadge(finance).tone,due?'info':'success')
+    const costs=orderSections({finance})[2]
+    assert.equal(costs.tone,due?'info':'success')
+    assert.equal(costs.detail,due?'Wpłacono 100%':'Rozliczone')
+  }
+})
