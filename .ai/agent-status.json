@@ -59,7 +59,7 @@
     "RV-01": {
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "predecessor": "UI-03",
       "priority": "P1",
       "pr": "#28",
@@ -71,7 +71,9 @@
       ],
       "depends": [],
       "scope": "Independent review of PR #28 (vehicle intake unified search): code review, npm test, test:ui with #30 script, intake screenshots desktop+mobile, keyboard flow (Enter picks exact/single result, Ctrl+Enter saves, blockers text). Review only, no merge authorization.",
-      "acceptance": "Review verdict with evidence (commands+results, screenshots) recorded in STATE; defects registered as separate tasks."
+      "acceptance": "Review verdict with evidence (commands+results, screenshots) recorded in STATE; defects registered as separate tasks.",
+      "lastCommit": "5650e77a693fecc6b71c45560bfcdd9780eb31a6",
+      "note": "2026-12-18 ChatGPT: PR #28 commit 5650e77a693fecc6b71c45560bfcdd9780eb31a6 adds exact registration ranking regression with partial match first, hyphen normalization and limit=1. Node v22.16.0 available; git ls-remote failed Could not resolve host: github.com; full tests/UI pending. Existing RV-01 remains BLOCKED with Codex backup; no duplicate follow-up or merge."
     },
     "RV-02": {
       "owner": "Codex",
@@ -1814,20 +1816,7 @@
       "acceptance": "Record independent catalog/quote UI verdict and evidence in STATE; edge cases as tests or defect tasks; do not claim installed Windows or live customer data was tested unless actually verified."
     }
   },
-  "claims": {
-    "RV-01": {
-      "agent": "ChatGPT",
-      "branch": "feature/vehicle-intake-quick-search",
-      "paths": [
-        "src/quick-intake-screen.jsx",
-        "src/quick-intake-model.js",
-        "src/quick-intake.css",
-        "scripts/ui-preview.cjs",
-        "tests/quick-intake-model.test.mjs"
-      ],
-      "expires": "2026-12-18T07:27:54.880Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -4172,6 +4161,13 @@
       "agent": "ChatGPT",
       "id": "RV-01",
       "detail": "PR #28 open; intake model regression"
+    },
+    {
+      "at": "2026-12-18T06:58:22.967Z",
+      "action": "handoff",
+      "agent": "ChatGPT",
+      "id": "RV-01",
+      "detail": "2026-12-18 ChatGPT: PR #28 commit 5650e77a693fecc6b71c45560bfcdd9780eb31a6 adds exact registration ranking regression with partial match first, hyphen normalization and limit=1. Node v22.16.0 available; git ls-remote failed Could not resolve host: github.com; full tests/UI pending. Existing RV-01 remains BLOCKED with Codex backup; no duplicate follow-up or merge."
     }
   ]
 }
