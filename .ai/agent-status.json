@@ -1849,7 +1849,8 @@
         "src/ui-polish.css",
         "src/vehicle-photo.css",
         "src/workshop-ergonomics.css",
-        "scripts/delivery-ui-smoke.cjs"
+        "scripts/delivery-ui-smoke.cjs",
+        "tests/design-system.test.mjs"
       ],
       "depends": [],
       "scope": "Audit all tracked main files and PR overlap. Remove confirmed dead code and obsolete startup guide, update affected checks, selectors and docs. Preserve active UX and data.",
@@ -1884,7 +1885,8 @@
         "src/ui-polish.css",
         "src/vehicle-photo.css",
         "src/workshop-ergonomics.css",
-        "scripts/delivery-ui-smoke.cjs"
+        "scripts/delivery-ui-smoke.cjs",
+        "tests/design-system.test.mjs"
       ],
       "expires": "2026-12-18T23:29:43.949Z"
     }
@@ -4289,6 +4291,13 @@
       "id": "CLEAN-01",
       "agent": "Codex",
       "detail": "Include scripts/delivery-ui-smoke.cjs which also uses the retired dashboard selector."
+    },
+    {
+      "at": "2026-12-18T23:04:11.993Z",
+      "action": "update",
+      "id": "CLEAN-01",
+      "agent": "Codex",
+      "detail": "Include tests/design-system.test.mjs to verify outdoor touch targets on Hala instead of the retired dashboard."
     }
   ]
 }
