@@ -8,7 +8,7 @@ app.on('browser-window-created',(_,win)=>win.webContents.once('did-finish-load',
  try{
   const js=code=>win.webContents.executeJavaScript(code)
   const wait=async selector=>{for(let i=0;i<100;i++){if(await js(`Boolean(document.querySelector(${JSON.stringify(selector)}))`))return;await delay(100)}throw new Error(`Missing ${selector}`)}
-  await wait('.studioDocumentScan');await js(`document.querySelector('.studioDocumentScan').click()`)
+  await wait('.halaScanDocument');await js(`document.querySelector('.halaScanDocument').click()`)
   await wait('.deliveryTable')
   await js(`document.querySelector('.deliveryModal footer .primary').click()`)
   await wait('.confirmationModal');assert.equal(writes,0)

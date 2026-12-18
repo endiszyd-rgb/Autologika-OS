@@ -1,43 +1,34 @@
-# Stan prac — 2026-09-08
+# Rozwój AutoLogika OS
 
-Wzmocniono obsługę kosztorysów w wersji 0.31.0:
+[Uruchomienie ze źródeł](README.md#uruchomienie-ze-źródeł) wymaga Node.js 22 LTS. Numer wersji odczytasz z [package.json](package.json). Stan zadań i rezerwacje są na [gałęzi ai/workflow-state](https://github.com/endiszyd-rgb/Autologika-OS/tree/ai/workflow-state/.ai).
 
-- Akceptacja dotyczy dokładnego numeru kosztorysu i zlecenia (nr 1 nie pasuje do nr 10).
-- Zapis i usunięcie pozycji są blokowane w backendzie po wysłaniu do akceptacji, również po odrzuceniu.
-- Ponowne wysłanie zwraca istniejącą akceptację; pusty kosztorys nie może zostać wysłany.
-- Zdalne przenoszenie zakresu sprawdza zgodność zlecenia kosztorysu i akceptacji.
-- Formularz pokazuje błędy zapisu, usuwania i wysyłania.
-- Zaktualizowano instrukcję automatycznego pobierania decyzji.
+## Gdzie zmieniać interfejs
 
-Weryfikacja: `npm.cmd test` (Node 22.13+; tymczasowa baza SQLite, bez danych użytkownika), `npm.cmd run build`, kontrola składni plików Electron.
-Zależności Electron i better-sqlite3 są zainstalowane i przebudowane dla desktopu (`npm.cmd rebuild electron better-sqlite3`, `npm.cmd run rebuild`).
+| Obszar | Pliki |
+| --- | --- |
+| Nawigacja, przyjęcie, Centrum zlecenia | [src/main.jsx](src/main.jsx) |
+| Pulpit Hala i przycisk skanowania dostawy | [HalaPage.jsx](src/hala/HalaPage.jsx) |
+| Workshop LIVE | [operations-screens.jsx](src/operations-screens.jsx) |
+| Podgląd zlecenia, karta pojazdu, finanse | [order-hub.jsx](src/order-hub.jsx), [model](src/order-hub-model.mjs), [style](src/order-hub.css) |
+| Dostawa i kontrola pozycji | [Widok PC](src/delivery-document-import.jsx), [widok PWA](src/platform/pwa-delivery-review.jsx), [wspólne reguły](shared/delivery-review.cjs) |
+| Dostęp do danych | [Electron](electron/main.cjs), [preload](electron/preload.cjs), [PWA](src/platform/pwa-api.js) |
 
-Do kolejnego etapu: test całego przepływu Desktop ↔ Supabase ↔ Android. Zdalne decyzje nadal są wyszukiwane przez `approval_local_id`; trzeba zaprojektować migrację na identyfikatory chmurowe przed obsługą wielu niezależnych baz desktopowych. Nie przeprowadzono testu działającej usługi Supabase ani instalatora Windows.
+## Sprawdzenie zmian
 
-## Przebudowa interfejsu — Autologika Studio
+Na Windows uruchom w katalogu projektu po instalacji zależności.
 
-Preferencja użytkownika: bardzo ciemna kolorystyka, animacje i zachowanie radaru na pulpicie.
+```powershell
+npm.cmd test
+npm.cmd run build
+node scripts/check-pwa-build.mjs
+npm.cmd run test:layout
+npm.cmd run test:ui
+```
 
-- Nowy pulpit w `src/dashboard.jsx`: animowany radar otwierający zlecenia, łuk celu miesięcznego, KPI, filtrowanie ostatnich zleceń, przepływ etapów, blokady, terminarz, źródła klientów i aktywne timery.
-- Wspólny motyw w `src/studio.css`: prawie czarny grafit, subtelny zielony akcent, spójne formularze, modale, tabele, nawigacja i Workflow. Importowany po dotychczasowych stylach, które nadal zawierają układy pozostałych modułów.
-- Lokalne ikony SVG w `src/ui.jsx`, bez dodatkowych zależności ani połączeń sieciowych.
-- Animacje skanowania, punktów radaru, liczników, aktywnej pracy i wejścia widoku respektują `prefers-reduced-motion`.
-- Wskaźnik efektywnej godziny czeka na co najmniej minutę zarejestrowanego czasu, aby świeży timer nie generował mylących wartości.
+Skrypty testów interfejsu korzystają z osobnych profili Electron. Zrzuty i wyniki zapisują w `artifacts/`. Po zmianach widoku dostawy sprawdź też anulowanie i potwierdzenie importu na danych syntetycznych.
 
-Walidacja: kompilacja Vite, 4 testy kosztorysów oraz uruchomienie prawdziwego renderera Electron na izolowanej bazie demonstracyjnej. Sprawdzono szerokości 1500 i 1100 px (bez poziomego przepełnienia), filtr diagnozy, otwieranie zlecenia z radaru, przyjęcie, Workflow, wyszukiwanie i pusty pulpit. Bez błędów renderera.
+```powershell
+node scripts/run-electron-smoke.cjs delivery-ui-smoke.cjs
+```
 
-`npm.cmd run test:ui` odtwarza test i zapisuje zrzuty w `artifacts/ui/`. Skrypt `scripts/ui-preview.cjs` używa nowego profilu w katalogu tymczasowym; nie otwiera danych ani konfiguracji chmury użytkownika. Zrzuty zawierają wyłącznie dane demonstracyjne. Profile testowe pozostają w katalogu tymczasowym do ewentualnego debugowania.
-
-Uruchomienie gotowego interfejsu: `npm.cmd start`. Rozwój z odświeżaniem: `npm.cmd run dev`.
-
-## Centrum zlecenia — kolejny etap Studio
-
-- Nowa karta pojazdu, podsumowanie wartości, pozostałej płatności i czasu pracy.
-- Jeden panel „Następny krok” oparty na dotychczasowych regułach procesu. Ręczna zmiana statusu i oczekiwania pozostaje w rozwijanej sekcji.
-- Menu dokumentów PDF oraz boczna nawigacja w trzech grupach; przejście do zakładki przewija do jej treści. Główne moduły otwierają się od góry strony.
-- Nowy przegląd: zgłoszenie, diagnoza, stan realizacji, szybkie akcje, oczekujące części i ostatnie zdarzenia. Części odebrane nie są przedstawiane jako oczekujące na dostawę.
-- Naprawione puste zakładki `payment`, `reminders` i `closeout`: podłączono istniejące komponenty do danych zlecenia.
-- Usunięto ponowne montowanie całego Centrum po każdym zapisie. Zapis i odświeżenie zachowują wybraną zakładkę i zlecenie.
-- Nowe komponenty i style: `src/order-workspace.jsx` oraz `src/order-workspace.css`.
-
-Rozszerzony test Electron sprawdza wszystkie 13 zakładek poza przeglądem, zapis diagnozy, zapis płatności oraz przełączenie na inne zlecenie i zapis bez powrotu do poprzedniego. Wszystkie operacje testowe wykonuje w osobnej bazie demonstracyjnej.
+Przed wdrożeniem sprawdź [konfigurację PWA](PWA_DEPLOYMENT.md), [aktualizację Windows](RELEASE_TEST.md) i [procedurę wydania](RELEASE_GUIDE.md). Do prób synchronizacji używaj testowego konta i fikcyjnych rekordów. Sprawdź obie strony synchronizacji, zdjęcia, usunięcia załączników i kopię zapasową. Wynik testów lokalnych nie potwierdza działania usług na produkcji.

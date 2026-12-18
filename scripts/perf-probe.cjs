@@ -47,7 +47,10 @@ app.on('browser-window-created', (_, win) => {
       const bootStart = Date.now()
       while (await js(`!!document.querySelector('.bootSplash')`)) { await delay(20); if (Date.now() - bootStart > 10000) break }
       const splashGoneAt = Date.now() - processStart
-      while (!(await js(`!!document.querySelector('.studioDashboard,.studioKpis')`))) { await delay(20); if (Date.now() - bootStart > 15000) break }
+      while (!(await js(`!!document.querySelector('.halaPage .halaScanDocument')`))) {
+        if (Date.now() - bootStart > 15000) throw new Error('Nie załadowano pulpitu Hala w ciągu 15 s')
+        await delay(20)
+      }
       const dashboardAt = Date.now() - processStart
       // PERF_WAIT: ile ms odczekać po starcie przed klikaniem (jak użytkownik, który chwilę patrzy na pulpit).
       await delay(Number(process.env.PERF_WAIT || 800))
