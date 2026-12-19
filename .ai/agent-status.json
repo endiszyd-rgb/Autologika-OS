@@ -2578,6 +2578,23 @@
       "depends": [],
       "scope": "Niezależna recenzja PR #91 bez zgody na merge: czy selektor .halaNewsItem,[data-external-text] nie ukrywa kwot formatowanych przez aplikację (np. Pulpit poza listą newsów), czy moneyIssues() zachowuje dotychczasową regułę badMoney/proportional, test DOM (Playwright pomijany w CI bez Playwright). Opcjonalnie: dodać data-external-text w HalaPage.jsx po zwolnieniu pliku przez OS2-01.",
       "acceptance": "Wnioski w STATE/komentarz PR; npm test; ui-layout-audit z siecią i bez (Electron/Xvfb); ewentualne wady jako osobne zadania."
+    },
+    "BUG-19": {
+      "title": "Trwałe usunięcie zlecenia/pojazdu/klienta: części wydane z magazynu do aktywnego zlecenia znikają ze stanu",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": null,
+      "branch": "fix/delete-order-restore-stock",
+      "pr": null,
+      "paths": [
+        "electron/entity-deletion.cjs",
+        "tests/entity-deletion.test.cjs"
+      ],
+      "depends": [],
+      "scope": "2026-12-19 ~20:40 UTC (Claude): removeEntity (orders/vehicles/customers:remove) kasuje kaskadowo order_items; dla pozycji z inventory_part_id stan magazynu nie jest przywracany, choć removeOrderItem w aktywnym zleceniu go przywraca. Zlecenie założone/ wypełnione omyłkowo i usunięte = części trwale zniknęłe ze stanu. Poprawka: w tej samej transakcji przywrócić stan dla pozycji z magazynu w zleceniach aktywnych (nie WYDANE, nie archiwum – jak requireEditableOrder); zlecenia zamknięte bez zmian (części zamontowane). Podgląd: dodatkowe pola stock (zwrot/zamontowane) i payments (liczba, suma) dla UI – wyświetlenie w main.jsx (deletionImpact) po zwolnieniu przez OS2-01.",
+      "acceptance": "Test regresji czerwony na main, zielony na PR; usunięcie aktywnego zlecenia/pojazdu/klienta zwraca części na stan, zamkniętego nie; istniejące pola counts bez zmian; npm test, vite build, ui-layout-audit OK."
     }
   },
   "claims": {
@@ -5775,6 +5792,13 @@
       "agent": "Claude",
       "id": "QA-13",
       "detail": "PR #91 b6d49c5 qa/layout-audit-external-news. Tylko scripts/layout-measure.cjs + tests/layout-measure.test.cjs (ui-layout-audit.cjs nietknięty - OS2-01). Test DOM czerwony na skrypcie z main 7ce7713 (badMoney+proportional dla zajawki RSS 'mandat 5000 zł'), 3/3 zielony na PR; npm test 265+245 OK; vite build OK; ui-layout-audit z siecią 44/13 OK; ui-preview (skrypt main) znany .pendingbox. Następca RV-52 (Codex)."
+    },
+    {
+      "at": "2026-12-19T20:28:47.747Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-19",
+      "detail": "Self-registered: no eligible work (QA-09 waits on scripts/ui-preview.cjs under expired unresolved OS2-01 claim; QA-PC-1.1.23 needs Windows; rest = Codex reviews)."
     }
   ]
 }
