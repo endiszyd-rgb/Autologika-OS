@@ -2428,7 +2428,7 @@
         "tests/inventory-usage.test.cjs",
         "tests/quote-approval.test.cjs"
       ],
-      "expires": "2026-12-19T13:59:43.443Z"
+      "expires": "2026-12-19T14:02:04.869Z"
     }
   },
   "history": [
@@ -5296,6 +5296,13 @@
     },
     {
       "at": "2026-12-19T13:29:43.443Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-14",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-19T13:32:04.869Z",
       "action": "renew",
       "agent": "Claude",
       "id": "BUG-14",
