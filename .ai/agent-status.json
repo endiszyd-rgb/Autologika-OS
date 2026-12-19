@@ -2095,7 +2095,7 @@
       "title": "Wycena › pozycja części: błąd wczytania magazynu widoczny z ponowieniem, komunikat braku wyników",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": "UI-37",
       "pr": null,
@@ -2175,6 +2175,16 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "UI-44": {
+      "agent": "Claude",
+      "branch": "ui/quote-part-lookup-errors",
+      "paths": [
+        "src/quote-part-lookup.jsx",
+        "src/quote-part-lookup-model.mjs",
+        "tests/quote-part-lookup-model.test.mjs"
+      ],
+      "expires": "2026-12-19T07:58:27.169Z"
     }
   },
   "history": [
@@ -4766,6 +4776,13 @@
       "agent": "Claude",
       "id": "UI-44",
       "detail": "Wycena › pozycja części: błąd wczytania magazynu widoczny z ponowieniem, komunikat braku wyników"
+    },
+    {
+      "at": "2026-12-19T07:28:27.169Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-44",
+      "detail": "ui/quote-part-lookup-errors src/quote-part-lookup.jsx src/quote-part-lookup-model.mjs tests/quote-part-lookup-model.test.mjs"
     }
   ]
 }
