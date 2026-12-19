@@ -2197,7 +2197,7 @@
       "title": "Pulpit (Hala): nakładające się odświeżenia co 15 s nie zagładzają danych na wolnym łączu, „Wydane dziś” po północy",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": null,
       "pr": "#83",
@@ -2297,16 +2297,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "PERF-02": {
-      "agent": "Claude",
-      "branch": "perf/hala-refresh-gate",
-      "paths": [
-        "src/hala/use-hala.js",
-        "src/hala/hala-refresh.mjs",
-        "tests/hala-refresh.test.mjs"
-      ],
-      "expires": "2026-12-19T10:03:36.148Z"
     }
   },
   "history": [
@@ -5031,6 +5021,13 @@
       "agent": "Claude",
       "id": "RV-44",
       "detail": "Recenzja PR #83 (PERF-02), następca PERF-02"
+    },
+    {
+      "at": "2026-12-19T09:34:30.293Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "PERF-02",
+      "detail": "PR #83 6a7e34a (perf/hala-refresh-gate): bramka odświeżania Pulpitu; Chromium syntetyczne API 20 s: main bez danych/5 wywołań, PR dane po 20 s/3 wywołania; npm test 262+252, vite build, ui-layout-audit 44/13 OK, ui-preview (#30) znane :998; Windows nietestowany. Następca RV-44 (Codex)."
     }
   ]
 }
