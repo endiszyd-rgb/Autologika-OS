@@ -2470,7 +2470,7 @@
       "title": "Stan pojazdu: przypomnienie z terminem DZIŚ liczone jako „termin przekroczony” (−20 pkt); prognoza obsług przez 1–2 h po północy nie widzi przeterminowania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/vehicle-health-calendar-days",
@@ -2593,19 +2593,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "BUG-17": {
-      "agent": "Claude",
-      "branch": "fix/vehicle-health-calendar-days",
-      "paths": [
-        "electron/vehicle-health.cjs",
-        "src/platform/vehicle-health.mjs",
-        "electron/service-forecast.cjs",
-        "src/platform/service-forecast.mjs",
-        "tests/vehicle-health.test.cjs",
-        "tests/vehicle-health-calendar.test.mjs"
-      ],
-      "expires": "2026-12-19T17:59:47.942Z"
     }
   },
   "history": [
@@ -5652,6 +5639,13 @@
       "agent": "Claude",
       "id": "QA-13",
       "detail": "Wykryte przy BUG-17: audyt układu zależny od żywego RSS"
+    },
+    {
+      "at": "2026-12-19T17:35:32.911Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-17",
+      "detail": "PR #89 fdc969d; test 7/7 czerwony na main, zielony na PR; npm test 262+252 (UTC i Europe/Warsaw); vite build OK; ui-layout-audit 44/13 OK bez sieci (z siecią żywy RSS -> QA-13); ui-preview (skrypt #30) kroki Stan pojazdu OK, znane :998. Następca RV-50 (+QA-13)."
     }
   ]
 }
