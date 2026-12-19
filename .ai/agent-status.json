@@ -2618,7 +2618,7 @@
         "shared/delivery-document-parser.cjs",
         "tests/delivery-document-thousands.test.cjs"
       ],
-      "expires": "2026-12-19T18:58:46.774Z"
+      "expires": "2026-12-19T19:00:19.312Z"
     }
   },
   "history": [
@@ -5686,6 +5686,13 @@
       "agent": "Claude",
       "id": "BUG-18",
       "detail": "fix/delivery-ocr-thousands shared/delivery-document-parser.cjs tests/delivery-document-thousands.test.cjs"
+    },
+    {
+      "at": "2026-12-19T18:30:19.312Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-18",
+      "detail": ""
     }
   ]
 }
