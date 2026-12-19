@@ -2337,7 +2337,7 @@
       "title": "Edycja pozycji zlecenia (część/materiał): nieaktualny hours_snapshot cofa ilość i zwraca część na magazyn",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/order-item-qty-snapshot",
@@ -2418,6 +2418,17 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "BUG-14": {
+      "agent": "Claude",
+      "branch": "fix/order-item-qty-snapshot",
+      "paths": [
+        "electron/inventory-usage.cjs",
+        "electron/quote-approval.cjs",
+        "tests/inventory-usage.test.cjs",
+        "tests/quote-approval.test.cjs"
+      ],
+      "expires": "2026-12-19T13:59:14.095Z"
     }
   },
   "history": [
@@ -5275,6 +5286,13 @@
       "agent": "Claude",
       "id": "BUG-14",
       "detail": "Zarejestrowane samodzielnie: brak dostępnej pracy (QA-09 czeka na scripts/ui-preview.cjs zablokowany wygasłą rezerwacją OS2-01, QA-PC-1.1.23 wymaga Windows, pozostałe TODO to recenzje Codex; brak zmian na main i PR od 12:33 UTC). Wada potwierdzona sondą."
+    },
+    {
+      "at": "2026-12-19T13:29:14.095Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-14",
+      "detail": "fix/order-item-qty-snapshot electron/inventory-usage.cjs electron/quote-approval.cjs tests/inventory-usage.test.cjs tests/quote-approval.test.cjs"
     }
   ]
 }
