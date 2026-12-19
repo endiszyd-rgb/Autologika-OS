@@ -2538,7 +2538,7 @@
       "paths": [
         "docs/qa/qa-12-integration.md"
       ],
-      "expires": "2026-12-19T16:58:40.731Z"
+      "expires": "2026-12-19T17:01:06.090Z"
     }
   },
   "history": [
@@ -5529,6 +5529,13 @@
       "agent": "Claude",
       "id": "QA-12",
       "detail": "qa/integration-all-prs docs/qa/qa-12-integration.md"
+    },
+    {
+      "at": "2026-12-19T16:31:06.090Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "QA-12",
+      "detail": ""
     }
   ]
 }
