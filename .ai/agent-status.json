@@ -2388,7 +2388,7 @@
         "src/platform/pwa-schedule.mjs",
         "tests/pwa-schedule.test.mjs"
       ],
-      "expires": "2026-12-19T12:58:34.687Z"
+      "expires": "2026-12-19T12:59:25.542Z"
     }
   },
   "history": [
@@ -5218,6 +5218,13 @@
       "agent": "Claude",
       "id": "BUG-13",
       "detail": "fix/appointment-unchanged-slot electron/appointments.cjs tests/appointments.test.cjs src/platform/pwa-schedule.mjs tests/pwa-schedule.test.mjs"
+    },
+    {
+      "at": "2026-12-19T12:29:25.542Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-13",
+      "detail": ""
     }
   ]
 }
