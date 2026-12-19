@@ -2124,6 +2124,24 @@
       "depends": [],
       "scope": "Niezależna recenzja kodu i działania w pełnej aplikacji (Electron/Windows, syntetyczna baza): Wycena → edycja pozycji CZĘŚĆ → wymuszony błąd inventory.list (komunikat, Spróbuj ponownie), fraza bez wyników, część bez vehicle_fitment dla marki auta (Pokaż z magazynu, dopisek, wybór łączy inventory_part_id). Ocenić, czy pokazywanie części nieprzypisanych nie myli mechanika; PWA 430 px. Zgodność z #38 (vehicle-part-match tokeny) – phraseMatches używa dopasowania podciągu jak obecny main.",
       "acceptance": "Werdykt z dowodami w STATE (wersja, kroki, zrzuty); wady jako osobne zadania. Bez zgody na merge."
+    },
+    "UI-45": {
+      "title": "Dyktowanie notatek: nie gubić nowej linii, komendy interpunkcji na początku fragmentu, wielka litera po kropce, ręczna edycja w trakcie dyktowania",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": null,
+      "pr": null,
+      "branch": "ui/voice-entry-join",
+      "paths": [
+        "src/voice-entry.mjs",
+        "src/voice-entry.jsx",
+        "tests/voice-entry-join.test.mjs"
+      ],
+      "depends": [],
+      "scope": "VoiceTextarea (Przyjęcie, Zlecenie – opis usterki, Terminarz – notatka): joinVoiceText robi trimEnd() i gubi Enter wpisany przed dyktowaniem; „nowa linia”/„przecinek”/„kropka” na początku fragmentu zostają jako słowa; po „kropka” następne zdanie małą literą; ręczne pisanie w trakcie dyktowania jest nadpisywane kolejnym wynikiem rozpoznawania. Bez CSS i bez tests/voice-entry.test.mjs (#76), bez main.jsx/schedule.jsx (OS2-01 / #47).",
+      "acceptance": "Nowy test tests/voice-entry-join.test.mjs; npm test, vite build, ui-layout-audit OK; ui-preview porównany ze skryptem #30. Bez merge."
     }
   },
   "claims": {
@@ -4824,6 +4842,13 @@
       "agent": "Claude",
       "id": "RV-41",
       "detail": "Recenzja PR #80 (UI-44 Wycena › część: błąd magazynu, brak wyników, części nieprzypisane do auta)"
+    },
+    {
+      "at": "2026-12-19T08:28:27.523Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-45",
+      "detail": "Brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs (OS2-01 wygasła, nierozwiązana), QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex."
     }
   ]
 }
