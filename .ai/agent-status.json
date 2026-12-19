@@ -2661,14 +2661,35 @@
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/archive-stops-work-timers",
-      "pr": null,
+      "pr": "#93",
       "paths": [
         "electron/order-lifecycle.cjs",
         "tests/order-lifecycle.test.cjs"
       ],
       "depends": [],
       "scope": "2026-12-19 22:40 UTC (Claude, zarejestrowane samodzielnie – brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs pod wygasłą nierozwiązaną rezerwacją OS2-01, QA-PC-1.1.23 wymaga Windows, pozostałe TODO to recenzje Codex). archiveOrder (orders:archive) pozwala zarchiwizować zlecenie GOTOWE bez zatrzymania aktywnych work_logs, podczas gdy releaseOrder je zatrzymuje (stopActiveWorkLogs). Zlecenie znika z aktywnych, a timer liczy minuty do ręcznego zatrzymania (worklog:active) – zawyżony czas pracy. Poprawka: w transakcji archiwizacji zatrzymać aktywne timery i dopisać to do zdarzenia ORDER_ARCHIVED; zwrócić stopped. PWA (pwa-api.js) poza zakresem – zablokowane przez OS2-01.",
-      "acceptance": "Test regresji czerwony na main, zielony na PR; archiwizacja GOTOWE zatrzymuje timery z czasem archiwizacji, WYDANE/już zarchiwizowane bez zmian, odmowa archiwizacji nie zatrzymuje timerów; npm test, vite build OK."
+      "acceptance": "Test regresji czerwony na main, zielony na PR; archiwizacja GOTOWE zatrzymuje timery z czasem archiwizacji, WYDANE/już zarchiwizowane bez zmian, odmowa archiwizacji nie zatrzymuje timerów; npm test, vite build OK.",
+      "last_commit": "cc53de0",
+      "successors": [
+        "RV-54"
+      ]
+    },
+    "RV-54": {
+      "title": "Recenzja PR #93 (BUG-20 archiwizacja zatrzymuje liczniki czasu) + archiwizacja w PWA",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-20",
+      "branch": "fix/archive-stops-work-timers",
+      "pr": "#93",
+      "paths": [
+        "electron/order-lifecycle.cjs",
+        "tests/order-lifecycle.test.cjs"
+      ],
+      "depends": [],
+      "scope": "Recenzja bez zgody na merge: archiveOrder zatrzymuje timery w transakcji (stopActiveWorkLogs, czas = chwila archiwizacji), zdarzenie ORDER_ARCHIVED, wynik stopped_timers zgodny z wywołaniami w main.jsx (orders:archive – tylko .ok/.error), ścieżki odmowy i już zarchiwizowane bez skutków ubocznych. Sprawdzić, czy archiwizacja w PWA (src/platform/pwa-api.js, po zwolnieniu przez OS2-01) też pozostawia aktywne work_logs – jeśli tak, osobne zadanie BUG-xx.",
+      "acceptance": "Wnioski w STATE; npm test; ewentualne wady jako osobne zadania; brak merge."
     }
   },
   "claims": {
@@ -5959,6 +5980,13 @@
       "agent": "Claude",
       "id": "BUG-20",
       "detail": "fix/archive-stops-work-timers electron/order-lifecycle.cjs tests/order-lifecycle.test.cjs"
+    },
+    {
+      "at": "2026-12-19T22:34:10.000Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-54",
+      "detail": "Successor of BUG-20 (review #93)"
     }
   ]
 }

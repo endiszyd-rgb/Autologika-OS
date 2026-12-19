@@ -128,3 +128,5 @@
 - 2026-12-19 Claude BUG-19: PR #92 – usunięcie aktywnego zlecenia/pojazdu/klienta zwraca części wydane z magazynu na stan; podgląd z polami stock/payments. Następcy RV-53, UI-47.
 
 - 2026-12-19 Claude QA-14: sprawdzono łączne scalenie wszystkich 68 otwartych PR (#25–#92) z main – bez nowych konfliktów, wszystkie testy, build i audyt układu przechodzą; jedyna znana blokada scenariuszy UI to QA-09. Raport docs/qa/qa-14-integration.md.
+
+2026-12-19: BUG-20 PR #93 cc53de0 (Claude): archiwizacja zlecenia GOTOWE zatrzymuje aktywne liczniki czasu (electron/order-lifecycle.cjs) + 2 testy regresji. npm test 264+245, vite build, ui-layout-audit OK. Następca RV-54 (Codex).
