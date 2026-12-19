@@ -17,7 +17,9 @@ const validClock=(h,mi,s)=>+h<=23&&+mi<=59&&+s<=59
 
 // SQLite CURRENT_TIMESTAMP („2026-12-15 17:05:00”) jest w UTC; ISO ze strefą (PWA) bez zmian;
 // „2026-12-15T18:30” z pola datetime-local (termin odpowiedzi) oraz sama data – czas lokalny.
-export function parseContactTime(value){
+// Domyślnie nieistniejąca godzina lokalna (luka zmiany czasu, np. 29.03 02:30 w Polsce) = null – walidacja nowego wpisu.
+// {strictLocal:false} – odczyt już zapisanych rekordów: taka godzina przesuwa się jak w Date (02:30 -> 03:30), zamiast znikać.
+export function parseContactTime(value,{strictLocal=true}={}){
  if(value instanceof Date)return validDate(new Date(value.getTime()))
  const text=String(value??'').trim()
  if(!text)return null
@@ -33,7 +35,8 @@ export function parseContactTime(value){
   const[,y,mo,d,h='0',mi='0',s='0']=match
   if(!validClock(h,mi,s))return null
   const date=new Date(+y,+mo-1,+d,+h,+mi,+s)
-  return date.getFullYear()===+y&&date.getMonth()===+mo-1&&date.getDate()===+d&&date.getHours()===+h&&date.getMinutes()===+mi&&date.getSeconds()===+s?date:null
+  if(date.getFullYear()!==+y||date.getMonth()!==+mo-1||date.getDate()!==+d)return null
+  return !strictLocal||(date.getHours()===+h&&date.getMinutes()===+mi&&date.getSeconds()===+s)?date:null
  }
  match=text.match(/^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/i)
  if(match){
@@ -47,8 +50,9 @@ export function parseContactTime(value){
 }
 
 const dayKey=date=>`${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
+const storedTime=value=>parseContactTime(value,{strictLocal:false})
 export function formatContactTime(value,now=new Date()){
- const date=parseContactTime(value)
+ const date=storedTime(value)
  if(!date)return ''
  const time=`${pad(date.getHours())}:${pad(date.getMinutes())}`
  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate())
@@ -106,14 +110,14 @@ export function validateContactDraft(draft={},{now=new Date()}={}){
 export function replyState(row={},now=new Date()){
  if(!row.needs_reply)return {pending:false,overdue:false,label:''}
  if(row.resolved)return {pending:false,overdue:false,label:'zamknięte'}
- const due=parseContactTime(row.reply_due_at)
+ const due=storedTime(row.reply_due_at)
  if(!due)return {pending:true,overdue:false,label:'oczekujemy odpowiedzi'}
  const overdue=due.getTime()<now.getTime()
  return {pending:true,overdue,label:`${overdue?'termin minął':'odpowiedź do'} ${formatContactTime(row.reply_due_at,now)}`}
 }
 
 export function sortContacts(rows=[]){
- return [...(rows||[])].sort((a,b)=>(parseContactTime(b.created_at)?.getTime()||0)-(parseContactTime(a.created_at)?.getTime()||0)||Number(b.id||0)-Number(a.id||0))
+ return [...(rows||[])].sort((a,b)=>(storedTime(b.created_at)?.getTime()||0)-(storedTime(a.created_at)?.getTime()||0)||Number(b.id||0)-Number(a.id||0))
 }
 
 export function pendingRepliesLabel(count){

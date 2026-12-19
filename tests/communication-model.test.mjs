@@ -101,3 +101,22 @@ test('nonexistent local DST time is rejected instead of silently shifted (RV-22)
     else process.env.TZ = previous
   }
 })
+
+test('stored reply deadline in DST gap stays visible and can become overdue (QA-10)', () => {
+  const previous = process.env.TZ
+  try {
+    process.env.TZ = 'Europe/Warsaw'
+    const row = {needs_reply:true, resolved:false, reply_due_at:'2026-03-29T02:30'}
+    const before = replyState(row, new Date('2026-03-29T00:00:00Z'))
+    assert.equal(before.overdue, false)
+    assert.match(before.label, /^odpowiedź do .*03:30$/)
+    assert.equal(replyState(row, new Date('2026-03-29T02:00:00Z')).overdue, true)
+    assert.equal(formatContactTime('2026-03-29T02:30', new Date('2026-03-29T00:00:00Z')), 'dziś 03:30')
+    assert.equal(parseContactTime('2026-03-29T02:30', {strictLocal:false}).toISOString(), '2026-03-29T01:30:00.000Z')
+    assert.equal(parseContactTime('2026-02-30T10:00', {strictLocal:false}), null)
+    assert.equal(parseContactTime('2026-03-29T02:30'), null)
+  } finally {
+    if (previous === undefined) delete process.env.TZ
+    else process.env.TZ = previous
+  }
+})
