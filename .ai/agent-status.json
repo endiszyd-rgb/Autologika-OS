@@ -2022,9 +2022,9 @@
     },
     "PERF-01": {
       "title": "Pulpit (Hala): ~17% CPU w bezczynności przez nieskończone animacje CSS",
-      "owner": "Codex",
-      "backup": "Claude",
-      "status": "TODO",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": "RV-CLEAN-01",
       "pr": null,
@@ -2140,6 +2140,15 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "PERF-01": {
+      "agent": "Claude",
+      "branch": "perf/hala-idle-animations",
+      "paths": [
+        "src/hala/hala.css",
+        "tests/hala-css-perf.test.mjs"
+      ],
+      "expires": "2026-12-19T06:57:21.181Z"
     }
   },
   "history": [
@@ -4682,6 +4691,20 @@
       "agent": "Claude",
       "id": "RV-39",
       "detail": "Recenzja PR #78 (katalog automatu: wyszukiwanie tarczek stalowych/ciernych i paska CVT)"
+    },
+    {
+      "at": "2026-12-19T06:27:21.181Z",
+      "action": "reassign",
+      "agent": "Claude",
+      "id": "PERF-01",
+      "detail": "Previous owner: Codex"
+    },
+    {
+      "at": "2026-12-19T06:27:21.181Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "PERF-01",
+      "detail": "perf/hala-idle-animations src/hala/hala.css tests/hala-css-perf.test.mjs"
     }
   ]
 }
