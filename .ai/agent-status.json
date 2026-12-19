@@ -2337,7 +2337,7 @@
       "title": "Edycja pozycji zlecenia (część/materiał): nieaktualny hours_snapshot cofa ilość i zwraca część na magazyn",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/order-item-qty-snapshot",
@@ -2418,17 +2418,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "BUG-14": {
-      "agent": "Claude",
-      "branch": "fix/order-item-qty-snapshot",
-      "paths": [
-        "electron/inventory-usage.cjs",
-        "electron/quote-approval.cjs",
-        "tests/inventory-usage.test.cjs",
-        "tests/quote-approval.test.cjs"
-      ],
-      "expires": "2026-12-19T14:02:04.869Z"
     }
   },
   "history": [
@@ -5307,6 +5296,13 @@
       "agent": "Claude",
       "id": "BUG-14",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T13:35:58.460Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-14",
+      "detail": "PR #86 cbdbf2f fix/order-item-qty-snapshot. Sonda main 7ce7713: wydanie 1 szt., edycja ->2 ->3, ponowny zapis z wartością edytora (hours_snapshot??qty) => qty 2 i stan +1. 3 testy regresji czerwone na main, zielone na PR; npm test 264+245, vite build, ui-layout-audit 44/13 OK; ui-preview (skrypt #30) znane :998 (QA-09). Bez migracji danych i bez main.jsx. Następca RV-47 (Codex)."
     }
   ]
 }
