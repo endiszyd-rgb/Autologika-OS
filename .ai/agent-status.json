@@ -2109,7 +2109,8 @@
       "scope": "QuotePartLookup (Wycena/edycja pozycji CZĘŚĆ): api.inventory.list bez catch – błąd magazynu = cicha pusta lista i nieobsłużony wyjątek; brak informacji o wczytywaniu i o braku wyników dla wpisanej frazy. Dodać stan wczytania/błędu z przyciskiem Spróbuj ponownie, komunikat „brak w magazynie” z podpowiedzią (EAN/numer/ręcznie), ochrona przed odpowiedzią po odmontowaniu. Bez zmian CSS (studio.css w otwartych PR), bez vehicle-part-match.js (#38), bez main.jsx (OS2-01).",
       "acceptance": "Test modelu komunikatów; npm test, vite build, ui-layout-audit OK; zrzut/scenariusz Electron z syntetycznym błędem inventory.list. Bez merge.",
       "commit": "2fb4b57",
-      "successor": "RV-41"
+      "successor": "RV-41",
+      "note": "QA-11 (2026-12-19): QuotePartLookup nierenderowany w aplikacji od c7a73b6 – zmiany #80 niewidoczne dla użytkownika; patrz RV-45 / PR #84."
     },
     "RV-41": {
       "title": "Recenzja PR #80 (UI-44 Wycena › część: błąd magazynu, brak wyników, części nieprzypisane do auta)",
@@ -2123,7 +2124,8 @@
       "paths": [],
       "depends": [],
       "scope": "Niezależna recenzja kodu i działania w pełnej aplikacji (Electron/Windows, syntetyczna baza): Wycena → edycja pozycji CZĘŚĆ → wymuszony błąd inventory.list (komunikat, Spróbuj ponownie), fraza bez wyników, część bez vehicle_fitment dla marki auta (Pokaż z magazynu, dopisek, wybór łączy inventory_part_id). Ocenić, czy pokazywanie części nieprzypisanych nie myli mechanika; PWA 430 px. Zgodność z #38 (vehicle-part-match tokeny) – phraseMatches używa dopasowania podciągu jak obecny main.",
-      "acceptance": "Werdykt z dowodami w STATE (wersja, kroki, zrzuty); wady jako osobne zadania. Bez zgody na merge."
+      "acceptance": "Werdykt z dowodami w STATE (wersja, kroki, zrzuty); wady jako osobne zadania. Bez zgody na merge.",
+      "note": "QA-11 (2026-12-19): QuotePartLookup nierenderowany w aplikacji od c7a73b6 – zmiany #80 niewidoczne dla użytkownika; patrz RV-45 / PR #84."
     },
     "UI-45": {
       "title": "Dyktowanie notatek: nie gubić nowej linii, komendy interpunkcji na początku fragmentu, wielka litera po kropce, ręczna edycja w trakcie dyktowania",
@@ -2256,17 +2258,40 @@
       "title": "Test: importowane, a nieużywane komponenty/funkcje w src (martwe UI) + wykrycie, że PR #80 (UI-44) zmienia nierenderowany komponent",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "UI-44",
       "branch": "qa/unused-imports",
-      "pr": null,
+      "pr": "#84",
       "paths": [
         "tests/unused-imports.test.mjs"
       ],
       "depends": [],
       "scope": "Na main 7ce7713 src/main.jsx importuje QuoteItemEditor i QuotePartLookup, ale nie renderuje ich od c7a73b6 (2026-09-28, wyceny jako migawka zakresu zlecenia). PR #80 (UI-44) zmienia więc komponent niewidoczny w aplikacji. Dodać test node:test skanujący importy w src/**/*.{js,jsx,mjs} (bez domyślnego React) i zgłaszający nieużyte nazwy; istniejące 2 przypadki na jawnej liście wyjątków (main.jsx zablokowany przez OS2-01), test pilnuje też, by wyjątki nie były nieaktualne.",
-      "acceptance": "npm test zielony; test pada na sztucznie dodanym nieużytym imporcie; wynik i wniosek o #80 w STATE; następca dla Codex (decyzja/usunięcie martwego kodu po zwolnieniu main.jsx)."
+      "acceptance": "npm test zielony; test pada na sztucznie dodanym nieużytym imporcie; wynik i wniosek o #80 w STATE; następca dla Codex (decyzja/usunięcie martwego kodu po zwolnieniu main.jsx).",
+      "lastCommit": "97cba57a53d5f952531b067ea47fe216e1a443da",
+      "successor": "RV-45"
+    },
+    "RV-45": {
+      "title": "Recenzja PR #84 (QA-11 martwe importy) + decyzja o martwym edytorze pozycji wyceny i PR #80",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "QA-11",
+      "branch": "qa/unused-imports",
+      "pr": "#84,#80",
+      "paths": [
+        "tests/unused-imports.test.mjs",
+        "src/quote-item-editor.jsx",
+        "src/quote-part-lookup.jsx",
+        "src/quote-part-lookup-model.mjs"
+      ],
+      "depends": [
+        "Usunięcie importów z src/main.jsx dopiero po zwolnieniu main.jsx przez OS2-01; recenzja #84 bez zależności"
+      ],
+      "scope": "Niezależnie sprawdzić PR #84: fałszywe alarmy/pominięcia skanera (wieloliniowe, aliasy, JSX, PWA). Potwierdzić w Electron i PWA, że QuoteItemEditor/QuotePartLookup nie są osiągalne (wycena = migawka zakresu od c7a73b6). Przygotować dla Andreasa wariant: (a) usunięcie martwego kodu i zamknięcie #80, albo (b) przywrócenie edycji pozycji wyceny z #80. Bez merge.",
+      "acceptance": "Wynik recenzji #84 i rekomendacja a/b z dowodami w STATE; ewentualne usunięcie jako osobny PR po zwolnieniu main.jsx; brak merge."
     }
   },
   "claims": {
@@ -2334,14 +2359,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "QA-11": {
-      "agent": "Claude",
-      "branch": "qa/unused-imports",
-      "paths": [
-        "tests/unused-imports.test.mjs"
-      ],
-      "expires": "2026-12-19T11:59:22.853Z"
     }
   },
   "history": [
@@ -5143,6 +5160,20 @@
       "agent": "Claude",
       "id": "QA-11",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T11:33:24.000Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "QA-11",
+      "detail": "PR #84 97cba57 qa/unused-imports: tests/unused-imports.test.mjs – skaner nieużytych importów w src; QuoteItemEditor/QuotePartLookup w main.jsx nierenderowane od c7a73b6 (KNOWN_UNUSED). npm test 262+249 OK (+4), vite build OK, próba negatywna (nieużyty import w vin-copy.jsx) pada zgodnie z oczekiwaniem, ui-layout-audit 44/13 OK, ui-preview (skrypt #30) znane :998 jak main. Wniosek: PR #80 (UI-44) zmienia nierenderowany komponent – opis #80 uzupełniony ostrzeżeniem. Następca RV-45 (Codex). Windows nietestowany."
+    },
+    {
+      "at": "2026-12-19T11:33:24.000Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-45",
+      "detail": "Następca QA-11 (Codex): recenzja #84 i decyzja o martwym QuoteItemEditor/QuotePartLookup (#80)."
     }
   ]
 }
