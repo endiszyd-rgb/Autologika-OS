@@ -2690,6 +2690,23 @@
       "depends": [],
       "scope": "Recenzja bez zgody na merge: archiveOrder zatrzymuje timery w transakcji (stopActiveWorkLogs, czas = chwila archiwizacji), zdarzenie ORDER_ARCHIVED, wynik stopped_timers zgodny z wywołaniami w main.jsx (orders:archive – tylko .ok/.error), ścieżki odmowy i już zarchiwizowane bez skutków ubocznych. Sprawdzić, czy archiwizacja w PWA (src/platform/pwa-api.js, po zwolnieniu przez OS2-01) też pozostawia aktywne work_logs – jeśli tak, osobne zadanie BUG-xx.",
       "acceptance": "Wnioski w STATE; npm test; ewentualne wady jako osobne zadania; brak merge."
+    },
+    "BUG-21": {
+      "title": "Archiwum akceptacji: nazwa pliku PDF z datą UTC zamiast lokalnej (decyzja po północy = data poprzedniego dnia)",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P3",
+      "predecessor": null,
+      "branch": "fix/approval-archive-local-date",
+      "pr": null,
+      "paths": [
+        "electron/approval-archive.cjs",
+        "tests/approval-archive-date.test.cjs"
+      ],
+      "depends": [],
+      "scope": "2026-12-19 23:35 UTC (Claude, zarejestrowane samodzielnie – brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs pod wygasłą, nierozwiązaną rezerwacją OS2-01; QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex). approvalFileName bierze datę z toISOString() (UTC), a decided_at z Supabase to ISO z Z; sonda TZ=Europe/Warsaw: decyzja 2026-12-19T23:30Z (lokalnie 20.12 00:30) -> 2026-12-19_AL-1_Akceptacja-01.pdf. SQLite CURRENT_TIMESTAMP bez strefy parsowany jako czas lokalny. Poprawka: data kalendarzowa lokalna, znacznik SQLite traktowany jako UTC; brak zmian w istniejących plikach.",
+      "acceptance": "Test regresji czerwony na main, zielony na PR (TZ=Europe/Warsaw i UTC); istniejący test remote-approval-v2 bez zmian zielony; npm test, vite build OK."
     }
   },
   "claims": {
@@ -5985,6 +6002,13 @@
       "agent": "Claude",
       "id": "BUG-20",
       "detail": "PR #93 cc53de0 fix/archive-stops-work-timers. archiveOrder zatrzymuje aktywne work_logs (jak releaseOrder) + ORDER_ARCHIVED. Test regresji red na main (13/1), green na PR (14/14); npm test 264+245 OK, vite build OK, ui-layout-audit 44/13 OK, ui-preview znany .pendingbox jak main (skrypt #30 z 3065->3161 OK). Następca RV-54 (Codex)."
+    },
+    {
+      "at": "2026-12-19T23:28:17.769Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-21",
+      "detail": "Self-registered; no eligible work"
     }
   ]
 }
