@@ -2248,7 +2248,9 @@
       ],
       "depends": [],
       "scope": "ChatGPT dopisał commity bez uruchomienia testów (brak sieci/npm): #60 a2a6e19,a53e5a5,a40452f,73eee79 (parseContactTime: daty ISO, luka DST), #28 5650e77 (test rankingu rejestracji), #43 17887d6,f15f3e3,ddb052d (testy nadpłaty). Uruchomić npm test (TZ=UTC i Europe/Warsaw), vite build, ui-layout-audit na HEAD każdego PR; naprawić tylko potwierdzone błędy w tych commitach (src/order-hub-model.mjs objęty OS2-01 – tylko raport). Nie zastępuje niezależnych recenzji RV-22/RV-01/RV-05.",
-      "acceptance": "Wyniki komend dla każdego HEAD w STATE; ewentualne poprawki jako commity na tych gałęziach; brak merge."
+      "acceptance": "Wyniki komend dla każdego HEAD w STATE; ewentualne poprawki jako commity na tych gałęziach; brak merge.",
+      "successor": "RV-22,RV-01,RV-05 (istniejące recenzje, bez duplikatów)",
+      "lastCommit": "d88acc593f9b03895b03b3b5f75e1b7c9c6340e5"
     }
   },
   "claims": {

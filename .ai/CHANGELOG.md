@@ -114,3 +114,4 @@
 - 2026-12-19 Claude PERF-02: PR #83 – Pulpit (Hala) nie odrzuca wolnego wczytania przy cyklu co 15 s (bramka src/hala/hala-refresh.mjs), „Wydane dziś” po zmianie dnia; test tests/hala-refresh.test.mjs. Następca RV-44.
 
 - 2026-12-19 ChatGPT RV-22: PR #60 a40452f4 rejects nonexistent local DST times; 73eee792 adds Warsaw spring-gap regression and draft validation. Node v22.16.0 available; git ls-remote exit 128 Could not resolve host: github.com; npm/Electron not executed. Existing RV-22 BLOCKED for Codex runtime verification; no duplicate successor or merge.
+- 2026-12-19 Claude QA-10: PR #60 d88acc5 – termin odpowiedzi zapisany w luce zmiany czasu (np. 29.03 02:30) znów widoczny i przeterminowuje się (odczyt zapisanych rekordów parseContactTime(v,{strictLocal:false}); ścisła walidacja nowego wpisu z a40452f bez zmian). Commity ChatGPT na #28 5650e77 i #43 ddb052d zweryfikowane uruchomieniem testów.
