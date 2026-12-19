@@ -2465,6 +2465,27 @@
       "depends": [],
       "acceptance": "Wynik w STATE/BACKLOG; konflikty i wady zarejestrowane; kolejność merge zaktualizowana.",
       "successor": "RV-11 (rozszerzone; istniejące równoważne TODO Codex)"
+    },
+    "BUG-17": {
+      "title": "Stan pojazdu: przypomnienie z terminem DZIŚ liczone jako „termin przekroczony” (−20 pkt); prognoza obsług przez 1–2 h po północy nie widzi przeterminowania",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": null,
+      "branch": "fix/vehicle-health-calendar-days",
+      "pr": null,
+      "paths": [
+        "electron/vehicle-health.cjs",
+        "src/platform/vehicle-health.mjs",
+        "electron/service-forecast.cjs",
+        "src/platform/service-forecast.mjs",
+        "tests/vehicle-health.test.cjs",
+        "tests/vehicle-health-calendar.test.mjs"
+      ],
+      "depends": [],
+      "scope": "vehicle-health reminderUrgency liczy dni jako floor((Date.parse(due_date) [UTC północ] − now)/doba) → przypomnienie z due_date = dziś daje −1 przez cały dzień (od 01:00 czasu PL) → „termin przekroczony”, kara 20 pkt zamiast 12, podczas gdy Care (service-reminders.cjs) pokazuje SOON. service-forecast urgency: ceil z UTC → po lokalnej północy (00:00–01:00/02:00 PL) wczorajszy termin nadal SOON, Care już OVERDUE. Sonda TZ=Europe/Warsaw na main 7ce7713 potwierdza. Naprawa: dni kalendarzowe wg lokalnej daty (jak service-reminders.cjs), parytet PC/PWA.",
+      "acceptance": "Test regresji pada na main i przechodzi na gałęzi (Europe/Warsaw i UTC); parytet cjs/mjs; npm test, vite build, ui-layout-audit; PR bez automatycznego merge."
     }
   },
   "claims": {
@@ -5543,6 +5564,13 @@
       "agent": "Claude",
       "id": "QA-12",
       "detail": "Integracja #25-#88 (64 PR) na 7ce7713: 2016 par, 3 konflikty (#32/#49, #32/#76 znane; nowy #27/#76 workshop-ergonomics.css); wada #32+#49+#84 osierocony import -> przepis. Połączone drzewo: npm test 278+536, vite build, ui-layout-audit 45/14 OK; ui-preview z #30 tylko 3065 (QA-09), po 3161 lokalnie exit 0. Raport docs/qa/qa-12-integration.md. Następca RV-11 (rozszerzone)."
+    },
+    {
+      "at": "2026-12-19T17:28:34.865Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-17",
+      "detail": "Brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs pod wygasłą nierozwiązaną rezerwacją OS2-01; QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex. Wada potwierdzona sondą."
     }
   ]
 }
