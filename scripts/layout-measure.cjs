@@ -1,5 +1,23 @@
 // Pomiar wykonywany w oknie aplikacji. root = kontener (strona lub okienko).
+
+// Tekst obcy (nagłówki i zajawki z kanałów RSS na Pulpicie) nie jest formatowany przez aplikację:
+// reguły kwot (odstęp tysięcy, cyfry tabelaryczne) go nie dotyczą, inaczej audyt zależy od bieżących newsów (QA-13).
+const EXTERNAL_TEXT_SELECTOR='.halaNewsItem,[data-external-text]'
+
+// Problemy z kwotą w tekście elementu: 'proportional' (cyfry nie-tabelaryczne), 'badMoney' (brak odstępu tysięcy).
+function moneyIssues(text,fontVariantNumeric=''){
+ const money=String(text||'').match(/-?\d[\d\s\u00a0\u202f.,]*\s?zł/)
+ if(!money)return []
+ const issues=[]
+ if(!/tabular-nums/.test(String(fontVariantNumeric||'')))issues.push('proportional')
+ // 4+ cyfry z rzędu przed „zł” lub przecinkiem
+ if(/\d{4,}(?:[.,]\d{1,2})?\s?zł/.test(money[0]))issues.push('badMoney')
+ return issues
+}
+
 const measure=rootSelector=>`(()=>{
+ const moneyIssues=${moneyIssues.toString()}
+ const external=${JSON.stringify(EXTERNAL_TEXT_SELECTOR)}
  const root=document.querySelector(${JSON.stringify(rootSelector)});if(!root)return null
  const visible=el=>{const r=el.getBoundingClientRect();if(r.width<2||r.height<2)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&cs.display!=='none'&&Number(cs.opacity)>0.05}
  const own=el=>[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')
@@ -16,12 +34,7 @@ const measure=rootSelector=>`(()=>{
   const cs=getComputedStyle(el),size=parseFloat(cs.fontSize)
   if(size<10.95)tiny.push(size.toFixed(1)+'px '+label(el))
   if(el.scrollWidth>el.clientWidth+1&&['hidden','clip'].includes(cs.overflowX)&&cs.textOverflow!=='ellipsis')clipped.push(label(el))
-  const money=own(el).match(/-?\\d[\\d\\s\\u00a0\\u202f.,]*\\s?zł/)
-  if(money){
-   if(!/tabular-nums/.test(cs.fontVariantNumeric))proportional.push(label(el))
-   // Brak odstępu tysięcy: 4+ cyfry z rzędu przed „zł” lub przecinkiem
-   if(/\\d{4,}(?:[.,]\\d{1,2})?\\s?zł/.test(money[0]))badMoney.push(label(el))
-  }
+  if(!el.closest(external))for(const issue of moneyIssues(own(el),cs.fontVariantNumeric))(issue==='badMoney'?badMoney:proportional).push(label(el))
  }
  // Sąsiednie karty/przyciski nachodzące na siebie (np. zbyt niskie wiersze siatki)
  const overlap=[]
@@ -40,4 +53,4 @@ const measure=rootSelector=>`(()=>{
  return{texts:texts.length,overflow,tiny:uniq(tiny),clipped:uniq(clipped),proportional:uniq(proportional),badMoney:uniq(badMoney),spill:uniq(spill),overlap:uniq(overlap)}
 })()`
 
-module.exports={measure}
+module.exports={measure,moneyIssues,EXTERNAL_TEXT_SELECTOR}
