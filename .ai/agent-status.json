@@ -2652,6 +2652,23 @@
       "pr": null,
       "depends": [],
       "acceptance": "Raport docs/qa/qa-14-integration.md, wynik w STATE/BACKLOG, konflikty i wady zarejestrowane, kolejność merge zaktualizowana."
+    },
+    "BUG-20": {
+      "title": "Archiwizacja zlecenia GOTOWE z działającym licznikiem czasu: timer liczy dalej po przeniesieniu do archiwum",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": null,
+      "branch": "fix/archive-stops-work-timers",
+      "pr": null,
+      "paths": [
+        "electron/order-lifecycle.cjs",
+        "tests/order-lifecycle.test.cjs"
+      ],
+      "depends": [],
+      "scope": "2026-12-19 22:40 UTC (Claude, zarejestrowane samodzielnie – brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs pod wygasłą nierozwiązaną rezerwacją OS2-01, QA-PC-1.1.23 wymaga Windows, pozostałe TODO to recenzje Codex). archiveOrder (orders:archive) pozwala zarchiwizować zlecenie GOTOWE bez zatrzymania aktywnych work_logs, podczas gdy releaseOrder je zatrzymuje (stopActiveWorkLogs). Zlecenie znika z aktywnych, a timer liczy minuty do ręcznego zatrzymania (worklog:active) – zawyżony czas pracy. Poprawka: w transakcji archiwizacji zatrzymać aktywne timery i dopisać to do zdarzenia ORDER_ARCHIVED; zwrócić stopped. PWA (pwa-api.js) poza zakresem – zablokowane przez OS2-01.",
+      "acceptance": "Test regresji czerwony na main, zielony na PR; archiwizacja GOTOWE zatrzymuje timery z czasem archiwizacji, WYDANE/już zarchiwizowane bez zmian, odmowa archiwizacji nie zatrzymuje timerów; npm test, vite build OK."
     }
   },
   "claims": {
@@ -5919,6 +5936,13 @@
       "agent": "Claude",
       "id": "QA-14",
       "detail": "Integracja 68 PR #25-#92 na 7ce7713: #89-#92 0 konfliktow (vs main i parami), przepis QA-12 aktualny; polaczone drzewo e7f57b6 npm test 294+543 OK, vite build OK, ui-layout-audit 45/14 OK, ui-preview (#30) tylko QA-09 3065, z 3161 exit 0. Raport docs/qa/qa-14-integration.md. Nastepca: brak - bez wady, nowe PR maja recenzje RV-50..RV-53 (Codex)."
+    },
+    {
+      "at": "2026-12-19T22:28:41.274Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-20",
+      "detail": "Self-registered: no eligible work (QA-09 waits on scripts/ui-preview.cjs under expired unresolved OS2-01 claim; QA-PC-1.1.23 needs Windows; rest = Codex reviews)."
     }
   ]
 }
