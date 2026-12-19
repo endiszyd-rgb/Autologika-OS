@@ -2256,7 +2256,7 @@
       "title": "Test: importowane, a nieużywane komponenty/funkcje w src (martwe UI) + wykrycie, że PR #80 (UI-44) zmienia nierenderowany komponent",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "UI-44",
       "branch": "qa/unused-imports",
@@ -2334,6 +2334,14 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "QA-11": {
+      "agent": "Claude",
+      "branch": "qa/unused-imports",
+      "paths": [
+        "tests/unused-imports.test.mjs"
+      ],
+      "expires": "2026-12-19T11:58:46.627Z"
     }
   },
   "history": [
@@ -5121,6 +5129,13 @@
       "agent": "Claude",
       "id": "QA-11",
       "detail": "Wykryto: QuoteItemEditor/QuotePartLookup importowane w main.jsx, nierenderowane od c7a73b6 – PR #80 (UI-44) bez efektu w aplikacji. Brak innej dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs (OS2-01 wygasła, nierozwiązana), QA-PC-1.1.23 wymaga Windows."
+    },
+    {
+      "at": "2026-12-19T11:28:46.627Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "QA-11",
+      "detail": "qa/unused-imports tests/unused-imports.test.mjs"
     }
   ]
 }
