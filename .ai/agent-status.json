@@ -2297,7 +2297,7 @@
       "title": "Terminarz: edycja/anulowanie/zakończenie wizyty zapisanej z jawnym wyjątkiem kolizji blokowane ponownym sprawdzeniem kolizji",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/appointment-unchanged-slot",
@@ -2378,17 +2378,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "BUG-13": {
-      "agent": "Claude",
-      "branch": "fix/appointment-unchanged-slot",
-      "paths": [
-        "electron/appointments.cjs",
-        "tests/appointments.test.cjs",
-        "src/platform/pwa-schedule.mjs",
-        "tests/pwa-schedule.test.mjs"
-      ],
-      "expires": "2026-12-19T12:59:25.542Z"
     }
   },
   "history": [
@@ -5225,6 +5214,13 @@
       "agent": "Claude",
       "id": "BUG-13",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T12:33:32.530Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-13",
+      "detail": "PR #85 6a1f7d8 fix/appointment-unchanged-slot. 3 testy regresji padaja na main, przechodza na PR; npm test 264+246, vite build, ui-layout-audit 44/13 OK; ui-preview (skrypt #30) znane :998 (QA-09), terminarz nieosiagany; sonda Electron z db.cjs: main notatka/zakonczenie/anulowanie rzucaja, PR OK, powrot z anulowania nadal wymaga wyjatku. Windows nietestowany. Nastepca RV-46 (Codex)."
     }
   ]
 }
