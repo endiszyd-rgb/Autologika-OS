@@ -2531,7 +2531,7 @@
       "title": "Import dokumentu dostawy (OCR): kwoty ≥1000 zł z separatorem tysięcy („1 234,56”, „1.234,56”) obcinane do 234,56 bez ostrzeżenia",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/delivery-ocr-thousands",
@@ -2610,6 +2610,15 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "BUG-18": {
+      "agent": "Claude",
+      "branch": "fix/delivery-ocr-thousands",
+      "paths": [
+        "shared/delivery-document-parser.cjs",
+        "tests/delivery-document-thousands.test.cjs"
+      ],
+      "expires": "2026-12-19T18:58:46.774Z"
     }
   },
   "history": [
@@ -5670,6 +5679,13 @@
       "agent": "Claude",
       "id": "BUG-18",
       "detail": "Brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs pod wygasłą nierozwiązaną rezerwacją OS2-01; QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex. Wada potwierdzona sondą."
+    },
+    {
+      "at": "2026-12-19T18:28:46.774Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-18",
+      "detail": "fix/delivery-ocr-thousands shared/delivery-document-parser.cjs tests/delivery-document-thousands.test.cjs"
     }
   ]
 }
