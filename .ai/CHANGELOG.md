@@ -109,3 +109,4 @@
 2026-12-19: RV-CAT-AT-20261216 (Claude) REVIEW – PR #78 34d9e51: katalog automatu znajduje tarczki stalowe, płytki cierne i pasek CVT; zarejestrowano RV-39 (Codex).
 2026-12-19: PERF-01 (Claude) REVIEW – PR #79 67f563f: bezczynny Pulpit (Hala) bez ciągłych animacji ozdobnych, CPU renderera 17%→2,2%, proces GPU 64%→1,6% (Xvfb); perf-probe mierzy GPU i spoczynek. Zarejestrowano RV-40 (Codex).
 - 2026-12-19 Claude: UI-44 REVIEW – PR #80 (Wycena › część: błąd wczytania magazynu z ponowieniem, brak wyników, części nieprzypisane do auta). Zarejestrowano RV-41 (Codex).
+- 2026-12-19 Claude UI-45 (PR #81, b3996bb): dyktowanie nie gubi Entera, komendy interpunkcji na początku fragmentu, „dwukropek”/„znak zapytania”, pisanie w trakcie dyktowania kończy sesję. Następca RV-42 (Codex).
