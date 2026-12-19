@@ -16,7 +16,7 @@ if (sourceDb) {
 const output = path.join(__dirname, '..', 'artifacts', 'perf')
 fs.mkdirSync(output, { recursive: true })
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
-setTimeout(() => { console.error('Pomiar przekroczył limit czasu'); app.exit(1) }, 240000).unref()
+setTimeout(() => { console.error('Pomiar przekroczył limit czasu'); app.exit(1) }, 300000).unref()
 
 // Czas każdego zapytania IPC (proces główny, synchroniczny SQLite blokuje kolejne zapytania).
 const ipcTimes = {}
@@ -89,25 +89,31 @@ app.on('browser-window-created', (_, win) => {
         console.log('ŚLAD', title.padEnd(24), JSON.stringify(traces.at(-1).ms))
       }
 
-      // Bezczynność: zużycie CPU renderera, gdy nic nie klikamy (animacje ciągłe, liczniki co sekundę).
-      const idleCpu = async title => {
+      // Bezczynność: zużycie CPU renderera i procesu GPU (składanie klatek; bez karty graficznej robi to CPU),
+      // gdy nic nie klikamy (animacje ciągłe, liczniki co sekundę).
+      // „Pulpit – spoczynek”: po PERF_REST_MS (domyślnie 32 s), gdy ozdobne animacje Hali już się zatrzymały (PERF-01).
+      const idleCpu = async (title, settle = 1500, label = title) => {
         await js(`document.querySelector('aside nav button[title=${JSON.stringify(title)}]')?.click()`)
-        await delay(1500)
+        await delay(settle)
         const pid = win.webContents.getOSProcessId()
-        const sample = () => app.getAppMetrics().find(m => m.pid === pid)?.cpu?.cumulativeCPUUsage
+        const sample = () => { const all = app.getAppMetrics(); return { renderer: all.find(m => m.pid === pid)?.cpu?.cumulativeCPUUsage, gpu: all.find(m => m.type === 'GPU')?.cpu?.cumulativeCPUUsage } }
         const c0 = sample(), t0 = Date.now()
         await delay(Number(process.env.PERF_IDLE_MS || 5000))
-        const c1 = sample()
-        return { title, cpuPercent: c0 != null && c1 != null ? Math.round((c1 - c0) / ((Date.now() - t0) / 1000) * 1000) / 10 : null }
+        const c1 = sample(), seconds = (Date.now() - t0) / 1000
+        const percent = key => c0[key] != null && c1[key] != null ? Math.round((c1[key] - c0[key]) / seconds * 1000) / 10 : null
+        return { title: label, cpuPercent: percent('renderer'), gpuPercent: percent('gpu') }
       }
       const idle = [await idleCpu('Pulpit'), await idleCpu('Workshop LIVE'), await idleCpu('Centrum zlecenia')]
+      await js(`document.querySelector('aside nav button[title="Centrum zlecenia"]')?.click()`)
+      await delay(500)
+      idle.push(await idleCpu('Pulpit', Number(process.env.PERF_REST_MS || 32000), 'Pulpit – spoczynek'))
 
       const report = { label, date: new Date().toISOString(), db: sourceDb ? path.basename(sourceDb) : 'demo (pusta)', startup: { loadedAt, splashGoneAt, dashboardAt }, screens, idle }
       fs.writeFileSync(path.join(output, `${label}.json`), JSON.stringify(report, null, 2))
       console.log('START', JSON.stringify(report.startup))
       console.log('EKRAN'.padEnd(26), 'stabil.ms'.padStart(9), 'blok.ms'.padStart(8), 'IPC'.padStart(4), 'IPC ms'.padStart(7), 'węzły'.padStart(6), ' najdroższe IPC')
       for (const s of screens) console.log((s.timedOut ? "! " : "") + s.title.padEnd(26), String(s.settleMs).padStart(9), String(s.blockedMs).padStart(8), String(s.ipcCalls).padStart(4), String(s.ipcMs).padStart(7), String(s.nodes).padStart(6), ' ' + s.topIpc.map(([c, n, ms]) => `${c}×${n}=${ms}`).join(', '))
-      for (const i of idle) console.log('BEZCZYNNOŚĆ', i.title.padEnd(18), 'CPU', i.cpuPercent + '%')
+      for (const i of idle) console.log('BEZCZYNNOŚĆ', i.title.padEnd(18), 'CPU', i.cpuPercent + '%', 'GPU', i.gpuPercent + '%')
       console.log('RAPORT', path.join(output, `${label}.json`))
       app.exit(0)
     } catch (error) { console.error(error); app.exit(1) }
