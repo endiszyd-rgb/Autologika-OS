@@ -41,3 +41,29 @@ test('appointment validation protects order linkage, status and deletion',()=>{
  assert.equal(removeAppointment(db,id),true)
  assert.throws(()=>removeAppointment(db,id),/nie istnieje/)
 })
+
+test('appointment saved with an explicit conflict override can change status/notes without a new override',()=>{
+ const db=fixture()
+ const slot={start_at:'2026-09-09T08:00:00Z',end_at:'2026-09-09T10:00:00Z',bay:'Stanowisko 1'}
+ const a=createAppointment(db,{...slot,title:'A'})
+ const b=createAppointment(db,{title:'B',start_at:'2026-09-09T09:00:00Z',end_at:'2026-09-09T11:00:00Z',bay:'Stanowisko 1',override_conflict:true,override_reason:'Pilne',override_actor:'Endi'})
+ const audit=()=>db.prepare('SELECT COUNT(*) c FROM schedule_conflict_overrides').get().c
+ assert.equal(audit(),1)
+ assert.deepEqual(updateAppointment(db,a.id,{notes:'Klient czeka'}).conflicts,[])
+ assert.deepEqual(updateAppointment(db,a.id,{status:'ZAKONCZONY'}).conflicts,[])
+ assert.deepEqual(updateAppointment(db,b.id,{status:'ANULOWANY'}).conflicts,[])
+ assert.equal(audit(),1)
+ // powrót z anulowania zajmuje stanowisko na nowo – kolizja z A (ZAKONCZONY nadal zajmuje czas) wymaga wyjątku
+ assert.throws(()=>updateAppointment(db,b.id,{status:'PLAN'}),/jawny wyjątek/)
+})
+
+test('moving or rebooking an appointment still checks conflicts',()=>{
+ const db=fixture()
+ createAppointment(db,{title:'A',start_at:'2026-09-09T08:00:00Z',end_at:'2026-09-09T10:00:00Z',bay:'Stanowisko 1'})
+ const b=createAppointment(db,{title:'B',start_at:'2026-09-09T10:00:00Z',end_at:'2026-09-09T11:00:00Z',bay:'Stanowisko 1'})
+ const c=createAppointment(db,{title:'C',start_at:'2026-09-09T08:00:00Z',end_at:'2026-09-09T09:00:00Z',bay:'Stanowisko 2'})
+ assert.throws(()=>updateAppointment(db,b.id,{start_at:'2026-09-09T09:30:00Z'}),/jawny wyjątek/)
+ assert.throws(()=>updateAppointment(db,c.id,{bay:'Stanowisko 1'}),/jawny wyjątek/)
+ assert.throws(()=>createAppointment(db,{title:'D',start_at:'2026-09-09T08:30:00Z',end_at:'2026-09-09T09:00:00Z',bay:'Stanowisko 2'}),/jawny wyjątek/)
+ assert.equal(typeof createAppointment(db,{title:'E',start_at:'2026-09-09T08:30:00Z',end_at:'2026-09-09T09:00:00Z',bay:'Stanowisko 2',status:'ANULOWANY'}).id,'number')
+})
