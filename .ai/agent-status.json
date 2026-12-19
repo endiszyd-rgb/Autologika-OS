@@ -2382,14 +2382,36 @@
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/vehicle-plate-duplicate-key",
-      "pr": null,
+      "pr": "#87",
       "paths": [
         "electron/record-editing.cjs",
         "tests/record-editing.test.cjs"
       ],
       "depends": [],
       "scope": "record-editing.cjs vehicleData porównuje rejestrację dokładnie (UPPER(TRIM(plate))), więc WA12345, WA 12345 i WA-12345 tworzą trzy pojazdy (rozbita historia serwisowa, przyjęcie/nowe zlecenie przez createOrderBundle tworzy duplikat). Porównywać klucz bez spacji i myślników przy tworzeniu i przy zmianie numeru; nie blokować edycji istniejących (historycznych) duplikatów, gdy numer się nie zmienia. Komunikat wskazuje zapisany numer.",
-      "acceptance": "Test regresji pada na main i przechodzi na gałęzi; npm test, vite build, ui-layout-audit; PR bez automatycznego merge."
+      "acceptance": "Test regresji pada na main i przechodzi na gałęzi; npm test, vite build, ui-layout-audit; PR bez automatycznego merge.",
+      "successor": "RV-48",
+      "evidence": "PR #87 c1e1dcd; regresja czerwona na main, zielona na PR; npm test 264+245, vite build, ui-layout-audit OK; ui-preview jak main (.pendingbox). Następca RV-48."
+    },
+    "RV-48": {
+      "title": "Recenzja PR #87 (BUG-15 duplikat rejestracji ze spacjami/myślnikami) + ta sama reguła w PWA",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-15",
+      "branch": "fix/vehicle-plate-duplicate-key",
+      "pr": "#87",
+      "paths": [
+        "electron/record-editing.cjs",
+        "tests/record-editing.test.cjs",
+        "src/platform/pwa-api.js"
+      ],
+      "depends": [
+        "Recenzja #87 bez zależności; zmiana PWA w src/platform/pwa-api.js dopiero po zwolnieniu pliku przez OS2-01"
+      ],
+      "scope": "(1) Niezależna recenzja #87 bez zgody na merge: plateKey (spacje, myślniki, tab), wyjątek dla niezmienionego numeru historycznych duplikatów, komunikat, wpływ na przyjęcie (createOrderBundle) i sync (applyPayload nie wywołuje vehicleData – czy to poprawne). (2) Po zwolnieniu pwa-api.js: tworzenie/edycja pojazdu w PWA odrzuca tę samą rejestrację zapisaną inaczej (spójnie z record-editor-model.mjs z #59). (3) Opcjonalnie raport istniejących wariantów-duplikatów dla Andreasa (bez automatycznego scalania danych).",
+      "acceptance": "Wnioski z recenzji w STATE; test PWA dla duplikatu wariantu; npm test, vite build, ui-layout-audit; brak automatycznego merge i zmian danych."
     }
   },
   "claims": {
@@ -5391,6 +5413,13 @@
       "agent": "Claude",
       "id": "BUG-15",
       "detail": "PR #87 c1e1dcd fix/vehicle-plate-duplicate-key. Test regresji czerwony na main 7ce7713, zielony na PR; npm test 264+245 OK, vite build OK, ui-layout-audit 44/13 OK, ui-preview pada jak main na .pendingbox (QA-09). CI: brak workflow PR na main (0 check-runs). Następca RV-48 (Codex)."
+    },
+    {
+      "at": "2026-12-19T14:33:08.467Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-48",
+      "detail": "Następca BUG-15 (PR #87)"
     }
   ]
 }
