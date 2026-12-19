@@ -2421,14 +2421,33 @@
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/job-part-install-billing-match",
-      "pr": null,
+      "pr": "#88",
       "paths": [
         "electron/job-part-installation.cjs",
         "tests/job-part-installation.test.cjs"
       ],
       "depends": [],
       "scope": "job-part-installation.cjs findInstalledJobPart: gdy nie ma pozycji z własnym markerem AUTOLOGIKA_JOB_PART:<cloud_id>, fallback (legacy) dopasowuje po nazwie/ilości/koszcie także pozycję już powiązaną z INNĄ częścią zamawianą i nadpisuje jej marker. Skutek (sonda na main 7ce7713): 2× Tarcza hamulcowa 1 szt. 150/220 -> ZAMONTOWANE obie = 1 pozycja, parts_sale 220 zamiast 440; cofnięcie montażu pierwszej usuwa naliczenie drugiej (parts_sale 0, druga nadal ZAMONTOWANE). Fallback ma brać tylko pozycje bez markera części zamawianej.",
-      "acceptance": "Test regresji pada na main i przechodzi na gałęzi; zachowane dopasowanie legacy pozycji bez markera; npm test, vite build, ui-layout-audit; PR bez automatycznego merge."
+      "acceptance": "Test regresji pada na main i przechodzi na gałęzi; zachowane dopasowanie legacy pozycji bez markera; npm test, vite build, ui-layout-audit; PR bez automatycznego merge.",
+      "successor": "RV-49",
+      "evidence": "PR #88 0c3d281; 2 testy regresji czerwone na main, zielone na PR; npm test 265+245, vite build, ui-layout-audit OK; ui-preview jak main (.pendingbox). Następca RV-49."
+    },
+    "RV-49": {
+      "title": "Recenzja PR #88 (BUG-16 naliczanie identycznych części zamawianych po montażu)",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-16",
+      "branch": "fix/job-part-install-billing-match",
+      "pr": "#88",
+      "paths": [
+        "electron/job-part-installation.cjs",
+        "tests/job-part-installation.test.cjs"
+      ],
+      "depends": [],
+      "scope": "Niezależna recenzja #88 bez zgody na merge: (1) czy fallback legacy (nazwa/ilość/koszt bez markera) jest nadal potrzebny i czy wykluczenie pozycji z markerem AUTOLOGIKA_JOB_PART: nie psuje migracji starych baz; (2) pozycja wydana ręcznie z magazynu o tej samej nazwie/ilości/koszcie (bez markera) jest przejmowana przez montaż części zamawianej – czy to pożądane, czy powinno tworzyć osobną pozycję; (3) sonda Electron: 2 identyczne części -> ZAMONTOWANE (pojedynczo i grupowo jobParts:batchStatus) -> wartość zlecenia; cofnięcie jednej.",
+      "acceptance": "Wnioski w STATE; ewentualny test dla batchStatus; npm test, vite build; brak automatycznego merge."
     }
   },
   "claims": {
@@ -5465,6 +5484,13 @@
       "agent": "Claude",
       "id": "BUG-16",
       "detail": "PR #88 0c3d281 fix/job-part-install-billing-match. 2 testy regresji czerwone na main 7ce7713, zielone na PR; npm test 265+245 OK, vite build OK, ui-layout-audit 44/13 OK, ui-preview jak main (.pendingbox). Następca RV-49 (Codex)."
+    },
+    {
+      "at": "2026-12-19T15:32:56.709Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-49",
+      "detail": "Następca BUG-16 (PR #88)"
     }
   ]
 }
