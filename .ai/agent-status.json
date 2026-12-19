@@ -2163,7 +2163,7 @@
       "title": "Ustawienia › Grafika i Hala: błąd wczytania z przyciskiem Spróbuj ponownie, komunikat Zapisano znika po kolejnej zmianie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P3",
       "predecessor": null,
       "pr": "#82",
@@ -2259,16 +2259,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "UI-46": {
-      "agent": "Claude",
-      "branch": "ui/settings-panels-retry",
-      "paths": [
-        "src/graphics-settings-panel.jsx",
-        "src/hala/hala-settings-panel.jsx",
-        "tests/settings-panels-retry.test.mjs"
-      ],
-      "expires": "2026-12-19T09:07:14.753Z"
     }
   },
   "history": [
@@ -4951,6 +4941,13 @@
       "agent": "Claude",
       "id": "UI-46",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T08:38:53.813Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-46",
+      "detail": "PR #82 9610b58; npm test 262+247, vite build, ui-layout-audit OK, ui-preview (#30) znane :998; Chromium scenariusz OK; Windows nietestowany. Następca RV-43 (Codex)."
     }
   ]
 }
