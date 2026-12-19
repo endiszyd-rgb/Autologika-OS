@@ -2583,7 +2583,7 @@
       "title": "Trwałe usunięcie zlecenia/pojazdu/klienta: części wydane z magazynu do aktywnego zlecenia znikają ze stanu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/delete-order-restore-stock",
@@ -2703,15 +2703,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "BUG-19": {
-      "agent": "Claude",
-      "branch": "fix/delete-order-restore-stock",
-      "paths": [
-        "electron/entity-deletion.cjs",
-        "tests/entity-deletion.test.cjs"
-      ],
-      "expires": "2026-12-19T21:00:29.155Z"
     }
   },
   "history": [
@@ -5877,6 +5868,13 @@
       "agent": "Claude",
       "id": "UI-47",
       "detail": "Successor of BUG-19 (UI display, blocked by #92 + OS2-01 main.jsx)"
+    },
+    {
+      "at": "2026-12-19T20:33:35.269Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-19",
+      "detail": "PR #92 c85b547; npm test 267+245 OK, vite build OK, ui-layout-audit 44/13 OK, ui-preview known .pendingbox as main; regression tests red on main/green on PR; Electron probe main 1->1 PR 1->4. Successors RV-53, UI-47."
     }
   ]
 }
