@@ -2024,10 +2024,10 @@
       "title": "Pulpit (Hala): ~17% CPU w bezczynności przez nieskończone animacje CSS",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": "RV-CLEAN-01",
-      "pr": null,
+      "pr": "#79",
       "branch": "perf/hala-idle-animations",
       "paths": [
         "src/hala/hala.css",
@@ -2038,7 +2038,9 @@
         "Nie edytować src/hala/HalaPage.jsx dopóki OS2-01 (Codex) ma na nim rezerwację"
       ],
       "scope": "perf-probe (Electron 34.5.8/Xvfb, RV-CLEAN-01): BEZCZYNNOŚĆ Pulpit 17.6% CPU (main 17.4%), Workshop LIVE 0.8%, Centrum zlecenia 0%. hala.css ma ~10 animacji infinite (halaRadar conic-gradient+filter:blur 6s, halaScanline z blur, halaDot, halaCarIdle/Lift, halaSparkle, halaTickerTrack 40s, halaNow, shimmer). Komputer w warsztacie stoi z Pulpitem cały dzień. Zmierz na Windows/GPU, ogranicz koszt (bez blur na animowanych warstwach, transform/opacity, pauza gdy okno ukryte/nieaktywne, ustawienie animacji w Grafice), zachowaj wygląd i prefers-reduced-motion. Ewentualnie próg CPU w perf-probe.",
-      "acceptance": "perf-probe przed/po (ten sam host): bezczynność Pulpit wyraźnie niżej (cel <5% na Xvfb), wygląd Hali zachowany (zrzuty 1100/1920 px), ui-layout-audit OK, npm test OK. Bez merge."
+      "acceptance": "perf-probe przed/po (ten sam host): bezczynność Pulpit wyraźnie niżej (cel <5% na Xvfb), wygląd Hali zachowany (zrzuty 1100/1920 px), ui-layout-audit OK, npm test OK. Bez merge.",
+      "commit": "67f563f",
+      "successor": "RV-40"
     },
     "QA-09": {
       "title": "PR #30: odświeżenie asercji ui-preview do katalogu 1.1.24 (Szablony prac 3065)",
@@ -2074,6 +2076,20 @@
       "depends": [],
       "scope": "Niezależna recenzja #78 w UI (Electron/PWA): Zlecenie › Dodaj pracę z katalogu i Cennik – zapytania tarczki stalowe, płytki cierne, pasek cvt, tarczki cierne (bez przekładek stalowych). Oceń zgłoszone kwestie: tekst „nie naliczać ponownie” w customer_description pakietu i brak ostrzeżenia przy dodaniu pakietu remontu + pracy składowej – ewentualnie zaproponuj osobne zadanie (main.jsx zajęty przez OS2-01). Bez zgody na merge.",
       "acceptance": "Werdykt i dowody w STATE; wady jako osobne zadania. Nie oznacza zgody na merge."
+    },
+    "RV-40": {
+      "title": "Recenzja PR #79 (PERF-01 Pulpit/Hala: bezczynność bez ciągłych animacji)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "PERF-01",
+      "pr": "#79",
+      "branch": "perf/hala-idle-animations",
+      "paths": [],
+      "depends": [],
+      "scope": "Niezależna recenzja PR #79: uruchomić perf-probe (Pulpit i „Pulpit – spoczynek”) przed/po na tym samym hoście, najlepiej Windows z GPU; ocenić wygląd Hali w ruchu i w spoczynku (1100/1920 px, zajęte stanowiska, podnośnik, diagnostyka), prefers-reduced-motion, tryb warsztatowy; przegląd hala.css i tests/hala-css-perf.test.mjs. Bez zgody na merge.",
+      "acceptance": "Wyniki pomiarów z hostem i wersją, zrzuty, lista uwag lub potwierdzenie braku regresji w STATE; wady jako osobne zadania. Decyzja o zatrzymaniu ozdób po ~30 s pozostaje u Andreasa."
     }
   },
   "claims": {
@@ -2141,16 +2157,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "PERF-01": {
-      "agent": "Claude",
-      "branch": "perf/hala-idle-animations",
-      "paths": [
-        "src/hala/hala.css",
-        "tests/hala-css-perf.test.mjs",
-        "scripts/perf-probe.cjs"
-      ],
-      "expires": "2026-12-19T07:30:16.895Z"
     }
   },
   "history": [
@@ -4721,6 +4727,20 @@
       "agent": "Claude",
       "id": "PERF-01",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T07:04:26.076Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "PERF-01",
+      "detail": "PR #79 67f563f (perf/hala-idle-animations), tylko CSS + perf-probe + test. perf-probe (Electron 34.5.8/Xvfb, ten sam host): Pulpit spoczynek CPU 17.0%→2.2%, GPU-proces 63.8%→1.6%; Pulpit pierwsze 6.5 s 20.6/73.8→8.8/61.4%. Z 4 zajętymi stanowiskami (syntetyczne): 17–27%/70–93% → 2.5–3.2%/1.5–2.2% po ~30 s. Przyczyny: puls box-shadow (przemalowanie), radar/iskry/SVG aut 60 kl./s. Zmiany: puls transform/opacity na ::after, ozdoby ~30 s (--hala-ambient-*), auta steps(), ticker 30 kl./s. Zrzuty 1920/1100 przed/po: układ identyczny. npm test 262+249 OK, vite build OK, ui-layout-audit 44/13 OK, ui-preview: znane .pendingbox (main) / 3065 (#30) jak na main. Nie mierzono na Windows z GPU. Do decyzji Andreasa: zatrzymanie ozdób po ~30 s. Następca RV-40 (Codex). Bez merge."
+    },
+    {
+      "at": "2026-12-19T07:04:26.076Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-40",
+      "detail": "Recenzja PR #79 (PERF-01), następca PERF-01"
     }
   ]
 }

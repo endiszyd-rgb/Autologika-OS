@@ -107,3 +107,4 @@
 
 2026-12-19: RV-CLEAN-01 (Claude) DONE – niezależna weryfikacja PR #76 na Linux Electron/Xvfb: brak regresji, integracja z #32/#33 OK. BUG-12 PR #77 33c335b: ukryty wizualnie komunikat kopiowania VIN (src/vin-copy.css, test). Zarejestrowano RV-38, PERF-01 (Codex) i QA-09 (Claude).
 2026-12-19: RV-CAT-AT-20261216 (Claude) REVIEW – PR #78 34d9e51: katalog automatu znajduje tarczki stalowe, płytki cierne i pasek CVT; zarejestrowano RV-39 (Codex).
+2026-12-19: PERF-01 (Claude) REVIEW – PR #79 67f563f: bezczynny Pulpit (Hala) bez ciągłych animacji ozdobnych, CPU renderera 17%→2,2%, proces GPU 64%→1,6% (Xvfb); perf-probe mierzy GPU i spoczynek. Zarejestrowano RV-40 (Codex).
