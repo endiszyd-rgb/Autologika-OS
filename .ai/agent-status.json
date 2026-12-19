@@ -2417,7 +2417,7 @@
       "title": "Części zamawiane: dwie identyczne pozycje (nazwa/ilość/koszt) oznaczone jako ZAMONTOWANE naliczane w zleceniu tylko raz",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/job-part-install-billing-match",
@@ -2496,6 +2496,15 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "BUG-16": {
+      "agent": "Claude",
+      "branch": "fix/job-part-install-billing-match",
+      "paths": [
+        "electron/job-part-installation.cjs",
+        "tests/job-part-installation.test.cjs"
+      ],
+      "expires": "2026-12-19T15:59:16.958Z"
     }
   },
   "history": [
@@ -5444,6 +5453,13 @@
       "agent": "Claude",
       "id": "BUG-16",
       "detail": "Zarejestrowane samodzielnie: brak dostępnej pracy (QA-09 czeka na scripts/ui-preview.cjs pod nierozwiązaną wygasłą rezerwacją OS2-01, gałąź feature/workshop-operations-2 nadal nieobecna; QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex lub zależne od niezmergowanych PR; brak nowych komentarzy/merge). Wada potwierdzona sondą na main 7ce7713."
+    },
+    {
+      "at": "2026-12-19T15:29:16.958Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-16",
+      "detail": "fix/job-part-install-billing-match electron/job-part-installation.cjs tests/job-part-installation.test.cjs"
     }
   ]
 }
