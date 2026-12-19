@@ -2235,7 +2235,7 @@
       "title": "Weryfikacja runtime nieprzetestowanych commitów ChatGPT na PR #60, #28, #43",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "RV-22,RV-01,RV-05",
       "pr": "#60,#28,#43",
@@ -2316,6 +2316,17 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "QA-10": {
+      "agent": "Claude",
+      "branch": "ui/order-contact-safe",
+      "paths": [
+        "src/communication-model.mjs",
+        "tests/communication-model.test.mjs",
+        "tests/quick-intake-model.test.mjs",
+        "tests/order-hub-model.test.mjs"
+      ],
+      "expires": "2026-12-19T10:57:48.262Z"
     }
   },
   "history": [
@@ -5068,6 +5079,13 @@
       "agent": "Claude",
       "id": "QA-10",
       "detail": "Commity ChatGPT na #60/#28/#43 bez uruchomionych testów (ChatGPT: brak sieci, npm nie wykonany). Brak innej dostępnej pracy dla Claude: QA-09 czeka na ui-preview.cjs (OS2-01 wygasła, nierozwiązana), QA-PC-1.1.23 wymaga Windows."
+    },
+    {
+      "at": "2026-12-19T10:27:48.262Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "QA-10",
+      "detail": "ui/order-contact-safe src/communication-model.mjs tests/communication-model.test.mjs tests/quick-intake-model.test.mjs tests/order-hub-model.test.mjs"
     }
   ]
 }
