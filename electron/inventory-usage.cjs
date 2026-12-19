@@ -125,7 +125,9 @@ function updateOrderItem(db,id,input={}){
     }
 
     const description=String(input.customer_description??input.notes??row.customer_description??row.notes??'').trim()
-    const isLabor=row.kind==='ROBOCIZNA',hours=isLabor?qty:Number(row.hours_snapshot??qty),price=isLabor?Math.round(qty*unitPrice*100)/100:Number(row.price_snapshot??qty*unitPrice)
+    // Snapshot czasu dotyczy tylko robocizny. Dla części/materiałów ilość jest w qty; stary hours_snapshot
+    // był czytany przez edytor jako ilość i po kolejnym zapisie cofał ilość (oraz stan magazynu).
+    const isLabor=row.kind==='ROBOCIZNA',hours=isLabor?qty:null,price=Math.round(qty*unitPrice*100)/100
     if(isLabor&&row.repair_operation_id)db.prepare('UPDATE order_repair_operations SET title=?,planned_hours=?,labor_rate=?,labor_cost_rate=?,customer_description=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(name,qty,unitPrice,unitCost,description,row.repair_operation_id)
     db.prepare(`UPDATE order_items SET name=?,qty=?,unit_cost=?,unit_price=?,part_no=?,oe_number=?,supplier=?,notes=?,customer_description=?,hours_snapshot=?,price_snapshot=? WHERE id=?`)
       .run(name,qty,unitCost,unitPrice,String(input.part_no||'').trim(),String(input.oe_number||'').trim(),String(input.supplier||'').trim(),description,description,hours,price,itemId)
@@ -152,9 +154,9 @@ function createOrderItem(db,orderId,input={}){
   return db.transaction(()=>{
     requireEditableOrder(db,targetOrderId)
     const description=String(input.customer_description??input.notes??'').trim()
-    const hours=input.hours_snapshot??qty,price=input.price_snapshot??(qty*unitPrice)
+    const hours=kind==='ROBOCIZNA'?(input.hours_snapshot??qty):null,price=input.price_snapshot??(qty*unitPrice)
     const result=db.prepare(`INSERT INTO order_items(order_id,kind,name,qty,unit_cost,unit_price,part_no,oe_number,supplier,notes,catalog_work_id,catalog_variant_id,work_name,variant_name,customer_description,technical_description,hours_snapshot,price_snapshot) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
-      targetOrderId,kind,name,qty,unitCost,unitPrice,String(input.part_no||'').trim(),String(input.oe_number||'').trim(),String(input.supplier||'').trim(),description,input.catalog_work_id||null,input.catalog_variant_id||null,input.work_name||null,input.variant_name||null,description,String(input.technical_description||''),number(hours),number(price)
+      targetOrderId,kind,name,qty,unitCost,unitPrice,String(input.part_no||'').trim(),String(input.oe_number||'').trim(),String(input.supplier||'').trim(),description,input.catalog_work_id||null,input.catalog_variant_id||null,input.work_name||null,input.variant_name||null,description,String(input.technical_description||''),hours===null?null:number(hours),number(price)
     )
     syncOrderTotals(db,targetOrderId)
     db.prepare('INSERT INTO order_events(order_id,event_type,title,details) VALUES (?,?,?,?)').run(targetOrderId,'ORDER_ITEM_ADDED','Dodano pozycję zlecenia',`${name} · ${qty.toLocaleString('pl-PL')} × ${formatMoney(unitPrice)}`)
