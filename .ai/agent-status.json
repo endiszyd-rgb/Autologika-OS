@@ -2251,6 +2251,22 @@
       "acceptance": "Wyniki komend dla każdego HEAD w STATE; ewentualne poprawki jako commity na tych gałęziach; brak merge.",
       "successor": "RV-22,RV-01,RV-05 (istniejące recenzje, bez duplikatów)",
       "lastCommit": "d88acc593f9b03895b03b3b5f75e1b7c9c6340e5"
+    },
+    "QA-11": {
+      "title": "Test: importowane, a nieużywane komponenty/funkcje w src (martwe UI) + wykrycie, że PR #80 (UI-44) zmienia nierenderowany komponent",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "UI-44",
+      "branch": "qa/unused-imports",
+      "pr": null,
+      "paths": [
+        "tests/unused-imports.test.mjs"
+      ],
+      "depends": [],
+      "scope": "Na main 7ce7713 src/main.jsx importuje QuoteItemEditor i QuotePartLookup, ale nie renderuje ich od c7a73b6 (2026-09-28, wyceny jako migawka zakresu zlecenia). PR #80 (UI-44) zmienia więc komponent niewidoczny w aplikacji. Dodać test node:test skanujący importy w src/**/*.{js,jsx,mjs} (bez domyślnego React) i zgłaszający nieużyte nazwy; istniejące 2 przypadki na jawnej liście wyjątków (main.jsx zablokowany przez OS2-01), test pilnuje też, by wyjątki nie były nieaktualne.",
+      "acceptance": "npm test zielony; test pada na sztucznie dodanym nieużytym imporcie; wynik i wniosek o #80 w STATE; następca dla Codex (decyzja/usunięcie martwego kodu po zwolnieniu main.jsx)."
     }
   },
   "claims": {
@@ -5098,6 +5114,13 @@
       "agent": "Claude",
       "id": "QA-10",
       "detail": "#60 ui/order-contact-safe 73eee79 (ChatGPT): npm test TZ=UTC/Europe/Warsaw 262+252 OK, build OK; wykryty błąd a40452f: zapisany reply_due_at w luce DST (2026-03-29T02:30) tracił termin i nigdy nie był przeterminowany -> poprawka d88acc5 (strictLocal:false przy odczycie) + test (pada na 73eee79). Po d88acc5: npm test 262+253 x2 TZ, vite build, ui-layout-audit 44/13 OK, ui-preview (skrypt #30) rc=0. #28 5650e77: npm test 262+245 x2 TZ, build, layout OK; ui-preview: QUICK_INTAKE_CUSTOMER_PICKER OK, potem znane .pendingbox (skrypt main). #43 ddb052d: npm test 262+251 x2 TZ, build, layout OK. TZ=America/New_York: 1 niezależny błąd 'news view, ticker and refresh label'. Następcy: istniejące RV-22 (Codex, recenzja #60 na d88acc5), RV-01, RV-05 – bez duplikatów. Windows nietestowany."
+    },
+    {
+      "at": "2026-12-19T11:28:44.000Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "QA-11",
+      "detail": "Wykryto: QuoteItemEditor/QuotePartLookup importowane w main.jsx, nierenderowane od c7a73b6 – PR #80 (UI-44) bez efektu w aplikacji. Brak innej dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs (OS2-01 wygasła, nierozwiązana), QA-PC-1.1.23 wymaga Windows."
     }
   ]
 }
