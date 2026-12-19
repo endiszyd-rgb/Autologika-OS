@@ -2378,7 +2378,7 @@
       "title": "Kartoteka pojazdów: duplikat numeru rejestracyjnego zapisany inaczej (spacje/myślniki) nie jest blokowany",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/vehicle-plate-duplicate-key",
@@ -2457,6 +2457,15 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "BUG-15": {
+      "agent": "Claude",
+      "branch": "fix/vehicle-plate-duplicate-key",
+      "paths": [
+        "electron/record-editing.cjs",
+        "tests/record-editing.test.cjs"
+      ],
+      "expires": "2026-12-19T14:58:41.295Z"
     }
   },
   "history": [
@@ -5356,6 +5365,13 @@
       "agent": "Claude",
       "id": "BUG-15",
       "detail": "Zarejestrowane samodzielnie: brak dostępnej pracy (QA-09 czeka na scripts/ui-preview.cjs pod nierozwiązaną wygasłą rezerwacją OS2-01; QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex lub zależne od niezmergowanych PR)."
+    },
+    {
+      "at": "2026-12-19T14:28:41.295Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-15",
+      "detail": "fix/vehicle-plate-duplicate-key electron/record-editing.cjs tests/record-editing.test.cjs"
     }
   ]
 }
