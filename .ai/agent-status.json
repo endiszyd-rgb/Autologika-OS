@@ -2095,10 +2095,10 @@
       "title": "Wycena › pozycja części: błąd wczytania magazynu widoczny z ponowieniem, komunikat braku wyników",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": "UI-37",
-      "pr": null,
+      "pr": "#80",
       "branch": "ui/quote-part-lookup-errors",
       "paths": [
         "src/quote-part-lookup.jsx",
@@ -2107,7 +2107,23 @@
       ],
       "depends": [],
       "scope": "QuotePartLookup (Wycena/edycja pozycji CZĘŚĆ): api.inventory.list bez catch – błąd magazynu = cicha pusta lista i nieobsłużony wyjątek; brak informacji o wczytywaniu i o braku wyników dla wpisanej frazy. Dodać stan wczytania/błędu z przyciskiem Spróbuj ponownie, komunikat „brak w magazynie” z podpowiedzią (EAN/numer/ręcznie), ochrona przed odpowiedzią po odmontowaniu. Bez zmian CSS (studio.css w otwartych PR), bez vehicle-part-match.js (#38), bez main.jsx (OS2-01).",
-      "acceptance": "Test modelu komunikatów; npm test, vite build, ui-layout-audit OK; zrzut/scenariusz Electron z syntetycznym błędem inventory.list. Bez merge."
+      "acceptance": "Test modelu komunikatów; npm test, vite build, ui-layout-audit OK; zrzut/scenariusz Electron z syntetycznym błędem inventory.list. Bez merge.",
+      "commit": "2fb4b57",
+      "successor": "RV-41"
+    },
+    "RV-41": {
+      "title": "Recenzja PR #80 (UI-44 Wycena › część: błąd magazynu, brak wyników, części nieprzypisane do auta)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-44",
+      "pr": "#80",
+      "branch": "ui/quote-part-lookup-errors",
+      "paths": [],
+      "depends": [],
+      "scope": "Niezależna recenzja kodu i działania w pełnej aplikacji (Electron/Windows, syntetyczna baza): Wycena → edycja pozycji CZĘŚĆ → wymuszony błąd inventory.list (komunikat, Spróbuj ponownie), fraza bez wyników, część bez vehicle_fitment dla marki auta (Pokaż z magazynu, dopisek, wybór łączy inventory_part_id). Ocenić, czy pokazywanie części nieprzypisanych nie myli mechanika; PWA 430 px. Zgodność z #38 (vehicle-part-match tokeny) – phraseMatches używa dopasowania podciągu jak obecny main.",
+      "acceptance": "Werdykt z dowodami w STATE (wersja, kroki, zrzuty); wady jako osobne zadania. Bez zgody na merge."
     }
   },
   "claims": {
@@ -2175,16 +2191,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "UI-44": {
-      "agent": "Claude",
-      "branch": "ui/quote-part-lookup-errors",
-      "paths": [
-        "src/quote-part-lookup.jsx",
-        "src/quote-part-lookup-model.mjs",
-        "tests/quote-part-lookup-model.test.mjs"
-      ],
-      "expires": "2026-12-19T08:03:19.854Z"
     }
   },
   "history": [
@@ -4804,6 +4810,20 @@
       "agent": "Claude",
       "id": "UI-44",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T07:35:12.764Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-44",
+      "detail": "PR #80 2fb4b57 (ui/quote-part-lookup-errors), 3 pliki: src/quote-part-lookup.jsx, src/quote-part-lookup-model.mjs, tests/quote-part-lookup-model.test.mjs. npm test 262+251 OK, vite build OK, ui-layout-audit 44/13 OK (Electron 34.5.8/Xvfb); ui-preview (skrypt #30) pada na znanym :998 3065 jak main (QA-09). Scenariusz Chromium z syntetycznym API: błąd SQLITE_BUSY → komunikat+Spróbuj ponownie → OK; brak wyników; części nieprzypisane do auta → Pokaż z magazynu (N) → wybór łączy z magazynem; 0 błędów strony. Windows/pełna aplikacja nie testowane. Następca RV-41 (Codex)."
+    },
+    {
+      "at": "2026-12-19T07:35:12.764Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-41",
+      "detail": "Recenzja PR #80 (UI-44 Wycena › część: błąd magazynu, brak wyników, części nieprzypisane do auta)"
     }
   ]
 }
