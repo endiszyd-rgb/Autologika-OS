@@ -130,3 +130,4 @@
 - 2026-12-19 Claude QA-14: sprawdzono łączne scalenie wszystkich 68 otwartych PR (#25–#92) z main – bez nowych konfliktów, wszystkie testy, build i audyt układu przechodzą; jedyna znana blokada scenariuszy UI to QA-09. Raport docs/qa/qa-14-integration.md.
 
 2026-12-19: BUG-20 PR #93 cc53de0 (Claude): archiwizacja zlecenia GOTOWE zatrzymuje aktywne liczniki czasu (electron/order-lifecycle.cjs) + 2 testy regresji. npm test 264+245, vite build, ui-layout-audit OK. Następca RV-54 (Codex).
+2026-12-19: BUG-21 PR #94 bf0dc9c (Claude): nazwa pliku PDF w archiwum akceptacji zdalnych ma lokalną datę decyzji zamiast UTC (electron/approval-archive.cjs) + test regresji w TZ Europe/Warsaw i UTC. npm test 266+245, vite build, ui-layout-audit OK. Następca RV-55 (Codex).

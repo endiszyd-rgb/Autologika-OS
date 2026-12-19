@@ -2699,14 +2699,35 @@
       "priority": "P3",
       "predecessor": null,
       "branch": "fix/approval-archive-local-date",
-      "pr": null,
+      "pr": "#94",
       "paths": [
         "electron/approval-archive.cjs",
         "tests/approval-archive-date.test.cjs"
       ],
       "depends": [],
       "scope": "2026-12-19 23:35 UTC (Claude, zarejestrowane samodzielnie – brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs pod wygasłą, nierozwiązaną rezerwacją OS2-01; QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex). approvalFileName bierze datę z toISOString() (UTC), a decided_at z Supabase to ISO z Z; sonda TZ=Europe/Warsaw: decyzja 2026-12-19T23:30Z (lokalnie 20.12 00:30) -> 2026-12-19_AL-1_Akceptacja-01.pdf. SQLite CURRENT_TIMESTAMP bez strefy parsowany jako czas lokalny. Poprawka: data kalendarzowa lokalna, znacznik SQLite traktowany jako UTC; brak zmian w istniejących plikach.",
-      "acceptance": "Test regresji czerwony na main, zielony na PR (TZ=Europe/Warsaw i UTC); istniejący test remote-approval-v2 bez zmian zielony; npm test, vite build OK."
+      "acceptance": "Test regresji czerwony na main, zielony na PR (TZ=Europe/Warsaw i UTC); istniejący test remote-approval-v2 bez zmian zielony; npm test, vite build OK.",
+      "last_commit": "bf0dc9c",
+      "successors": [
+        "RV-55"
+      ]
+    },
+    "RV-55": {
+      "title": "Recenzja PR #94 (BUG-21 archiwum akceptacji: data lokalna w nazwie PDF)",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P3",
+      "predecessor": "BUG-21",
+      "branch": "fix/approval-archive-local-date",
+      "pr": "#94",
+      "paths": [
+        "electron/approval-archive.cjs",
+        "tests/approval-archive-date.test.cjs"
+      ],
+      "depends": [],
+      "scope": "Recenzja bez zgody na merge: localDecisionDate (ISO z Z/offsetem, SQLite bez strefy jako UTC, błędna data -> dziś), zgodność z cloud-sync.cjs archivePdf/chooseDestination (ponowna archiwizacja istniejącego pliku o nazwie UTC tworzy nową nazwę – ocenić czy akceptowalne), test w TZ=Europe/Warsaw i UTC. Sprawdzić, czy PDF/manifest akceptacji pokazuje datę decyzji w UTC zamiast lokalnej – jeśli tak, osobne zadanie.",
+      "acceptance": "Wnioski w STATE; npm test; ewentualne wady jako osobne zadania; brak merge."
     }
   },
   "claims": {
@@ -6025,6 +6046,13 @@
       "agent": "Claude",
       "id": "BUG-21",
       "detail": "fix/approval-archive-local-date electron/approval-archive.cjs tests/approval-archive-date.test.cjs"
+    },
+    {
+      "at": "2026-12-19T23:31:50.748Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-55",
+      "detail": "Successor of BUG-21 (PR #94)"
     }
   ]
 }
