@@ -2512,7 +2512,7 @@
       "title": "ui-layout-audit zależny od zewnętrznych newsów (Pulpit): nagłówek RSS z kwotą „NNNN zł” wywołuje badMoney",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P3",
       "predecessor": "BUG-17",
       "branch": null,
@@ -2645,15 +2645,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "QA-13": {
-      "agent": "Claude",
-      "branch": "qa/layout-audit-external-news",
-      "paths": [
-        "scripts/layout-measure.cjs",
-        "tests/layout-measure.test.cjs"
-      ],
-      "expires": "2026-12-19T20:02:28.490Z"
     }
   },
   "history": [
@@ -5777,6 +5768,13 @@
       "agent": "Claude",
       "id": "RV-52",
       "detail": "Następca QA-13 (recenzja #91)"
+    },
+    {
+      "at": "2026-12-19T19:33:15.417Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "QA-13",
+      "detail": "PR #91 b6d49c5 qa/layout-audit-external-news. Tylko scripts/layout-measure.cjs + tests/layout-measure.test.cjs (ui-layout-audit.cjs nietknięty - OS2-01). Test DOM czerwony na skrypcie z main 7ce7713 (badMoney+proportional dla zajawki RSS 'mandat 5000 zł'), 3/3 zielony na PR; npm test 265+245 OK; vite build OK; ui-layout-audit z siecią 44/13 OK; ui-preview (skrypt main) znany .pendingbox. Następca RV-52 (Codex)."
     }
   ]
 }
