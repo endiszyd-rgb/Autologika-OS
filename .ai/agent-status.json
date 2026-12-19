@@ -2292,6 +2292,25 @@
       ],
       "scope": "Niezależnie sprawdzić PR #84: fałszywe alarmy/pominięcia skanera (wieloliniowe, aliasy, JSX, PWA). Potwierdzić w Electron i PWA, że QuoteItemEditor/QuotePartLookup nie są osiągalne (wycena = migawka zakresu od c7a73b6). Przygotować dla Andreasa wariant: (a) usunięcie martwego kodu i zamknięcie #80, albo (b) przywrócenie edycji pozycji wyceny z #80. Bez merge.",
       "acceptance": "Wynik recenzji #84 i rekomendacja a/b z dowodami w STATE; ewentualne usunięcie jako osobny PR po zwolnieniu main.jsx; brak merge."
+    },
+    "BUG-13": {
+      "title": "Terminarz: edycja/anulowanie/zakończenie wizyty zapisanej z jawnym wyjątkiem kolizji blokowane ponownym sprawdzeniem kolizji",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "branch": "fix/appointment-unchanged-slot",
+      "pr": null,
+      "paths": [
+        "electron/appointments.cjs",
+        "tests/appointments.test.cjs",
+        "src/platform/pwa-schedule.mjs",
+        "tests/pwa-schedule.test.mjs"
+      ],
+      "depends": [],
+      "scope": "Na main 7ce7713 updateAppointment (electron/appointments.cjs) przy każdym zapisie ponownie sprawdza pojemność/niedostępność/kalendarz zasobu. Sonda node:sqlite: po zapisaniu wizyty B z jawnym wyjątkiem kolizji z A, zmiana statusu B na ANULOWANY, A na ZAKONCZONY albo samej notatki A rzuca „Zasób … jest zajęty… zapisz jawny wyjątek”, a każde potwierdzenie dopisuje kolejny wpis schedule_conflict_overrides. PWA (pwa-schedule.mjs) pomija sprawdzenie dla ANULOWANY, ale nie dla niezmienionego terminu. Poprawka: sprawdzać kolizje tylko dla wizyty aktywnej, gdy jest nowa albo zmienił się początek/koniec/stanowisko/zasoby lub wraca z ANULOWANY; parytet PC/PWA.",
+      "acceptance": "Testy regresji (PC i PWA) padają na main, przechodzą po poprawce; nowe kolizje przy przesunięciu nadal wymagają wyjątku; npm test, vite build, ui-layout-audit; następca dla Codex."
     }
   },
   "claims": {
@@ -5174,6 +5193,13 @@
       "agent": "Claude",
       "id": "RV-45",
       "detail": "Następca QA-11 (Codex): recenzja #84 i decyzja o martwym QuoteItemEditor/QuotePartLookup (#80)."
+    },
+    {
+      "at": "2026-12-19T12:28:32.282Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-13",
+      "detail": "Zarejestrowane samodzielnie: brak dostępnej pracy (QA-09 czeka na OS2-01, QA-PC-1.1.23 wymaga Windows, reszta TODO to recenzje Codex); wada potwierdzona sondą"
     }
   ]
 }
