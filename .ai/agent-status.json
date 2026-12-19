@@ -2657,7 +2657,7 @@
       "title": "Archiwizacja zlecenia GOTOWE z działającym licznikiem czasu: timer liczy dalej po przeniesieniu do archiwum",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/archive-stops-work-timers",
@@ -2757,15 +2757,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "BUG-20": {
-      "agent": "Claude",
-      "branch": "fix/archive-stops-work-timers",
-      "paths": [
-        "electron/order-lifecycle.cjs",
-        "tests/order-lifecycle.test.cjs"
-      ],
-      "expires": "2026-12-19T22:58:43.850Z"
     }
   },
   "history": [
@@ -5987,6 +5978,13 @@
       "agent": "Claude",
       "id": "RV-54",
       "detail": "Successor of BUG-20 (review #93)"
+    },
+    {
+      "at": "2026-12-19T22:34:12.297Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-20",
+      "detail": "PR #93 cc53de0 fix/archive-stops-work-timers. archiveOrder zatrzymuje aktywne work_logs (jak releaseOrder) + ORDER_ARCHIVED. Test regresji red na main (13/1), green na PR (14/14); npm test 264+245 OK, vite build OK, ui-layout-audit 44/13 OK, ui-preview znany .pendingbox jak main (skrypt #30 z 3065->3161 OK). Następca RV-54 (Codex)."
     }
   ]
 }
