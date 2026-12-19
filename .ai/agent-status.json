@@ -1866,7 +1866,7 @@
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": "CLEAN-01",
       "pr": "#76",
       "branch": "chore/cleanup-unused-ui",
@@ -2041,6 +2041,38 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "RV-CLEAN-01": {
+      "agent": "Claude",
+      "branch": "chore/cleanup-unused-ui",
+      "paths": [
+        ".github/workflows/vehicle-photos.yml",
+        "src/dashboard.jsx",
+        "src/order-workspace.jsx",
+        "src/order-workspace.css",
+        "tests/voice-entry.test.mjs",
+        "scripts/perf-probe.cjs",
+        "JUTRO_START_HERE.txt",
+        "DEVELOPMENT.md",
+        "README.md",
+        "src/settings-screen.jsx",
+        "src/analytics-shell.css",
+        "src/android-parity.css",
+        "src/contrast.css",
+        "src/design-system/components.css",
+        "src/design-system/shell.css",
+        "src/interaction-polish.css",
+        "src/studio.css",
+        "src/styles.css",
+        "src/theme-bordo.css",
+        "src/ui-polish.css",
+        "src/vehicle-photo.css",
+        "src/workshop-ergonomics.css",
+        "scripts/delivery-ui-smoke.cjs",
+        "tests/design-system.test.mjs",
+        "scripts/audit-work-catalog.mjs"
+      ],
+      "expires": "2026-12-19T05:57:01.829Z"
     }
   },
   "history": [
@@ -4492,6 +4524,13 @@
       "action": "update",
       "agent": "Codex",
       "detail": "Scope extended with package.json package-lock.json src/platform/pwa-delivery-ocr.mjs src/platform/pwa-document-capture.jsx src/platform/pwa-delivery-review.jsx scripts/verify-operations.mjs scripts/test-pr-compatibility.mjs tests/operations-portal.test.mjs vite.config.js tests/mobile-operations.test.mjs tests/operations-sync.test.mjs tests/operations-storage.test.mjs src/order-hub.jsx src/order-hub.css src/order-hub-model.mjs src/platform/pwa-shell.jsx src/platform/pwa.css scripts/pwa-audit-fixture.cjs"
+    },
+    {
+      "at": "2026-12-19T05:27:01.829Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "RV-CLEAN-01",
+      "detail": "chore/cleanup-unused-ui .github/workflows/vehicle-photos.yml src/dashboard.jsx src/order-workspace.jsx src/order-workspace.css tests/voice-entry.test.mjs scripts/perf-probe.cjs JUTRO_START_HERE.txt DEVELOPMENT.md README.md src/settings-screen.jsx src/analytics-shell.css src/android-parity.css src/contrast.css src/design-system/components.css src/design-system/shell.css src/interaction-polish.css src/studio.css src/styles.css src/theme-bordo.css src/ui-polish.css src/vehicle-photo.css src/workshop-ergonomics.css scripts/delivery-ui-smoke.cjs tests/design-system.test.mjs scripts/audit-work-catalog.mjs"
     }
   ]
 }
