@@ -2565,7 +2565,7 @@
         "tests/vehicle-health.test.cjs",
         "tests/vehicle-health-calendar.test.mjs"
       ],
-      "expires": "2026-12-19T17:58:37.261Z"
+      "expires": "2026-12-19T17:59:47.942Z"
     }
   },
   "history": [
@@ -5591,6 +5591,13 @@
       "agent": "Claude",
       "id": "BUG-17",
       "detail": "fix/vehicle-health-calendar-days electron/vehicle-health.cjs src/platform/vehicle-health.mjs electron/service-forecast.cjs src/platform/service-forecast.mjs tests/vehicle-health.test.cjs tests/vehicle-health-calendar.test.mjs"
+    },
+    {
+      "at": "2026-12-19T17:29:47.942Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-17",
+      "detail": ""
     }
   ]
 }
