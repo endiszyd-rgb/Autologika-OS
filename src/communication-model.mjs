@@ -33,7 +33,7 @@ export function parseContactTime(value){
   const[,y,mo,d,h='0',mi='0',s='0']=match
   if(!validClock(h,mi,s))return null
   const date=new Date(+y,+mo-1,+d,+h,+mi,+s)
-  return date.getFullYear()===+y&&date.getMonth()===+mo-1&&date.getDate()===+d?date:null
+  return date.getFullYear()===+y&&date.getMonth()===+mo-1&&date.getDate()===+d&&date.getHours()===+h&&date.getMinutes()===+mi&&date.getSeconds()===+s?date:null
  }
  match=text.match(/^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/i)
  if(match){
