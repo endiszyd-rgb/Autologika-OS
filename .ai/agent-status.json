@@ -2192,6 +2192,24 @@
       "depends": [],
       "scope": "Niezależna recenzja kodu i działania w pełnej aplikacji (Windows/Electron, syntetyczna baza): Ustawienia → Grafika i animacje oraz Pulpit — Hala na żywo przy wymuszonym błędzie wczytania (Spróbuj ponownie), zapis i znikanie „Zapisano” po edycji, zachowanie przypisań stanowisk po zapisie; PWA 430 px (panel Grafiki ukryty).",
       "acceptance": "Werdykt z dowodami w STATE; wady jako osobne zadania. Bez zgody na merge."
+    },
+    "PERF-02": {
+      "title": "Pulpit (Hala): nakładające się odświeżenia co 15 s nie zagładzają danych na wolnym łączu, „Wydane dziś” po północy",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": null,
+      "pr": null,
+      "branch": "perf/hala-refresh-gate",
+      "paths": [
+        "src/hala/use-hala.js",
+        "src/hala/hala-refresh.mjs",
+        "tests/hala-refresh.test.mjs"
+      ],
+      "depends": [],
+      "scope": "useHala: każdy cykl (15 s) unieważnia poprzedni (sequence) – gdy wczytanie trwa >15 s (PWA na słabym łączu, duże archiwum co 20. cykl), wynik zawsze jest odrzucany i Pulpit nigdy się nie aktualizuje, a zapytania się mnożą. Pominąć cykl w tle, gdy poprzedni trwa (z limitem wieku na zawieszone żądanie), ręczne odświeżenie zawsze wygrywa. „Wydane dziś” liczone ponownie po zmianie dnia. Logika w czystym module + test. Bez HalaPage.jsx (OS2-01), bez CSS.",
+      "acceptance": "Test jednostkowy bramki; npm test, vite build, ui-layout-audit OK; scenariusz z syntetycznym wolnym API. Bez merge."
     }
   },
   "claims": {
@@ -4948,6 +4966,13 @@
       "agent": "Claude",
       "id": "UI-46",
       "detail": "PR #82 9610b58; npm test 262+247, vite build, ui-layout-audit OK, ui-preview (#30) znane :998; Chromium scenariusz OK; Windows nietestowany. Następca RV-43 (Codex)."
+    },
+    {
+      "at": "2026-12-19T09:28:16.160Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "PERF-02",
+      "detail": "Brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs (OS2-01 wygasła, nierozwiązana), QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex."
     }
   ]
 }
