@@ -2453,7 +2453,7 @@
       "title": "Integracja otwartych PR #25-#88 na main 7ce7713 (po QA-08 doszły #71-#88): konflikty + pełne testy na połączonym drzewie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "QA-08",
       "scope": "Weryfikacja bez kodu aplikacji. Od QA-08 (#25-#70 na ef23854) doszło 18 PR #71-#88 i main przesunął się na 7ce7713 (1.1.23/1.1.24). git merge-tree parami wszystkich otwartych PR na 7ce7713, sekwencyjny merge w lokalnej, niepushowanej gałęzi, npm test, vite build, ui-layout-audit, ui-preview (skrypt z #30). Wady rejestrować jako osobne zadania.",
@@ -2532,14 +2532,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "QA-12": {
-      "agent": "Claude",
-      "branch": "qa/integration-all-prs",
-      "paths": [
-        "docs/qa/qa-12-integration.md"
-      ],
-      "expires": "2026-12-19T17:01:06.090Z"
     }
   },
   "history": [
@@ -5544,6 +5536,13 @@
       "agent": "Claude",
       "id": "RV-11",
       "detail": "Scope extended by QA-12: #32/#49 resolution must drop #32 import (unused-imports test from #84). Successor of QA-12 (reuse instead of new task)."
+    },
+    {
+      "at": "2026-12-19T16:36:48.211Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "QA-12",
+      "detail": "Integracja #25-#88 (64 PR) na 7ce7713: 2016 par, 3 konflikty (#32/#49, #32/#76 znane; nowy #27/#76 workshop-ergonomics.css); wada #32+#49+#84 osierocony import -> przepis. Połączone drzewo: npm test 278+536, vite build, ui-layout-audit 45/14 OK; ui-preview z #30 tylko 3065 (QA-09), po 3161 lokalnie exit 0. Raport docs/qa/qa-12-integration.md. Następca RV-11 (rozszerzone)."
     }
   ]
 }
