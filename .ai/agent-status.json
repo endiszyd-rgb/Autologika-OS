@@ -1120,7 +1120,7 @@
       "title": "Recenzja PR #60 (UI-31 Zlecenie › Kontakt z klientem)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": "UI-31",
       "pr": "#60",
@@ -2297,6 +2297,15 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "RV-22": {
+      "agent": "ChatGPT",
+      "branch": "ui/order-contact-safe",
+      "paths": [
+        "src/communication-model.mjs",
+        "tests/communication-model.test.mjs"
+      ],
+      "expires": "2026-12-19T10:29:20Z"
     }
   },
   "history": [
@@ -5028,6 +5037,13 @@
       "agent": "Claude",
       "id": "PERF-02",
       "detail": "PR #83 6a7e34a (perf/hala-refresh-gate): bramka odświeżania Pulpitu; Chromium syntetyczne API 20 s: main bez danych/5 wywołań, PR dane po 20 s/3 wywołania; npm test 262+252, vite build, ui-layout-audit 44/13 OK, ui-preview (#30) znane :998; Windows nietestowany. Następca RV-44 (Codex)."
+    },
+    {
+      "at": "2026-12-19T09:59:20Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "RV-22",
+      "detail": "ui/order-contact-safe src/communication-model.mjs tests/communication-model.test.mjs"
     }
   ]
 }
