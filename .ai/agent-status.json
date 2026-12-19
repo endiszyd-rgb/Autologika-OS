@@ -2448,6 +2448,22 @@
       "depends": [],
       "scope": "Niezależna recenzja #88 bez zgody na merge: (1) czy fallback legacy (nazwa/ilość/koszt bez markera) jest nadal potrzebny i czy wykluczenie pozycji z markerem AUTOLOGIKA_JOB_PART: nie psuje migracji starych baz; (2) pozycja wydana ręcznie z magazynu o tej samej nazwie/ilości/koszcie (bez markera) jest przejmowana przez montaż części zamawianej – czy to pożądane, czy powinno tworzyć osobną pozycję; (3) sonda Electron: 2 identyczne części -> ZAMONTOWANE (pojedynczo i grupowo jobParts:batchStatus) -> wartość zlecenia; cofnięcie jednej.",
       "acceptance": "Wnioski w STATE; ewentualny test dla batchStatus; npm test, vite build; brak automatycznego merge."
+    },
+    "QA-12": {
+      "title": "Integracja otwartych PR #25-#88 na main 7ce7713 (po QA-08 doszły #71-#88): konflikty + pełne testy na połączonym drzewie",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "QA-08",
+      "scope": "Weryfikacja bez kodu aplikacji. Od QA-08 (#25-#70 na ef23854) doszło 18 PR #71-#88 i main przesunął się na 7ce7713 (1.1.23/1.1.24). git merge-tree parami wszystkich otwartych PR na 7ce7713, sekwencyjny merge w lokalnej, niepushowanej gałęzi, npm test, vite build, ui-layout-audit, ui-preview (skrypt z #30). Wady rejestrować jako osobne zadania.",
+      "paths": [
+        "docs/qa/qa-12-integration.md"
+      ],
+      "branch": null,
+      "pr": null,
+      "depends": [],
+      "acceptance": "Wynik w STATE/BACKLOG; konflikty i wady zarejestrowane; kolejność merge zaktualizowana."
     }
   },
   "claims": {
@@ -5491,6 +5507,13 @@
       "agent": "Claude",
       "id": "RV-49",
       "detail": "Następca BUG-16 (PR #88)"
+    },
+    {
+      "at": "2026-12-19T16:28:38.414Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "QA-12",
+      "detail": "No eligible work (QA-09 blocked by expired OS2-01 claim on scripts/ui-preview.cjs, QA-PC needs Windows); 18 PRs #71-#88 + main 7ce7713 since QA-08"
     }
   ]
 }
