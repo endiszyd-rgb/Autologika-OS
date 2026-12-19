@@ -2031,7 +2031,8 @@
       "branch": "perf/hala-idle-animations",
       "paths": [
         "src/hala/hala.css",
-        "scripts/perf-probe.cjs"
+        "scripts/perf-probe.cjs",
+        "tests/hala-css-perf.test.mjs"
       ],
       "depends": [
         "Nie edytować src/hala/HalaPage.jsx dopóki OS2-01 (Codex) ma na nim rezerwację"
@@ -2146,9 +2147,10 @@
       "branch": "perf/hala-idle-animations",
       "paths": [
         "src/hala/hala.css",
-        "tests/hala-css-perf.test.mjs"
+        "tests/hala-css-perf.test.mjs",
+        "scripts/perf-probe.cjs"
       ],
-      "expires": "2026-12-19T06:57:21.181Z"
+      "expires": "2026-12-19T07:21:08.695Z"
     }
   },
   "history": [
@@ -4705,6 +4707,13 @@
       "agent": "Claude",
       "id": "PERF-01",
       "detail": "perf/hala-idle-animations src/hala/hala.css tests/hala-css-perf.test.mjs"
+    },
+    {
+      "at": "2026-12-19T06:51:08.695Z",
+      "action": "extend",
+      "agent": "Claude",
+      "id": "PERF-01",
+      "detail": "+scripts/perf-probe.cjs (pomiar CPU procesu GPU i spoczynku Pulpitu); renew"
     }
   ]
 }
