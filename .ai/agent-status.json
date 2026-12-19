@@ -2090,6 +2090,24 @@
       "depends": [],
       "scope": "Niezależna recenzja PR #79: uruchomić perf-probe (Pulpit i „Pulpit – spoczynek”) przed/po na tym samym hoście, najlepiej Windows z GPU; ocenić wygląd Hali w ruchu i w spoczynku (1100/1920 px, zajęte stanowiska, podnośnik, diagnostyka), prefers-reduced-motion, tryb warsztatowy; przegląd hala.css i tests/hala-css-perf.test.mjs. Bez zgody na merge.",
       "acceptance": "Wyniki pomiarów z hostem i wersją, zrzuty, lista uwag lub potwierdzenie braku regresji w STATE; wady jako osobne zadania. Decyzja o zatrzymaniu ozdób po ~30 s pozostaje u Andreasa."
+    },
+    "UI-44": {
+      "title": "Wycena › pozycja części: błąd wczytania magazynu widoczny z ponowieniem, komunikat braku wyników",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-37",
+      "pr": null,
+      "branch": "ui/quote-part-lookup-errors",
+      "paths": [
+        "src/quote-part-lookup.jsx",
+        "src/quote-part-lookup-model.mjs",
+        "tests/quote-part-lookup-model.test.mjs"
+      ],
+      "depends": [],
+      "scope": "QuotePartLookup (Wycena/edycja pozycji CZĘŚĆ): api.inventory.list bez catch – błąd magazynu = cicha pusta lista i nieobsłużony wyjątek; brak informacji o wczytywaniu i o braku wyników dla wpisanej frazy. Dodać stan wczytania/błędu z przyciskiem Spróbuj ponownie, komunikat „brak w magazynie” z podpowiedzią (EAN/numer/ręcznie), ochrona przed odpowiedzią po odmontowaniu. Bez zmian CSS (studio.css w otwartych PR), bez vehicle-part-match.js (#38), bez main.jsx (OS2-01).",
+      "acceptance": "Test modelu komunikatów; npm test, vite build, ui-layout-audit OK; zrzut/scenariusz Electron z syntetycznym błędem inventory.list. Bez merge."
     }
   },
   "claims": {
@@ -4741,6 +4759,13 @@
       "agent": "Claude",
       "id": "RV-40",
       "detail": "Recenzja PR #79 (PERF-01), następca PERF-01"
+    },
+    {
+      "at": "2026-12-19T07:28:24.970Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-44",
+      "detail": "Wycena › pozycja części: błąd wczytania magazynu widoczny z ponowieniem, komunikat braku wyników"
     }
   ]
 }
