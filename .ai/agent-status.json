@@ -2373,6 +2373,23 @@
       ],
       "scope": "(1) Niezależna recenzja #86 bez zgody na merge: czy hours_snapshot/price_snapshot dla nie-robocizny nie są czytane gdzie indziej (PWA, sync, dokumenty). (2) Po zwolnieniu main.jsx: OrderItemEditor inicjuje ilość z item.qty dla pozycji innych niż ROBOCIZNA (chroni istniejące wiersze z nieaktualnym hours_snapshot, których #86 nie migruje). (3) Opcjonalnie decyzja Andreasa o jednorazowej naprawie danych.",
       "acceptance": "Wnioski z recenzji w STATE; zmiana edytora z testem/scenariuszem UI; npm test, build, ui-layout-audit; brak automatycznego merge."
+    },
+    "BUG-15": {
+      "title": "Kartoteka pojazdów: duplikat numeru rejestracyjnego zapisany inaczej (spacje/myślniki) nie jest blokowany",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "branch": "fix/vehicle-plate-duplicate-key",
+      "pr": null,
+      "paths": [
+        "electron/record-editing.cjs",
+        "tests/record-editing.test.cjs"
+      ],
+      "depends": [],
+      "scope": "record-editing.cjs vehicleData porównuje rejestrację dokładnie (UPPER(TRIM(plate))), więc WA12345, WA 12345 i WA-12345 tworzą trzy pojazdy (rozbita historia serwisowa, przyjęcie/nowe zlecenie przez createOrderBundle tworzy duplikat). Porównywać klucz bez spacji i myślników przy tworzeniu i przy zmianie numeru; nie blokować edycji istniejących (historycznych) duplikatów, gdy numer się nie zmienia. Komunikat wskazuje zapisany numer.",
+      "acceptance": "Test regresji pada na main i przechodzi na gałęzi; npm test, vite build, ui-layout-audit; PR bez automatycznego merge."
     }
   },
   "claims": {
@@ -5332,6 +5349,13 @@
       "agent": "Claude",
       "id": "RV-47",
       "detail": "Następca BUG-14 (PR #86)"
+    },
+    {
+      "at": "2026-12-19T14:28:38.819Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-15",
+      "detail": "Zarejestrowane samodzielnie: brak dostępnej pracy (QA-09 czeka na scripts/ui-preview.cjs pod nierozwiązaną wygasłą rezerwacją OS2-01; QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex lub zależne od niezmergowanych PR)."
     }
   ]
 }
