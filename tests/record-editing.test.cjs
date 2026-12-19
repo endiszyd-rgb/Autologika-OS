@@ -64,3 +64,25 @@ test('identical customer and vehicle saves do not write unchanged records',()=>{
  assert.equal(updateCustomer(db,1,{name:'Jan Kowalski',expected_version:1}).changed,false)
  assert.equal(updateVehicle(db,vehicle.id,{customer_id:1,plate:'PO 200BB',make:'Toyota',model:'Yaris',expected_version:1}).changed,false)
 })
+
+test('vehicle plate duplicates are detected regardless of spaces and dashes',()=>{
+ const db=fixture()
+ const first=createVehicle(db,{customer_id:1,plate:'WA 12345',make:'Opel'})
+ assert.throws(()=>createVehicle(db,{customer_id:1,plate:'wa12345',make:'Opel'}),/rejestracyjnym już istnieje \(zapisany jako „WA 12345”\)/)
+ assert.throws(()=>createVehicle(db,{customer_id:1,plate:'WA-12345',make:'Opel'}),/rejestracyjnym/)
+ assert.throws(()=>createVehicle(db,{customer_id:1,plate:'W A 1 2 3 4 5',make:'Opel'}),/rejestracyjnym/)
+ const other=createVehicle(db,{customer_id:1,plate:'WA 12346',make:'Opel'})
+ assert.throws(()=>updateVehicle(db,other.id,{customer_id:1,plate:'WA12345',make:'Opel'}),/zapisany jako „WA 12345”/)
+ updateVehicle(db,first.id,{customer_id:1,plate:'WA-12345',make:'Opel',model:'Astra'})
+ assert.equal(db.prepare('SELECT plate FROM vehicles WHERE id=?').get(first.id).plate,'WA-12345')
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM vehicles').get().n,2)
+})
+
+test('existing legacy plate variants stay editable while their number is unchanged',()=>{
+ const db=fixture()
+ db.exec("INSERT INTO vehicles(id,customer_id,plate,make,mileage) VALUES (10,1,'PO 5555A','Fiat',1000),(11,1,'PO5555A','Fiat',2000)")
+ assert.equal(updateVehicle(db,11,{customer_id:1,plate:'PO5555A',make:'Fiat',mileage:2500}).changed,true)
+ assert.equal(db.prepare('SELECT mileage FROM vehicles WHERE id=11').get().mileage,2500)
+ assert.equal(updateVehicle(db,10,{customer_id:1,plate:'po 5555a',make:'Fiat',mileage:1200}).changed,true)
+ assert.throws(()=>updateVehicle(db,11,{customer_id:1,plate:'PO 5555A',make:'Fiat',mileage:2500}),/rejestracyjnym już istnieje\./)
+})
