@@ -8,23 +8,36 @@ const errorLabels={
  aborted:''
 }
 
+const COMMANDS=[
+ [/(^|\s+)przecinek(?=\s|$)/gi,','],
+ [/(^|\s+)kropka(?=\s|$)/gi,'.'],
+ [/(^|\s+)dwukropek(?=\s|$)/gi,':'],
+ [/(^|\s+)znak zapytania(?=\s|$)/gi,'?'],
+ [/(^|\s+)(?:nowa linia|nowy wiersz)(?=\s|$)/gi,'\n']
+]
+
+// Komendy działają także na początku fragmentu (np. druga sesja dyktowania zaczęta od „nowa linia”).
+// Obcinamy tylko spacje — znak nowej linii wypowiedziany na końcu zostaje.
 function formatVoiceTranscript(value=''){
- return String(value)
-  .replace(/\s+przecinek(?=\s|$)/gi,',')
-  .replace(/\s+kropka(?=\s|$)/gi,'.')
-  .replace(/\s+(?:nowa linia|nowy wiersz)(?=\s|$)/gi,'\n')
+ let text=String(value)
+ for(const [pattern,mark] of COMMANDS)text=text.replace(pattern,mark)
+ return text
   .replace(/[ \t]+\n/g,'\n')
   .replace(/\n[ \t]+/g,'\n')
   .replace(/[ \t]{2,}/g,' ')
-  .trim()
+  .replace(/^[ \t]+|[ \t]+$/g,'')
 }
 
+const capitalize=value=>value.replace(/^\p{Ll}/u,letter=>letter.toUpperCase())
+
+// Dokleja podyktowany fragment do treści pola. Nie usuwa Entera wpisanego przed dyktowaniem,
+// a interpunkcję z początku fragmentu („przecinek …”) dokleja bez spacji.
 function joinVoiceText(base='',transcript=''){
- const left=String(base||'').trimEnd(),right=formatVoiceTranscript(transcript)
+ const left=String(base||'').replace(/[ \t]+$/,''),right=formatVoiceTranscript(transcript)
  if(!right)return left
- if(!left)return right.charAt(0).toUpperCase()+right.slice(1)
- const separator=left.endsWith('\n')?'':/[.!?:;,]$/.test(left)?' ':' '
- return `${left}${separator}${right}`
+ if(!left.trim())return capitalize(right.replace(/^[\s,.:;?!]+/,''))
+ if(/^[,.:;?!\n]/.test(right)||left.endsWith('\n'))return `${left}${right}`
+ return `${left} ${right}`
 }
 
 function collectSpeechResults(results=[]){
