@@ -2197,7 +2197,7 @@
       "title": "Pulpit (Hala): nakładające się odświeżenia co 15 s nie zagładzają danych na wolnym łączu, „Wydane dziś” po północy",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": null,
       "pr": null,
@@ -2277,6 +2277,16 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "PERF-02": {
+      "agent": "Claude",
+      "branch": "perf/hala-refresh-gate",
+      "paths": [
+        "src/hala/use-hala.js",
+        "src/hala/hala-refresh.mjs",
+        "tests/hala-refresh.test.mjs"
+      ],
+      "expires": "2026-12-19T09:58:18.650Z"
     }
   },
   "history": [
@@ -4973,6 +4983,13 @@
       "agent": "Claude",
       "id": "PERF-02",
       "detail": "Brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs (OS2-01 wygasła, nierozwiązana), QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex."
+    },
+    {
+      "at": "2026-12-19T09:28:18.650Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "PERF-02",
+      "detail": "perf/hala-refresh-gate src/hala/use-hala.js src/hala/hala-refresh.mjs tests/hala-refresh.test.mjs"
     }
   ]
 }
