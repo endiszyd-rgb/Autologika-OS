@@ -88,3 +88,16 @@ test('ISO zone does not normalize impossible calendar dates', () => {
   for (const bad of ['2026-02-29T10:00:00Z', '2026-04-31T10:00:00+02:00', '2026-02-30T10:00:00Z']) assert.equal(parseContactTime(bad), null, bad)
   assert.equal(parseContactTime('2028-02-29T10:00:00+01:00').toISOString(), '2028-02-29T09:00:00.000Z')
 })
+
+test('nonexistent local DST time is rejected instead of silently shifted (RV-22)', () => {
+  const previous = process.env.TZ
+  try {
+    process.env.TZ = 'Europe/Warsaw'
+    assert.equal(parseContactTime('2026-03-29T02:30'), null)
+    assert.equal(parseContactTime('2026-03-29T03:30').toISOString(), '2026-03-29T01:30:00.000Z')
+    assert.equal(validateContactDraft({message:'x', channel:'SMS', needs_reply:true, reply_due_at:'2026-03-29T02:30'}).ok, false)
+  } finally {
+    if (previous === undefined) delete process.env.TZ
+    else process.env.TZ = previous
+  }
+})
