@@ -1979,7 +1979,7 @@
       "title": "Kopiowanie VIN: komunikat dla czytnika ekranu widoczny na ekranie (brak stylu .srOnly)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": "RV-CLEAN-01",
       "scope": "src/vin-copy.jsx renderuje <span className=\"srOnly\" role=\"status\"> po kliknięciu Kopiuj VIN, ale reguła .srOnly istniała wyłącznie w src/order-workspace.css, importowanym tylko przez nieużywany src/order-workspace.jsx. Na main tekst \"VIN skopiowany do schowka\" pojawia się widocznie obok VIN (przesunięcie układu w Centrum zlecenia, PWA). Dodać ukrycie wizualne w src/vin-copy.css (niezależnie od PR #76) + test regresji.",
@@ -2090,6 +2090,15 @@
         "scripts/audit-work-catalog.mjs"
       ],
       "expires": "2026-12-19T06:02:33.009Z"
+    },
+    "BUG-12": {
+      "agent": "Claude",
+      "branch": "fix/vin-copy-sr-only",
+      "paths": [
+        "src/vin-copy.css",
+        "tests/vin-copy-css.test.mjs"
+      ],
+      "expires": "2026-12-19T06:05:36.894Z"
     }
   },
   "history": [
@@ -4562,6 +4571,13 @@
       "agent": "Claude",
       "id": "BUG-12",
       "detail": "Wykryte w RV-CLEAN-01: .srOnly tylko w martwym src/order-workspace.css"
+    },
+    {
+      "at": "2026-12-19T05:35:36.894Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-12",
+      "detail": "fix/vin-copy-sr-only src/vin-copy.css tests/vin-copy-css.test.mjs"
     }
   ]
 }
