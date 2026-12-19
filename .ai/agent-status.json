@@ -692,8 +692,8 @@
       "backup": "ChatGPT",
       "status": "TODO",
       "priority": "P2",
-      "predecessor": "UI-21, BUG-06",
-      "scope": "Niezależna recenzja PR #49 bez zgody na merge: deliveryRowProblems zgodne z validateDelivery (shared/delivery-review.cjs) także dla przecinków i brutto null; numery wierszy przy odznaczonych pozycjach; tło/Esc/×/Anuluj/Inny dokument pytają tylko po zmianie, Wróć zachowuje dane, w trakcie skanowania nic nie zamyka; potwierdzenie przyjęcia (confirmAction) nad oknem i przyjęcie danych syntetycznych do magazynu; różnica sumy; fokus useModalBehavior (pierwszy fokus na ×); układ 1500/1100/760 px; PWA (PwaDocumentCapture) bez zmian. Uwzględnij BUG-06 (f8f64a6): countWithForms zamiast countPl; sprawdź rozwiązanie konfliktu z #32 (wziąć linie #49, git merge -X theirs) – vite build i ekran DOSTAWA PRZYJĘTA na drzewie #32+#49.",
+      "predecessor": "UI-21, BUG-06, QA-12",
+      "scope": "Niezależna recenzja PR #49 bez zgody na merge: deliveryRowProblems zgodne z validateDelivery (shared/delivery-review.cjs) także dla przecinków i brutto null; numery wierszy przy odznaczonych pozycjach; tło/Esc/×/Anuluj/Inny dokument pytają tylko po zmianie, Wróć zachowuje dane, w trakcie skanowania nic nie zamyka; potwierdzenie przyjęcia (confirmAction) nad oknem i przyjęcie danych syntetycznych do magazynu; różnica sumy; fokus useModalBehavior (pierwszy fokus na ×); układ 1500/1100/760 px; PWA (PwaDocumentCapture) bez zmian. Uwzględnij BUG-06 (f8f64a6): countWithForms zamiast countPl; sprawdź rozwiązanie konfliktu z #32 (wziąć linie #49, git merge -X theirs) – vite build i ekran DOSTAWA PRZYJĘTA na drzewie #32+#49. QA-12 (2026-12-19): na drzewie z #84 test unused-imports pada, jeśli po rozwiązaniu #32/#49 zostanie import countPl/pluralPl z #32 – przy merge #49 po #32 cały src/delivery-document-import.jsx = wersja #49 (import {moneyExact,formatPercent}); potwierdzić npm test na #32+#49+#84 i wskazać Andreasowi przepis (docs/qa/qa-12-integration.md na ai/workflow-state).",
       "paths": [
         "src/delivery-document-import.jsx",
         "src/delivery-document-import.css",
@@ -2057,7 +2057,7 @@
       "depends": [
         "scripts/ui-preview.cjs zwolniony przez OS2-01 (Codex; rezerwacja wygasła 2026-12-18T23:45Z, nierozwiązana)"
       ],
-      "scope": "Skrypt z #30 na main 7ce7713 i na #76 pada w ui-preview.cjs:998: .ptStats nie zawiera 3065 (katalog powiększony w 1.1.24). Zaktualizować liczbę (i ewentualnie kolejne asercje), zrebase/merge #30 z main, uruchomić pełne ui-preview.",
+      "scope": "Skrypt z #30 na main 7ce7713 i na #76 pada w ui-preview.cjs:998: .ptStats nie zawiera 3065 (katalog powiększony w 1.1.24). Zaktualizować liczbę (i ewentualnie kolejne asercje), zrebase/merge #30 z main, uruchomić pełne ui-preview. QA-12 (2026-12-19): na połączonym drzewie #25-#88 + main 7ce7713 wystarcza zmiana 3065->3161 (WORK_CATALOG ma 3161 wariantów) – ui-preview z #30 przechodzi wtedy do końca (exit 0, RENDERER_ERRORS []).",
       "acceptance": "ui-preview.cjs z #30 przechodzi do końca na aktualnym main (Electron/Xvfb); CI-02 może wtedy zdjąć continue-on-error."
     },
     "RV-39": {
@@ -2463,7 +2463,8 @@
       "branch": null,
       "pr": null,
       "depends": [],
-      "acceptance": "Wynik w STATE/BACKLOG; konflikty i wady zarejestrowane; kolejność merge zaktualizowana."
+      "acceptance": "Wynik w STATE/BACKLOG; konflikty i wady zarejestrowane; kolejność merge zaktualizowana.",
+      "successor": "RV-11 (rozszerzone; istniejące równoważne TODO Codex)"
     }
   },
   "claims": {
@@ -5536,6 +5537,13 @@
       "agent": "Claude",
       "id": "QA-12",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T16:36:25.343Z",
+      "action": "update",
+      "agent": "Claude",
+      "id": "RV-11",
+      "detail": "Scope extended by QA-12: #32/#49 resolution must drop #32 import (unused-imports test from #84). Successor of QA-12 (reuse instead of new task)."
     }
   ]
 }
