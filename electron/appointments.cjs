@@ -80,6 +80,20 @@ function assertOrAuditConflict(db,{id=null,data,resource}){
  if(!override){const reason=availability.length?availability[0].reason:`wykorzystuje już pełną pojemność (${capacity})`;throw new Error(`Zasób „${resource.name}” jest zajęty lub niedostępny: ${reason}. Zmień termin albo zapisz jawny wyjątek z uzasadnieniem.`)}
  return [...(capacityExceeded?conflicts:[]),...availability]
 }
+// Kolizje sprawdzamy tylko, gdy zapis zajmuje zasób na nowo: aktywna wizyta wraca z anulowania
+// albo zmienia początek, koniec, stanowisko lub zasoby. Zmiana statusu/notatki wizyty zapisanej
+// wcześniej z jawnym wyjątkiem nie wymaga ponownego wyjątku (i nie dopisuje kolejnego wpisu audytu).
+function slotNeedsCheck(db,existing,next,resources){
+ if(next.status==='ANULOWANY')return false
+ if(appointmentStatusOrNull(existing.status)==='ANULOWANY')return true
+ const time=value=>new Date(value).getTime()
+ if(time(existing.start_at)!==time(next.start_at)||time(existing.end_at)!==time(next.end_at))return true
+ if(String(existing.bay||'').trim()!==next.bay)return true
+ const before=db.prepare('SELECT resource_id FROM appointment_resources WHERE appointment_id=?').all(existing.id).map(row=>Number(row.resource_id)).sort((a,b)=>a-b)
+ const after=resources.map(resource=>Number(resource.id)).sort((a,b)=>a-b)
+ return before.length!==after.length||before.some((value,index)=>value!==after[index])
+}
+function appointmentStatusOrNull(value){try{return appointmentStatus(value||'PLAN')}catch{return null}}
 function listAppointments(db,from,to){
  ensureResourceSchema(db)
  const start=new Date(from),end=new Date(to)
@@ -106,14 +120,14 @@ function listAppointments(db,from,to){
 function createAppointment(db,input){
  ensureResourceSchema(db)
  const d=normalizeAppointment(db,input)
- return atomic(db,()=>{const resources=resourcesForAppointment(db,{...d,...input}),conflicts=resources.flatMap(resource=>assertOrAuditConflict(db,{data:{...d,...input},resource}).map(conflict=>({...conflict,resource_id:resource.id})));const r=db.prepare('INSERT INTO appointments(order_id,vehicle_id,title,start_at,end_at,bay,status,notes,planned_minutes) VALUES (?,?,?,?,?,?,?,?,?)').run(d.order_id,d.vehicle_id,d.title,d.start_at,d.end_at,d.bay,d.status,d.notes,d.planned_minutes);for(const resource of resources)db.prepare('INSERT INTO appointment_resources(appointment_id,resource_id) VALUES (?,?)').run(r.lastInsertRowid,resource.id);for(const conflict of conflicts)db.prepare('INSERT INTO schedule_conflict_overrides(appointment_id,resource_id,reason,actor) VALUES (?,?,?,?)').run(r.lastInsertRowid,conflict.resource_id,String(input.override_reason).trim(),String(input.override_actor).trim());return {id:Number(r.lastInsertRowid),conflicts}})
+ return atomic(db,()=>{const resources=resourcesForAppointment(db,{...d,...input}),conflicts=d.status==='ANULOWANY'?[]:resources.flatMap(resource=>assertOrAuditConflict(db,{data:{...d,...input},resource}).map(conflict=>({...conflict,resource_id:resource.id})));const r=db.prepare('INSERT INTO appointments(order_id,vehicle_id,title,start_at,end_at,bay,status,notes,planned_minutes) VALUES (?,?,?,?,?,?,?,?,?)').run(d.order_id,d.vehicle_id,d.title,d.start_at,d.end_at,d.bay,d.status,d.notes,d.planned_minutes);for(const resource of resources)db.prepare('INSERT INTO appointment_resources(appointment_id,resource_id) VALUES (?,?)').run(r.lastInsertRowid,resource.id);for(const conflict of conflicts)db.prepare('INSERT INTO schedule_conflict_overrides(appointment_id,resource_id,reason,actor) VALUES (?,?,?,?)').run(r.lastInsertRowid,conflict.resource_id,String(input.override_reason).trim(),String(input.override_actor).trim());return {id:Number(r.lastInsertRowid),conflicts}})
 }
 function updateAppointment(db,id,input){
  ensureResourceSchema(db)
  const existing=db.prepare('SELECT * FROM appointments WHERE id=?').get(id)
  if(!existing)throw new Error('Wizyta już nie istnieje. Odśwież terminarz.')
  const d=normalizeAppointment(db,input,existing)
- return atomic(db,()=>{const resources=resourcesForAppointment(db,{...d,...input}),conflicts=resources.flatMap(resource=>assertOrAuditConflict(db,{id:Number(id),data:{...d,...input},resource}).map(conflict=>({...conflict,resource_id:resource.id})));db.prepare('UPDATE appointments SET order_id=?,vehicle_id=?,title=?,start_at=?,end_at=?,bay=?,status=?,notes=?,planned_minutes=? WHERE id=?').run(d.order_id,d.vehicle_id,d.title,d.start_at,d.end_at,d.bay,d.status,d.notes,d.planned_minutes,id);db.prepare('DELETE FROM appointment_resources WHERE appointment_id=?').run(id);for(const resource of resources)db.prepare('INSERT INTO appointment_resources(appointment_id,resource_id) VALUES (?,?)').run(id,resource.id);for(const conflict of conflicts)db.prepare('INSERT INTO schedule_conflict_overrides(appointment_id,resource_id,reason,actor) VALUES (?,?,?,?)').run(id,conflict.resource_id,String(input.override_reason).trim(),String(input.override_actor).trim());return {updated:true,conflicts}})
+ return atomic(db,()=>{const resources=resourcesForAppointment(db,{...d,...input}),conflicts=!slotNeedsCheck(db,existing,d,resources)?[]:resources.flatMap(resource=>assertOrAuditConflict(db,{id:Number(id),data:{...d,...input},resource}).map(conflict=>({...conflict,resource_id:resource.id})));db.prepare('UPDATE appointments SET order_id=?,vehicle_id=?,title=?,start_at=?,end_at=?,bay=?,status=?,notes=?,planned_minutes=? WHERE id=?').run(d.order_id,d.vehicle_id,d.title,d.start_at,d.end_at,d.bay,d.status,d.notes,d.planned_minutes,id);db.prepare('DELETE FROM appointment_resources WHERE appointment_id=?').run(id);for(const resource of resources)db.prepare('INSERT INTO appointment_resources(appointment_id,resource_id) VALUES (?,?)').run(id,resource.id);for(const conflict of conflicts)db.prepare('INSERT INTO schedule_conflict_overrides(appointment_id,resource_id,reason,actor) VALUES (?,?,?,?)').run(id,conflict.resource_id,String(input.override_reason).trim(),String(input.override_actor).trim());return {updated:true,conflicts}})
 }
 function removeAppointment(db,id){
  const result=db.prepare('DELETE FROM appointments WHERE id=?').run(Number(id))
@@ -127,4 +141,4 @@ function updateResource(db,id,input={}){ensureResourceSchema(db);const current=d
 function listUnavailability(db,resourceId,from=null,to=null){ensureResourceSchema(db);let sql='SELECT * FROM resource_unavailability WHERE resource_id=?',args=[Number(resourceId)];if(from&&to){sql+=' AND datetime(start_at)<datetime(?) AND datetime(end_at)>datetime(?)';args.push(new Date(to).toISOString(),new Date(from).toISOString())}return db.prepare(sql+' ORDER BY start_at').all(...args)}
 function createUnavailability(db,input={}){ensureResourceSchema(db);const resourceId=Number(input.resource_id),resource=db.prepare('SELECT id FROM work_resources WHERE id=? AND active=1').get(resourceId),start=new Date(input.start_at),end=new Date(input.end_at);if(!resource)throw new Error('Wybierz istniejący zasób.');if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<=start)throw new Error('Podaj prawidłowy czas niedostępności.');const result=db.prepare('INSERT INTO resource_unavailability(resource_id,start_at,end_at,reason) VALUES (?,?,?,?)').run(resourceId,start.toISOString(),end.toISOString(),String(input.reason||'Niedostępny').trim());return{id:Number(result.lastInsertRowid)}}
 function removeUnavailability(db,id){ensureResourceSchema(db);const result=db.prepare('DELETE FROM resource_unavailability WHERE id=?').run(Number(id));if(!result.changes)throw new Error('Okres niedostępności już nie istnieje.');return true}
-module.exports={appointmentStatus,normalizeAppointment,listAppointments,createAppointment,updateAppointment,removeAppointment,appointmentConflicts,resourceAvailabilityIssues,listResources,createResource,updateResource,listUnavailability,createUnavailability,removeUnavailability}
+module.exports={appointmentStatus,normalizeAppointment,listAppointments,createAppointment,updateAppointment,removeAppointment,appointmentConflicts,slotNeedsCheck,resourceAvailabilityIssues,listResources,createResource,updateResource,listUnavailability,createUnavailability,removeUnavailability}
