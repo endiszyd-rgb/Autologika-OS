@@ -2526,6 +2526,23 @@
       ],
       "scope": "2026-12-19 ~17:30 UTC (Claude, BUG-17): ui-layout-audit z dostępem do sieci padł: „Pulpit · badMoney · small.「Radca prawny Karol Hojda kwestionuje man」” – tekst z żywego kanału RSS (shared/news-feed.cjs, IPC news:feed). Ten sam build bez sieci (unshare -rn) = 44/13 OK. Audyt nie powinien zależeć od treści zewnętrznych: podstawić stały kanał newsów w teście albo wyłączyć badMoney dla elementów ticker/news (tekst obcy, nie formatowany przez aplikację).",
       "acceptance": "ui-layout-audit deterministyczny z siecią i bez; reguła badMoney nadal łapie kwoty formatowane przez aplikację; brak zmian w produkcyjnym pobieraniu newsów."
+    },
+    "BUG-18": {
+      "title": "Import dokumentu dostawy (OCR): kwoty ≥1000 zł z separatorem tysięcy („1 234,56”, „1.234,56”) obcinane do 234,56 bez ostrzeżenia",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "branch": "fix/delivery-ocr-thousands",
+      "pr": null,
+      "paths": [
+        "shared/delivery-document-parser.cjs",
+        "tests/delivery-document-thousands.test.cjs"
+      ],
+      "depends": [],
+      "scope": "shared/delivery-document-parser.cjs (wspólny PC+PWA): parseItemLine wyciąga kwoty regexem \\b\\d{1,6}[.,]\\d{2}\\b, więc „1 234,56” → 234,56; wiersz pozostaje spójny (netto+VAT=brutto) → confidence GOOD; linia „Wartość dokumentu” obcinana tak samo → brak ostrzeżenia o sumie. Sonda na main 7ce7713: zestaw sprzęgła 1 234,56 netto wchodzi na magazyn z unit_cost 234,56. polishNumber(„1.234,56”)=0. Naprawa: łączenie grup tysięcy z wyborem wariantu spójnego arytmetycznie (ilość×cena, netto+VAT, stawka VAT), suma dokumentu z separatorami, polishNumber z kropką tysięcy.",
+      "acceptance": "Test regresji czerwony na main, zielony na gałęzi; istniejące testy dostaw bez zmian; npm test, vite build; PR bez automatycznego merge."
     }
   },
   "claims": {
@@ -5646,6 +5663,13 @@
       "agent": "Claude",
       "id": "BUG-17",
       "detail": "PR #89 fdc969d; test 7/7 czerwony na main, zielony na PR; npm test 262+252 (UTC i Europe/Warsaw); vite build OK; ui-layout-audit 44/13 OK bez sieci (z siecią żywy RSS -> QA-13); ui-preview (skrypt #30) kroki Stan pojazdu OK, znane :998. Następca RV-50 (+QA-13)."
+    },
+    {
+      "at": "2026-12-19T18:28:44.554Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-18",
+      "detail": "Brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs pod wygasłą nierozwiązaną rezerwacją OS2-01; QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex. Wada potwierdzona sondą."
     }
   ]
 }
