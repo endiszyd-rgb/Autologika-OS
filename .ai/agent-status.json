@@ -2535,14 +2535,32 @@
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/delivery-ocr-thousands",
-      "pr": null,
+      "pr": "#90",
       "paths": [
         "shared/delivery-document-parser.cjs",
         "tests/delivery-document-thousands.test.cjs"
       ],
       "depends": [],
       "scope": "shared/delivery-document-parser.cjs (wspólny PC+PWA): parseItemLine wyciąga kwoty regexem \\b\\d{1,6}[.,]\\d{2}\\b, więc „1 234,56” → 234,56; wiersz pozostaje spójny (netto+VAT=brutto) → confidence GOOD; linia „Wartość dokumentu” obcinana tak samo → brak ostrzeżenia o sumie. Sonda na main 7ce7713: zestaw sprzęgła 1 234,56 netto wchodzi na magazyn z unit_cost 234,56. polishNumber(„1.234,56”)=0. Naprawa: łączenie grup tysięcy z wyborem wariantu spójnego arytmetycznie (ilość×cena, netto+VAT, stawka VAT), suma dokumentu z separatorami, polishNumber z kropką tysięcy.",
-      "acceptance": "Test regresji czerwony na main, zielony na gałęzi; istniejące testy dostaw bez zmian; npm test, vite build; PR bez automatycznego merge."
+      "acceptance": "Test regresji czerwony na main, zielony na gałęzi; istniejące testy dostaw bez zmian; npm test, vite build; PR bez automatycznego merge.",
+      "successor": "RV-51"
+    },
+    "RV-51": {
+      "title": "Recenzja PR #90 (BUG-18 OCR dostawy: separatory tysięcy)",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-18",
+      "branch": "fix/delivery-ocr-thousands",
+      "pr": "#90",
+      "paths": [
+        "shared/delivery-document-parser.cjs",
+        "tests/delivery-document-thousands.test.cjs"
+      ],
+      "depends": [],
+      "scope": "Niezależna recenzja PR #90 bez zgody na merge: wybór wariantu grup tysięcy (punktacja ilość×cena/netto+VAT/stawka, remis = najmniej połączeń), ryzyko fałszywego sklejenia (stawka VAT przed kwotą VAT, liczby w nazwie towaru), linia „Wartość dokumentu”, polishNumber; sprawdzić na rzeczywistym tekście z Tesseract (PC) i OCR PWA dla faktury z pozycją ≥1000 zł (dane syntetyczne).",
+      "acceptance": "Wnioski w STATE/komentarz PR; npm test; ewentualne wady jako osobne zadania."
     }
   },
   "claims": {
@@ -5693,6 +5711,13 @@
       "agent": "Claude",
       "id": "BUG-18",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T18:32:53.290Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-51",
+      "detail": "Następca BUG-18 (recenzja #90)"
     }
   ]
 }
