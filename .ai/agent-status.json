@@ -1801,7 +1801,7 @@
       "title": "Niezależna weryfikacja katalogu remontów automatu 1.1.24",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "CAT-AT-20261216",
       "scope": "Independent post-release review: in catalog and price book find friction/steel/valve body/DSG/CVT jobs using Polish and ASCII; add overhaul package and standalone labor to synthetic order; verify workshop-rate calculation, editable times, saved price overrides, clear exclusions and no inadvertent duplicate package charges. No OEM book-time claim; distinguish CVT from hybrid e-CVT and external converter-service coordination time. Existing QA-PC-1.1.23 covers installed updater; reuse it for upgrade checks rather than duplicate. No customer data. Defects as separate task/PR, no automatic new release.",
@@ -2119,6 +2119,15 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "RV-CAT-AT-20261216": {
+      "agent": "Claude",
+      "branch": "release/windows-pc",
+      "paths": [
+        "src/work-catalog-automatic.js",
+        "tests/work-catalog-automatic.test.mjs"
+      ],
+      "expires": "2026-12-19T06:09:15.973Z"
     }
   },
   "history": [
@@ -4633,6 +4642,13 @@
       "agent": "Claude",
       "id": "QA-09",
       "detail": "PR #30: odświeżenie asercji ui-preview do katalogu 1.1.24 (Szablony prac 3065)"
+    },
+    {
+      "at": "2026-12-19T05:39:15.973Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "RV-CAT-AT-20261216",
+      "detail": "release/windows-pc src/work-catalog-automatic.js tests/work-catalog-automatic.test.mjs"
     }
   ]
 }
