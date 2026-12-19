@@ -2166,7 +2166,7 @@
       "status": "IN_PROGRESS",
       "priority": "P3",
       "predecessor": null,
-      "pr": null,
+      "pr": "#82",
       "branch": "ui/settings-panels-retry",
       "paths": [
         "src/graphics-settings-panel.jsx",
@@ -2175,7 +2175,23 @@
       ],
       "depends": [],
       "scope": "GraphicsSettings: błąd api.system.graphics() = tylko tekst, brak ponowienia. HalaSettings: błąd api.settings.hala() = formularz nigdy się nie pokazuje, brak ponowienia; „Zapisano” zostaje po dalszych edycjach (mylące). Dodać Spróbuj ponownie i czyszczenie komunikatu przy edycji. Bez CSS, bez settings-screen.jsx (#41).",
-      "acceptance": "Test; npm test, vite build, ui-layout-audit OK; scenariusz z syntetycznym błędem. Bez merge."
+      "acceptance": "Test; npm test, vite build, ui-layout-audit OK; scenariusz z syntetycznym błędem. Bez merge.",
+      "commit": "9610b58",
+      "successor": "RV-43"
+    },
+    "RV-43": {
+      "title": "Recenzja PR #82 (UI-46 Ustawienia › Grafika i Hala: ponowienie po błędzie wczytania, komunikat Zapisano)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P3",
+      "predecessor": "UI-46",
+      "pr": "#82",
+      "branch": "ui/settings-panels-retry",
+      "paths": [],
+      "depends": [],
+      "scope": "Niezależna recenzja kodu i działania w pełnej aplikacji (Windows/Electron, syntetyczna baza): Ustawienia → Grafika i animacje oraz Pulpit — Hala na żywo przy wymuszonym błędzie wczytania (Spróbuj ponownie), zapis i znikanie „Zapisano” po edycji, zachowanie przypisań stanowisk po zapisie; PWA 430 px (panel Grafiki ukryty).",
+      "acceptance": "Werdykt z dowodami w STATE; wady jako osobne zadania. Bez zgody na merge."
     }
   },
   "claims": {
