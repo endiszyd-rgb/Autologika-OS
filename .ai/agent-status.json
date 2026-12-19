@@ -2129,7 +2129,7 @@
       "title": "Dyktowanie notatek: nie gubić nowej linii, komendy interpunkcji na początku fragmentu, wielka litera po kropce, ręczna edycja w trakcie dyktowania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": null,
       "pr": "#81",
@@ -2225,16 +2225,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "UI-45": {
-      "agent": "Claude",
-      "branch": "ui/voice-entry-join",
-      "paths": [
-        "src/voice-entry.mjs",
-        "src/voice-entry.jsx",
-        "tests/voice-entry-join.test.mjs"
-      ],
-      "expires": "2026-12-19T08:59:40.936Z"
     }
   },
   "history": [
@@ -4889,6 +4879,13 @@
       "agent": "Claude",
       "id": "UI-45",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T08:34:33.103Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-45",
+      "detail": "PR #81 b3996bb; npm test 262+251, vite build, ui-layout-audit 44/13 OK, ui-preview (#30) VOICE_ENTRY OK / znane :998; Chromium scenariusz OK; Windows nietestowany. Następca RV-42 (Codex)."
     }
   ]
 }
