@@ -2561,6 +2561,23 @@
       "depends": [],
       "scope": "Niezależna recenzja PR #90 bez zgody na merge: wybór wariantu grup tysięcy (punktacja ilość×cena/netto+VAT/stawka, remis = najmniej połączeń), ryzyko fałszywego sklejenia (stawka VAT przed kwotą VAT, liczby w nazwie towaru), linia „Wartość dokumentu”, polishNumber; sprawdzić na rzeczywistym tekście z Tesseract (PC) i OCR PWA dla faktury z pozycją ≥1000 zł (dane syntetyczne).",
       "acceptance": "Wnioski w STATE/komentarz PR; npm test; ewentualne wady jako osobne zadania."
+    },
+    "RV-52": {
+      "title": "Recenzja PR #91 (QA-13 audyt układu: tekst obcy RSS pomijany w regułach kwot)",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P3",
+      "predecessor": "QA-13",
+      "branch": "qa/layout-audit-external-news",
+      "pr": "#91",
+      "paths": [
+        "scripts/layout-measure.cjs",
+        "tests/layout-measure.test.cjs"
+      ],
+      "depends": [],
+      "scope": "Niezależna recenzja PR #91 bez zgody na merge: czy selektor .halaNewsItem,[data-external-text] nie ukrywa kwot formatowanych przez aplikację (np. Pulpit poza listą newsów), czy moneyIssues() zachowuje dotychczasową regułę badMoney/proportional, test DOM (Playwright pomijany w CI bez Playwright). Opcjonalnie: dodać data-external-text w HalaPage.jsx po zwolnieniu pliku przez OS2-01.",
+      "acceptance": "Wnioski w STATE/komentarz PR; npm test; ui-layout-audit z siecią i bez (Electron/Xvfb); ewentualne wady jako osobne zadania."
     }
   },
   "claims": {
@@ -5753,6 +5770,13 @@
       "agent": "Claude",
       "id": "QA-13",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T19:33:13.294Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-52",
+      "detail": "Następca QA-13 (recenzja #91)"
     }
   ]
 }
