@@ -2641,7 +2641,7 @@
       "title": "Integracja otwartych PR #25-#92 na main 7ce7713 (po QA-12 doszły #89-#92): konflikty + pełne testy na połączonym drzewie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "QA-12",
       "scope": "Weryfikacja bez kodu aplikacji. Od QA-12 doszły PR #89-#92 (BUG-17..19, QA-13) i ewentualne nowe commity w starszych PR. git merge-tree każdego PR vs main i parami, sekwencyjny merge w lokalnej niepushowanej gałęzi wg przepisu QA-12, npm test, vite build, ui-layout-audit, ui-preview (skrypt #30, lokalnie 3065->3161). Wady rejestrować jako osobne zadania.",
@@ -2719,6 +2719,14 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "QA-14": {
+      "agent": "Claude",
+      "branch": "qa/integration-all-prs",
+      "paths": [
+        "docs/qa/qa-14-integration.md"
+      ],
+      "expires": "2026-12-19T22:00:15.317Z"
     }
   },
   "history": [
@@ -5898,6 +5906,13 @@
       "agent": "Claude",
       "id": "QA-14",
       "detail": "Brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs (wygasła nierozwiązana rezerwacja OS2-01), QA-PC-1.1.23 wymaga Windows, reszta TODO to recenzje Codex; od QA-12 doszły #89-#92"
+    },
+    {
+      "at": "2026-12-19T21:30:15.317Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "QA-14",
+      "detail": "qa/integration-all-prs docs/qa/qa-14-integration.md"
     }
   ]
 }
