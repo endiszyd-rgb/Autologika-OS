@@ -2636,6 +2636,22 @@
       ],
       "scope": "deletionImpact (src/main.jsx l.101) czyta tylko counts. Dodać linie z preview.stock (Części wrócą na magazyn: N szt.; zamontowane w zleceniach wydanych: N szt.) i preview.payments (Płatności do usunięcia: N, suma zł), ostrzeżenie gdy payments.count>0. Zachować dotychczasowe linie (ui-preview/ui-layout-audit).",
       "acceptance": "Okno pokazuje nowe linie; npm test, vite build, ui-layout-audit, ui-preview bez nowych błędów."
+    },
+    "QA-14": {
+      "title": "Integracja otwartych PR #25-#92 na main 7ce7713 (po QA-12 doszły #89-#92): konflikty + pełne testy na połączonym drzewie",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "QA-12",
+      "scope": "Weryfikacja bez kodu aplikacji. Od QA-12 doszły PR #89-#92 (BUG-17..19, QA-13) i ewentualne nowe commity w starszych PR. git merge-tree każdego PR vs main i parami, sekwencyjny merge w lokalnej niepushowanej gałęzi wg przepisu QA-12, npm test, vite build, ui-layout-audit, ui-preview (skrypt #30, lokalnie 3065->3161). Wady rejestrować jako osobne zadania.",
+      "paths": [
+        "docs/qa/qa-14-integration.md"
+      ],
+      "branch": null,
+      "pr": null,
+      "depends": [],
+      "acceptance": "Raport docs/qa/qa-14-integration.md, wynik w STATE/BACKLOG, konflikty i wady zarejestrowane, kolejność merge zaktualizowana."
     }
   },
   "claims": {
@@ -5875,6 +5891,13 @@
       "agent": "Claude",
       "id": "BUG-19",
       "detail": "PR #92 c85b547; npm test 267+245 OK, vite build OK, ui-layout-audit 44/13 OK, ui-preview known .pendingbox as main; regression tests red on main/green on PR; Electron probe main 1->1 PR 1->4. Successors RV-53, UI-47."
+    },
+    {
+      "at": "2026-12-19T21:30:13.016Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "QA-14",
+      "detail": "Brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs (wygasła nierozwiązana rezerwacja OS2-01), QA-PC-1.1.23 wymaga Windows, reszta TODO to recenzje Codex; od QA-12 doszły #89-#92"
     }
   ]
 }
