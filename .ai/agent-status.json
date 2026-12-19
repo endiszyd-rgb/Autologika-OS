@@ -1974,6 +1974,23 @@
       "depends": [],
       "scope": "Realizacja 14 przyjętych kierunków rozwoju. Odrębny zakres od porządków #76 i recenzji. Zmiany aplikacji, weryfikacja lokalna otwartych PR i plan dalszych prac bez wdrażania.",
       "acceptance": "Moduły dostępne z aplikacji, testy reguł i integracji, lista wyników i jawnych braków w dokumentacji. Niezależna weryfikacja do scalenia."
+    },
+    "BUG-12": {
+      "title": "Kopiowanie VIN: komunikat dla czytnika ekranu widoczny na ekranie (brak stylu .srOnly)",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "RV-CLEAN-01",
+      "scope": "src/vin-copy.jsx renderuje <span className=\"srOnly\" role=\"status\"> po kliknięciu Kopiuj VIN, ale reguła .srOnly istniała wyłącznie w src/order-workspace.css, importowanym tylko przez nieużywany src/order-workspace.jsx. Na main tekst \"VIN skopiowany do schowka\" pojawia się widocznie obok VIN (przesunięcie układu w Centrum zlecenia, PWA). Dodać ukrycie wizualne w src/vin-copy.css (niezależnie od PR #76) + test regresji.",
+      "paths": [
+        "src/vin-copy.css",
+        "tests/vin-copy-css.test.mjs"
+      ],
+      "branch": "fix/vin-copy-sr-only",
+      "pr": null,
+      "depends": [],
+      "acceptance": "Komunikat statusu ukryty wizualnie, dostępny dla czytników (role=status). Test sprawdza, że klasa statusu z vin-copy.jsx ma regułę w CSS ładowanym przez komponent. npm test i vite build OK."
     }
   },
   "claims": {
@@ -4538,6 +4555,13 @@
       "agent": "Claude",
       "id": "RV-CLEAN-01",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T05:35:36.359Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-12",
+      "detail": "Wykryte w RV-CLEAN-01: .srOnly tylko w martwym src/order-workspace.css"
     }
   ]
 }
