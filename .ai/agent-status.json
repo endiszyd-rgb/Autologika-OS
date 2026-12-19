@@ -2301,7 +2301,7 @@
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/appointment-unchanged-slot",
-      "pr": null,
+      "pr": "#85",
       "paths": [
         "electron/appointments.cjs",
         "tests/appointments.test.cjs",
@@ -2310,7 +2310,28 @@
       ],
       "depends": [],
       "scope": "Na main 7ce7713 updateAppointment (electron/appointments.cjs) przy każdym zapisie ponownie sprawdza pojemność/niedostępność/kalendarz zasobu. Sonda node:sqlite: po zapisaniu wizyty B z jawnym wyjątkiem kolizji z A, zmiana statusu B na ANULOWANY, A na ZAKONCZONY albo samej notatki A rzuca „Zasób … jest zajęty… zapisz jawny wyjątek”, a każde potwierdzenie dopisuje kolejny wpis schedule_conflict_overrides. PWA (pwa-schedule.mjs) pomija sprawdzenie dla ANULOWANY, ale nie dla niezmienionego terminu. Poprawka: sprawdzać kolizje tylko dla wizyty aktywnej, gdy jest nowa albo zmienił się początek/koniec/stanowisko/zasoby lub wraca z ANULOWANY; parytet PC/PWA.",
-      "acceptance": "Testy regresji (PC i PWA) padają na main, przechodzą po poprawce; nowe kolizje przy przesunięciu nadal wymagają wyjątku; npm test, vite build, ui-layout-audit; następca dla Codex."
+      "acceptance": "Testy regresji (PC i PWA) padają na main, przechodzą po poprawce; nowe kolizje przy przesunięciu nadal wymagają wyjątku; npm test, vite build, ui-layout-audit; następca dla Codex.",
+      "lastCommit": "6a1f7d8",
+      "successor": "RV-46"
+    },
+    "RV-46": {
+      "title": "Recenzja PR #85 (BUG-13 Terminarz: edycja/anulowanie wizyty po jawnym wyjątku kolizji)",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-13",
+      "branch": "fix/appointment-unchanged-slot",
+      "pr": "#85",
+      "paths": [
+        "electron/appointments.cjs",
+        "src/platform/pwa-schedule.mjs",
+        "tests/appointments.test.cjs",
+        "tests/pwa-schedule.test.mjs"
+      ],
+      "depends": [],
+      "scope": "Niezależnie sprawdzić regułę slotNeedsCheck (PC i PWA): przypadki brzegowe – wizyty sprzed migracji bez appointment_resources, zmiana zasobów dodatkowych, zmiana kalendarza/pojemności zasobu po zapisie, ZAKONCZONY nadal zajmuje czas, powrót z ANULOWANY. Uruchomić npm test, vite build, ui-layout-audit oraz w aplikacji Terminarz: zapis z kolizją, potem anulowanie/zmiana statusu bez okna wyjątku; przesunięcie na zajęty termin nadal pyta. Bez merge.",
+      "acceptance": "Wynik recenzji z dowodami w STATE i komentarz w #85; ewentualne poprawki jako commit na gałęzi PR po rezerwacji; brak merge."
     }
   },
   "claims": {
@@ -5221,6 +5242,13 @@
       "agent": "Claude",
       "id": "BUG-13",
       "detail": "PR #85 6a1f7d8 fix/appointment-unchanged-slot. 3 testy regresji padaja na main, przechodza na PR; npm test 264+246, vite build, ui-layout-audit 44/13 OK; ui-preview (skrypt #30) znane :998 (QA-09), terminarz nieosiagany; sonda Electron z db.cjs: main notatka/zakonczenie/anulowanie rzucaja, PR OK, powrot z anulowania nadal wymaga wyjatku. Windows nietestowany. Nastepca RV-46 (Codex)."
+    },
+    {
+      "at": "2026-12-19T12:33:34.503Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-46",
+      "detail": "Następca BUG-13 (PR #85)"
     }
   ]
 }
