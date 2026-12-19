@@ -2341,7 +2341,7 @@
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/order-item-qty-snapshot",
-      "pr": null,
+      "pr": "#86",
       "paths": [
         "electron/inventory-usage.cjs",
         "electron/quote-approval.cjs",
@@ -2351,6 +2351,28 @@
       "depends": [],
       "scope": "updateOrderItem dla pozycji innych niż ROBOCIZNA zachowuje stary hours_snapshot/price_snapshot (druga edycja ilości zostawia poprzednią wartość), a edytor OrderItemEditor (main.jsx) czyta ilość z hours_snapshot -> ponowne otwarcie i zapis (np. samej ceny/opisu) cofa ilość i zwraca część na stan magazynu. Materiały/usługi z zaakceptowanej wyceny dostają hours_snapshot=0 (edytor pokazuje ilość 0). Sonda na main 7ce7713: wydanie 1 szt., edycja ->2, ->3, ponowny zapis z wartością edytora => qty 2, stan +1. Naprawa backendu: dla pozycji nie-robocizny hours_snapshot=NULL, price_snapshot=qty*cena; bez migracji danych. main.jsx (zablokowany przez OS2-01) = osobny następca.",
       "acceptance": "Testy regresji czerwone na main, zielone na PR; npm test, vite build, ui-layout-audit; brak zmian w main.jsx i migracji danych; następca dla Codex (recenzja + odczyt ilości w edytorze po zwolnieniu main.jsx)."
+    },
+    "RV-47": {
+      "title": "Recenzja PR #86 (BUG-14) + edytor pozycji zlecenia czyta ilość z qty dla nie-robocizny",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "BUG-14",
+      "branch": "fix/order-item-qty-snapshot",
+      "pr": "#86",
+      "paths": [
+        "electron/inventory-usage.cjs",
+        "electron/quote-approval.cjs",
+        "tests/inventory-usage.test.cjs",
+        "tests/quote-approval.test.cjs",
+        "src/main.jsx"
+      ],
+      "depends": [
+        "Recenzja #86 bez zależności; zmiana OrderItemEditor w src/main.jsx dopiero po zwolnieniu main.jsx przez OS2-01"
+      ],
+      "scope": "(1) Niezależna recenzja #86 bez zgody na merge: czy hours_snapshot/price_snapshot dla nie-robocizny nie są czytane gdzie indziej (PWA, sync, dokumenty). (2) Po zwolnieniu main.jsx: OrderItemEditor inicjuje ilość z item.qty dla pozycji innych niż ROBOCIZNA (chroni istniejące wiersze z nieaktualnym hours_snapshot, których #86 nie migruje). (3) Opcjonalnie decyzja Andreasa o jednorazowej naprawie danych.",
+      "acceptance": "Wnioski z recenzji w STATE; zmiana edytora z testem/scenariuszem UI; npm test, build, ui-layout-audit; brak automatycznego merge."
     }
   },
   "claims": {
@@ -5303,6 +5325,13 @@
       "agent": "Claude",
       "id": "BUG-14",
       "detail": "PR #86 cbdbf2f fix/order-item-qty-snapshot. Sonda main 7ce7713: wydanie 1 szt., edycja ->2 ->3, ponowny zapis z wartością edytora (hours_snapshot??qty) => qty 2 i stan +1. 3 testy regresji czerwone na main, zielone na PR; npm test 264+245, vite build, ui-layout-audit 44/13 OK; ui-preview (skrypt #30) znane :998 (QA-09). Bez migracji danych i bez main.jsx. Następca RV-47 (Codex)."
+    },
+    {
+      "at": "2026-12-19T13:36:00.566Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-47",
+      "detail": "Następca BUG-14 (PR #86)"
     }
   ]
 }
