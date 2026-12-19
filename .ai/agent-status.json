@@ -2200,7 +2200,7 @@
       "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": null,
-      "pr": null,
+      "pr": "#83",
       "branch": "perf/hala-refresh-gate",
       "paths": [
         "src/hala/use-hala.js",
@@ -2209,7 +2209,27 @@
       ],
       "depends": [],
       "scope": "useHala: każdy cykl (15 s) unieważnia poprzedni (sequence) – gdy wczytanie trwa >15 s (PWA na słabym łączu, duże archiwum co 20. cykl), wynik zawsze jest odrzucany i Pulpit nigdy się nie aktualizuje, a zapytania się mnożą. Pominąć cykl w tle, gdy poprzedni trwa (z limitem wieku na zawieszone żądanie), ręczne odświeżenie zawsze wygrywa. „Wydane dziś” liczone ponownie po zmianie dnia. Logika w czystym module + test. Bez HalaPage.jsx (OS2-01), bez CSS.",
-      "acceptance": "Test jednostkowy bramki; npm test, vite build, ui-layout-audit OK; scenariusz z syntetycznym wolnym API. Bez merge."
+      "acceptance": "Test jednostkowy bramki; npm test, vite build, ui-layout-audit OK; scenariusz z syntetycznym wolnym API. Bez merge.",
+      "commit": "6a7e34a",
+      "successor": "RV-44"
+    },
+    "RV-44": {
+      "title": "Recenzja PR #83 (PERF-02 Pulpit: wolne wczytanie nie jest odrzucane przez cykl co 15 s)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "PERF-02",
+      "pr": "#83",
+      "branch": "perf/hala-refresh-gate",
+      "paths": [
+        "src/hala/use-hala.js",
+        "src/hala/hala-refresh.mjs",
+        "tests/hala-refresh.test.mjs"
+      ],
+      "depends": [],
+      "scope": "Niezależna recenzja PR #83: Pulpit w PWA z ograniczonym łączem (DevTools throttling) i w Electron – dane pojawiają się mimo odpowiedzi >15 s, brak mnożenia zapytań; Spróbuj ponownie w trakcie wczytania; przypisanie stanowiska odświeża widok bez cofnięcia; Wydane dziś po północy. Tylko recenzja, bez edycji ścieżek PERF-02.",
+      "acceptance": "Werdykt i dowody w STATE; wady jako osobne zadania. Bez zgody na merge."
     }
   },
   "claims": {
@@ -5004,6 +5024,13 @@
       "agent": "Claude",
       "id": "PERF-02",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T09:34:27.897Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-44",
+      "detail": "Recenzja PR #83 (PERF-02), następca PERF-02"
     }
   ]
 }
