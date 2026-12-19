@@ -2412,6 +2412,23 @@
       ],
       "scope": "(1) Niezależna recenzja #87 bez zgody na merge: plateKey (spacje, myślniki, tab), wyjątek dla niezmienionego numeru historycznych duplikatów, komunikat, wpływ na przyjęcie (createOrderBundle) i sync (applyPayload nie wywołuje vehicleData – czy to poprawne). (2) Po zwolnieniu pwa-api.js: tworzenie/edycja pojazdu w PWA odrzuca tę samą rejestrację zapisaną inaczej (spójnie z record-editor-model.mjs z #59). (3) Opcjonalnie raport istniejących wariantów-duplikatów dla Andreasa (bez automatycznego scalania danych).",
       "acceptance": "Wnioski z recenzji w STATE; test PWA dla duplikatu wariantu; npm test, vite build, ui-layout-audit; brak automatycznego merge i zmian danych."
+    },
+    "BUG-16": {
+      "title": "Części zamawiane: dwie identyczne pozycje (nazwa/ilość/koszt) oznaczone jako ZAMONTOWANE naliczane w zleceniu tylko raz",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "branch": "fix/job-part-install-billing-match",
+      "pr": null,
+      "paths": [
+        "electron/job-part-installation.cjs",
+        "tests/job-part-installation.test.cjs"
+      ],
+      "depends": [],
+      "scope": "job-part-installation.cjs findInstalledJobPart: gdy nie ma pozycji z własnym markerem AUTOLOGIKA_JOB_PART:<cloud_id>, fallback (legacy) dopasowuje po nazwie/ilości/koszcie także pozycję już powiązaną z INNĄ częścią zamawianą i nadpisuje jej marker. Skutek (sonda na main 7ce7713): 2× Tarcza hamulcowa 1 szt. 150/220 -> ZAMONTOWANE obie = 1 pozycja, parts_sale 220 zamiast 440; cofnięcie montażu pierwszej usuwa naliczenie drugiej (parts_sale 0, druga nadal ZAMONTOWANE). Fallback ma brać tylko pozycje bez markera części zamawianej.",
+      "acceptance": "Test regresji pada na main i przechodzi na gałęzi; zachowane dopasowanie legacy pozycji bez markera; npm test, vite build, ui-layout-audit; PR bez automatycznego merge."
     }
   },
   "claims": {
@@ -5420,6 +5437,13 @@
       "agent": "Claude",
       "id": "RV-48",
       "detail": "Następca BUG-15 (PR #87)"
+    },
+    {
+      "at": "2026-12-19T15:29:14.442Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-16",
+      "detail": "Zarejestrowane samodzielnie: brak dostępnej pracy (QA-09 czeka na scripts/ui-preview.cjs pod nierozwiązaną wygasłą rezerwacją OS2-01, gałąź feature/workshop-operations-2 nadal nieobecna; QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex lub zależne od niezmergowanych PR; brak nowych komentarzy/merge). Wada potwierdzona sondą na main 7ce7713."
     }
   ]
 }
