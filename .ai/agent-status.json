@@ -1866,7 +1866,7 @@
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "predecessor": "CLEAN-01",
       "pr": "#76",
       "branch": "chore/cleanup-unused-ui",
@@ -1900,7 +1900,10 @@
       ],
       "depends": [],
       "scope": "Sprawdź ec30486590cb4f5f5bf8de4220babef6d7e3fd91 w PR #76 na odizolowanym profilu Windows. Osobno zweryfikuj współpracę z #32 (zachować usunięcie order-workspace.jsx) i #33 (po usunięciu plików zbędna jest lista wyjątków).",
-      "acceptance": "W STATE zapisz wersję Electron, wyniki test:layout i test:ui, prób skanowania dostawy, anulowania i pojedynczego zapisu oraz perf-probe na Hali. Sprawdź bieżący podgląd pojazdu, Workshop LIVE i tryb warsztatowy. Udokumentuj wynik integracji #32/#33 i wady jako osobne zadania. Bez merge i wdrożeń."
+      "acceptance": "W STATE zapisz wersję Electron, wyniki test:layout i test:ui, prób skanowania dostawy, anulowania i pojedynczego zapisu oraz perf-probe na Hali. Sprawdź bieżący podgląd pojazdu, Workshop LIVE i tryb warsztatowy. Udokumentuj wynik integracji #32/#33 i wady jako osobne zadania. Bez merge i wdrożeń.",
+      "evidence": "Linux Electron 34.5.8 + Xvfb (NIE Windows – brak środowiska; Windows pozostaje w QA-PC-1.1.23). PR #76 ec30486: npm test 262 CJS+245 MJS+audyt UI OK; vite build OK; test:catalog OK; ui-layout-audit 44 widoki/13 okienek OK; delivery-ui-smoke DELIVERY DESKTOP CONFIRMATION OK; perf-probe OK (Workshop LIVE 25 ms, Centrum zlecenia 46 ms, bezczynność Pulpit 17.6% CPU vs main 17.4% – bez regresji); ui-preview: znany .pendingbox jak na main; ze skryptem z #30 przechodzi m.in. WORKSHOP_LIVE_RADAR, pada na Szablonach ('3065') identycznie na main 7ce7713 – nieaktualna asercja #30, nie wada #76 (QA-09). Integracja #76+#32+#33 lokalnie: konflikt modify/delete src/order-workspace.jsx (rozwiązany usunięciem, brak innych odwołań), npm test 262+251 OK, build OK; KNOWN_UNREACHABLE w #33 zbędna, ale test przechodzi (pomija nieistniejące). Audyt usuniętych selektorów CSS: klasy aktywnego main.jsx (jobPartsFlow, centerPartActions, billedPart, linkedPartTag) i vin-copy.jsx (srOnly) miały style tylko w nieładowanym order-workspace.css – usunięcie nic nie zmienia w działaniu, ale ujawniło BUG-12 (PR #77). Werdykt: brak regresji #76. Następca dla Codex: PERF-01. Bez merge.",
+      "successor": "PERF-01",
+      "next_action": "Andreas: decyzja o merge #76; Windows w QA-PC-1.1.23."
     },
     "OS2-01": {
       "title": "AutoLogika OS 2.0 — integracja modułów, działania warsztatowe i weryfikacja wspólnej wersji",
@@ -1979,7 +1982,7 @@
       "title": "Kopiowanie VIN: komunikat dla czytnika ekranu widoczny na ekranie (brak stylu .srOnly)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": "RV-CLEAN-01",
       "scope": "src/vin-copy.jsx renderuje <span className=\"srOnly\" role=\"status\"> po kliknięciu Kopiuj VIN, ale reguła .srOnly istniała wyłącznie w src/order-workspace.css, importowanym tylko przez nieużywany src/order-workspace.jsx. Na main tekst \"VIN skopiowany do schowka\" pojawia się widocznie obok VIN (przesunięcie układu w Centrum zlecenia, PWA). Dodać ukrycie wizualne w src/vin-copy.css (niezależnie od PR #76) + test regresji.",
@@ -1988,9 +1991,67 @@
         "tests/vin-copy-css.test.mjs"
       ],
       "branch": "fix/vin-copy-sr-only",
-      "pr": null,
+      "pr": "#77",
       "depends": [],
-      "acceptance": "Komunikat statusu ukryty wizualnie, dostępny dla czytników (role=status). Test sprawdza, że klasa statusu z vin-copy.jsx ma regułę w CSS ładowanym przez komponent. npm test i vite build OK."
+      "acceptance": "Komunikat statusu ukryty wizualnie, dostępny dla czytników (role=status). Test sprawdza, że klasa statusu z vin-copy.jsx ma regułę w CSS ładowanym przez komponent. npm test i vite build OK.",
+      "lastCommit": "33c335bd",
+      "evidence": "PR #77 33c335b (fix/vin-copy-sr-only): .vinCopy .srOnly w src/vin-copy.css + tests/vin-copy-css.test.mjs (pada bez poprawki). npm test 262+246 OK, vite build OK (reguła w dist CSS), ui-layout-audit OK (Electron 34.5.8/Xvfb), Chromium: span statusu 189.75x18 -> 1x1 px. Następca RV-38 (Codex). Bez merge.",
+      "successor": "RV-38",
+      "next_action": "RV-38 recenzja Codex, decyzja o merge Andreas."
+    },
+    "RV-38": {
+      "title": "Recenzja PR #77 (BUG-12 Kopiowanie VIN: ukryty komunikat statusu)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-12",
+      "pr": "#77",
+      "branch": "fix/vin-copy-sr-only",
+      "paths": [
+        "src/vin-copy.css",
+        "tests/vin-copy-css.test.mjs"
+      ],
+      "depends": [],
+      "scope": "Niezależna recenzja PR #77: kliknij Kopiuj VIN w Centrum zlecenia (Electron) i w PWA (430 px) – brak widocznego tekstu i przesunięcia wiersza; czytnik ekranu (role=status) nadal ogłasza wynik; sprawdź tryb warsztatowy. Bez zgody na merge.",
+      "acceptance": "Werdykt i dowody (zrzuty/komendy) w STATE; wady jako osobne zadania. Nie oznacza zgody na merge."
+    },
+    "PERF-01": {
+      "title": "Pulpit (Hala): ~17% CPU w bezczynności przez nieskończone animacje CSS",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "RV-CLEAN-01",
+      "pr": null,
+      "branch": "perf/hala-idle-animations",
+      "paths": [
+        "src/hala/hala.css",
+        "scripts/perf-probe.cjs"
+      ],
+      "depends": [
+        "Nie edytować src/hala/HalaPage.jsx dopóki OS2-01 (Codex) ma na nim rezerwację"
+      ],
+      "scope": "perf-probe (Electron 34.5.8/Xvfb, RV-CLEAN-01): BEZCZYNNOŚĆ Pulpit 17.6% CPU (main 17.4%), Workshop LIVE 0.8%, Centrum zlecenia 0%. hala.css ma ~10 animacji infinite (halaRadar conic-gradient+filter:blur 6s, halaScanline z blur, halaDot, halaCarIdle/Lift, halaSparkle, halaTickerTrack 40s, halaNow, shimmer). Komputer w warsztacie stoi z Pulpitem cały dzień. Zmierz na Windows/GPU, ogranicz koszt (bez blur na animowanych warstwach, transform/opacity, pauza gdy okno ukryte/nieaktywne, ustawienie animacji w Grafice), zachowaj wygląd i prefers-reduced-motion. Ewentualnie próg CPU w perf-probe.",
+      "acceptance": "perf-probe przed/po (ten sam host): bezczynność Pulpit wyraźnie niżej (cel <5% na Xvfb), wygląd Hali zachowany (zrzuty 1100/1920 px), ui-layout-audit OK, npm test OK. Bez merge."
+    },
+    "QA-09": {
+      "title": "PR #30: odświeżenie asercji ui-preview do katalogu 1.1.24 (Szablony prac 3065)",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "QA-02",
+      "pr": "#30",
+      "branch": "fix/ui-preview-stale-order-assertions",
+      "paths": [
+        "scripts/ui-preview.cjs"
+      ],
+      "depends": [
+        "scripts/ui-preview.cjs zwolniony przez OS2-01 (Codex; rezerwacja wygasła 2026-12-18T23:45Z, nierozwiązana)"
+      ],
+      "scope": "Skrypt z #30 na main 7ce7713 i na #76 pada w ui-preview.cjs:998: .ptStats nie zawiera 3065 (katalog powiększony w 1.1.24). Zaktualizować liczbę (i ewentualnie kolejne asercje), zrebase/merge #30 z main, uruchomić pełne ui-preview.",
+      "acceptance": "ui-preview.cjs z #30 przechodzi do końca na aktualnym main (Electron/Xvfb); CI-02 może wtedy zdjąć continue-on-error."
     }
   },
   "claims": {
@@ -2058,47 +2119,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "RV-CLEAN-01": {
-      "agent": "Claude",
-      "branch": "chore/cleanup-unused-ui",
-      "paths": [
-        ".github/workflows/vehicle-photos.yml",
-        "src/dashboard.jsx",
-        "src/order-workspace.jsx",
-        "src/order-workspace.css",
-        "tests/voice-entry.test.mjs",
-        "scripts/perf-probe.cjs",
-        "JUTRO_START_HERE.txt",
-        "DEVELOPMENT.md",
-        "README.md",
-        "src/settings-screen.jsx",
-        "src/analytics-shell.css",
-        "src/android-parity.css",
-        "src/contrast.css",
-        "src/design-system/components.css",
-        "src/design-system/shell.css",
-        "src/interaction-polish.css",
-        "src/studio.css",
-        "src/styles.css",
-        "src/theme-bordo.css",
-        "src/ui-polish.css",
-        "src/vehicle-photo.css",
-        "src/workshop-ergonomics.css",
-        "scripts/delivery-ui-smoke.cjs",
-        "tests/design-system.test.mjs",
-        "scripts/audit-work-catalog.mjs"
-      ],
-      "expires": "2026-12-19T06:02:33.009Z"
-    },
-    "BUG-12": {
-      "agent": "Claude",
-      "branch": "fix/vin-copy-sr-only",
-      "paths": [
-        "src/vin-copy.css",
-        "tests/vin-copy-css.test.mjs"
-      ],
-      "expires": "2026-12-19T06:05:36.894Z"
     }
   },
   "history": [
@@ -4578,6 +4598,41 @@
       "agent": "Claude",
       "id": "BUG-12",
       "detail": "fix/vin-copy-sr-only src/vin-copy.css tests/vin-copy-css.test.mjs"
+    },
+    {
+      "at": "2026-12-19T05:38:49.805Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "RV-CLEAN-01",
+      "detail": "Linux Electron 34.5.8 + Xvfb (NIE Windows – brak środowiska; Windows pozostaje w QA-PC-1.1.23). PR #76 ec30486: npm test 262 CJS+245 MJS+audyt UI OK; vite build OK; test:catalog OK; ui-layout-audit 44 widoki/13 okienek OK; delivery-ui-smoke DELIVERY DESKTOP CONFIRMATION OK; perf-probe OK (Workshop LIVE 25 ms, Centrum zlecenia 46 ms, bezczynność Pulpit 17.6% CPU vs main 17.4% – bez regresji); ui-preview: znany .pendingbox jak na main; ze skryptem z #30 przechodzi m.in. WORKSHOP_LIVE_RADAR, pada na Szablonach ('3065') identycznie na main 7ce7713 – nieaktualna asercja #30, nie wada #76 (QA-09). Integracja #76+#32+#33 lokalnie: konflikt modify/delete src/order-workspace.jsx (rozwiązany usunięciem, brak innych odwołań), npm test 262+251 OK, build OK; KNOWN_UNREACHABLE w #33 zbędna, ale test przechodzi (pomija nieistniejące). Audyt usuniętych selektorów CSS: klasy aktywnego main.jsx (jobPartsFlow, centerPartActions, billedPart, linkedPartTag) i vin-copy.jsx (srOnly) miały style tylko w nieładowanym order-workspace.css – usunięcie nic nie zmienia w działaniu, ale ujawniło BUG-12 (PR #77). Werdykt: brak regresji #76. Następca dla Codex: PERF-01. Bez merge."
+    },
+    {
+      "at": "2026-12-19T05:38:49.805Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-12",
+      "detail": "PR #77 33c335b (fix/vin-copy-sr-only): .vinCopy .srOnly w src/vin-copy.css + tests/vin-copy-css.test.mjs (pada bez poprawki). npm test 262+246 OK, vite build OK (reguła w dist CSS), ui-layout-audit OK (Electron 34.5.8/Xvfb), Chromium: span statusu 189.75x18 -> 1x1 px. Następca RV-38 (Codex). Bez merge."
+    },
+    {
+      "at": "2026-12-19T05:38:49.805Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-38",
+      "detail": "Recenzja PR #77 (BUG-12 Kopiowanie VIN: ukryty komunikat statusu)"
+    },
+    {
+      "at": "2026-12-19T05:38:49.805Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "PERF-01",
+      "detail": "Pulpit (Hala): ~17% CPU w bezczynności przez nieskończone animacje CSS"
+    },
+    {
+      "at": "2026-12-19T05:38:49.805Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "QA-09",
+      "detail": "PR #30: odświeżenie asercji ui-preview do katalogu 1.1.24 (Szablony prac 3065)"
     }
   ]
 }
