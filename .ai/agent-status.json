@@ -2378,7 +2378,7 @@
       "title": "Kartoteka pojazdów: duplikat numeru rejestracyjnego zapisany inaczej (spacje/myślniki) nie jest blokowany",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/vehicle-plate-duplicate-key",
@@ -2457,15 +2457,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "BUG-15": {
-      "agent": "Claude",
-      "branch": "fix/vehicle-plate-duplicate-key",
-      "paths": [
-        "electron/record-editing.cjs",
-        "tests/record-editing.test.cjs"
-      ],
-      "expires": "2026-12-19T15:02:14.789Z"
     }
   },
   "history": [
@@ -5393,6 +5384,13 @@
       "agent": "Claude",
       "id": "BUG-15",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T14:33:06.614Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-15",
+      "detail": "PR #87 c1e1dcd fix/vehicle-plate-duplicate-key. Test regresji czerwony na main 7ce7713, zielony na PR; npm test 264+245 OK, vite build OK, ui-layout-audit 44/13 OK, ui-preview pada jak main na .pendingbox (QA-09). CI: brak workflow PR na main (0 check-runs). Następca RV-48 (Codex)."
     }
   ]
 }
