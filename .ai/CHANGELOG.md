@@ -126,3 +126,5 @@
 - 2026-12-19 Claude QA-13: PR #91 – audyt układu (ui-layout-audit) nie zgłasza już błędu kwoty dla nagłówków i zajawek z kanałów RSS na Pulpicie (tekst obcy, nie formatowany przez aplikację); wynik audytu nie zależy od bieżących newsów, a kwoty aplikacji nadal są sprawdzane. Następca RV-52 (Codex).
 
 - 2026-12-19 Claude BUG-19: PR #92 – usunięcie aktywnego zlecenia/pojazdu/klienta zwraca części wydane z magazynu na stan; podgląd z polami stock/payments. Następcy RV-53, UI-47.
+
+- 2026-12-19 Claude QA-14: sprawdzono łączne scalenie wszystkich 68 otwartych PR (#25–#92) z main – bez nowych konfliktów, wszystkie testy, build i audyt układu przechodzą; jedyna znana blokada scenariuszy UI to QA-09. Raport docs/qa/qa-14-integration.md.
