@@ -2163,7 +2163,7 @@
       "title": "Ustawienia › Grafika i Hala: błąd wczytania z przyciskiem Spróbuj ponownie, komunikat Zapisano znika po kolejnej zmianie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P3",
       "predecessor": null,
       "pr": null,
@@ -2243,6 +2243,16 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "UI-46": {
+      "agent": "Claude",
+      "branch": "ui/settings-panels-retry",
+      "paths": [
+        "src/graphics-settings-panel.jsx",
+        "src/hala/hala-settings-panel.jsx",
+        "tests/settings-panels-retry.test.mjs"
+      ],
+      "expires": "2026-12-19T09:04:51.582Z"
     }
   },
   "history": [
@@ -4911,6 +4921,13 @@
       "agent": "Claude",
       "id": "UI-46",
       "detail": "Kolejne niezależne zadanie po UI-45 (REVIEW); brak innej dostępnej pracy."
+    },
+    {
+      "at": "2026-12-19T08:34:51.582Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-46",
+      "detail": "ui/settings-panels-retry src/graphics-settings-panel.jsx src/hala/hala-settings-panel.jsx tests/settings-panels-retry.test.mjs"
     }
   ]
 }
