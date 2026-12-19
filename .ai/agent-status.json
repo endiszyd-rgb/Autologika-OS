@@ -2158,6 +2158,24 @@
       "depends": [],
       "scope": "Niezależna recenzja kodu i działania w pełnej aplikacji (Windows/Electron z prawdziwą usługą rozpoznawania mowy, jeśli dostępna): Przyjęcie, Zlecenie › Diagnoza, Terminarz – Enter przed dyktowaniem, „nowa linia/przecinek/dwukropek/znak zapytania” na początku i w środku, pisanie z klawiatury w trakcie dyktowania (abort + komunikat), kolejne DYKTUJ. Ocenić, czy przerwanie dyktowania przy pisaniu nie przeszkadza mechanikowi; PWA 430 px (Safari bez SpeechRecognition = przycisk wyłączony).",
       "acceptance": "Werdykt z dowodami w STATE (wersja, kroki); wady jako osobne zadania. Bez zgody na merge."
+    },
+    "UI-46": {
+      "title": "Ustawienia › Grafika i Hala: błąd wczytania z przyciskiem Spróbuj ponownie, komunikat Zapisano znika po kolejnej zmianie",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P3",
+      "predecessor": null,
+      "pr": null,
+      "branch": "ui/settings-panels-retry",
+      "paths": [
+        "src/graphics-settings-panel.jsx",
+        "src/hala/hala-settings-panel.jsx",
+        "tests/settings-panels-retry.test.mjs"
+      ],
+      "depends": [],
+      "scope": "GraphicsSettings: błąd api.system.graphics() = tylko tekst, brak ponowienia. HalaSettings: błąd api.settings.hala() = formularz nigdy się nie pokazuje, brak ponowienia; „Zapisano” zostaje po dalszych edycjach (mylące). Dodać Spróbuj ponownie i czyszczenie komunikatu przy edycji. Bez CSS, bez settings-screen.jsx (#41).",
+      "acceptance": "Test; npm test, vite build, ui-layout-audit OK; scenariusz z syntetycznym błędem. Bez merge."
     }
   },
   "claims": {
@@ -4886,6 +4904,13 @@
       "agent": "Claude",
       "id": "UI-45",
       "detail": "PR #81 b3996bb; npm test 262+251, vite build, ui-layout-audit 44/13 OK, ui-preview (#30) VOICE_ENTRY OK / znane :998; Chromium scenariusz OK; Windows nietestowany. Następca RV-42 (Codex)."
+    },
+    {
+      "at": "2026-12-19T08:34:49.164Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-46",
+      "detail": "Kolejne niezależne zadanie po UI-45 (REVIEW); brak innej dostępnej pracy."
     }
   ]
 }
