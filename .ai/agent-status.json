@@ -2510,9 +2510,9 @@
     },
     "QA-13": {
       "title": "ui-layout-audit zależny od zewnętrznych newsów (Pulpit): nagłówek RSS z kwotą „NNNN zł” wywołuje badMoney",
-      "owner": "Codex",
-      "backup": "Claude",
-      "status": "TODO",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
       "priority": "P3",
       "predecessor": "BUG-17",
       "branch": null,
@@ -2628,6 +2628,15 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "QA-13": {
+      "agent": "Claude",
+      "branch": "qa/layout-audit-external-news",
+      "paths": [
+        "scripts/layout-measure.cjs",
+        "tests/layout-measure.test.cjs"
+      ],
+      "expires": "2026-12-19T19:58:09.947Z"
     }
   },
   "history": [
@@ -5716,6 +5725,20 @@
       "agent": "Claude",
       "id": "BUG-18",
       "detail": "PR #90 e393936; test 7/8 czerwony na main, 8/8 zielony; npm test 270+245; vite build OK; ui-layout-audit 44/13 OK bez sieci; ui-preview (skrypt main) znany .pendingbox; następca RV-51 (Codex)"
+    },
+    {
+      "at": "2026-12-19T19:28:09.947Z",
+      "action": "reassign",
+      "agent": "Claude",
+      "id": "QA-13",
+      "detail": "Previous owner: Codex"
+    },
+    {
+      "at": "2026-12-19T19:28:09.947Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "QA-13",
+      "detail": "qa/layout-audit-external-news scripts/layout-measure.cjs tests/layout-measure.test.cjs"
     }
   ]
 }
