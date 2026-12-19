@@ -2641,7 +2641,7 @@
       "title": "Integracja otwartych PR #25-#92 na main 7ce7713 (po QA-12 doszły #89-#92): konflikty + pełne testy na połączonym drzewie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "QA-12",
       "scope": "Weryfikacja bez kodu aplikacji. Od QA-12 doszły PR #89-#92 (BUG-17..19, QA-13) i ewentualne nowe commity w starszych PR. git merge-tree każdego PR vs main i parami, sekwencyjny merge w lokalnej niepushowanej gałęzi wg przepisu QA-12, npm test, vite build, ui-layout-audit, ui-preview (skrypt #30, lokalnie 3065->3161). Wady rejestrować jako osobne zadania.",
@@ -2719,14 +2719,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "QA-14": {
-      "agent": "Claude",
-      "branch": "qa/integration-all-prs",
-      "paths": [
-        "docs/qa/qa-14-integration.md"
-      ],
-      "expires": "2026-12-19T22:01:10.824Z"
     }
   },
   "history": [
@@ -5920,6 +5912,13 @@
       "agent": "Claude",
       "id": "QA-14",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T21:36:07.110Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "QA-14",
+      "detail": "Integracja 68 PR #25-#92 na 7ce7713: #89-#92 0 konfliktow (vs main i parami), przepis QA-12 aktualny; polaczone drzewo e7f57b6 npm test 294+543 OK, vite build OK, ui-layout-audit 45/14 OK, ui-preview (#30) tylko QA-09 3065, z 3161 exit 0. Raport docs/qa/qa-14-integration.md. Nastepca: brak - bez wady, nowe PR maja recenzje RV-50..RV-53 (Codex)."
     }
   ]
 }
