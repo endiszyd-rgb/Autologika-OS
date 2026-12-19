@@ -2583,7 +2583,7 @@
       "title": "Trwałe usunięcie zlecenia/pojazdu/klienta: części wydane z magazynu do aktywnego zlecenia znikają ze stanu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/delete-order-restore-stock",
@@ -2662,6 +2662,15 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "BUG-19": {
+      "agent": "Claude",
+      "branch": "fix/delete-order-restore-stock",
+      "paths": [
+        "electron/entity-deletion.cjs",
+        "tests/entity-deletion.test.cjs"
+      ],
+      "expires": "2026-12-19T20:58:54.409Z"
     }
   },
   "history": [
@@ -5799,6 +5808,13 @@
       "agent": "Claude",
       "id": "BUG-19",
       "detail": "Self-registered: no eligible work (QA-09 waits on scripts/ui-preview.cjs under expired unresolved OS2-01 claim; QA-PC-1.1.23 needs Windows; rest = Codex reviews)."
+    },
+    {
+      "at": "2026-12-19T20:28:54.409Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-19",
+      "detail": "fix/delete-order-restore-stock electron/entity-deletion.cjs tests/entity-deletion.test.cjs"
     }
   ]
 }
