@@ -2332,6 +2332,25 @@
       "depends": [],
       "scope": "Niezależnie sprawdzić regułę slotNeedsCheck (PC i PWA): przypadki brzegowe – wizyty sprzed migracji bez appointment_resources, zmiana zasobów dodatkowych, zmiana kalendarza/pojemności zasobu po zapisie, ZAKONCZONY nadal zajmuje czas, powrót z ANULOWANY. Uruchomić npm test, vite build, ui-layout-audit oraz w aplikacji Terminarz: zapis z kolizją, potem anulowanie/zmiana statusu bez okna wyjątku; przesunięcie na zajęty termin nadal pyta. Bez merge.",
       "acceptance": "Wynik recenzji z dowodami w STATE i komentarz w #85; ewentualne poprawki jako commit na gałęzi PR po rezerwacji; brak merge."
+    },
+    "BUG-14": {
+      "title": "Edycja pozycji zlecenia (część/materiał): nieaktualny hours_snapshot cofa ilość i zwraca część na magazyn",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": null,
+      "branch": "fix/order-item-qty-snapshot",
+      "pr": null,
+      "paths": [
+        "electron/inventory-usage.cjs",
+        "electron/quote-approval.cjs",
+        "tests/inventory-usage.test.cjs",
+        "tests/quote-approval.test.cjs"
+      ],
+      "depends": [],
+      "scope": "updateOrderItem dla pozycji innych niż ROBOCIZNA zachowuje stary hours_snapshot/price_snapshot (druga edycja ilości zostawia poprzednią wartość), a edytor OrderItemEditor (main.jsx) czyta ilość z hours_snapshot -> ponowne otwarcie i zapis (np. samej ceny/opisu) cofa ilość i zwraca część na stan magazynu. Materiały/usługi z zaakceptowanej wyceny dostają hours_snapshot=0 (edytor pokazuje ilość 0). Sonda na main 7ce7713: wydanie 1 szt., edycja ->2, ->3, ponowny zapis z wartością edytora => qty 2, stan +1. Naprawa backendu: dla pozycji nie-robocizny hours_snapshot=NULL, price_snapshot=qty*cena; bez migracji danych. main.jsx (zablokowany przez OS2-01) = osobny następca.",
+      "acceptance": "Testy regresji czerwone na main, zielone na PR; npm test, vite build, ui-layout-audit; brak zmian w main.jsx i migracji danych; następca dla Codex (recenzja + odczyt ilości w edytorze po zwolnieniu main.jsx)."
     }
   },
   "claims": {
@@ -5249,6 +5268,13 @@
       "agent": "Claude",
       "id": "RV-46",
       "detail": "Następca BUG-13 (PR #85)"
+    },
+    {
+      "at": "2026-12-19T13:29:11.635Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-14",
+      "detail": "Zarejestrowane samodzielnie: brak dostępnej pracy (QA-09 czeka na scripts/ui-preview.cjs zablokowany wygasłą rezerwacją OS2-01, QA-PC-1.1.23 wymaga Windows, pozostałe TODO to recenzje Codex; brak zmian na main i PR od 12:33 UTC). Wada potwierdzona sondą."
     }
   ]
 }
