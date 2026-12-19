@@ -2235,7 +2235,7 @@
       "title": "Weryfikacja runtime nieprzetestowanych commitów ChatGPT na PR #60, #28, #43",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "RV-22,RV-01,RV-05",
       "pr": "#60,#28,#43",
@@ -2316,17 +2316,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "QA-10": {
-      "agent": "Claude",
-      "branch": "ui/order-contact-safe",
-      "paths": [
-        "src/communication-model.mjs",
-        "tests/communication-model.test.mjs",
-        "tests/quick-intake-model.test.mjs",
-        "tests/order-hub-model.test.mjs"
-      ],
-      "expires": "2026-12-19T11:04:15.728Z"
     }
   },
   "history": [
@@ -5100,6 +5089,13 @@
       "agent": "Claude",
       "id": "QA-10",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T10:37:55.665Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "QA-10",
+      "detail": "#60 ui/order-contact-safe 73eee79 (ChatGPT): npm test TZ=UTC/Europe/Warsaw 262+252 OK, build OK; wykryty błąd a40452f: zapisany reply_due_at w luce DST (2026-03-29T02:30) tracił termin i nigdy nie był przeterminowany -> poprawka d88acc5 (strictLocal:false przy odczycie) + test (pada na 73eee79). Po d88acc5: npm test 262+253 x2 TZ, vite build, ui-layout-audit 44/13 OK, ui-preview (skrypt #30) rc=0. #28 5650e77: npm test 262+245 x2 TZ, build, layout OK; ui-preview: QUICK_INTAKE_CUSTOMER_PICKER OK, potem znane .pendingbox (skrypt main). #43 ddb052d: npm test 262+251 x2 TZ, build, layout OK. TZ=America/New_York: 1 niezależny błąd 'news view, ticker and refresh label'. Następcy: istniejące RV-22 (Codex, recenzja #60 na d88acc5), RV-01, RV-05 – bez duplikatów. Windows nietestowany."
     }
   ]
 }
