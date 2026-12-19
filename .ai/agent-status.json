@@ -2470,7 +2470,7 @@
       "title": "Stan pojazdu: przypomnienie z terminem DZIŚ liczone jako „termin przekroczony” (−20 pkt); prognoza obsług przez 1–2 h po północy nie widzi przeterminowania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/vehicle-health-calendar-days",
@@ -2553,6 +2553,19 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "BUG-17": {
+      "agent": "Claude",
+      "branch": "fix/vehicle-health-calendar-days",
+      "paths": [
+        "electron/vehicle-health.cjs",
+        "src/platform/vehicle-health.mjs",
+        "electron/service-forecast.cjs",
+        "src/platform/service-forecast.mjs",
+        "tests/vehicle-health.test.cjs",
+        "tests/vehicle-health-calendar.test.mjs"
+      ],
+      "expires": "2026-12-19T17:58:37.261Z"
     }
   },
   "history": [
@@ -5571,6 +5584,13 @@
       "agent": "Claude",
       "id": "BUG-17",
       "detail": "Brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs pod wygasłą nierozwiązaną rezerwacją OS2-01; QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex. Wada potwierdzona sondą."
+    },
+    {
+      "at": "2026-12-19T17:28:37.261Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-17",
+      "detail": "fix/vehicle-health-calendar-days electron/vehicle-health.cjs src/platform/vehicle-health.mjs electron/service-forecast.cjs src/platform/service-forecast.mjs tests/vehicle-health.test.cjs tests/vehicle-health-calendar.test.mjs"
     }
   ]
 }
