@@ -2230,6 +2230,25 @@
       "depends": [],
       "scope": "Niezależna recenzja PR #83: Pulpit w PWA z ograniczonym łączem (DevTools throttling) i w Electron – dane pojawiają się mimo odpowiedzi >15 s, brak mnożenia zapytań; Spróbuj ponownie w trakcie wczytania; przypisanie stanowiska odświeża widok bez cofnięcia; Wydane dziś po północy. Tylko recenzja, bez edycji ścieżek PERF-02.",
       "acceptance": "Werdykt i dowody w STATE; wady jako osobne zadania. Bez zgody na merge."
+    },
+    "QA-10": {
+      "title": "Weryfikacja runtime nieprzetestowanych commitów ChatGPT na PR #60, #28, #43",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "RV-22,RV-01,RV-05",
+      "pr": "#60,#28,#43",
+      "branch": "ui/order-contact-safe,feature/vehicle-intake-quick-search,ui/order-hub-counters-overpaid",
+      "paths": [
+        "src/communication-model.mjs",
+        "tests/communication-model.test.mjs",
+        "tests/quick-intake-model.test.mjs",
+        "tests/order-hub-model.test.mjs"
+      ],
+      "depends": [],
+      "scope": "ChatGPT dopisał commity bez uruchomienia testów (brak sieci/npm): #60 a2a6e19,a53e5a5,a40452f,73eee79 (parseContactTime: daty ISO, luka DST), #28 5650e77 (test rankingu rejestracji), #43 17887d6,f15f3e3,ddb052d (testy nadpłaty). Uruchomić npm test (TZ=UTC i Europe/Warsaw), vite build, ui-layout-audit na HEAD każdego PR; naprawić tylko potwierdzone błędy w tych commitach (src/order-hub-model.mjs objęty OS2-01 – tylko raport). Nie zastępuje niezależnych recenzji RV-22/RV-01/RV-05.",
+      "acceptance": "Wyniki komend dla każdego HEAD w STATE; ewentualne poprawki jako commity na tych gałęziach; brak merge."
     }
   },
   "claims": {
@@ -5042,6 +5061,13 @@
       "agent": "ChatGPT",
       "id": "RV-22",
       "detail": "2026-12-19 ChatGPT RV-22: PR #60 a40452f4 rejects nonexistent local DST times; 73eee792 adds Warsaw spring-gap regression and draft validation. Node v22.16.0 available; git ls-remote exit 128 Could not resolve host: github.com; npm/Electron not executed. Existing RV-22 BLOCKED for Codex runtime verification; no duplicate successor or merge."
+    },
+    {
+      "at": "2026-12-19T10:27:45.905Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "QA-10",
+      "detail": "Commity ChatGPT na #60/#28/#43 bez uruchomionych testów (ChatGPT: brak sieci, npm nie wykonany). Brak innej dostępnej pracy dla Claude: QA-09 czeka na ui-preview.cjs (OS2-01 wygasła, nierozwiązana), QA-PC-1.1.23 wymaga Windows."
     }
   ]
 }
