@@ -2129,7 +2129,7 @@
       "title": "Dyktowanie notatek: nie gubić nowej linii, komendy interpunkcji na początku fragmentu, wielka litera po kropce, ręczna edycja w trakcie dyktowania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": null,
       "pr": null,
@@ -2209,6 +2209,16 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "UI-45": {
+      "agent": "Claude",
+      "branch": "ui/voice-entry-join",
+      "paths": [
+        "src/voice-entry.mjs",
+        "src/voice-entry.jsx",
+        "tests/voice-entry-join.test.mjs"
+      ],
+      "expires": "2026-12-19T08:58:29.892Z"
     }
   },
   "history": [
@@ -4849,6 +4859,13 @@
       "agent": "Claude",
       "id": "UI-45",
       "detail": "Brak dostępnej pracy: QA-09 czeka na scripts/ui-preview.cjs (OS2-01 wygasła, nierozwiązana), QA-PC-1.1.23 wymaga Windows; pozostałe TODO to recenzje Codex."
+    },
+    {
+      "at": "2026-12-19T08:28:29.892Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-45",
+      "detail": "ui/voice-entry-join src/voice-entry.mjs src/voice-entry.jsx tests/voice-entry-join.test.mjs"
     }
   ]
 }
