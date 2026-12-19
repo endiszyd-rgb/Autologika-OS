@@ -26,3 +26,18 @@ export function conflicts(rows) {
  for(const row of rows)for(const overlap of overlappingAppointments(rows,row)){result.add(row.id);result.add(overlap.id)}
  return result
 }
+export function dayLoad(rows,date,{bays=[],openingHour=8,closingHour=18}={}) {
+ const dayStart=new Date(date);dayStart.setHours(0,0,0,0)
+ const open=Number(openingHour),close=Number(closingHour)
+ const from=new Date(dayStart),to=new Date(dayStart)
+ from.setHours(Number.isFinite(open)?open:8,0,0,0);to.setHours(Number.isFinite(close)?close:18,0,0,0)
+ const bayCount=Math.max(0,Array.isArray(bays)?new Set(bays.filter(Boolean)).size:Number(bays)||0)
+ const capacityMinutes=to>from?Math.round((to-from)/60000)*bayCount:0
+ const minutes=(rows||[]).reduce((sum,row)=>{
+  if(row?.status==='ANULOWANY')return sum
+  const start=Math.max(new Date(row.start_at).getTime(),from.getTime()),end=Math.min(new Date(row.end_at).getTime(),to.getTime())
+  return Number.isFinite(start)&&Number.isFinite(end)&&end>start?sum+Math.round((end-start)/60000):sum
+ },0)
+ const ratio=capacityMinutes?minutes/capacityMinutes:0
+ return {minutes,capacityMinutes,ratio,level:!capacityMinutes?'none':ratio>=1?'full':ratio>=.75?'busy':'free'}
+}
