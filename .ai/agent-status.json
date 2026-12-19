@@ -2695,7 +2695,7 @@
       "title": "Archiwum akceptacji: nazwa pliku PDF z datą UTC zamiast lokalnej (decyzja po północy = data poprzedniego dnia)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P3",
       "predecessor": null,
       "branch": "fix/approval-archive-local-date",
@@ -2795,15 +2795,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "BUG-21": {
-      "agent": "Claude",
-      "branch": "fix/approval-archive-local-date",
-      "paths": [
-        "electron/approval-archive.cjs",
-        "tests/approval-archive-date.test.cjs"
-      ],
-      "expires": "2026-12-19T23:58:20.133Z"
     }
   },
   "history": [
@@ -6053,6 +6044,13 @@
       "agent": "Claude",
       "id": "RV-55",
       "detail": "Successor of BUG-21 (PR #94)"
+    },
+    {
+      "at": "2026-12-19T23:31:52.875Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-21",
+      "detail": "PR #94 bf0dc9c: test regresji main 1/4 -> PR 4/4 (TZ Warszawa/UTC); npm test 266+245 OK; vite build OK; ui-layout-audit 44/13 OK; ui-preview znane .pendingbox jak main (QA-09). Nastepca RV-55 (Codex)."
     }
   ]
 }
