@@ -2297,7 +2297,7 @@
       "title": "Terminarz: edycja/anulowanie/zakończenie wizyty zapisanej z jawnym wyjątkiem kolizji blokowane ponownym sprawdzeniem kolizji",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/appointment-unchanged-slot",
@@ -2378,6 +2378,17 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
+    },
+    "BUG-13": {
+      "agent": "Claude",
+      "branch": "fix/appointment-unchanged-slot",
+      "paths": [
+        "electron/appointments.cjs",
+        "tests/appointments.test.cjs",
+        "src/platform/pwa-schedule.mjs",
+        "tests/pwa-schedule.test.mjs"
+      ],
+      "expires": "2026-12-19T12:58:34.687Z"
     }
   },
   "history": [
@@ -5200,6 +5211,13 @@
       "agent": "Claude",
       "id": "BUG-13",
       "detail": "Zarejestrowane samodzielnie: brak dostępnej pracy (QA-09 czeka na OS2-01, QA-PC-1.1.23 wymaga Windows, reszta TODO to recenzje Codex); wada potwierdzona sondą"
+    },
+    {
+      "at": "2026-12-19T12:28:34.687Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-13",
+      "detail": "fix/appointment-unchanged-slot electron/appointments.cjs tests/appointments.test.cjs src/platform/pwa-schedule.mjs tests/pwa-schedule.test.mjs"
     }
   ]
 }
