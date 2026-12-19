@@ -2286,7 +2286,7 @@
         "src/hala/hala-refresh.mjs",
         "tests/hala-refresh.test.mjs"
       ],
-      "expires": "2026-12-19T09:58:18.650Z"
+      "expires": "2026-12-19T09:59:19.696Z"
     }
   },
   "history": [
@@ -4990,6 +4990,13 @@
       "agent": "Claude",
       "id": "PERF-02",
       "detail": "perf/hala-refresh-gate src/hala/use-hala.js src/hala/hala-refresh.mjs tests/hala-refresh.test.mjs"
+    },
+    {
+      "at": "2026-12-19T09:29:19.696Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "PERF-02",
+      "detail": ""
     }
   ]
 }
