@@ -2531,7 +2531,7 @@
       "title": "Import dokumentu dostawy (OCR): kwoty ≥1000 zł z separatorem tysięcy („1 234,56”, „1.234,56”) obcinane do 234,56 bez ostrzeżenia",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/delivery-ocr-thousands",
@@ -2628,15 +2628,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "BUG-18": {
-      "agent": "Claude",
-      "branch": "fix/delivery-ocr-thousands",
-      "paths": [
-        "shared/delivery-document-parser.cjs",
-        "tests/delivery-document-thousands.test.cjs"
-      ],
-      "expires": "2026-12-19T19:00:19.312Z"
     }
   },
   "history": [
@@ -5718,6 +5709,13 @@
       "agent": "Claude",
       "id": "RV-51",
       "detail": "Następca BUG-18 (recenzja #90)"
+    },
+    {
+      "at": "2026-12-19T18:32:55.533Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-18",
+      "detail": "PR #90 e393936; test 7/8 czerwony na main, 8/8 zielony; npm test 270+245; vite build OK; ui-layout-audit 44/13 OK bez sieci; ui-preview (skrypt main) znany .pendingbox; następca RV-51 (Codex)"
     }
   ]
 }
