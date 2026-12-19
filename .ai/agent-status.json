@@ -2636,7 +2636,7 @@
         "scripts/layout-measure.cjs",
         "tests/layout-measure.test.cjs"
       ],
-      "expires": "2026-12-19T19:58:09.947Z"
+      "expires": "2026-12-19T19:59:07.631Z"
     }
   },
   "history": [
@@ -5739,6 +5739,13 @@
       "agent": "Claude",
       "id": "QA-13",
       "detail": "qa/layout-audit-external-news scripts/layout-measure.cjs tests/layout-measure.test.cjs"
+    },
+    {
+      "at": "2026-12-19T19:29:07.631Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "QA-13",
+      "detail": ""
     }
   ]
 }
