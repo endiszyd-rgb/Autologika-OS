@@ -3,8 +3,9 @@ import React,{useEffect,useState} from 'react'
 // Ustawienia → Grafika i animacje (tylko aplikacja Windows; PWA nie ma tych metod i panel się nie pokazuje)
 export function GraphicsSettings({api,Panel}){
  const[state,setState]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('')
+ const[attempt,setAttempt]=useState(0)
  const available=Boolean(api.system?.graphics)
- useEffect(()=>{if(!available)return;let active=true;api.system.graphics().then(next=>active&&setState(next)).catch(reason=>active&&setError(String(reason?.message||reason)));return()=>{active=false}},[api,available])
+ useEffect(()=>{if(!available)return;let active=true;setError('');api.system.graphics().then(next=>active&&setState(next)).catch(reason=>active&&setError(`Nie udało się sprawdzić trybu grafiki: ${reason?.message||reason}`));return()=>{active=false}},[api,available,attempt])
  if(!available)return null
  const toggle=async()=>{
   setBusy(true);setError('')
@@ -14,7 +15,7 @@ export function GraphicsSettings({api,Panel}){
  }
  const restart=async()=>{setBusy(true);try{await api.system.relaunch()}catch(reason){setBusy(false);setError(`Nie udało się uruchomić ponownie: ${reason?.message||reason}`)}}
  return <Panel title="Grafika i animacje">
-  {!state?<p className="muted">{error||'Sprawdzam tryb grafiki…'}</p>:<>
+  {!state?(error?<div className="warnbox" role="alert">{error} <button type="button" onClick={()=>setAttempt(value=>value+1)}>Spróbuj ponownie</button></div>:<p className="muted">Sprawdzam tryb grafiki…</p>):<>
    <div className="notice"><b>{state.activeHardwareAcceleration?'Płynna grafika (akceleracja GPU) jest włączona':'Tryb zgodności grafiki jest włączony'}</b><span>{state.activeHardwareAcceleration?'Animacje i przejścia rysuje karta graficzna. Jeśli zobaczysz czarne lub migające okno, włącz tryb zgodności.':'Obraz rysuje procesor — działa na każdym sterowniku, ale animacje mogą się przycinać.'}</span></div>
    {state.autoDisabled&&<div className="warnbox" role="status">Tryb zgodności włączył się automatycznie: {state.reason||'proces grafiki ulegał awariom.'} Możesz spróbować ponownie włączyć płynną grafikę.</div>}
    {state.systemReducedMotion&&<div className="warnbox" role="status">Windows ma wyłączone efekty animacji (Ustawienia systemu → Ułatwienia dostępu → Efekty wizualne → Efekty animacji). AutoLogika to respektuje i ogranicza animacje — włącz je w systemie, aby zobaczyć pełne przejścia.</div>}
