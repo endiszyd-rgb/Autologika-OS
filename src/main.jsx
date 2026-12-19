@@ -79,6 +79,7 @@ const Care=lazyNamed(()=>import('./care.jsx'),'Care')
 const Finance=lazyNamed(()=>import('./company-screens.jsx'),'Finance')
 const Documents=lazyNamed(()=>pwaMode?import('./platform/pwa-documents.jsx'):import('./company-screens.jsx'),'Documents')
 const Employees=lazyNamed(()=>import('./company-screens.jsx'),'Employees')
+const OrderCommunicationPanel=lazyNamed(()=>import('./communication-panel.jsx'),'CommunicationPanel')
 const Settings=lazyNamed(()=>import('./settings-screen.jsx'),'Settings')
 const WorkshopLive=lazyNamed(()=>import('./operations-screens.jsx'),'WorkshopLive')
 const HalaPage=lazyNamed(()=>import('./hala/HalaPage.jsx'),'HalaPage')
@@ -515,22 +516,7 @@ function VehicleIntakePanel({d,setD,picker=null,mileageState=null}){
  </div></Panel>
 }
 
-function CommunicationPanel({order,rows,reload}){
- const[d,setD]=useState({direction:'OUT',channel:'SMS',message:'',contact_name:order.customer||'',needs_reply:false,reply_due_at:''}),[templates,setTemplates]=useState([]),[templateId,setTemplateId]=useState('')
- useEffect(()=>{api.templates.list().then(setTemplates)},[])
- const fill=t=>{
-   const body=t.body.replaceAll('{auto}',`${order.make||''} ${order.model||''}`.trim()).replaceAll('{rej}',order.plate||'').replaceAll('{kwota}',money(order.total)).replaceAll('{imie}',(order.customer||'').split(' ')[0]||'')
-   setTemplateId(String(t.id));setD({...d,message:body,channel:'SMS'})
- }
- const add=async()=>{if(!d.message.trim())return;await api.communications.add(order.id,d);setD({...d,message:'',needs_reply:false,reply_due_at:''});reload()}
- const sms=async()=>{if(!d.message.trim())return;await api.system.openSms(order.phone,d.message)}
- return <Panel title="Kontakt z klientem">
-   <div className="contactTop"><button className="phoneBig" onClick={()=>api.system.openPhone(order.phone)}>☎ {formatPhone(order.phone)||'brak telefonu'}</button><select value={templateId} onChange={e=>{const t=templates.find(x=>String(x.id)===e.target.value);if(t)fill(t)}}><option value="">— wybierz gotowy szablon —</option>{templates.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></div>
-   <div className="commCompose"><select value={d.direction} onChange={e=>setD({...d,direction:e.target.value})}><option value="OUT">→ wychodząca</option><option value="IN">← przychodząca</option></select><select value={d.channel} onChange={e=>setD({...d,channel:e.target.value})}><option>TELEFON</option><option>SMS</option><option>EMAIL</option><option>OSOBISCIE</option></select><input placeholder="Osoba" value={d.contact_name} onChange={e=>setD({...d,contact_name:e.target.value})}/><textarea placeholder="Co ustalono / wysłano / odebrano…" value={d.message} onChange={e=>setD({...d,message:e.target.value})}/><label className="replyCheck"><input type="checkbox" checked={d.needs_reply} onChange={e=>setD({...d,needs_reply:e.target.checked})}/> oczekujemy odpowiedzi klienta</label>{d.needs_reply&&<label>Przypomnij, jeśli brak odpowiedzi<input type="datetime-local" value={d.reply_due_at} onChange={e=>setD({...d,reply_due_at:e.target.value})}/></label>}<div className="commButtons"><button onClick={()=>api.system.copyText(d.message)}>Kopiuj</button><button onClick={sms}>Otwórz SMS</button><button className="primary" onClick={add}>Zapisz kontakt</button></div></div>
-   <div className="commList">{rows.length?rows.map(x=><div className={'comm '+x.direction.toLowerCase()} key={x.id}><div><b>{x.direction==='OUT'?'→':'←'} {x.channel}</b><span>{new Date(x.created_at).toLocaleString('pl-PL')} · {x.contact_name||order.customer}</span></div><p>{x.message}</p>{x.needs_reply&&!x.resolved?<><small className={x.reply_due_at&&new Date(x.reply_due_at)<new Date()?'overdue':''}>{x.reply_due_at?`odpowiedź do ${new Date(x.reply_due_at).toLocaleString('pl-PL')}`:'oczekujemy odpowiedzi'}</small><button onClick={()=>api.communications.resolve(x.id).then(reload)}>✓ odpowiedź otrzymana</button></>:x.needs_reply?<em>zamknięte</em>:null}</div>):<Empty text="Brak zapisanej komunikacji."/>}</div>
- </Panel>
-}
-
+function CommunicationPanel(props){return <React.Suspense fallback={<Loading label="Wczytuję kontakt z klientem…" compact/>}><OrderCommunicationPanel {...props} api={api} Panel={Panel} Empty={Empty} money={money}/></React.Suspense>}
 
 function ApprovalEvidenceModal({row,close,reload}){
  let snapshot={};try{snapshot=JSON.parse(row.snapshot_json||'{}')}catch{}

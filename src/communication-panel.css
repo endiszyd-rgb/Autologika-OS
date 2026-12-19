@@ -1,0 +1,16 @@
+/* Zakładka „Kontakt” – uzupełnia reguły .commCompose/.comm ze styles.css */
+.commCompose{margin-bottom:10px}
+.commReplyDue,.commIssues,.commWarnings{grid-column:1/-1}
+.commReplyDue{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.commReplyDue>label{display:grid;gap:4px;min-width:220px}
+.commReplyPresets{display:flex;flex-wrap:wrap;gap:6px}
+.commReplyPresets button{min-height:34px;padding:4px 10px;font-size:12px}
+.commIssues,.commWarnings{margin:0;padding:8px 12px 8px 28px;font-size:12px;line-height:1.45}
+.commWarnings{border:1px solid #6e5a1f;border-radius:8px;background:#241d0b;color:#e7cb72}
+.commStatus{display:inline-block;margin:0 0 10px}
+.commTemplatesError{margin:-4px 0 10px;font-size:12px}
+.commPendingCount{font-size:12px}
+.commPendingCount.pending{color:#e37993}
+.comm button:disabled,.commButtons button:disabled,.phoneBig:disabled{opacity:.55;cursor:not-allowed}
+.comm time{font-variant-numeric:tabular-nums}
+@media(max-width:900px){.commReplyDue>label{min-width:0;flex:1 1 100%}.commButtons button{flex:1 1 auto;min-height:44px}}
