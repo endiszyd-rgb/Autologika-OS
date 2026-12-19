@@ -124,3 +124,5 @@
 - 2026-12-19 Claude BUG-17: PR #89 – Stan pojazdu nie oznacza już przypomnienia z terminem na dziś jako „termin przekroczony” (−20 pkt), a prognoza obsług przeterminowuje wczorajszy termin zaraz po lokalnej północy; dni kalendarzowe jak w Autologika Care, PC i PWA. Następcy RV-50, QA-13 (Codex).
 - 2026-12-19 Claude BUG-18: PR #90 – import dokumentu dostawy (OCR, PC i PWA) nie obcina już kwot ≥1000 zł zapisanych z separatorem tysięcy („1 234,56”, „1.234,56”), które wcześniej trafiały na magazyn jako 234,56 bez ostrzeżenia; suma dokumentu i polishNumber rozumieją separatory.
 - 2026-12-19 Claude QA-13: PR #91 – audyt układu (ui-layout-audit) nie zgłasza już błędu kwoty dla nagłówków i zajawek z kanałów RSS na Pulpicie (tekst obcy, nie formatowany przez aplikację); wynik audytu nie zależy od bieżących newsów, a kwoty aplikacji nadal są sprawdzane. Następca RV-52 (Codex).
+
+- 2026-12-19 Claude BUG-19: PR #92 – usunięcie aktywnego zlecenia/pojazdu/klienta zwraca części wydane z magazynu na stan; podgląd z polami stock/payments. Następcy RV-53, UI-47.

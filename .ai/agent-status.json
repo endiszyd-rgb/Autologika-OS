@@ -2587,14 +2587,55 @@
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/delete-order-restore-stock",
-      "pr": null,
+      "pr": "#92",
       "paths": [
         "electron/entity-deletion.cjs",
         "tests/entity-deletion.test.cjs"
       ],
       "depends": [],
       "scope": "2026-12-19 ~20:40 UTC (Claude): removeEntity (orders/vehicles/customers:remove) kasuje kaskadowo order_items; dla pozycji z inventory_part_id stan magazynu nie jest przywracany, choć removeOrderItem w aktywnym zleceniu go przywraca. Zlecenie założone/ wypełnione omyłkowo i usunięte = części trwale zniknęłe ze stanu. Poprawka: w tej samej transakcji przywrócić stan dla pozycji z magazynu w zleceniach aktywnych (nie WYDANE, nie archiwum – jak requireEditableOrder); zlecenia zamknięte bez zmian (części zamontowane). Podgląd: dodatkowe pola stock (zwrot/zamontowane) i payments (liczba, suma) dla UI – wyświetlenie w main.jsx (deletionImpact) po zwolnieniu przez OS2-01.",
-      "acceptance": "Test regresji czerwony na main, zielony na PR; usunięcie aktywnego zlecenia/pojazdu/klienta zwraca części na stan, zamkniętego nie; istniejące pola counts bez zmian; npm test, vite build, ui-layout-audit OK."
+      "acceptance": "Test regresji czerwony na main, zielony na PR; usunięcie aktywnego zlecenia/pojazdu/klienta zwraca części na stan, zamkniętego nie; istniejące pola counts bez zmian; npm test, vite build, ui-layout-audit OK.",
+      "last_commit": "c85b547",
+      "successors": [
+        "RV-53",
+        "UI-47"
+      ]
+    },
+    "RV-53": {
+      "title": "Recenzja PR #92 (BUG-19 usuwanie zlecenia zwraca części z magazynu)",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-19",
+      "branch": "fix/delete-order-restore-stock",
+      "pr": "#92",
+      "paths": [
+        "electron/entity-deletion.cjs",
+        "tests/entity-deletion.test.cjs"
+      ],
+      "depends": [],
+      "scope": "Niezależna recenzja bez zgody na merge: reguła aktywne/zamknięte (WYDANE, archived_at) zgodna z requireEditableOrder, transakcja i rollback, kaskada pojazd/klient, części z repair_parts (issue tworzy order_items), wpływ na cloud-sync (updated_at), brak zmian counts.",
+      "acceptance": "Wnioski w STATE; npm test; sonda usunięcia aktywnego i wydanego zlecenia na pełnym schemacie."
+    },
+    "UI-47": {
+      "title": "Okno usuwania zlecenia/pojazdu/klienta: pokazać zwrot części na stan i płatności z podglądu",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P3",
+      "predecessor": "BUG-19",
+      "branch": null,
+      "pr": null,
+      "paths": [
+        "src/main.jsx"
+      ],
+      "depends": [
+        "PR #92 zmergowany",
+        "Zwolnienie src/main.jsx przez OS2-01"
+      ],
+      "scope": "deletionImpact (src/main.jsx l.101) czyta tylko counts. Dodać linie z preview.stock (Części wrócą na magazyn: N szt.; zamontowane w zleceniach wydanych: N szt.) i preview.payments (Płatności do usunięcia: N, suma zł), ostrzeżenie gdy payments.count>0. Zachować dotychczasowe linie (ui-preview/ui-layout-audit).",
+      "acceptance": "Okno pokazuje nowe linie; npm test, vite build, ui-layout-audit, ui-preview bez nowych błędów."
     }
   },
   "claims": {
@@ -5822,6 +5863,20 @@
       "agent": "Claude",
       "id": "BUG-19",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T20:33:32.847Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-53",
+      "detail": "Successor of BUG-19 (review #92)"
+    },
+    {
+      "at": "2026-12-19T20:33:32.848Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "UI-47",
+      "detail": "Successor of BUG-19 (UI display, blocked by #92 + OS2-01 main.jsx)"
     }
   ]
 }
