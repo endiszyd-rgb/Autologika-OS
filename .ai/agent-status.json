@@ -2417,7 +2417,7 @@
       "title": "Części zamawiane: dwie identyczne pozycje (nazwa/ilość/koszt) oznaczone jako ZAMONTOWANE naliczane w zleceniu tylko raz",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/job-part-install-billing-match",
@@ -2496,15 +2496,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "BUG-16": {
-      "agent": "Claude",
-      "branch": "fix/job-part-install-billing-match",
-      "paths": [
-        "electron/job-part-installation.cjs",
-        "tests/job-part-installation.test.cjs"
-      ],
-      "expires": "2026-12-19T16:00:10.849Z"
     }
   },
   "history": [
@@ -5467,6 +5458,13 @@
       "agent": "Claude",
       "id": "BUG-16",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T15:32:54.641Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-16",
+      "detail": "PR #88 0c3d281 fix/job-part-install-billing-match. 2 testy regresji czerwone na main 7ce7713, zielone na PR; npm test 265+245 OK, vite build OK, ui-layout-audit 44/13 OK, ui-preview jak main (.pendingbox). Następca RV-49 (Codex)."
     }
   ]
 }
