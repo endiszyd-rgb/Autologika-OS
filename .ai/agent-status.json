@@ -2474,7 +2474,7 @@
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/vehicle-health-calendar-days",
-      "pr": null,
+      "pr": "#89",
       "paths": [
         "electron/vehicle-health.cjs",
         "src/platform/vehicle-health.mjs",
@@ -2485,7 +2485,47 @@
       ],
       "depends": [],
       "scope": "vehicle-health reminderUrgency liczy dni jako floor((Date.parse(due_date) [UTC północ] − now)/doba) → przypomnienie z due_date = dziś daje −1 przez cały dzień (od 01:00 czasu PL) → „termin przekroczony”, kara 20 pkt zamiast 12, podczas gdy Care (service-reminders.cjs) pokazuje SOON. service-forecast urgency: ceil z UTC → po lokalnej północy (00:00–01:00/02:00 PL) wczorajszy termin nadal SOON, Care już OVERDUE. Sonda TZ=Europe/Warsaw na main 7ce7713 potwierdza. Naprawa: dni kalendarzowe wg lokalnej daty (jak service-reminders.cjs), parytet PC/PWA.",
-      "acceptance": "Test regresji pada na main i przechodzi na gałęzi (Europe/Warsaw i UTC); parytet cjs/mjs; npm test, vite build, ui-layout-audit; PR bez automatycznego merge."
+      "acceptance": "Test regresji pada na main i przechodzi na gałęzi (Europe/Warsaw i UTC); parytet cjs/mjs; npm test, vite build, ui-layout-audit; PR bez automatycznego merge.",
+      "successor": "RV-50"
+    },
+    "RV-50": {
+      "title": "Recenzja PR #89 (BUG-17 Stan pojazdu/prognoza: terminy przypomnień w dniach kalendarzowych)",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-17",
+      "branch": "fix/vehicle-health-calendar-days",
+      "pr": "#89",
+      "paths": [
+        "electron/vehicle-health.cjs",
+        "src/platform/vehicle-health.mjs",
+        "electron/service-forecast.cjs",
+        "src/platform/service-forecast.mjs",
+        "tests/vehicle-health-calendar.test.mjs"
+      ],
+      "depends": [],
+      "scope": "Niezależna recenzja #89 bez zgody na merge: (1) czy lokalna data procesu (Electron main / przeglądarka PWA) jest właściwą „datą warsztatu”; (2) due_date jako pełny znacznik czasu (PWA/Supabase) – pierwsze 10 znaków vs data lokalna; (3) prognoza z historii: isoDate(addMonths) liczone w UTC z closed_at SQLite – czy termin nie przesuwa się o dzień; (4) zgodność z Care (service-reminders.cjs) i src/care-model.mjs.",
+      "acceptance": "Wnioski w STATE; npm test w TZ=UTC i Europe/Warsaw; ewentualny dodatkowy test; brak automatycznego merge."
+    },
+    "QA-13": {
+      "title": "ui-layout-audit zależny od zewnętrznych newsów (Pulpit): nagłówek RSS z kwotą „NNNN zł” wywołuje badMoney",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P3",
+      "predecessor": "BUG-17",
+      "branch": null,
+      "pr": null,
+      "paths": [
+        "scripts/ui-layout-audit.cjs",
+        "scripts/layout-measure.cjs"
+      ],
+      "depends": [
+        "Zwolnienie scripts/ui-layout-audit.cjs przez OS2-01 (rezerwacja wygasła 2026-12-18T23:45Z, nierozwiązana)"
+      ],
+      "scope": "2026-12-19 ~17:30 UTC (Claude, BUG-17): ui-layout-audit z dostępem do sieci padł: „Pulpit · badMoney · small.「Radca prawny Karol Hojda kwestionuje man」” – tekst z żywego kanału RSS (shared/news-feed.cjs, IPC news:feed). Ten sam build bez sieci (unshare -rn) = 44/13 OK. Audyt nie powinien zależeć od treści zewnętrznych: podstawić stały kanał newsów w teście albo wyłączyć badMoney dla elementów ticker/news (tekst obcy, nie formatowany przez aplikację).",
+      "acceptance": "ui-layout-audit deterministyczny z siecią i bez; reguła badMoney nadal łapie kwoty formatowane przez aplikację; brak zmian w produkcyjnym pobieraniu newsów."
     }
   },
   "claims": {
@@ -5598,6 +5638,20 @@
       "agent": "Claude",
       "id": "BUG-17",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T17:35:30.648Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-50",
+      "detail": "Następca BUG-17 (recenzja #89)"
+    },
+    {
+      "at": "2026-12-19T17:35:30.648Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "QA-13",
+      "detail": "Wykryte przy BUG-17: audyt układu zależny od żywego RSS"
     }
   ]
 }
