@@ -1801,7 +1801,7 @@
       "title": "Niezależna weryfikacja katalogu remontów automatu 1.1.24",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "CAT-AT-20261216",
       "scope": "Independent post-release review: in catalog and price book find friction/steel/valve body/DSG/CVT jobs using Polish and ASCII; add overhaul package and standalone labor to synthetic order; verify workshop-rate calculation, editable times, saved price overrides, clear exclusions and no inadvertent duplicate package charges. No OEM book-time claim; distinguish CVT from hybrid e-CVT and external converter-service coordination time. Existing QA-PC-1.1.23 covers installed updater; reuse it for upgrade checks rather than duplicate. No customer data. Defects as separate task/PR, no automatic new release.",
@@ -1809,12 +1809,16 @@
         "src/work-catalog-automatic.js",
         "tests/work-catalog-automatic.test.mjs"
       ],
-      "branch": "release/windows-pc",
-      "pr": null,
+      "branch": "fix/at-catalog-search-synonyms",
+      "pr": "#78",
       "depends": [
         "v1.1.24 published (satisfied)"
       ],
-      "acceptance": "Record independent catalog/quote UI verdict and evidence in STATE; edge cases as tests or defect tasks; do not claim installed Windows or live customer data was tested unless actually verified."
+      "acceptance": "Record independent catalog/quote UI verdict and evidence in STATE; edge cases as tests or defect tasks; do not claim installed Windows or live customer data was tested unless actually verified.",
+      "lastCommit": "34d9e51",
+      "evidence": "PR #78 34d9e51 (fix/at-catalog-search-synonyms). Wada: tarczki stalowe / tarczek stalowych / plytki stalowe / tarcze stalowe / płytki cierne / pasek cvt → 0 wyników; poprawione searchTerms 3 prac + test (pada bez poprawki). Weryfikacja: 46 prac/96 wariantów, unikalne ID, brak cen domyślnych; calculateLabor 12h×200=2400, ×1.2×1.1=3168, 0.7h×185=129.50, brak stawki = jawny błąd; override 14.5h/3500 → WORKSHOP_OVERRIDE/WORKSHOP; CVT vs e-CVT i usługa zewnętrzna konwertera opisane. Do decyzji Andreasa: zdanie „nie naliczać ponownie” w customer_description pakietu remontu (tekst dla klienta); brak ostrzeżenia UI przy pakiet + praca składowa. npm test 262+246 OK, vite build OK, test:catalog 3161 wariantów 0 duplikatów (exit 1 jak na main – variants_without_price, poprawiane w #76). Nie testowano instalacji Windows ani danych klientów. Następca RV-39 (Codex). Bez merge.",
+      "successor": "RV-39",
+      "next_action": "RV-39 recenzja Codex; Andreas: decyzja o tekście dla klienta i merge."
     },
     "CLEAN-01": {
       "title": "Usunięcie nieużywanych widoków i naprawa odwołań po migracji na Halę i Centrum zlecenia",
@@ -2052,6 +2056,23 @@
       ],
       "scope": "Skrypt z #30 na main 7ce7713 i na #76 pada w ui-preview.cjs:998: .ptStats nie zawiera 3065 (katalog powiększony w 1.1.24). Zaktualizować liczbę (i ewentualnie kolejne asercje), zrebase/merge #30 z main, uruchomić pełne ui-preview.",
       "acceptance": "ui-preview.cjs z #30 przechodzi do końca na aktualnym main (Electron/Xvfb); CI-02 może wtedy zdjąć continue-on-error."
+    },
+    "RV-39": {
+      "title": "Recenzja PR #78 (katalog automatu: wyszukiwanie tarczek stalowych/ciernych i paska CVT)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "RV-CAT-AT-20261216",
+      "pr": "#78",
+      "branch": "fix/at-catalog-search-synonyms",
+      "paths": [
+        "src/work-catalog-automatic.js",
+        "tests/work-catalog-automatic.test.mjs"
+      ],
+      "depends": [],
+      "scope": "Niezależna recenzja #78 w UI (Electron/PWA): Zlecenie › Dodaj pracę z katalogu i Cennik – zapytania tarczki stalowe, płytki cierne, pasek cvt, tarczki cierne (bez przekładek stalowych). Oceń zgłoszone kwestie: tekst „nie naliczać ponownie” w customer_description pakietu i brak ostrzeżenia przy dodaniu pakietu remontu + pracy składowej – ewentualnie zaproponuj osobne zadanie (main.jsx zajęty przez OS2-01). Bez zgody na merge.",
+      "acceptance": "Werdykt i dowody w STATE; wady jako osobne zadania. Nie oznacza zgody na merge."
     }
   },
   "claims": {
@@ -2119,15 +2140,6 @@
         "scripts/pwa-audit-fixture.cjs"
       ],
       "expires": "2026-12-18T23:45:09.901Z"
-    },
-    "RV-CAT-AT-20261216": {
-      "agent": "Claude",
-      "branch": "release/windows-pc",
-      "paths": [
-        "src/work-catalog-automatic.js",
-        "tests/work-catalog-automatic.test.mjs"
-      ],
-      "expires": "2026-12-19T06:09:58.928Z"
     }
   },
   "history": [
@@ -4656,6 +4668,20 @@
       "agent": "Claude",
       "id": "RV-CAT-AT-20261216",
       "detail": ""
+    },
+    {
+      "at": "2026-12-19T05:41:17.572Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "RV-CAT-AT-20261216",
+      "detail": "PR #78 34d9e51 (fix/at-catalog-search-synonyms). Wada: tarczki stalowe / tarczek stalowych / plytki stalowe / tarcze stalowe / płytki cierne / pasek cvt → 0 wyników; poprawione searchTerms 3 prac + test (pada bez poprawki). Weryfikacja: 46 prac/96 wariantów, unikalne ID, brak cen domyślnych; calculateLabor 12h×200=2400, ×1.2×1.1=3168, 0.7h×185=129.50, brak stawki = jawny błąd; override 14.5h/3500 → WORKSHOP_OVERRIDE/WORKSHOP; CVT vs e-CVT i usługa zewnętrzna konwertera opisane. Do decyzji Andreasa: zdanie „nie naliczać ponownie” w customer_description pakietu remontu (tekst dla klienta); brak ostrzeżenia UI przy pakiet + praca składowa. npm test 262+246 OK, vite build OK, test:catalog 3161 wariantów 0 duplikatów (exit 1 jak na main – variants_without_price, poprawiane w #76). Nie testowano instalacji Windows ani danych klientów. Następca RV-39 (Codex). Bez merge."
+    },
+    {
+      "at": "2026-12-19T05:41:17.572Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-39",
+      "detail": "Recenzja PR #78 (katalog automatu: wyszukiwanie tarczek stalowych/ciernych i paska CVT)"
     }
   ]
 }
