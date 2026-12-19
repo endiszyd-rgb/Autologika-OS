@@ -2670,7 +2670,7 @@
         "electron/entity-deletion.cjs",
         "tests/entity-deletion.test.cjs"
       ],
-      "expires": "2026-12-19T20:58:54.409Z"
+      "expires": "2026-12-19T21:00:29.155Z"
     }
   },
   "history": [
@@ -5815,6 +5815,13 @@
       "agent": "Claude",
       "id": "BUG-19",
       "detail": "fix/delete-order-restore-stock electron/entity-deletion.cjs tests/entity-deletion.test.cjs"
+    },
+    {
+      "at": "2026-12-19T20:30:29.155Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-19",
+      "detail": ""
     }
   ]
 }
