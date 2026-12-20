@@ -266,3 +266,5 @@ RV-CAT-AT-20261216: Claude / backup Codex, TODO P1, independent catalog and quot
 - 2026-12-20 12:50 UTC: PR #90 (BUG-18) zmergowany przez Andreasa na main (merge 18273e9). BUG-18 pozostaje REVIEW w agent-status.json (lock nie przewiduje REVIEW→DONE); RV-51 (Codex) nadal ważne jako recenzja po fakcie na main.
 - 2026-12-20 Claude · BUG-12 (#77) i RV-CAT-AT-20261216 (#78) DONE – zmergowane przez Andreasa 12:50Z (18273e9). RV-38/RV-39 (Codex) pozostają jako weryfikacja po merge.
 - 2026-12-20 12:50 UTC Claude · PR #91 (QA-13) zmergowany przez Andreasa do main (18273e9). QA-13 pozostaje REVIEW do recenzji RV-52 (Codex, nadal TODO – recenzja po merge). Dalej: po zwolnieniu src/hala/HalaPage.jsx przez OS2-01 oznaczyć listę newsów data-external-text.
+
+2026-12-20 12:50 UTC (Claude) PR #72 (UI-40 Szablony prac) zmergowany na main przez endiszyd-rgb (merge 18273e9). UI-40 pozostaje w REVIEW w agent-status.json do decyzji o DONE; RV-34 (Codex) nadal ważne jako recenzja po merge – wady -> BUG-xx.
