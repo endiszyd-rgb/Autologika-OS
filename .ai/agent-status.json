@@ -1913,7 +1913,7 @@
       "title": "AutoLogika OS 2.0 — integracja modułów, działania warsztatowe i weryfikacja wspólnej wersji",
       "owner": "Codex",
       "backup": "Claude",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "priority": "P1",
       "branch": "feature/workshop-operations-2",
       "paths": [
@@ -2728,73 +2728,46 @@
       "depends": [],
       "scope": "Recenzja bez zgody na merge: localDecisionDate (ISO z Z/offsetem, SQLite bez strefy jako UTC, błędna data -> dziś), zgodność z cloud-sync.cjs archivePdf/chooseDestination (ponowna archiwizacja istniejącego pliku o nazwie UTC tworzy nową nazwę – ocenić czy akceptowalne), test w TZ=Europe/Warsaw i UTC. Sprawdzić, czy PDF/manifest akceptacji pokazuje datę decyzji w UTC zamiast lokalnej – jeśli tak, osobne zadanie.",
       "acceptance": "Wnioski w STATE; npm test; ewentualne wady jako osobne zadania; brak merge."
+    },
+    "REL-INTEGRATION-20261220": {
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "IN_PROGRESS",
+      "priority": "P0",
+      "branch": "release/integration-1.1.25",
+      "paths": [
+        "src",
+        "electron",
+        "shared",
+        "tests",
+        "scripts",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        ".github/workflows"
+      ],
+      "scope": "User-authorized merge of completed PR #25-94, integration checks, Windows and PWA release; exclude obsolete #21 and WIP #3.",
+      "depends": [],
+      "lastCommit": "7ce77130a7504c4098daec5f68a546e1695f2287",
+      "nextAction": "Local integration and tests before main updates"
     }
   },
   "claims": {
-    "OS2-01": {
+    "REL-INTEGRATION-20261220": {
       "agent": "Codex",
-      "branch": "feature/workshop-operations-2",
+      "branch": "release/integration-1.1.25",
       "paths": [
-        "src/operations",
-        "src/main.jsx",
-        "src/hala/HalaPage.jsx",
-        "tests/operations",
-        "tests/operations.test.mjs",
-        "docs/ROADMAP-2.md",
-        "scripts/check-integration.mjs",
-        "scripts/operations-browser.mjs",
-        "src/platform/pwa-api.js",
-        "src/platform/pwa-client.js",
-        "src/platform/pwa-sync.mjs",
-        "supabase/migrations/20261219_workshop_operations.sql",
-        "src/parts-workspace.jsx",
-        "tests/pwa-operations.test.mjs",
-        "electron/operations.cjs",
-        "electron/main.cjs",
-        "electron/preload.cjs",
-        "tests/operations.test.cjs",
-        "src/platform/pwa-operations.mjs",
-        "shared/operations.cjs",
-        "scripts/ui-preview.cjs",
-        "scripts/ui-layout-audit.cjs",
-        "src/operations-screens.jsx",
-        "docs/approval/index.html",
-        "supabase/functions/approval",
-        "tests/portal-operations.test.mjs",
-        "src/technical-manual.jsx",
-        "tests/technical-import.test.mjs",
-        "src/technical-import.mjs",
-        "src/technical-import.jsx",
-        "src/technical-import.css",
-        "src/technical-pdf-worker.js",
-        "docs/operations",
-        "scripts/test-operations.mjs",
-        "tests/operations-finance.test.mjs",
-        "tests/operations-diagnostics.test.mjs",
-        "tests/operations-tools.test.mjs",
-        "tests/operations-planner.test.mjs",
-        "tests/operations-inventory.test.mjs",
-        "tests/operations-assistant.test.mjs",
+        "src",
+        "electron",
+        "shared",
+        "tests",
+        "scripts",
         "package.json",
         "package-lock.json",
-        "src/platform/pwa-delivery-ocr.mjs",
-        "src/platform/pwa-document-capture.jsx",
-        "src/platform/pwa-delivery-review.jsx",
-        "scripts/verify-operations.mjs",
-        "scripts/test-pr-compatibility.mjs",
-        "tests/operations-portal.test.mjs",
-        "vite.config.js",
-        "tests/mobile-operations.test.mjs",
-        "tests/operations-sync.test.mjs",
-        "tests/operations-storage.test.mjs",
-        "src/order-hub.jsx",
-        "src/order-hub.css",
-        "src/order-hub-model.mjs",
-        "src/platform/pwa-shell.jsx",
-        "src/platform/pwa.css",
-        "scripts/pwa-audit-fixture.cjs"
+        "CHANGELOG.md",
+        ".github/workflows"
       ],
-      "expires": "2026-12-18T23:45:09.901Z"
+      "expires": "2026-12-20T13:10:58.482Z"
     }
   },
   "history": [
@@ -6051,6 +6024,20 @@
       "agent": "Claude",
       "id": "BUG-21",
       "detail": "PR #94 bf0dc9c: test regresji main 1/4 -> PR 4/4 (TZ Warszawa/UTC); npm test 266+245 OK; vite build OK; ui-layout-audit 44/13 OK; ui-preview znane .pendingbox jak main (QA-09). Nastepca RV-55 (Codex)."
+    },
+    {
+      "at": "2026-12-20T12:40:58.481Z",
+      "action": "recover",
+      "agent": "Codex",
+      "id": "OS2-01",
+      "detail": "Recovery: lease expired 2026-12-18T23:45Z; remote feature/workshop-operations-2 returns 404, no open PR for that branch; no remote work to overwrite. Current user explicitly authorizes completed PR merges and release. OS2 remains unmerged and blocked."
+    },
+    {
+      "at": "2026-12-20T12:40:58.481Z",
+      "action": "claim",
+      "agent": "Codex",
+      "id": "REL-INTEGRATION-20261220",
+      "detail": "User-authorized integration and release"
     }
   ]
 }
