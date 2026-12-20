@@ -285,3 +285,8 @@ Implementation statuses reconciled to DONE: UI-01, UI-02, UI-03, UI-04, CI-01, Q
 
 
 2026-12-20T13:19:58.652Z — UI-RESTORE-ORDER-TABS-20261220 · Codex/Claude · IN_PROGRESS P1 · fix/restore-order-category-bar · Przywrócenie poprzedniego paska kategorii Centrum zlecenia na prośbę użytkownika; nawigacja + CSS + scenariusze UI; publikacja po CI. Rezerwacja 30 min.
+
+
+2026-12-20T13:27:29.061Z — UI-RESTORE-ORDER-TABS-20261220 · Codex/Claude · DONE · claim released
+PR #97 merged, main 71c78fa580098580a49366fe608a4c6f58b09fdf, v1.1.26 published PC/PWA. Restored five primary categories and contextual tabs from 1.1.24, preserving 1.1.25 business fixes and responsive label wrapping. CI 50630653481: Windows/Ubuntu tests+build, UI scenarios including all 15 tabs at 430px, Home/End, category bounds passed; renderer errors []; layout audit 45 views/14 dialogs passed. Local 300 CJS+537 MJS passed, 1 optional Playwright skipped; Vite and PWA checks passed. Windows release 50630927524 SUCCESS; PWA deploy 50630925132 SUCCESS. Stable EXE 127864822 bytes, blockmap 133214 and latest.yml 651 uploaded. Physical iPhone not tested. Successor RV-RESTORE-ORDER-TABS-20261220 (Claude).
+RV-RESTORE-ORDER-TABS-20261220 · Claude/Codex · TODO P2 · predecessor/dependency UI-RESTORE-ORDER-TABS-20261220 DONE · main / PR #97 · docs/qa/order-category-bar-1.1.26.md · independent navigation review at 390/430/1100px, direct jumps and keyboard; Safari physical test only if available, record actual evidence.

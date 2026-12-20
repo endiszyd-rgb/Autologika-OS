@@ -2983,7 +2983,7 @@
     "UI-RESTORE-ORDER-TABS-20261220": {
       "owner": "Codex",
       "backup": "Claude",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P1",
       "branch": "fix/restore-order-category-bar",
       "pr": "#97",
@@ -3001,28 +3001,32 @@
       "depends": [],
       "scope": "User requests previous order-center category bar. Restore five primary groups and contextual secondary tabs from 1.1.24, preserving all integrated business fixes; adapt UI smoke navigation and publish update.",
       "acceptance": "Grouped categories restored on PC/mobile, all 15 sections reachable, keyboard and programmatic section jumps work; CI test/build/layout/UI green; PC and PWA update published.",
-      "lastCommit": "ac91023897a1418abc81f3918e0c92a56e59ebc4",
-      "nextAction": "CI Windows/Ubuntu, layout and expanded UI smoke, then release 1.1.26"
-    }
-  },
-  "claims": {
-    "UI-RESTORE-ORDER-TABS-20261220": {
-      "agent": "Codex",
-      "branch": "fix/restore-order-category-bar",
+      "lastCommit": "71c78fa580098580a49366fe608a4c6f58b09fdf",
+      "nextAction": "Independent post-release grouped-navigation review by Claude",
+      "completedAt": "2026-12-20T13:27:29.061Z",
+      "evidence": "PR #97 merged, main 71c78fa580098580a49366fe608a4c6f58b09fdf, v1.1.26 published PC/PWA. Restored five primary categories and contextual tabs from 1.1.24, preserving 1.1.25 business fixes and responsive label wrapping. CI 50630653481: Windows/Ubuntu tests+build, UI scenarios including all 15 tabs at 430px, Home/End, category bounds passed; renderer errors []; layout audit 45 views/14 dialogs passed. Local 300 CJS+537 MJS passed, 1 optional Playwright skipped; Vite and PWA checks passed. Windows release 50630927524 SUCCESS; PWA deploy 50630925132 SUCCESS. Stable EXE 127864822 bytes, blockmap 133214 and latest.yml 651 uploaded. Physical iPhone not tested. Successor RV-RESTORE-ORDER-TABS-20261220 (Claude).",
+      "successor": "RV-RESTORE-ORDER-TABS-20261220"
+    },
+    "RV-RESTORE-ORDER-TABS-20261220": {
+      "title": "Niezależna weryfikacja przywróconego paska Centrum zlecenia 1.1.26",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "UI-RESTORE-ORDER-TABS-20261220",
+      "branch": "main",
+      "pr": "#97",
       "paths": [
-        "src/main.jsx",
-        "src/workshop-ergonomics.css",
-        "scripts/ui-preview.cjs",
-        "scripts/ui-layout-audit.cjs",
-        "scripts/pwa-audit-fixture.cjs",
-        "scripts/pwa-browser-smoke.cjs",
-        "package.json",
-        "package-lock.json",
-        "CHANGELOG.md"
+        "docs/qa/order-category-bar-1.1.26.md"
       ],
-      "expires": "2026-12-20T13:49:58.653Z"
+      "depends": [
+        "UI-RESTORE-ORDER-TABS-20261220"
+      ],
+      "scope": "Independent post-release navigation review, using synthetic data: compare restored five categories/contextual tabs with 1.1.24, inspect 390/430/1100px (Safari/iPhone when available), keyboard focus, category highlight after overview tile and workflow-advisor jumps, all 15 sections reachable. Review only; no unrelated UI redesign or production data. Reuse CI screenshots including order-category-bar-mobile.",
+      "acceptance": "Record browser/device, screenshots and review verdict, distinguish automated 430px Electron checks from physical Safari. Any verified issue becomes a separate task/PR."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6382,6 +6386,20 @@
       "agent": "Codex",
       "id": "UI-RESTORE-ORDER-TABS-20261220",
       "detail": "PR #97 restores five grouped categories only; preserves 1.1.25 business fixes. Local 837 tests passed + build; optional Playwright skipped; CI pending."
+    },
+    {
+      "at": "2026-12-20T13:27:29.061Z",
+      "action": "register",
+      "agent": "Codex",
+      "id": "RV-RESTORE-ORDER-TABS-20261220",
+      "detail": "Independent review successor to grouped navigation restoration"
+    },
+    {
+      "at": "2026-12-20T13:27:29.061Z",
+      "action": "done",
+      "agent": "Codex",
+      "id": "UI-RESTORE-ORDER-TABS-20261220",
+      "detail": "PR #97 merged, main 71c78fa580098580a49366fe608a4c6f58b09fdf, v1.1.26 published PC/PWA. Restored five primary categories and contextual tabs from 1.1.24, preserving 1.1.25 business fixes and responsive label wrapping. CI 50630653481: Windows/Ubuntu tests+build, UI scenarios including all 15 tabs at 430px, Home/End, category bounds passed; renderer errors []; layout audit 45 views/14 dialogs passed. Local 300 CJS+537 MJS passed, 1 optional Playwright skipped; Vite and PWA checks passed. Windows release 50630927524 SUCCESS; PWA deploy 50630925132 SUCCESS. Stable EXE 127864822 bytes, blockmap 133214 and latest.yml 651 uploaded. Physical iPhone not tested. Successor RV-RESTORE-ORDER-TABS-20261220 (Claude)."
     }
   ]
 }
