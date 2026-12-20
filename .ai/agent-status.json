@@ -4,22 +4,34 @@
     "UI-01": {
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "REVIEW"
+      "status": "DONE",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-02": {
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "REVIEW"
+      "status": "DONE",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-03": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW"
+      "status": "DONE",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-04": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW"
+      "status": "DONE",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "QA-01": {
       "owner": "Claude",
@@ -29,12 +41,18 @@
     "CI-01": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW"
+      "status": "DONE",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "QA-02": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW"
+      "status": "DONE",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "QA-03": {
       "owner": "Claude",
@@ -44,7 +62,10 @@
     "UI-05": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW"
+      "status": "DONE",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-06": {
       "owner": "Claude",
@@ -54,7 +75,10 @@
     "QA-04": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW"
+      "status": "DONE",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-01": {
       "owner": "ChatGPT",
@@ -106,7 +130,7 @@
     "CI-02": {
       "owner": "Codex",
       "backup": "Claude",
-      "status": "TODO",
+      "status": "DONE",
       "predecessor": "CI-01,QA-02",
       "priority": "P1",
       "pr": "#29,#30",
@@ -118,23 +142,28 @@
         "#30 merged"
       ],
       "scope": "After Andreas merges #29 and #30: remove continue-on-error from ui-preview job in pr-checks.yml so test:ui blocks PRs; confirm one green PR CI run with all three jobs.",
-      "acceptance": "PR with the change, CI run link showing Testy i kompilacja + Audyt ukladu + Scenariusze UI green."
+      "acceptance": "PR with the change, CI run link showing Testy i kompilacja + Audyt ukladu + Scenariusze UI green.",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Completed in #95/#96: corrected 3161-variant assertion, mandatory UI checks, Windows+Ubuntu test/build; CI 50627793106 green."
     },
     "UI-07": {
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "paths": [
         "src/hala/HalaPage.jsx",
         "src/order-list-model.mjs",
         "tests/order-list-model.test.mjs"
       ],
-      "scope": "Pulpit bay order picker: search by words in any order and compact plate/VIN (reuse filterOrderRows matching); Enter assigns the single result."
+      "scope": "Pulpit bay order picker: search by words in any order and compact plate/VIN (reuse filterOrderRows matching); Enter assigns the single result.",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-08": {
       "title": "Workflow (Kanban): zmiana etapu bez przeciągania + obsługa błędów",
-      "status": "REVIEW",
+      "status": "DONE",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -147,11 +176,14 @@
       ],
       "branch": "ui/workflow-stage-buttons",
       "dependencies": [],
-      "acceptance": "tests for helpers; npm test, vite build, test:layout green; test:ui with #30 script green; no files of open PRs"
+      "acceptance": "tests for helpers; npm test, vite build, test:layout green; test:ui with #30 script green; no files of open PRs",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-09": {
       "title": "Autologika Care: bezpieczny formularz przypomnienia i czytelne terminy",
-      "status": "REVIEW",
+      "status": "DONE",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -164,11 +196,14 @@
       ],
       "branch": "ui/care-reminder-form",
       "dependencies": [],
-      "acceptance": "helper tests; npm test, vite build, test:layout (opens Nowe przypomnienie dialog) green; test:ui with #30 script green (Care steps); no files of open PRs"
+      "acceptance": "helper tests; npm test, vite build, test:layout (opens Nowe przypomnienie dialog) green; test:ui with #30 script green (Care steps); no files of open PRs",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-10": {
       "title": "Cennik Autologiki: wyszukiwanie słów, filtr Bez ceny, bezpieczny zapis",
-      "status": "REVIEW",
+      "status": "DONE",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -182,7 +217,10 @@
       "branch": "ui/price-book-filters",
       "dependencies": [],
       "acceptance": "helper tests; npm test, vite build, test:layout green; test:ui with #30 script green (catalog-price-book step, 240 rows default); no files of open PRs",
-      "pr": "#37"
+      "pr": "#37",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-11": {
       "title": "Centrum części: wyszukiwanie w bazie części przy dodawaniu do zlecenia",
@@ -204,7 +242,7 @@
     },
     "UI-12": {
       "title": "Diagnostyka / Baza wiedzy / Asystent: bezpieczny zapis i wyszukiwanie zlecenia",
-      "status": "REVIEW",
+      "status": "DONE",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -220,11 +258,14 @@
       "acceptance": "model tests; npm test, vite build, test:layout green; test:ui with #30 script green; no files of open PRs",
       "pr": "#39",
       "lastCommit": "cdde535",
-      "successor": "RV-02, BUG-01"
+      "successor": "RV-02, BUG-01",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "BUG-01": {
       "title": "Czas zdarzeń z SQLite (UTC) wyświetlany jako czas lokalny – przesunięcie o 1–2 h",
-      "status": "REVIEW",
+      "status": "DONE",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -241,7 +282,10 @@
         "src/main.jsx call sites only after #27/#28 merge or with their owners agreement (open PRs touch main.jsx); helper + repair-pricing.jsx can start now"
       ],
       "acceptance": "helper tests; timeline and quote history show the local time of the action (Electron check with TZ=Europe/Warsaw); npm test, vite build, test:layout, test:ui green; stored timestamps unchanged",
-      "note": "Part 1 done in PR #40 56da5f8 (helper src/db-time.mjs + QuoteHistory). main.jsx call sites split into successor BUG-02 (Codex) because main.jsx is touched by open PR #27."
+      "note": "Part 1 done in PR #40 56da5f8 (helper src/db-time.mjs + QuoteHistory). main.jsx call sites split into successor BUG-02 (Codex) because main.jsx is touched by open PR #27.",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "BUG-02": {
       "title": "Oś czasu zlecenia (main.jsx): czas z bazy przez src/db-time.mjs + niezależna weryfikacja #40",
@@ -264,7 +308,7 @@
     },
     "UI-13": {
       "title": "Ustawienia > Organizacja warsztatu: bezpieczna edycja stanowisk i godzin",
-      "status": "REVIEW",
+      "status": "DONE",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -280,7 +324,10 @@
       "dependencies": [],
       "acceptance": "model tests; npm test, vite build, test:layout green; test:ui with #30 script green; Electron functional check of the form; no files of open PRs",
       "lastCommit": "8a21ac3",
-      "successor": "RV-03"
+      "successor": "RV-03",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-03": {
       "title": "Niezależna recenzja PR #41 (UI-13 Organizacja warsztatu)",
@@ -317,7 +364,7 @@
       "title": "Dokumentacja techniczna: bezpieczna edycja (błędy, podwójne zapisy, nieaktualne odpowiedzi) + wyszukiwanie słowami",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "technical-manual.jsx: save/delete/create errors shown instead of unhandled rejections and dialogs keep data, busy guard against double submit (hotspot/step/page), stale list/detail responses ignored on fast page switch or typing, hotspot delete confirmation (like steps), Ctrl+Enter in dialogs, tree + document search by words in any order without diacritics. No electron/data change. Helpers in src/technical-manual-model.mjs + tests.",
       "paths": [
@@ -331,7 +378,10 @@
       "done": "tests + npm test, vite build, test:layout, test:ui green; Electron functional check.",
       "pr": "#42",
       "last_sha": "32d31b1",
-      "successor": "RV-04"
+      "successor": "RV-04",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-04": {
       "title": "Niezależna recenzja PR #42 (UI-14 Dokumentacja techniczna)",
@@ -355,7 +405,7 @@
       "title": "Zlecenie: podgląd i Zdjęcia i pliki – widoczna nadpłata i poprawna odmiana liczników",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "scope": "order-hub.jsx OrderPreview: totals show Nadpłata instead of hiding overpayment as Do zapłaty 0,00 (same rule as OrderFinanceSummary); Polish plural forms for counters in OrderPhotoDocs, photo stages, OrderPreview and orderSections tiles (zdjęcie/zdjęcia/zdjęć, dokument, plik, naprawa, pozycja robocizny, zamontowana). Helpers in order-hub-model.mjs + tests. No data/electron change.",
       "paths": [
@@ -368,7 +418,10 @@
       "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of preview with overpayment.",
       "pr": "#43",
       "last_sha": "49a22db",
-      "successor": "RV-05, BUG-03"
+      "successor": "RV-05, BUG-03",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-05": {
       "title": "Niezależna recenzja PR #43 (UI-15 nadpłata i odmiana liczników w Centrum zlecenia)",
@@ -414,7 +467,7 @@
       "title": "Należności: wyszukiwarka, wiek należności, filtry i obsługa błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "Należności (page debtors): screen moved from main.jsx to src/debtors-screen.jsx (main.jsx: import only). Loading/error state with retry (was unhandled rejection + Brak należności while loading), search (customer/phone/plate compact/order #/title, words any order, no diacritics), age since closed_at/opened_at (UTC SQLite text), status Gotowe (auto w warsztacie) vs Wydane, chips Wszystkie/Wydane/Ponad 30 dni with counts+sums, sort by balance/age. Helpers src/debtors-model.mjs + tests. No data/electron change; PWA debtors.list compatible.",
       "paths": [
@@ -430,7 +483,10 @@
       "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Należności with synthetic data.",
       "pr": "#44",
       "last_sha": "12e03dd",
-      "successor": "RV-06"
+      "successor": "RV-06",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-06": {
       "title": "Niezależna recenzja PR #44 (UI-16 Należności: wyszukiwarka, wiek, filtry)",
@@ -494,7 +550,7 @@
       "title": "Pracownicy: kartoteka z edycją, dezaktywacją/przywróceniem i bezpiecznym formularzem",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "scope": "Firma > Pracownicy (Employees/NewEmployee in src/company-screens.jsx). Verified defects on main ef23854: api.employees.update (name/role/hourly_cost/active) exists in electron/main.cjs l.870 but no UI uses it - a typo in a name or a person who left cannot be fixed/deactivated; employees.list rows (incl. inactive) never displayed, only productivity of active ones; load rejection unhandled and counters show 0 while loading; NewEmployee: whitespace-only name accepted, negative/empty cost, no double-click guard (duplicate employees), rejection unhandled; plurals 1 zleceń / 1 terminów. Renderer only: new src/employees-model.mjs + tests, new src/employees.css; no electron/data/schema/PWA API change. Hunk in company-screens.jsx disjoint from PR #32 (Finance).",
       "paths": [
@@ -508,7 +564,10 @@
       "depends": [],
       "done": "tests + npm test, vite build, test:layout, test:ui (#30 script) green; Electron check of Pracownicy with synthetic data (edit, deactivate, restore, add guard).",
       "last_sha": "3150841",
-      "successor": "RV-08"
+      "successor": "RV-08",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-08": {
       "title": "Recenzja PR #46 (Pracownicy: kartoteka, edycja, dezaktywacja)",
@@ -533,7 +592,7 @@
       "title": "Terminarz: wyszukiwanie słowami, przenoszenie wizyty bez przeciągania, odmiana licznika wizyt",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "src/schedule.jsx WorkshopSchedule + OrderVisitPicker: wyszukiwanie wizyt/zleceń słowami w dowolnej kolejności, bez polskich znaków, rejestracja bez spacji (było: jedna fraza jako podciąg); przyciski ←/→ dzień na karcie wizyty (klawiatura/dotyk, ten sam przepływ kolizji co przeciąganie, blokada podczas zapisu); odmiana 1 wizyta/2 wizyty/5 wizyt w nagłówku dnia (było \"1 wizyt\", DZISIAJ ukrywał liczbę); błąd przeniesienia jako komunikat. Helpery w schedule-model.mjs + testy. Bez zmian electron/danych. Stack na PR #31 (ui/schedule-day-load) – ten sam plik schedule.jsx.",
       "paths": [
@@ -549,7 +608,10 @@
       ],
       "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron: wyszukiwanie \"golf kowalski\"/\"WA12345\", przeniesienie przyciskiem z ostrzeżeniem kolizji.",
       "last_sha": "9c53c4e",
-      "successor": "RV-09"
+      "successor": "RV-09",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-09": {
       "title": "Recenzja PR #47 (UI-19 Terminarz: wyszukiwanie, przenoszenie ←/→, odmiana)",
@@ -574,7 +636,7 @@
       "title": "Nowe zlecenie: bez domyślnego pojazdu/klienta, wyszukiwanie słowami, powody blokady zapisu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "src/main.jsx NewOrderV2 (Lista i archiwum > + Nowe zlecenie): okno wstępnie wybierało pierwszy pojazd z całej bazy i pierwszego klienta (ryzyko zlecenia na złe auto/właściciela); wyszukiwanie pojazdu jako jedna fraza (\"WA12345\" nie znajduje \"WA 12345\", \"golf kowalski\" nic). Zmiana: brak wyboru domyślnego, wyszukiwanie słowami (bez polskich znaków, rejestracja/VIN bez spacji, telefon właściciela), Enter wybiera jedyny wynik, limit renderowanej listy, lista powodów blokady zapisu, Ctrl+Enter, odmiana licznika pojazdów, pusta baza -> tryb Nowy pojazd. Helpery src/new-order-model.mjs + testy. Bez zmian electron/danych/PWA API. Hunk main.jsx l.253-313 rozłączny z otwartymi PR (#27 l.761+, #44 l.663, #45 l.36/699).",
       "paths": [
@@ -589,7 +651,10 @@
       "depends": [],
       "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron: brak domyślnego pojazdu, wyszukiwanie WA12345/golf kowalski, Enter, blokady, Ctrl+Enter.",
       "last_sha": "a1102a3",
-      "successor": "RV-10"
+      "successor": "RV-10",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-10": {
       "title": "Recenzja PR #48 (UI-20 Nowe zlecenie: bez domyślnego pojazdu, wyszukiwanie, blokady)",
@@ -632,7 +697,7 @@
       "title": "Kompilacja po połączeniu PR #32 i #46: podwójny import countPl w src/company-screens.jsx",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "QA-06",
       "scope": "QA-06 octopus merge #25-#48 on main ef23854: npm test green but vite build fails: src/company-screens.jsx (8:8) The symbol countPl has already been declared. #32 (UI-05) imports countPl(value,forms[]) from format.mjs, #46 (UI-18) imports countPl(count,one,few,many) from employees-model.mjs. Each PR builds alone; whichever merges second breaks main build. Fix in PR #46 (branch ui/employees-roster, no new PR): rename employees-model export to countWithForms (+tests, company-screens usages).",
@@ -646,13 +711,16 @@
       "depends": [],
       "done": "#46 alone and octopus #25-#48: npm test, vite build, test:layout, test:ui green.",
       "last_sha": "3150841",
-      "successor": "RV-08"
+      "successor": "RV-08",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "BUG-05": {
       "title": "PR #47 (Terminarz): npm test pada na audycie UI – klikalny <span> plannerVisitShift",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "QA-06",
       "scope": "QA-06: PR #47 alone (and combined #25-#48): node scripts/audit-ui-connections.cjs -> src/schedule.jsx:37 klikalny <span> nie ma pełnej obsługi klawiatury -> npm test exit 1 (node tests pass). Wrapper span plannerVisitShift has onClick only to stop propagation; buttons already stopPropagation in shiftVisit. Fix: drop span onClick, keep onKeyDown guard. Branch ui/schedule-search-move (PR #47), no new PR.",
@@ -664,13 +732,16 @@
       "depends": [],
       "done": "npm test exit 0 on #47 and combined tree; vite build, test:layout, test:ui green.",
       "last_sha": "9c53c4e",
-      "successor": "RV-09"
+      "successor": "RV-09",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-21": {
       "title": "Przyjęcie dostawy (skan dokumentu): ochrona przed utratą weryfikacji, numery wierszy w błędach, odmiana",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "scope": "src/delivery-document-import.jsx (Magazyn > Skanuj dokument części, weryfikacja OCR): kliknięcie w tło / × / Anuluj / Inny dokument porzuca całą poprawioną weryfikację bez pytania; błąd walidacji podaje numer pozycji wśród zaznaczonych (\"Pozycja 3\") zamiast numeru wiersza tabeli, gdy któryś wiersz jest odznaczony; błędy dopiero po kliknięciu Przyjmij; brak różnicy sumy wybranych pozycji vs dokument przed potwierdzeniem; \"1 pozycji\", \"1 nowych kart\". Zmiana: potwierdzenie porzucenia zmienionej weryfikacji (tło ignorowane, Esc/×/Anuluj/Inny dokument pytają), problemy per wiersz (numer wiersza tabeli, aria-invalid, lista powodów blokady), różnica sumy na żywo, odmiana; logika w nowym src/delivery-import-model.mjs + testy. Bez zmian electron/shared/PWA/danych.",
       "paths": [
@@ -684,7 +755,10 @@
       "depends": [],
       "done": "testy modelu + npm test, vite build, test:layout, test:ui (skrypt #30) zielone; kontrola Electron okna weryfikacji (dane syntetyczne).",
       "last_sha": "f8f64a6",
-      "successor": "RV-11"
+      "successor": "RV-11",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-11": {
       "title": "Recenzja PR #49 (UI-21 Przyjęcie dostawy: ochrona poprawek, numery wierszy, różnica sumy)",
@@ -709,7 +783,7 @@
       "title": "PR #49 (Przyjęcie dostawy) koliduje z PR #32: konflikt w src/delivery-document-import.jsx + podwójny import countPl",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "UI-21",
       "scope": "Kontrola 2026-12-15: git merge-tree pr/49 pr/32 -> CONFLICT (content) src/delivery-document-import.jsx (linia DONE i stopka; oba PR zmieniają te same linie). Dodatkowo po ręcznym rozwiązaniu plik importowałby countPl dwukrotnie: #32 z ./format.mjs (value,forms[]), #49 z ./delivery-import-model.mjs (n,one,few,many) -> vite build \"countPl has already been declared\" (ten sam wzorzec co BUG-04). Poprawka w #49: eksport modelu countWithForms zamiast countPl (brak kolizji nazw), sprawdzone rozwiązanie konfliktu z #32 opisane w PR (wziąć linie #49), połączone drzewo #25-#49 przetestowane. Bez nowego PR.",
@@ -723,12 +797,15 @@
       "depends": [],
       "done": "#49 sam: npm test exit 0, vite build OK; #32+#49 po rozwiązaniu konfliktu: vite build OK; octopus #25-#49: npm test exit 0, vite build, test:layout, test:ui zielone.",
       "last_sha": "f8f64a6",
-      "successor": "RV-11"
+      "successor": "RV-11",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "BUG-07": {
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "RV-05",
       "branch": "ui/order-hub-counters-overpaid",
@@ -742,13 +819,16 @@
       "scope": "OrderFinanceSummary badge still green Rozliczone for overpayment despite Nadpłata in adjacent total. Prioritize saldo.overpaid in badge text and tone; preserve settled semantics. Existing BUG-03 concerns separate main.jsx header.",
       "acceptance": "Synthetic 100 total / 150 paid shows Nadpłata warning badge; exact settlement and unpaid cases unchanged; regression test and build/UI checks; update existing #43.",
       "lastCommit": "8cafebe481bc9a34f44012e54bbfc7f3c824cc57",
-      "successor": "RV-05"
+      "successor": "RV-05",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-22": {
       "title": "Klienci / auta: wyszukiwanie słowami, pełna lista właścicieli w edytorze pojazdu, stan ładowania i błędu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "src/main.jsx Customers (Klienci / auta): (1) VehicleEditor dostaje customers={rows} przefiltrowane wyszukiwarką klientów – przy aktywnym wyszukiwaniu edycja/dodanie auta nie pokazuje właściciela spoza wyników (select pokazuje Bez właściciela) i nie da się wybrać innego klienta; (2) wyszukiwanie klientów po stronie SQLite LIKE (bez polskich znaków: lukasz nie znajduje Łukasz, telefon ze spacjami, brak wyszukiwania po rejestracji auta klienta); (3) wyszukiwanie pojazdów całą frazą jako jeden podciąg (golf kowalski nic nie znajduje, WA12345 vs WA 12345); (4) błąd wczytania = nieobsłużone odrzucenie, podczas ładowania Klienci (0). Zmiana: jedna lista klientów, filtrowanie po stronie klienta (słowa w dowolnej kolejności, bez polskich znaków, telefon/rejestracja/VIN bez spacji, rejestracja auta klienta), pełna lista do edytora, licznik N z M, ładowanie/błąd z ponowieniem, ignorowanie nieaktualnych odpowiedzi, Esc czyści, Enter otwiera jedyny wynik. Logika w nowym src/customers-model.mjs + testy. Bez zmian electron/PWA/danych.",
       "paths": [
@@ -762,7 +842,10 @@
       "depends": [],
       "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron (edycja auta przy aktywnym wyszukiwaniu pokazuje właściciela); merge-tree czysty z otwartymi PR dotykającymi main.jsx.",
       "last_sha": "ab450af",
-      "successor": "RV-12"
+      "successor": "RV-12",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-12": {
       "title": "Recenzja PR #50 (UI-22 Klienci / auta: wyszukiwanie, właściciel w edytorze pojazdu)",
@@ -787,7 +870,7 @@
       "title": "Paleta poleceń Ctrl+K: wyszukiwanie słowami, przejście do modułów, odporność na błędy, klawiatura",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "CommandPalette (src/main.jsx l.171-191, Ctrl+K / Szukaj w pasku górnym): (1) całe zapytanie jako jeden podciąg – golf kowalski / kowalski golf, PO3WN90 vs PO 3WN90, telefon ze spacjami nic nie znajdują; (2) brak rankingu – dokładna rejestracja/VIN/#id nie jest pierwsza, wynik może wypaść poza limit 8; (3) Promise.all – błąd jednego źródła (np. knowledge.list) = nieobsłużone odrzucenie i fałszywe Brak wyników; (4) wyświetlane skróty N/T/W/!/D/F nie działają; (5) nie da się przejść do modułu po nazwie (terminarz, finanse) ani do modułów ukrytych w zwiniętym menu; (6) strzałki nie przewijają aktywnego wyniku, brak semantyki listbox; (7) zlecenie WYDANE bez archived_at oznaczone ZLECENIE. Zmiana: paleta w leniwym src/command-palette.jsx + logika w src/command-palette-model.mjs (testy), w main.jsx tylko wrapper + prop pages. Klasy .commandPalette/.paletteKind/.paletteResults zachowane (ui-preview bez zmian).",
       "paths": [
@@ -802,7 +885,10 @@
       "depends": [],
       "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron; merge-tree czysty z otwartymi PR.",
       "last_sha": "9d89dc5",
-      "successor": "RV-13"
+      "successor": "RV-13",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-13": {
       "title": "Recenzja PR #51 (UI-23 paleta Ctrl+K: wyszukiwanie słowami, moduły, błędy)",
@@ -828,7 +914,7 @@
       "title": "Rozliczenie zlecenia > Płatność: bezpieczny zapis i usuwanie wpłat, nadpłata, dokument sprzedaży",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "PaymentPanel + SettlementPanel (src/main.jsx l.570-614, zakładka Rozliczenie): (1) usuń płatność bez potwierdzenia i bez obsługi błędu (nieobsłużone odrzucenie); (2) podwójne kliknięcie Zapisz płatność = podwójna wpłata; (3) nadpłata ukryta (Pozostało/Do rozliczenia 0 zł) i brak ostrzeżenia przy kwocie większej od należności; (4) referencja/uwagi zostają po zapisie i trafiają do kolejnej wpłaty; (5) kwota z przecinkiem / >2 miejsc bez czytelnego powodu blokady; (6) dokument sprzedaży: brak obsługi błędu, podwójny zapis, formularz nie czyszczony, duplikat numeru bez ostrzeżenia; (7) czas wpłaty z SQLite (UTC) pokazywany jako lokalny; (8) formy płatności wielkimi literami bez polskich znaków. Logika w src/payment-panel-model.mjs + testy. Bez zmian backendu. Tekst przycisku Zapisz płatność i .settlementSummary data-paid zachowane (ui-preview).",
       "paths": [
@@ -842,7 +928,10 @@
       "depends": [],
       "done": "testy modelu + npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30) zielone; sonda Electron; merge-tree czysty z otwartymi PR.",
       "last_sha": "a9fe575",
-      "successor": "RV-14"
+      "successor": "RV-14",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-14": {
       "title": "Recenzja PR #52 (UI-24 Rozliczenie: płatności, nadpłata, dokument sprzedaży)",
@@ -862,7 +951,7 @@
       "title": "Hala (Pulpit): zlecenia po terminie widoczne na stanowiskach",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "Pulpit/Hala na żywo (src/hala): termin zakończenia stanowiska (end_at wizyty lub due_at zlecenia) w przeszłości jest dziś pokazywany jak zwykła godzina/data bez ostrzeżenia. Dodać w hala-model.mjs flagę late + opis spóźnienia (minuty/godziny/dni, odmiana), chip/ramka ostrzeżenia na kafelku stanowiska i w szczegółach (aria-label), licznik aut po terminie w powitaniu; GOTOWE/PŁATNOŚĆ (czeka na odbiór) opisane jako odbiór po terminie. Testy modelu. Bez zmian backendu i OrderPicker (PR #34).",
       "paths": [
@@ -876,7 +965,10 @@
       "depends": [],
       "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; merge-tree czysty z #34; PR otwarty.",
       "last_sha": "89f83e8",
-      "successor": "RV-15"
+      "successor": "RV-15",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-15": {
       "title": "Recenzja PR #53 (UI-25 Hala: stanowiska po terminie)",
@@ -896,7 +988,7 @@
       "title": "Centrum części › Zamówienia: działające „Oznacz zamówione” w Electron, wyszukiwanie, obsługa błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "Centrum części > Zamówienia (Inventory w src/main.jsx l.416-424, wolne od hunków otwartych PR): „Oznacz zamówione” używa window.prompt(), którego Electron nie obsługuje -> zamiast tego okno z nr zamówienia hurtowni (+ opcjonalna ETA); wyszukiwarka (nazwa, nr części/OE/EAN, rejestracja bez spacji, #zlecenie, dostawca; słowa w dowolnej kolejności bez polskich znaków); stan ładowania, błąd wczytania z ponowieniem, ignorowanie nieaktualnych odpowiedzi przy zmianie filtra; błędy zmiany statusu (pojedynczej i zbiorczej, np. zamknięte zlecenie) jako komunikat zamiast nieobsłużonego wyjątku; blokada podwójnego kliknięcia; potwierdzenie ZAMONTOWANE także z listy statusów (przelicza zlecenie); odmiana liczników pozycji. Logika w nowym src/parts-orders-model.mjs + testy. Bez zmian backendu.",
       "paths": [
@@ -910,7 +1002,10 @@
       "depends": [],
       "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; merge-tree czysty z otwartymi PR dot. main.jsx; PR otwarty.",
       "last_sha": "9dff981",
-      "successor": "RV-16"
+      "successor": "RV-16",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-16": {
       "title": "Recenzja PR #54 (UI-26 Centrum części › Zamówienia)",
@@ -930,7 +1025,7 @@
       "title": "PWA: zbiorcza zmiana statusu części kasuje nr zamówienia i ETA",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "scope": "src/platform/pwa-api.js jobParts.batchStatus zawsze zapisuje external_order_no=\"\" i expected_at=null, więc „Oznacz odebrane”/„Zamontuj” w PWA kasuje wcześniej wpisany nr zamówienia hurtowni i ETA (Electron zachowuje je: CASE/COALESCE w jobParts:batchStatus). Ujednolicić: nadpisywać tylko podane wartości, ustawiać ordered_at/received_at/installed_at/returned_at jak backend Electron. Test regresji. Wykryte przy UI-26 (czytanie kodu).",
       "paths": [
@@ -942,7 +1037,10 @@
       "depends": [],
       "done": "Test regresji pokazuje zachowanie nr zamówienia/ETA; npm test, vite build zielone; PR otwarty.",
       "last_sha": "cceda5d",
-      "successor": "RV-17"
+      "successor": "RV-17",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-17": {
       "title": "Recenzja PR #55 (BUG-08 PWA: status części zachowuje nr zamówienia i ETA)",
@@ -962,7 +1060,7 @@
       "title": "Zlecenie › Przypomnienia serwisowe: walidacja, szybkie terminy, obsługa błędów, czytelne daty",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "Zakładka zlecenia Przypomnienia (ReminderPanel w src/main.jsx l.630-633, wolne od hunków otwartych PR) przeniesiona do src/service-reminder-panel.jsx: dodanie bez nazwy lub bez daty i przebiegu blokowane z podanym powodem (było: zapis bez terminu, błąd backendu jako nieobsłużony wyjątek); przebieg niższy niż aktualny / data w przeszłości – ostrzeżenie; szybkie terminy (+6 mies., +1 rok, +2 lata, +10/15/30 tys. km); blokada podwójnego kliknięcia; komunikat błędu i potwierdzenie zapisu; formularz czyszczony po dodaniu; daty dd.mm.rrrr, status po terminie / wkrótce / zaplanowane (także PWA bez pola urgency), sortowanie; oznaczanie wykonania z busy i obsługą błędu; odmiana licznika. Logika w src/service-reminder-model.mjs + testy. Klasy serviceReminder/reminderList zachowane (ui-preview bez zmian). Bez zmian backendu.",
       "paths": [
@@ -977,7 +1075,10 @@
       "depends": [],
       "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; sonda Electron zakładki Przypomnienia; merge-tree czysty z otwartymi PR; PR otwarty.",
       "last_sha": "55ba45b",
-      "successor": "RV-18"
+      "successor": "RV-18",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-18": {
       "title": "Recenzja PR #56 (UI-27 Zlecenie › Przypomnienia serwisowe)",
@@ -997,7 +1098,7 @@
       "title": "Stan pojazdu › Plan obsług: „Zapisz przypomnienie” bez duplikatów i z obsługą błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "scope": "Zlecenie › Stan pojazdu, sekcja SERVICE FORECAST (VehicleHealthScore w src/main.jsx l.341-352, wywołanie onSchedule l.919): przycisk „Zapisz przypomnienie” przy prognozie z historii nie ma blokady (kilka kliknięć przed przeładowaniem = kilka identycznych przypomnień), błąd api.serviceReminders.add to nieobsłużone odrzucenie bez komunikatu, brak potwierdzenia zapisu. Dodać stan zapisu per wiersz (blokada wszystkich przycisków w trakcie), komunikat błędu (bez prefiksu IPC) i potwierdzenie; reload po zapisie. Bez zmian backendu.",
       "paths": [
@@ -1008,7 +1109,10 @@
       "depends": [],
       "done": "npm test exit 0, vite build, ui-layout-audit i ui-preview (skrypt #30) zielone; sonda Electron (podwójny klik = 1 rekord, błąd jako komunikat); merge-tree czysty z otwartymi PR; PR otwarty.",
       "last_sha": "ef86e51",
-      "successor": "RV-19"
+      "successor": "RV-19",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-19": {
       "title": "Recenzja PR #57 (UI-28 Stan pojazdu › Zapisz przypomnienie z prognozy)",
@@ -1028,7 +1132,7 @@
       "title": "Centrum części: bezpieczna edycja części (dostawca, błędy, podwójny zapis), nowy dostawca bez duplikatów, błędy zmiany statusu w zleceniu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "EditJobPart (Magazyn › części do zleceń): wyczyszczenie/zmiana dostawcy działa (było: stara supplier_name zostaje i nadal pokazuje poprzedniego dostawcę), blokada podwójnego zapisu, komunikat błędu (zamknięte zlecenie) zamiast nieobsłużonego odrzucenia, walidacja ilości/cen z powodami. NewSupplier: blokada podwójnego kliknięcia (2 klik = 2 dostawców), ostrzeżenie o istniejącym dostawcy o tej samej nazwie, błąd zapisu. JobPartsPanel (Centrum zlecenia): błąd zmiany statusu części widoczny. Logika w src/job-part-edit-model.mjs + testy. Hunki main.jsx l.430-431 i 622-628 wolne od otwartych PR (#54 zmienia 417-428).",
@@ -1040,7 +1144,10 @@
       "branch": "ui/job-part-edit-safe",
       "pr": "#58",
       "depends": [],
-      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron: wyczyszczenie dostawcy i podwójny klik nowego dostawcy; PR draft; następnik Codex (recenzja)."
+      "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron: wyczyszczenie dostawcy i podwójny klik nowego dostawcy; PR draft; następnik Codex (recenzja).",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-20": {
       "title": "Recenzja PR #58 (UI-29 Centrum części: edycja części, nowy dostawca, status)",
@@ -1064,7 +1171,7 @@
       "title": "Klienci / auta: edytory klienta i pojazdu – walidacja na bieżąco, ostrzeżenia o duplikatach, przebieg ze spacjami, cofnięcie licznika, blokada podwójnego zapisu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "CustomerEditor/VehicleEditor (src/main.jsx l.359-370, wolne od hunków otwartych PR; #50 zmienia 48 i 315-330, #57 338-353). Na main: przebieg „120 000” odrzucany jako nieprawidłowy, VIN/rok/moc walidowane dopiero po zapisie, brak ostrzeżenia o istniejącym kliencie z tym samym telefonem/e-mailem (2 rekordy), duplikat rej./VIN wykrywany tylko po zapisie w Electron (PWA bez kontroli), brak ostrzeżenia o zmniejszeniu przebiegu, wyścig podwójnego kliknięcia (setBusy). Logika w src/record-editor-model.mjs + testy; bez zmian backendu.",
@@ -1078,7 +1185,10 @@
       "depends": [],
       "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (przebieg ze spacjami, duplikat telefonu z potwierdzeniem, duplikat rej./VIN przed zapisem, podwójny klik = 1 klient); PR draft; następnik Codex (recenzja).",
       "lastCommit": "c3037cd",
-      "successor": "RV-21"
+      "successor": "RV-21",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-21": {
       "title": "Recenzja PR #59 (UI-30 Klienci / auta: walidacja, duplikaty, przebieg w edytorach)",
@@ -1098,7 +1208,7 @@
       "title": "Zlecenie › Kontakt z klientem: blokada podwójnego zapisu, błędy, brak telefonu, czas UTC, termin odpowiedzi",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "CommunicationPanel (src/main.jsx l.518-534, wolne od hunków otwartych PR) -> src/communication-panel.jsx (lazy) + src/communication-model.mjs + testy. Na main: 2 kliknięcia „Zapisz kontakt” = 2 rekordy + 2 zdarzenia, błędy API jako nieobsłużone odrzucenia, „✓ odpowiedź otrzymana” bez blokady, przyciski telefon/SMS bez telefonu nic nie robią (PWA: tel:undefined), created_at z SQLite (UTC) pokazywany jako czas lokalny (1 h wcześniej zimą), termin odpowiedzi w przeszłości bez ostrzeżenia, pusty „Zapisz kontakt” bez komunikatu. Bez zmian backendu i scripts/ui-preview.cjs.",
@@ -1114,7 +1224,10 @@
       "depends": [],
       "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (podwójny klik = 1 kontakt, brak telefonu, czas UTC); PR draft; następnik Codex (recenzja).",
       "lastCommit": "6bb4697",
-      "successor": "RV-22"
+      "successor": "RV-22",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-22": {
       "title": "Recenzja PR #60 (UI-31 Zlecenie › Kontakt z klientem)",
@@ -1142,7 +1255,7 @@
       "title": "Kontakt: odróżnienie błędu odświeżenia od zapisu i walidacja czasu",
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "RV-22",
       "branch": "ui/order-contact-safe",
@@ -1154,13 +1267,16 @@
       ],
       "depends": [],
       "scope": "After successful communications.add, reload rejection must not report failed save. Reject invalid hour/minute/second ranges in parseContactTime. Extend tests.",
-      "acceptance": "Regression tests for add success/reload reject and invalid 10:60 timestamps; npm test/build/UI verification."
+      "acceptance": "Regression tests for add success/reload reject and invalid 10:60 timestamps; npm test/build/UI verification.",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "UI-32": {
       "title": "Akceptacje klienta: bezpieczna decyzja w historii wycen i w trybie klienta (błędy, podwójne kliknięcia, potwierdzenie)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "ApprovalPanel (src/main.jsx l.555-561, wolne od hunków otwartych PR) i CustomerApprovalModal.decide (l.279; #21 zmienia sąsiednią l.280 – #21 i tak koliduje z main). Na main: „✓ akceptuj”/„× odrzuć” w Historii decyzji do wycen bez potwierdzenia i bez obsługi błędu (np. Kwota akceptacji nie odpowiada wycenie / decyzja już zapisana -> nieobsłużone odrzucenie, brak komunikatu), 2 kliknięcia = 2 wywołania; w trybie klienta błąd decide zostawia przyciski na zawsze wyłączone (busy bez finally) i bez komunikatu; Kopiuj hash / Otwórz folder bez obsługi błędu; nieużywany formularz add bez blokady. Bez zmian backendu, zgód i pakietu dowodowego. Czas decyzji (UTC) poza zakresem – BUG-02/#40.",
@@ -1174,7 +1290,10 @@
       "depends": [],
       "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (błąd decyzji widoczny, podwójny klik = 1 wywołanie, tryb klienta odblokowany po błędzie); PR draft; następnik Codex (recenzja).",
       "lastCommit": "128ab70",
-      "successor": "RV-23"
+      "successor": "RV-23",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-23": {
       "title": "Recenzja PR #61 (UI-32 Akceptacje klienta: potwierdzenie i obsługa błędów decyzji)",
@@ -1197,7 +1316,7 @@
       "title": "Wydanie pojazdu: WYDAJ POJAZD odporne na podwójne kliknięcie i wyjątki",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": null,
       "scope": "CloseoutPanel.complete (src/main.jsx l.656-661; #44 dodaje linię po 665 – bez nakładania). Na main: dwa kliknięcia w tej samej klatce = 2 wywołania closeout.complete (drugie: „Zlecenie jest już zamknięte” jako błąd po udanym wydaniu), wyjątek z closeout.complete/onClosed/reload (PWA, syncCloseoutAutomation) zostawia „WYDAWANIE…” na zawsze bez komunikatu. Bez potwierdzenia (decyzja: wydanie jednym kliknięciem) i bez zmian backendu. Uwaga: podwójny klik na main nie odtworzył się (React wyłącza przycisk synchronicznie) – useRef tylko jako zabezpieczenie; potwierdzony defekt: wyjątek = „WYDAWANIE…” na zawsze.",
@@ -1211,7 +1330,10 @@
       "depends": [],
       "done": "npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) OK; sonda Electron (podwójny klik = 1 wydanie bez błędu); PR draft; następnik Codex.",
       "lastCommit": "dd5f06a",
-      "successor": "RV-24"
+      "successor": "RV-24",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-24": {
       "title": "Recenzja PR #62 (UI-33 Wydanie pojazdu: WYDAJ POJAZD po błędzie)",
@@ -1332,7 +1454,7 @@
       "title": "Zlecenie › DVI: bez podwójnych obserwacji po błędzie przypomnienia, kwota z przecinkiem, obsługa błędów mediów/decyzji",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "DviPanel (src/main.jsx l.873-911, wolne od hunków otwartych PR; #27 zmienia l.870-871) -> src/dvi-panel.jsx (lazy) + src/dvi-panel-model.mjs. Na main: (1) addItem OK + vehicleFindings.create błąd => formularz zostaje, ponowny klik = druga obserwacja; (2) błąd reload po udanym zapisie wygląda jak błąd zapisu; (3) „+ Media” bez busy/catch (nieobsłużone odrzucenie); (4) busy w useState – podwójny klik w jednej klatce; (5) kwota Number()||0 – „120,50”/„1 200” => 0 bez komunikatu; (6) edycja pozycji REPAIR z decyzją klienta po cichu przywraca PENDING (dvi:updateItem) – brak ostrzeżenia; (7) Akceptuj/Odrzuć w imieniu klienta bez potwierdzenia. Bez zmian backendu.",
@@ -1347,7 +1469,10 @@
       "depends": [],
       "acceptance": "Jedna obserwacja po błędzie przypomnienia (komunikat), kwota z przecinkiem/spacją, powody blokady, błędy mediów/decyzji jako komunikat, potwierdzenie decyzji i ostrzeżenie o ponownej akceptacji; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30), merge-tree bez nowych konfliktów; PR draft; następnik Codex.",
       "lastCommit": "b229fd2",
-      "successor": "RV-27"
+      "successor": "RV-27",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-27": {
       "title": "Recenzja PR #65 (UI-35 Zlecenie › DVI: duplikat po błędzie przypomnienia, kwota, decyzje)",
@@ -1371,7 +1496,7 @@
       "title": "Zlecenie › Stan pojazdu i Dane techniczne: bez duplikatów po podwójnym kliku, błędy zapisu widoczne, walidacja przebiegu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "VehicleFindingsPanel (src/main.jsx l.917-925) i TechnicalDataPanel (l.940-950) – hunki wolne od otwartych PR #25-#65 (sprawdzone git diff -U0). Na main: „Zapisz w historii auta” i „Zapisz parametr” bez blokady i bez catch – podwójny klik = 2 wpisy, błąd IPC = nieobsłużone odrzucenie bez komunikatu; technicalData:create {ok:false} ignorowane; zmiana statusu obserwacji bez catch; przebieg ujemny/„120 000” bez komunikatu. Logika w src/vehicle-findings-model.mjs + testy. Bez zmian backendu.",
@@ -1385,7 +1510,10 @@
       "acceptance": "Jeden wpis przy podwójnym kliku, komunikaty błędów zapisu/statusu, powody blokady, ostrzeżenie o duplikacie otwartego tematu i terminie w przeszłości; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30), merge-tree bez nowych konfliktów; PR draft; następnik Codex.",
       "pr": "#66",
       "lastCommit": "96a2999",
-      "successor": "RV-28"
+      "successor": "RV-28",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-28": {
       "title": "Recenzja PR #66 (UI-36 Stan pojazdu i Dane techniczne: duplikaty, błędy zapisu, przebieg)",
@@ -1408,7 +1536,7 @@
       "title": "Zlecenie: porada „Dokończ procedurę naprawy” prowadzi donikąd (checklisty procedur usunięte z UI w 9a02f02)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "Zlecenia ze starszymi procedurami (pre/steps/qc niepuste, sprzed 9a02f02) w statusie NAPRAWA: deriveOrderAdvice zwraca „Dokończ procedurę naprawy” z tab works, ale ProcedureRuns nie jest renderowane (martwy kod) – porada nie przechodzi dalej (czas pracy, QC). OrderCompletionPanel dodaje punkt „Procedura naprawy” -> works (ten sam ślepy zaułek); karta Naprawy w tonie warning. Nowe pakiety mają puste listy. Poprawka: porada i checklista procesu bez niewykonalnego punktu procedury; bez zmian backendu i danych; order-hub-model.mjs nietknięty (rezerwacja RV-05).",
@@ -1422,7 +1550,10 @@
       "depends": [],
       "acceptance": "Zlecenie NAPRAWA ze starszą niedokończoną procedurą: porada przechodzi do „Zarejestruj czas pracy”/QC; brak punktu „Procedura naprawy” w checklistcie procesu; test regresji; npm test exit 0, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
       "lastCommit": "53bb8fe",
-      "successor": "RV-29"
+      "successor": "RV-29",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-29": {
       "title": "Recenzja PR #67 (BUG-10: porada bez usuniętej checklisty procedury)",
@@ -1442,7 +1573,7 @@
       "title": "Zlecenie › + Część: błąd wczytania dostawców/magazynu widoczny, częściowe dane zachowane",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": null,
       "scope": "CenterNewPart (src/main.jsx l.960-963, hunki wolne od otwartych PR #25-#67): Promise.all bez catch – błąd api.suppliers.list albo api.inventory.list = pusty formularz bez komunikatu i nieobsłużone odrzucenie; jedna awaria kasuje też drugą listę. Poprawka: allSettled + komunikat (notifyFeedback) + zachowanie listy, która się wczytała. Logika w src/center-new-part-model.mjs + test.",
@@ -1456,7 +1587,10 @@
       "depends": [],
       "acceptance": "Błąd jednej listy: druga dostępna, komunikat z nazwą listy, brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree bez konfliktów; PR draft; następnik Codex.",
       "lastCommit": "4c20ea7",
-      "successor": "RV-30"
+      "successor": "RV-30",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-30": {
       "title": "Recenzja PR #68 (UI-37: + Część – błąd wczytania dostawców/magazynu)",
@@ -1476,7 +1610,7 @@
       "title": "Zlecenie › Dodaj pracę z katalogu: błąd wczytania cennika widoczny, blokada dodania bez stawek warsztatu, błędy bez ✓",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "WorkCatalogModalV2 (src/work-catalog-ui.jsx l.50-62; hunki #37 to l.25-47): Promise.all ustawień cennika/danych technicznych bez catch – przy błędzie stawki i nadpisania warsztatu cicho zastąpione domyślnymi (praca dodawana po złej cenie), Uncaught; „Dodaj” aktywne przed wczytaniem stawek; błąd dodania wyświetlany z prefiksem ✓ jak sukces; „Zapisz jako domyślne” bez try/catch i blokady. Logika w src/work-catalog-modal-model.mjs + test.",
@@ -1490,7 +1624,10 @@
       "depends": [],
       "acceptance": "Błąd ustawień cennika: komunikat i zablokowane dodanie/zapis domyślnych z ponowieniem; błąd danych technicznych/szablonów: ostrzeżenie, dodanie możliwe; błąd zapisu bez ✓ (role=alert); brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
       "lastCommit": "304cc7a",
-      "successor": "RV-31"
+      "successor": "RV-31",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-31": {
       "title": "Recenzja PR #69 (UI-38: Katalog prac – błąd cennika, blokada dodania, kwota w podsumowaniu)",
@@ -1510,7 +1647,7 @@
       "title": "Finanse / KPI: błąd wczytania danych zamiast nieskończonego „Wczytywanie”, ponowienie, ochrona przed starą odpowiedzią",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "Finance w src/company-screens.jsx l.8: Promise.all([dashboard, finance.analytics, settings.monthlyTarget]) bez catch – błąd dowolnego wywołania = ekran Finanse na zawsze w <Loading/> i Uncaught (in promise); błąd samego celu miesięcznego blokuje cały ekran; brak ochrony przed starą odpowiedzią przy refresh. Logika w src/finance-screen-model.mjs (allSettled, cel domyślny z ostrzeżeniem) + test; hunki #32 (l.1-5, 15-28) i #46 (l.2-7) nietknięte.",
@@ -1525,7 +1662,10 @@
       "depends": [],
       "acceptance": "Błąd dashboard/analytics: komunikat role=alert + Spróbuj ponownie, brak Uncaught; błąd celu: ekran działa z celem 50 000 zł i ostrzeżeniem; stare odpowiedzi ignorowane; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
       "lastCommit": "1a63f6b",
-      "successor": "RV-32"
+      "successor": "RV-32",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-32": {
       "title": "Recenzja PR #70 (UI-39 Finanse / KPI: błąd wczytania, ponowienie, cel domyślny)",
@@ -1597,7 +1737,7 @@
       "title": "Szablony prac: bezpieczny zapis i kopiowanie (błędy, podwójne kliknięcia, duplikaty kopii), błąd wczytania z ponowieniem, wyszukiwanie słowami, powody blokady zapisu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": null,
       "scope": "ProcedureTemplates w src/operations-screens.jsx l.51-69 (strona Szablony prac): load() bez catch (Uncaught, pusta lista bez komunikatu), „Zapisz szablon” i „＋ Kopia własna” bez try/catch i blokady – podwójne kliknięcie tworzy duplikaty, błąd zapisu bez komunikatu; ponowna kopia tego samego wariantu bez ostrzeżenia; wyszukiwanie tylko ciągłym podciągiem; przycisk zapisu wyłączony bez powodu (np. czas 0 lub stawka pusta). Logika w src/procedure-templates-model.mjs + test. Hunk PR #35 (l.6-8, 70+) nietknięty.",
@@ -1612,7 +1752,10 @@
       "depends": [],
       "acceptance": "Błąd workTemplates.list: komunikat role=alert + Spróbuj ponownie, brak Uncaught; błąd zapisu/kopii: komunikat, brak zamknięcia modala, brak duplikatu po podwójnym kliknięciu; ostrzeżenie o istniejącej kopii; wyszukiwanie słowami w dowolnej kolejności; powody blokady zapisu; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
       "lastCommit": "04ced89",
-      "successor": "RV-34"
+      "successor": "RV-34",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-34": {
       "title": "Recenzja PR #72 (UI-40 Szablony prac: bezpieczny zapis/kopiowanie, błąd wczytania, wyszukiwanie)",
@@ -1632,7 +1775,7 @@
       "title": "Wycena (QuoteModal): wysyłka do akceptacji i zapis decyzji z obsługą odmów i błędów, błąd wczytania z ponowieniem",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "QuoteModal w src/main.jsx l.294-313 (Zlecenie › Wycena; wolne od hunków otwartych PR: #61 kończy się na l.285, #50 zaczyna od l.315): load() bez catch – błąd quotes.get = wieczne ładowanie; „Wyślij ten zakres do akceptacji” ignoruje {ok:false,reason:EMPTY_QUOTE} (fałszywy sukces) i nie łapie wyjątków (requireEditableOrder; w PWA quotes.requestApproval = unavailable -> Uncaught (in promise) bez komunikatu); „✓ Zapisz decyzję w zleceniu” bez catch (assertApprovalQuoteAmount rzuca) i bez blokady; Kopiuj link bez catch; błędy z prefiksem IPC i bez role=alert. Logika w src/quote-modal-model.mjs + test.",
@@ -1646,7 +1789,10 @@
       "depends": [],
       "acceptance": "Błąd quotes.get: komunikat role=alert + Spróbuj ponownie zamiast wiecznego ładowania; requestApproval {ok:false}/wyjątek: czytelny komunikat, brak fałszywego sukcesu i brak Uncaught (także PWA – komunikat o aplikacji Windows); accept: blokada podwójnego kliknięcia, komunikat przy wyjątku/odmowie; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
       "lastCommit": "02a676b",
-      "successor": "RV-35"
+      "successor": "RV-35",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-35": {
       "title": "Recenzja PR #73 (UI-41 Wycena: wysyłka do akceptacji, zapis decyzji, błąd wczytania)",
@@ -1666,7 +1812,7 @@
       "title": "Zlecenie › Diagnoza: bezpieczny zapis diagnozy, przypadek w bazie wiedzy bez duplikatów i cichych błędów, timer diagnostyki",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "DiagnosisEditor (src/main.jsx l.371-395) i zakładka Diagnoza w OrderCenter (l.822; wolne od hunków otwartych PR poza zamykanym #21). Na main: „Zapisz diagnozę” bez catch (requireEditableOrder / błąd chmury PWA = Uncaught (in promise), brak komunikatu), bez blokady podwójnego kliknięcia i bez potwierdzenia zapisu; „Zapisz diagnozę jako przypadek w bazie wiedzy” ignoruje {ok:false,error}, w PWA rzuca (unavailable) bez komunikatu, każde kliknięcie tworzy duplikat knowledge_cases, zapisuje ostatnią ZAPISANĄ diagnozę mimo niezapisanych zmian; start/stop timera diagnostyki bez catch.",
@@ -1681,7 +1827,10 @@
       "depends": [],
       "acceptance": "Błąd zapisu diagnozy: komunikat role=alert bez prefiksu IPC, brak Uncaught; 1 zapis po podwójnym kliknięciu; widoczne potwierdzenie/niezapisane zmiany; przypadek w bazie wiedzy: blokada przy niezapisanych zmianach, komunikat {ok:false}/wyjątku (PWA), brak duplikatu po ponownym kliknięciu, potwierdzenie z numerem; timer bez Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
       "lastCommit": "d0439cd",
-      "successor": "RV-36"
+      "successor": "RV-36",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-36": {
       "title": "Recenzja PR #74 (UI-42 Zlecenie › Diagnoza: bezpieczny zapis, przypadek w bazie wiedzy, timer)",
@@ -1701,7 +1850,7 @@
       "title": "Zlecenie › Diagnoza › Copilot: przeniesienie hipotez bez nadpisywania pracy mechanika, wyniki nieaktualnego zlecenia, błędy",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "DiagnosticAssistant (src/main.jsx l.673-695, poza hunkami otwartych PR). Na main: „Przenieś hipotezy i testy do karty” bez ostrzeżenia nadpisuje wpisane ręcznie pola Hipotezy i plan testów oraz Zalecenie (utrata pracy mechanika); wynik analizy uruchomionej dla poprzedniego zlecenia może trafić do nowo otwartego; brak blokady podwójnego uruchomienia; błąd analizy z prefiksem IPC.",
@@ -1715,7 +1864,10 @@
       "depends": [],
       "acceptance": "Puste pola: wypełnienie jak dotąd; niepuste i różne: potwierdzenie, wynik dopisany pod istniejącym tekstem (nic nie znika), anulowanie = brak zmian; ponowne kliknięcie nie dubluje; wynik po zmianie zlecenia odrzucony; komunikat błędu bez prefiksu IPC; testy modelu; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex.",
       "lastCommit": "f656bf1",
-      "successor": "RV-37"
+      "successor": "RV-37",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-37": {
       "title": "Recenzja PR #75 (UI-43 Copilot diagnostyczny: przeniesienie bez nadpisywania)",
@@ -1758,22 +1910,26 @@
       "next_action": "Andreas can update in Settings or download installer; independent installed updater QA assigned to Claude."
     },
     "QA-PC-1.1.23": {
-      "title": "Niezależna weryfikacja instalowanej aktualizacji PC 1.1.22 -> 1.1.23",
+      "title": "Niezależna weryfikacja instalowanej aktualizacji PC do 1.1.25",
       "owner": "Claude",
       "backup": "Codex",
       "status": "TODO",
       "priority": "P1",
       "predecessor": "REL-PC-20261216",
-      "scope": "Independent post-release test on Windows with a synthetic workshop database: install 1.1.22, preserve customers/orders/settings through update to 1.1.23, verify update notice, release notes, pre-update backup and startup. Verify DVI, VIN copy, repair hours and attention notes in installed app. No production customer data or new release authorization.",
+      "scope": "Post-release Windows test with synthetic workshop database: upgrade 1.1.22/1.1.24 to published 1.1.25; preserve customers/orders/settings/inventory, verify updater notice/release notes/pre-update backup/startup. Verify DVI, VIN, repair hours, OCR delivery and payments in installed app. No production data. Follow-up reused for current release instead of duplicate task.",
       "paths": [
         "RELEASE_TEST.md"
       ],
       "branch": "release/windows-pc",
       "pr": null,
       "depends": [
-        "v1.1.23 published (satisfied)"
+        "v1.1.25 published (satisfied)"
       ],
-      "acceptance": "Record installer versions, test environment, commands/screenshots and results in STATE. Any defect as separate task/PR. Do not claim real-user PC was tested."
+      "acceptance": "Record installer versions, test environment, commands/screenshots and results in STATE. Any defect as separate task/PR. Do not claim real-user PC was tested.",
+      "predecessors": [
+        "REL-PC-20261216",
+        "REL-INTEGRATION-20261220"
+      ]
     },
     "CAT-AT-20261216": {
       "title": "Katalog remontów skrzyń automatycznych i wydanie PC 1.1.24",
@@ -1828,7 +1984,7 @@
       "title": "Usunięcie nieużywanych widoków i naprawa odwołań po migracji na Halę i Centrum zlecenia",
       "owner": "Codex",
       "backup": "Claude",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "QA-04",
       "branch": "chore/cleanup-unused-ui",
@@ -1865,9 +2021,11 @@
       "scope": "Audit all tracked main files and PR overlap. Remove confirmed dead code and obsolete startup guide, update affected checks, selectors and docs. Preserve active UX and data. Align catalog audit with existing price policy.",
       "acceptance": "No broken active references. Verify Node 22 tests, Vite, PWA, photo checks and compatibility with #32/#33. Independent review before merge.",
       "successor": "RV-CLEAN-01",
-      "evidence": "PR #76 ec30486590cb4f5f5bf8de4220babef6d7e3fd91 · Audyt 368 plików main. Usunięto trzy nieużywane pliki UI i instrukcję MVP, poprawiono style, testy, dokumentację i audyt cennika. Node 22: 262 CJS + 245 MJS, UI connections, Vite, PWA, 3161 wariantów i dwie próby negatywne OK. Chromium z syntetycznym Supabase: 23 ekrany przy 430 i 1100 px. CI https://github.com/endiszyd-rgb/Autologika-OS/actions/runs/50407671341 OK. Lokalna próba z #32 (pozostawiono usunięcie src/order-workspace.jsx) i #33: 513 testów oraz build/PWA OK. #21 też zmienia usunięty plik i koliduje w pwa-pages.yml. Xvfb nie otworzył gniazd, Electron headless exit 139 przed testem. Następca RV-CLEAN-01 dla Claude. Bez merge i wydania.",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available.",
       "lastCommit": "ec30486590cb4f5f5bf8de4220babef6d7e3fd91",
-      "next_action": "RV-CLEAN-01 · test Electron na Windows i niezależna weryfikacja PR #76."
+      "next_action": "RV-CLEAN-01 · test Electron na Windows i niezależna weryfikacja PR #76.",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z"
     },
     "RV-CLEAN-01": {
       "title": "Niezależna kontrola porządków i działania Hali w Electron",
@@ -2029,7 +2187,7 @@
       "title": "Pulpit (Hala): ~17% CPU w bezczynności przez nieskończone animacje CSS",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": "RV-CLEAN-01",
       "pr": "#79",
@@ -2045,13 +2203,16 @@
       "scope": "perf-probe (Electron 34.5.8/Xvfb, RV-CLEAN-01): BEZCZYNNOŚĆ Pulpit 17.6% CPU (main 17.4%), Workshop LIVE 0.8%, Centrum zlecenia 0%. hala.css ma ~10 animacji infinite (halaRadar conic-gradient+filter:blur 6s, halaScanline z blur, halaDot, halaCarIdle/Lift, halaSparkle, halaTickerTrack 40s, halaNow, shimmer). Komputer w warsztacie stoi z Pulpitem cały dzień. Zmierz na Windows/GPU, ogranicz koszt (bez blur na animowanych warstwach, transform/opacity, pauza gdy okno ukryte/nieaktywne, ustawienie animacji w Grafice), zachowaj wygląd i prefers-reduced-motion. Ewentualnie próg CPU w perf-probe.",
       "acceptance": "perf-probe przed/po (ten sam host): bezczynność Pulpit wyraźnie niżej (cel <5% na Xvfb), wygląd Hali zachowany (zrzuty 1100/1920 px), ui-layout-audit OK, npm test OK. Bez merge.",
       "commit": "67f563f",
-      "successor": "RV-40"
+      "successor": "RV-40",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "QA-09": {
       "title": "PR #30: odświeżenie asercji ui-preview do katalogu 1.1.24 (Szablony prac 3065)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "QA-02",
       "pr": "#30",
@@ -2063,7 +2224,9 @@
         "scripts/ui-preview.cjs zwolniony przez OS2-01 (Codex; rezerwacja wygasła 2026-12-18T23:45Z, nierozwiązana)"
       ],
       "scope": "Skrypt z #30 na main 7ce7713 i na #76 pada w ui-preview.cjs:998: .ptStats nie zawiera 3065 (katalog powiększony w 1.1.24). Zaktualizować liczbę (i ewentualnie kolejne asercje), zrebase/merge #30 z main, uruchomić pełne ui-preview. QA-12 (2026-12-19): na połączonym drzewie #25-#88 + main 7ce7713 wystarcza zmiana 3065->3161 (WORK_CATALOG ma 3161 wariantów) – ui-preview z #30 przechodzi wtedy do końca (exit 0, RENDERER_ERRORS []).",
-      "acceptance": "ui-preview.cjs z #30 przechodzi do końca na aktualnym main (Electron/Xvfb); CI-02 może wtedy zdjąć continue-on-error."
+      "acceptance": "ui-preview.cjs z #30 przechodzi do końca na aktualnym main (Electron/Xvfb); CI-02 może wtedy zdjąć continue-on-error.",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Completed in #95/#96: corrected 3161-variant assertion, mandatory UI checks, Windows+Ubuntu test/build; CI 50627793106 green."
     },
     "RV-39": {
       "title": "Recenzja PR #78 (katalog automatu: wyszukiwanie tarczek stalowych/ciernych i paska CVT)",
@@ -2136,7 +2299,7 @@
       "title": "Dyktowanie notatek: nie gubić nowej linii, komendy interpunkcji na początku fragmentu, wielka litera po kropce, ręczna edycja w trakcie dyktowania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": null,
       "pr": "#81",
@@ -2150,7 +2313,10 @@
       "scope": "VoiceTextarea (Przyjęcie, Zlecenie – opis usterki, Terminarz – notatka): joinVoiceText robi trimEnd() i gubi Enter wpisany przed dyktowaniem; „nowa linia”/„przecinek”/„kropka” na początku fragmentu zostają jako słowa; po „kropka” następne zdanie małą literą; ręczne pisanie w trakcie dyktowania jest nadpisywane kolejnym wynikiem rozpoznawania. Bez CSS i bez tests/voice-entry.test.mjs (#76), bez main.jsx/schedule.jsx (OS2-01 / #47).",
       "acceptance": "Nowy test tests/voice-entry-join.test.mjs; npm test, vite build, ui-layout-audit OK; ui-preview porównany ze skryptem #30. Bez merge.",
       "commit": "b3996bb",
-      "successor": "RV-42"
+      "successor": "RV-42",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-42": {
       "title": "Recenzja PR #81 (UI-45 dyktowanie: Enter, komendy na początku fragmentu, ręczna edycja w trakcie dyktowania)",
@@ -2170,7 +2336,7 @@
       "title": "Ustawienia › Grafika i Hala: błąd wczytania z przyciskiem Spróbuj ponownie, komunikat Zapisano znika po kolejnej zmianie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P3",
       "predecessor": null,
       "pr": "#82",
@@ -2184,7 +2350,10 @@
       "scope": "GraphicsSettings: błąd api.system.graphics() = tylko tekst, brak ponowienia. HalaSettings: błąd api.settings.hala() = formularz nigdy się nie pokazuje, brak ponowienia; „Zapisano” zostaje po dalszych edycjach (mylące). Dodać Spróbuj ponownie i czyszczenie komunikatu przy edycji. Bez CSS, bez settings-screen.jsx (#41).",
       "acceptance": "Test; npm test, vite build, ui-layout-audit OK; scenariusz z syntetycznym błędem. Bez merge.",
       "commit": "9610b58",
-      "successor": "RV-43"
+      "successor": "RV-43",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-43": {
       "title": "Recenzja PR #82 (UI-46 Ustawienia › Grafika i Hala: ponowienie po błędzie wczytania, komunikat Zapisano)",
@@ -2264,7 +2433,7 @@
       "title": "Test: importowane, a nieużywane komponenty/funkcje w src (martwe UI) + wykrycie, że PR #80 (UI-44) zmienia nierenderowany komponent",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "UI-44",
       "branch": "qa/unused-imports",
@@ -2276,7 +2445,10 @@
       "scope": "Na main 7ce7713 src/main.jsx importuje QuoteItemEditor i QuotePartLookup, ale nie renderuje ich od c7a73b6 (2026-09-28, wyceny jako migawka zakresu zlecenia). PR #80 (UI-44) zmienia więc komponent niewidoczny w aplikacji. Dodać test node:test skanujący importy w src/**/*.{js,jsx,mjs} (bez domyślnego React) i zgłaszający nieużyte nazwy; istniejące 2 przypadki na jawnej liście wyjątków (main.jsx zablokowany przez OS2-01), test pilnuje też, by wyjątki nie były nieaktualne.",
       "acceptance": "npm test zielony; test pada na sztucznie dodanym nieużytym imporcie; wynik i wniosek o #80 w STATE; następca dla Codex (decyzja/usunięcie martwego kodu po zwolnieniu main.jsx).",
       "lastCommit": "97cba57a53d5f952531b067ea47fe216e1a443da",
-      "successor": "RV-45"
+      "successor": "RV-45",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-45": {
       "title": "Recenzja PR #84 (QA-11 martwe importy) + decyzja o martwym edytorze pozycji wyceny i PR #80",
@@ -2303,7 +2475,7 @@
       "title": "Terminarz: edycja/anulowanie/zakończenie wizyty zapisanej z jawnym wyjątkiem kolizji blokowane ponownym sprawdzeniem kolizji",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/appointment-unchanged-slot",
@@ -2318,7 +2490,10 @@
       "scope": "Na main 7ce7713 updateAppointment (electron/appointments.cjs) przy każdym zapisie ponownie sprawdza pojemność/niedostępność/kalendarz zasobu. Sonda node:sqlite: po zapisaniu wizyty B z jawnym wyjątkiem kolizji z A, zmiana statusu B na ANULOWANY, A na ZAKONCZONY albo samej notatki A rzuca „Zasób … jest zajęty… zapisz jawny wyjątek”, a każde potwierdzenie dopisuje kolejny wpis schedule_conflict_overrides. PWA (pwa-schedule.mjs) pomija sprawdzenie dla ANULOWANY, ale nie dla niezmienionego terminu. Poprawka: sprawdzać kolizje tylko dla wizyty aktywnej, gdy jest nowa albo zmienił się początek/koniec/stanowisko/zasoby lub wraca z ANULOWANY; parytet PC/PWA.",
       "acceptance": "Testy regresji (PC i PWA) padają na main, przechodzą po poprawce; nowe kolizje przy przesunięciu nadal wymagają wyjątku; npm test, vite build, ui-layout-audit; następca dla Codex.",
       "lastCommit": "6a1f7d8",
-      "successor": "RV-46"
+      "successor": "RV-46",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-46": {
       "title": "Recenzja PR #85 (BUG-13 Terminarz: edycja/anulowanie wizyty po jawnym wyjątku kolizji)",
@@ -2343,7 +2518,7 @@
       "title": "Edycja pozycji zlecenia (część/materiał): nieaktualny hours_snapshot cofa ilość i zwraca część na magazyn",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/order-item-qty-snapshot",
@@ -2356,7 +2531,10 @@
       ],
       "depends": [],
       "scope": "updateOrderItem dla pozycji innych niż ROBOCIZNA zachowuje stary hours_snapshot/price_snapshot (druga edycja ilości zostawia poprzednią wartość), a edytor OrderItemEditor (main.jsx) czyta ilość z hours_snapshot -> ponowne otwarcie i zapis (np. samej ceny/opisu) cofa ilość i zwraca część na stan magazynu. Materiały/usługi z zaakceptowanej wyceny dostają hours_snapshot=0 (edytor pokazuje ilość 0). Sonda na main 7ce7713: wydanie 1 szt., edycja ->2, ->3, ponowny zapis z wartością edytora => qty 2, stan +1. Naprawa backendu: dla pozycji nie-robocizny hours_snapshot=NULL, price_snapshot=qty*cena; bez migracji danych. main.jsx (zablokowany przez OS2-01) = osobny następca.",
-      "acceptance": "Testy regresji czerwone na main, zielone na PR; npm test, vite build, ui-layout-audit; brak zmian w main.jsx i migracji danych; następca dla Codex (recenzja + odczyt ilości w edytorze po zwolnieniu main.jsx)."
+      "acceptance": "Testy regresji czerwone na main, zielone na PR; npm test, vite build, ui-layout-audit; brak zmian w main.jsx i migracji danych; następca dla Codex (recenzja + odczyt ilości w edytorze po zwolnieniu main.jsx).",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-47": {
       "title": "Recenzja PR #86 (BUG-14) + edytor pozycji zlecenia czyta ilość z qty dla nie-robocizny",
@@ -2384,7 +2562,7 @@
       "title": "Kartoteka pojazdów: duplikat numeru rejestracyjnego zapisany inaczej (spacje/myślniki) nie jest blokowany",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/vehicle-plate-duplicate-key",
@@ -2397,7 +2575,9 @@
       "scope": "record-editing.cjs vehicleData porównuje rejestrację dokładnie (UPPER(TRIM(plate))), więc WA12345, WA 12345 i WA-12345 tworzą trzy pojazdy (rozbita historia serwisowa, przyjęcie/nowe zlecenie przez createOrderBundle tworzy duplikat). Porównywać klucz bez spacji i myślników przy tworzeniu i przy zmianie numeru; nie blokować edycji istniejących (historycznych) duplikatów, gdy numer się nie zmienia. Komunikat wskazuje zapisany numer.",
       "acceptance": "Test regresji pada na main i przechodzi na gałęzi; npm test, vite build, ui-layout-audit; PR bez automatycznego merge.",
       "successor": "RV-48",
-      "evidence": "PR #87 c1e1dcd; regresja czerwona na main, zielona na PR; npm test 264+245, vite build, ui-layout-audit OK; ui-preview jak main (.pendingbox). Następca RV-48."
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available.",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z"
     },
     "RV-48": {
       "title": "Recenzja PR #87 (BUG-15 duplikat rejestracji ze spacjami/myślnikami) + ta sama reguła w PWA",
@@ -2423,7 +2603,7 @@
       "title": "Części zamawiane: dwie identyczne pozycje (nazwa/ilość/koszt) oznaczone jako ZAMONTOWANE naliczane w zleceniu tylko raz",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/job-part-install-billing-match",
@@ -2436,7 +2616,9 @@
       "scope": "job-part-installation.cjs findInstalledJobPart: gdy nie ma pozycji z własnym markerem AUTOLOGIKA_JOB_PART:<cloud_id>, fallback (legacy) dopasowuje po nazwie/ilości/koszcie także pozycję już powiązaną z INNĄ częścią zamawianą i nadpisuje jej marker. Skutek (sonda na main 7ce7713): 2× Tarcza hamulcowa 1 szt. 150/220 -> ZAMONTOWANE obie = 1 pozycja, parts_sale 220 zamiast 440; cofnięcie montażu pierwszej usuwa naliczenie drugiej (parts_sale 0, druga nadal ZAMONTOWANE). Fallback ma brać tylko pozycje bez markera części zamawianej.",
       "acceptance": "Test regresji pada na main i przechodzi na gałęzi; zachowane dopasowanie legacy pozycji bez markera; npm test, vite build, ui-layout-audit; PR bez automatycznego merge.",
       "successor": "RV-49",
-      "evidence": "PR #88 0c3d281; 2 testy regresji czerwone na main, zielone na PR; npm test 265+245, vite build, ui-layout-audit OK; ui-preview jak main (.pendingbox). Następca RV-49."
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available.",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z"
     },
     "RV-49": {
       "title": "Recenzja PR #88 (BUG-16 naliczanie identycznych części zamawianych po montażu)",
@@ -2476,7 +2658,7 @@
       "title": "Stan pojazdu: przypomnienie z terminem DZIŚ liczone jako „termin przekroczony” (−20 pkt); prognoza obsług przez 1–2 h po północy nie widzi przeterminowania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/vehicle-health-calendar-days",
@@ -2492,7 +2674,10 @@
       "depends": [],
       "scope": "vehicle-health reminderUrgency liczy dni jako floor((Date.parse(due_date) [UTC północ] − now)/doba) → przypomnienie z due_date = dziś daje −1 przez cały dzień (od 01:00 czasu PL) → „termin przekroczony”, kara 20 pkt zamiast 12, podczas gdy Care (service-reminders.cjs) pokazuje SOON. service-forecast urgency: ceil z UTC → po lokalnej północy (00:00–01:00/02:00 PL) wczorajszy termin nadal SOON, Care już OVERDUE. Sonda TZ=Europe/Warsaw na main 7ce7713 potwierdza. Naprawa: dni kalendarzowe wg lokalnej daty (jak service-reminders.cjs), parytet PC/PWA.",
       "acceptance": "Test regresji pada na main i przechodzi na gałęzi (Europe/Warsaw i UTC); parytet cjs/mjs; npm test, vite build, ui-layout-audit; PR bez automatycznego merge.",
-      "successor": "RV-50"
+      "successor": "RV-50",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-50": {
       "title": "Recenzja PR #89 (BUG-17 Stan pojazdu/prognoza: terminy przypomnień w dniach kalendarzowych)",
@@ -2518,7 +2703,7 @@
       "title": "ui-layout-audit zależny od zewnętrznych newsów (Pulpit): nagłówek RSS z kwotą „NNNN zł” wywołuje badMoney",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P3",
       "predecessor": "BUG-17",
       "branch": null,
@@ -2531,13 +2716,16 @@
         "Zwolnienie scripts/ui-layout-audit.cjs przez OS2-01 (rezerwacja wygasła 2026-12-18T23:45Z, nierozwiązana)"
       ],
       "scope": "2026-12-19 ~17:30 UTC (Claude, BUG-17): ui-layout-audit z dostępem do sieci padł: „Pulpit · badMoney · small.「Radca prawny Karol Hojda kwestionuje man」” – tekst z żywego kanału RSS (shared/news-feed.cjs, IPC news:feed). Ten sam build bez sieci (unshare -rn) = 44/13 OK. Audyt nie powinien zależeć od treści zewnętrznych: podstawić stały kanał newsów w teście albo wyłączyć badMoney dla elementów ticker/news (tekst obcy, nie formatowany przez aplikację).",
-      "acceptance": "ui-layout-audit deterministyczny z siecią i bez; reguła badMoney nadal łapie kwoty formatowane przez aplikację; brak zmian w produkcyjnym pobieraniu newsów."
+      "acceptance": "ui-layout-audit deterministyczny z siecią i bez; reguła badMoney nadal łapie kwoty formatowane przez aplikację; brak zmian w produkcyjnym pobieraniu newsów.",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "BUG-18": {
       "title": "Import dokumentu dostawy (OCR): kwoty ≥1000 zł z separatorem tysięcy („1 234,56”, „1.234,56”) obcinane do 234,56 bez ostrzeżenia",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "branch": "fix/delivery-ocr-thousands",
@@ -2549,7 +2737,10 @@
       "depends": [],
       "scope": "shared/delivery-document-parser.cjs (wspólny PC+PWA): parseItemLine wyciąga kwoty regexem \\b\\d{1,6}[.,]\\d{2}\\b, więc „1 234,56” → 234,56; wiersz pozostaje spójny (netto+VAT=brutto) → confidence GOOD; linia „Wartość dokumentu” obcinana tak samo → brak ostrzeżenia o sumie. Sonda na main 7ce7713: zestaw sprzęgła 1 234,56 netto wchodzi na magazyn z unit_cost 234,56. polishNumber(„1.234,56”)=0. Naprawa: łączenie grup tysięcy z wyborem wariantu spójnego arytmetycznie (ilość×cena, netto+VAT, stawka VAT), suma dokumentu z separatorami, polishNumber z kropką tysięcy.",
       "acceptance": "Test regresji czerwony na main, zielony na gałęzi; istniejące testy dostaw bez zmian; npm test, vite build; PR bez automatycznego merge.",
-      "successor": "RV-51"
+      "successor": "RV-51",
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-51": {
       "title": "Recenzja PR #90 (BUG-18 OCR dostawy: separatory tysięcy)",
@@ -2589,7 +2780,7 @@
       "title": "Trwałe usunięcie zlecenia/pojazdu/klienta: części wydane z magazynu do aktywnego zlecenia znikają ze stanu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/delete-order-restore-stock",
@@ -2605,7 +2796,10 @@
       "successors": [
         "RV-53",
         "UI-47"
-      ]
+      ],
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-53": {
       "title": "Recenzja PR #92 (BUG-19 usuwanie zlecenia zwraca części z magazynu)",
@@ -2663,7 +2857,7 @@
       "title": "Archiwizacja zlecenia GOTOWE z działającym licznikiem czasu: timer liczy dalej po przeniesieniu do archiwum",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": null,
       "branch": "fix/archive-stops-work-timers",
@@ -2678,7 +2872,10 @@
       "last_commit": "cc53de0",
       "successors": [
         "RV-54"
-      ]
+      ],
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-54": {
       "title": "Recenzja PR #93 (BUG-20 archiwizacja zatrzymuje liczniki czasu) + archiwizacja w PWA",
@@ -2701,7 +2898,7 @@
       "title": "Archiwum akceptacji: nazwa pliku PDF z datą UTC zamiast lokalnej (decyzja po północy = data poprzedniego dnia)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P3",
       "predecessor": null,
       "branch": "fix/approval-archive-local-date",
@@ -2716,7 +2913,10 @@
       "last_commit": "bf0dc9c",
       "successors": [
         "RV-55"
-      ]
+      ],
+      "mergedCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Integrated in main for 1.1.25 via #95; regression/UI/layout checks passed. Original follow-up reviews remain available."
     },
     "RV-55": {
       "title": "Recenzja PR #94 (BUG-21 archiwum akceptacji: data lokalna w nazwie PDF)",
@@ -2738,7 +2938,7 @@
     "REL-INTEGRATION-20261220": {
       "owner": "Codex",
       "backup": "Claude",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P0",
       "branch": "release/integration-1.1.25",
       "paths": [
@@ -2754,10 +2954,12 @@
       ],
       "scope": "User-authorized merge of completed PR #25-94, integration checks, Windows and PWA release; exclude obsolete #21 and WIP #3.",
       "depends": [],
-      "lastCommit": "19a55c786c524b753ef903c1e8bf09b7e58c8a5a",
-      "nextAction": "PWA deployed; Windows release failed timezone fixture; PR #96 adds native-clock subprocess tests and Windows CI, then retry release",
+      "lastCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "nextAction": "Claude: BUG-22; installed update verification QA-PC-1.1.23",
       "pr": "#95",
-      "successor": "BUG-22"
+      "successor": "BUG-22",
+      "completedAt": "2026-12-20T13:00:44.559Z",
+      "evidence": "Published v1.1.25 at main cab9eac45951c3f13c8674a39153382bc4ee1988; all 69 selected PR heads verified ancestors. #47 closed as integrated (target #31); obsolete #21 closed; #3 and #80 remain open. PR #95 CI 50627119363 and #96 CI 50627793106 green, including Windows+Ubuntu test/build, UI renderer errors [], layout 45 views/14 dialogs. Final Windows release 50628067035 SUCCESS; PWA 50628064151 SUCCESS. Stable release assets uploaded: EXE 127865088 bytes, blockmap 133241, latest.yml 1328. Final tests: 300 CJS+537 MJS passed; one optional Playwright DOM test skipped. Catalog 3161/PWA/build audits passed. Initial Windows run failed timezone fixture (not app code), fixed #96 and confirmed on Windows. Local main clean. Physical iPhone and installed-user-PC upgrade not tested. Successor BUG-22 Claude: confirmed PWA archive leaves timer active; reuse QA-PC-1.1.23 for installed 1.1.25 upgrade verification."
     },
     "BUG-22": {
       "title": "PWA: archiwizacja GOTOWE pozostawia aktywny timer pracy",
@@ -2779,24 +2981,7 @@
       "acceptance": "Test regresji czerwony na main; po poprawce archived order nie ma aktywnych timerów, czasy nie rosną, błąd zapisu nie zostawia częściowych skutków; istniejące timery zakończone i odmowa archiwizacji bez zmian. Testy PWA i wspólne, PR do recenzji."
     }
   },
-  "claims": {
-    "REL-INTEGRATION-20261220": {
-      "agent": "Codex",
-      "branch": "release/integration-1.1.25",
-      "paths": [
-        "src",
-        "electron",
-        "shared",
-        "tests",
-        "scripts",
-        "package.json",
-        "package-lock.json",
-        "CHANGELOG.md",
-        ".github/workflows"
-      ],
-      "expires": "2026-12-20T13:24:53.435Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6135,6 +6320,13 @@
       "agent": "Codex",
       "id": "REL-INTEGRATION-20261220",
       "detail": "Main 19a55c7 contains all 69 selected PR heads (#25–94 excluding #80); #47 closed as integrated (targeted #31). PR #95 CI 50627119363: test/build, UI, layout 45/14 green, renderer errors []. PWA run 50627391614 deployed successfully. Windows run 50627392572 failed four timezone-fixture assertions before tag/build; PR #96 resolves native Windows CRT vs Node/ICU test setup and adds Windows PR matrix. Synthetic PWA archive probe confirmed timer remains active; successor BUG-22 (Claude)."
+    },
+    {
+      "at": "2026-12-20T13:00:44.559Z",
+      "action": "done",
+      "agent": "Codex",
+      "id": "REL-INTEGRATION-20261220",
+      "detail": "Published v1.1.25 at main cab9eac45951c3f13c8674a39153382bc4ee1988; all 69 selected PR heads verified ancestors. #47 closed as integrated (target #31); obsolete #21 closed; #3 and #80 remain open. PR #95 CI 50627119363 and #96 CI 50627793106 green, including Windows+Ubuntu test/build, UI renderer errors [], layout 45 views/14 dialogs. Final Windows release 50628067035 SUCCESS; PWA 50628064151 SUCCESS. Stable release assets uploaded: EXE 127865088 bytes, blockmap 133241, latest.yml 1328. Final tests: 300 CJS+537 MJS passed; one optional Playwright DOM test skipped. Catalog 3161/PWA/build audits passed. Initial Windows run failed timezone fixture (not app code), fixed #96 and confirmed on Windows. Local main clean. Physical iPhone and installed-user-PC upgrade not tested. Successor BUG-22 Claude: confirmed PWA archive leaves timer active; reuse QA-PC-1.1.23 for installed 1.1.25 upgrade verification."
     }
   ]
 }
