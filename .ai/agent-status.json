@@ -2986,7 +2986,7 @@
       "status": "IN_PROGRESS",
       "priority": "P1",
       "branch": "fix/restore-order-category-bar",
-      "pr": null,
+      "pr": "#97",
       "paths": [
         "src/main.jsx",
         "src/workshop-ergonomics.css",
@@ -3001,8 +3001,8 @@
       "depends": [],
       "scope": "User requests previous order-center category bar. Restore five primary groups and contextual secondary tabs from 1.1.24, preserving all integrated business fixes; adapt UI smoke navigation and publish update.",
       "acceptance": "Grouped categories restored on PC/mobile, all 15 sections reachable, keyboard and programmatic section jumps work; CI test/build/layout/UI green; PC and PWA update published.",
-      "lastCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
-      "nextAction": "Restore only navigation and matching CSS; update smoke selectors"
+      "lastCommit": "ac91023897a1418abc81f3918e0c92a56e59ebc4",
+      "nextAction": "CI Windows/Ubuntu, layout and expanded UI smoke, then release 1.1.26"
     }
   },
   "claims": {
@@ -6375,6 +6375,13 @@
       "agent": "Codex",
       "id": "UI-RESTORE-ORDER-TABS-20261220",
       "detail": "User-requested restoration of pre-1.1.25 category navigation; ongoing release authorization from session."
+    },
+    {
+      "at": "2026-12-20T13:22:41.406Z",
+      "action": "progress",
+      "agent": "Codex",
+      "id": "UI-RESTORE-ORDER-TABS-20261220",
+      "detail": "PR #97 restores five grouped categories only; preserves 1.1.25 business fixes. Local 837 tests passed + build; optional Playwright skipped; CI pending."
     }
   ]
 }
