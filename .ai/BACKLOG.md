@@ -183,3 +183,7 @@ Owner is preferred, not exclusive. Current ownership/status in agent-status.json
 
 
 2026-12-20T12:40:58.481Z — REL-INTEGRATION-20261220 Codex IN_PROGRESS: Recovery: lease expired 2026-12-18T23:45Z; remote feature/workshop-operations-2 returns 404, no open PR for that branch; no remote work to overwrite. Current user explicitly authorizes completed PR merges and release. OS2 remains unmerged and blocked. Claim src/electron/shared/tests/scripts/package/CHANGELOG/workflows, 30 min. Integrate and verify #25–94 before merging and release.
+
+
+2026-12-20T12:54:53.435Z — REL-INTEGRATION-20261220 Codex IN_PROGRESS: Main 19a55c7 contains all 69 selected PR heads (#25–94 excluding #80); #47 closed as integrated (targeted #31). PR #95 CI 50627119363: test/build, UI, layout 45/14 green, renderer errors []. PWA run 50627391614 deployed successfully. Windows run 50627392572 failed four timezone-fixture assertions before tag/build; PR #96 resolves native Windows CRT vs Node/ICU test setup and adds Windows PR matrix. Synthetic PWA archive probe confirmed timer remains active; successor BUG-22 (Claude).
+BUG-22 · Claude/Codex · TODO P2 · predecessor REL-INTEGRATION-20261220, depends REL-INTEGRATION-20261220 DONE · paths src/platform/pwa-api.js, tests/pwa-order-archive.test.mjs · acceptance: atomowa archiwizacja i zatrzymanie timerów PWA, regresja + brak częściowych zapisów, osobny PR.

@@ -273,3 +273,7 @@ RV-CAT-AT-20261216: Claude / backup Codex, TODO P1, independent catalog and quot
 2026-12-20 ~12:55 UTC (Claude) BUG-09 (#63) i UI-34 (#64) zmergowane przez endiszyd-rgb w wydaniu 1.1.25 (merge 18273e9; 43ace69 i 648ab4e w main) -> DONE. RV-25/RV-26 (Codex) pozostają TODO jako recenzje po merge.
 
 2026-12-20 12:50 UTC (Claude) BUG-11 -> DONE: PR #71 zmergowany przez Andreasa (merge 18273e9). RV-33 (Codex) nadal TODO jako recenzja po merge.
+
+
+2026-12-20T12:54:53.435Z — REL-INTEGRATION-20261220 Codex IN_PROGRESS: Main 19a55c7 contains all 69 selected PR heads (#25–94 excluding #80); #47 closed as integrated (targeted #31). PR #95 CI 50627119363: test/build, UI, layout 45/14 green, renderer errors []. PWA run 50627391614 deployed successfully. Windows run 50627392572 failed four timezone-fixture assertions before tag/build; PR #96 resolves native Windows CRT vs Node/ICU test setup and adds Windows PR matrix. Synthetic PWA archive probe confirmed timer remains active; successor BUG-22 (Claude).
+BUG-22 · Claude/Codex · TODO P2 · predecessor REL-INTEGRATION-20261220, depends REL-INTEGRATION-20261220 DONE · paths src/platform/pwa-api.js, tests/pwa-order-archive.test.mjs · acceptance: atomowa archiwizacja i zatrzymanie timerów PWA, regresja + brak częściowych zapisów, osobny PR.

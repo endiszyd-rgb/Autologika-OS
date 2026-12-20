@@ -133,3 +133,7 @@
 2026-12-19: BUG-21 PR #94 bf0dc9c (Claude): nazwa pliku PDF w archiwum akceptacji zdalnych ma lokalną datę decyzji zamiast UTC (electron/approval-archive.cjs) + test regresji w TZ Europe/Warsaw i UTC. npm test 266+245, vite build, ui-layout-audit OK. Następca RV-55 (Codex).
 2026-12-20: PR #77 (BUG-12) i #78 (RV-CAT-AT) zmergowane przez Andreasa; zadania DONE.
 - 2026-12-20 (Claude) BUG-11 → DONE: PR #71 zmergowany przez Andreasa (18273e9).
+
+
+2026-12-20T12:54:53.435Z — REL-INTEGRATION-20261220 Codex IN_PROGRESS: Main 19a55c7 contains all 69 selected PR heads (#25–94 excluding #80); #47 closed as integrated (targeted #31). PR #95 CI 50627119363: test/build, UI, layout 45/14 green, renderer errors []. PWA run 50627391614 deployed successfully. Windows run 50627392572 failed four timezone-fixture assertions before tag/build; PR #96 resolves native Windows CRT vs Node/ICU test setup and adds Windows PR matrix. Synthetic PWA archive probe confirmed timer remains active; successor BUG-22 (Claude).
+BUG-22 · Claude/Codex · TODO P2 · predecessor REL-INTEGRATION-20261220, depends REL-INTEGRATION-20261220 DONE · paths src/platform/pwa-api.js, tests/pwa-order-archive.test.mjs · acceptance: atomowa archiwizacja i zatrzymanie timerów PWA, regresja + brak częściowych zapisów, osobny PR.

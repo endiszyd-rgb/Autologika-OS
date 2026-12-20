@@ -2754,9 +2754,29 @@
       ],
       "scope": "User-authorized merge of completed PR #25-94, integration checks, Windows and PWA release; exclude obsolete #21 and WIP #3.",
       "depends": [],
-      "lastCommit": "18273e9071c6ba65f00bdc9ba5a40c6b79bad503",
-      "nextAction": "CI 50627119363 mandatory test/build/layout/UI, then merge and Windows/PWA release",
-      "pr": "#95"
+      "lastCommit": "19a55c786c524b753ef903c1e8bf09b7e58c8a5a",
+      "nextAction": "PWA deployed; Windows release failed timezone fixture; PR #96 adds native-clock subprocess tests and Windows CI, then retry release",
+      "pr": "#95",
+      "successor": "BUG-22"
+    },
+    "BUG-22": {
+      "title": "PWA: archiwizacja GOTOWE pozostawia aktywny timer pracy",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "REL-INTEGRATION-20261220",
+      "branch": null,
+      "pr": null,
+      "paths": [
+        "src/platform/pwa-api.js",
+        "tests/pwa-order-archive.test.mjs"
+      ],
+      "depends": [
+        "REL-INTEGRATION-20261220"
+      ],
+      "scope": "Potwierdzona sonda syntetyczna na wspólnym kodzie 1.1.25: api.orders.archive(GOTOWE) -> ok:true, archived_at ustawiony, work_logs.ended_at nadal null i worklog.active() nadal 1. PC naprawione w #93, PWA bez odpowiednika. Naprawić archiwizację PWA: zakończenie powiązanych aktywnych timerów i archiwizacja w jednym atomowym zapisie, duration_minutes zgodne z worklog.stop. Zachować blokady/idempotencję, nie modyfikować danych produkcyjnych.",
+      "acceptance": "Test regresji czerwony na main; po poprawce archived order nie ma aktywnych timerów, czasy nie rosną, błąd zapisu nie zostawia częściowych skutków; istniejące timery zakończone i odmowa archiwizacji bez zmian. Testy PWA i wspólne, PR do recenzji."
     }
   },
   "claims": {
@@ -2774,7 +2794,7 @@
         "CHANGELOG.md",
         ".github/workflows"
       ],
-      "expires": "2026-12-20T13:18:21.466Z"
+      "expires": "2026-12-20T13:24:53.435Z"
     }
   },
   "history": [
@@ -6108,6 +6128,13 @@
       "agent": "Claude",
       "id": "BUG-11",
       "detail": "PR #71 zmergowany przez Andreasa (18273e9). RV-33 (Codex) pozostaje jako recenzja po merge."
+    },
+    {
+      "at": "2026-12-20T12:54:53.435Z",
+      "action": "progress",
+      "agent": "Codex",
+      "id": "REL-INTEGRATION-20261220",
+      "detail": "Main 19a55c7 contains all 69 selected PR heads (#25–94 excluding #80); #47 closed as integrated (targeted #31). PR #95 CI 50627119363: test/build, UI, layout 45/14 green, renderer errors []. PWA run 50627391614 deployed successfully. Windows run 50627392572 failed four timezone-fixture assertions before tag/build; PR #96 resolves native Windows CRT vs Node/ICU test setup and adds Windows PR matrix. Synthetic PWA archive probe confirmed timer remains active; successor BUG-22 (Claude)."
     }
   ]
 }
