@@ -1,3 +1,8 @@
+## 1.1.26 — 2026-12-20
+
+- Przywrócono poprzedni pasek kategorii Centrum zlecenia: Start, Naprawa, Części, Dokumentacja oraz Wycena i wydanie.
+- Podzakładki znów wyświetlają się pod wybraną kategorią; zachowano mobilne zawijanie nazw i obsługę klawiaturą.
+
 ## 1.1.25 — 2026-12-20
 
 - Zintegrowano ukończone poprawki PC i wspólnego interfejsu PWA: przyjęcie pojazdu, wyszukiwanie, terminarz, nawigacja i obsługa formularzy.
