@@ -1234,7 +1234,7 @@
       "title": "Do uwagi / Pulpit: terminy lokalne (odpowiedź klienta, ETA części) porównywane z czasem UTC – alerty 1–2 h za późno",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "UI-31 (wykryte), RV-22",
       "scope": "electron/main.cjs notifications:list (l.1145 reply_due_at, l.1147 expected_at) i licznik pulpitu (l.467): wartości z <input type=datetime-local> (czas lokalny bez strefy) porównywane z datetime('now') = UTC. Zimą (UTC+1) przypomnienie o braku odpowiedzi klienta i spóźniona część pojawiają się 1 h za późno, latem 2 h. Poprawka: wspólny fragment SQL (electron/local-due.cjs) – wartości bez strefy porównywane z datetime(now,localtime), ze strefą (Z/±hh:mm) z UTC; testy node:sqlite pod TZ UTC/Warszawa/Nowy Jork. Bez zmian schematu i danych, bez PWA (PWA new Date() = lokalnie, poprawnie).",
@@ -1249,7 +1249,8 @@
       "acceptance": "Odpowiedź/część z terminem lokalnym już minionym widoczna w Do uwagi i liczniku od razu; przyszła – nie; wartości ze strefą poprawnie; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex.",
       "lastCommit": "43ace69",
       "successor": "RV-25",
-      "done": "PR #63 43ace69 (draft). npm test exit 0 (269+242, audyt OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], local-due testy 7/7 (TZ UTC/Warszawa/Nowy Jork/Tokio), sonda Electron TZ=Europe/Warsaw (odpowiedzi -20/+20 min): main replies [] count 2 -> PR replies [PROBE_PAST] count 1. merge-tree vs otwarte PR bez nowych konfliktów. Brak CI (pr-checks.yml nie na main). Następnik RV-25 (Codex)."
+      "done": "PR #63 43ace69 (draft). npm test exit 0 (269+242, audyt OK), vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30, TZ=Europe/Warsaw) exit 0 RENDERER_ERRORS [], local-due testy 7/7 (TZ UTC/Warszawa/Nowy Jork/Tokio), sonda Electron TZ=Europe/Warsaw (odpowiedzi -20/+20 min): main replies [] count 2 -> PR replies [PROBE_PAST] count 1. merge-tree vs otwarte PR bez nowych konfliktów. Brak CI (pr-checks.yml nie na main). Następnik RV-25 (Codex).",
+      "merged": "PR #63 zmergowany przez endiszyd-rgb 2026-12-20T12:50 (commit 43ace69 w main, merge 18273e9). Następnik RV-25 (recenzja po merge) pozostaje TODO."
     },
     "RV-25": {
       "title": "Recenzja PR #63 (BUG-09 Do uwagi: terminy lokalne vs UTC)",
@@ -1273,7 +1274,7 @@
       "title": "Kontrola jakości: „Wszystko OK” nie nadpisuje uwag „Poprawa” ani „N/D”; błędy zapisu notatek i PDF widoczne",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "PersistentQC (src/main.jsx l.928-936). Na main: completePhase zapisuje PASS dla WSZYSTKICH punktów etapu – kliknięcie „✓ Wszystko OK” przy punkcie „! Poprawa” (przycisk aktywny mimo komunikatu „Najpierw usuń zaznaczone problemy”) kasuje wynik ISSUE, a „— N/D” zamienia na OK. Poprawka: zbiorcze OK tylko dla niesprawdzonych punktów, zablokowane gdy etap ma punkty do poprawy, etykieta z liczbą; odświeżenie także po częściowym błędzie; „Zapisz notatki kontroli” i „Generuj PDF wydania” z obsługą błędów i blokadą. Logika w src/qc-workflow.mjs + testy. Bez zmian backendu.",
@@ -1288,7 +1289,8 @@
       "acceptance": "Punkt ISSUE/NA nie zmienia się po zbiorczym OK; przycisk wyłączony przy problemach; błędy zapisu notatek/PDF jako komunikat; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30); PR draft; następnik Codex.",
       "lastCommit": "648ab4e",
       "successor": "RV-26",
-      "done": "PR #64 648ab4e (draft). npm test exit 0 (262+246, audyt OK), qc-workflow testy 7/7, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS []. Sonda Electron: main – Poprawa+N/D, klik Wszystko OK -> leaks/dtc @qc:PASS (utrata); PR – przycisk wyłączony, ISSUE/NA zachowane, po usunięciu problemu Pozostałe OK (2) zapisuje tylko PENDING, N/D zostaje. merge-tree bez nowych konfliktów. Brak CI. Następnik RV-26 (Codex)."
+      "done": "PR #64 648ab4e (draft). npm test exit 0 (262+246, audyt OK), qc-workflow testy 7/7, vite build OK, ui-layout-audit OK 44/13, ui-preview (skrypt #30) exit 0 RENDERER_ERRORS []. Sonda Electron: main – Poprawa+N/D, klik Wszystko OK -> leaks/dtc @qc:PASS (utrata); PR – przycisk wyłączony, ISSUE/NA zachowane, po usunięciu problemu Pozostałe OK (2) zapisuje tylko PENDING, N/D zostaje. merge-tree bez nowych konfliktów. Brak CI. Następnik RV-26 (Codex).",
+      "merged": "PR #64 zmergowany przez endiszyd-rgb 2026-12-20T12:50 (commit 648ab4e w main, merge 18273e9). Następnik RV-26 (recenzja po merge) pozostaje TODO."
     },
     "RV-26": {
       "title": "Recenzja PR #64 (UI-34 Kontrola jakości: zbiorcze OK bez nadpisywania Poprawa/N/D)",
@@ -6084,6 +6086,20 @@
       "agent": "Claude",
       "id": "UI-11",
       "detail": "PR #38 (14e0ee6) merged into main 2026-12-20T12:50:16Z by repository owner. Successor RV-02 (Codex, review) remains TODO as post-merge review."
+    },
+    {
+      "at": "2026-12-20T12:53:15.081Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "BUG-09",
+      "detail": "PR #63 zmergowany przez endiszyd-rgb 2026-12-20T12:50 (commit 43ace69 w main, merge 18273e9). Następnik RV-25 (recenzja po merge) pozostaje TODO."
+    },
+    {
+      "at": "2026-12-20T12:53:15.081Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "UI-34",
+      "detail": "PR #64 zmergowany przez endiszyd-rgb 2026-12-20T12:50 (commit 648ab4e w main, merge 18273e9). Następnik RV-26 (recenzja po merge) pozostaje TODO."
     }
   ]
 }
