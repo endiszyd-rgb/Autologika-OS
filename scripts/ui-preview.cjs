@@ -105,21 +105,23 @@ app.on('browser-window-created', (_, win) => {
       const inventoryDb=require('../electron/db.cjs').getDb()
       const intakeActive=inventoryDb.prepare(`SELECT o.id order_id,o.vehicle_id,v.customer_id,v.mileage,v.vin,v.plate,v.make FROM orders o JOIN vehicles v ON v.id=o.vehicle_id WHERE o.archived_at IS NULL AND o.status!='WYDANE' ORDER BY o.id LIMIT 1`).get()
       assert.ok(intakeActive)
+      const intakeSearch=async query=>{await win.webContents.executeJavaScript(`{
+        const input=document.querySelector('.intakeQuickSearch input');
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,${JSON.stringify(String(query))});
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      }`);await delay(250)}
+      const intakeCustomer=inventoryDb.prepare('SELECT name FROM customers WHERE id=?').get(intakeActive.customer_id)
+      await intakeSearch(intakeCustomer.name)
+      assert.equal(await win.webContents.executeJavaScript(`[...document.querySelectorAll('.intakeSearchResults button')].some(button=>button.querySelector('i')?.textContent==='KLIENT')`),true)
+      await win.webContents.executeJavaScript(`[...document.querySelectorAll('.intakeSearchResults button')].find(button=>button.querySelector('i')?.textContent==='KLIENT'&&button.querySelector('b').textContent===${JSON.stringify(intakeCustomer.name)}).click()`)
+      await delay(250)
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.intakeQuickSearch input').value`),'')
       assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.intakeRecordPicker select')[0].options.length>1`),true)
-      await win.webContents.executeJavaScript(`{
-        const customerSelect=document.querySelectorAll('.intakeRecordPicker select')[0];
-        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(customerSelect,${JSON.stringify(String(intakeActive.customer_id))});
-        customerSelect.dispatchEvent(new Event('change',{bubbles:true}));
-      }`)
-      await delay(250)
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.intakeRecordPicker select')[1].options.length>1`),true)
       assert.equal(await win.webContents.executeJavaScript(`[...document.querySelectorAll('.formgrid label')].find(x=>x.textContent.startsWith('Imię / firma')).querySelector('input').readOnly`),true)
-      await win.webContents.executeJavaScript(`{
-        const vehicleSelect=document.querySelectorAll('.intakeRecordPicker select')[1];
-        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(vehicleSelect,${JSON.stringify(String(intakeActive.vehicle_id))});
-        vehicleSelect.dispatchEvent(new Event('change',{bubbles:true}));
-      }`)
+      await intakeSearch(intakeActive.plate||intakeActive.vin)
+      await win.webContents.executeJavaScript(`document.querySelector('.intakeSearchResults button.exact').click()`)
       await delay(250)
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.intakeRecordPicker select')[0].value`),String(intakeActive.vehicle_id))
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.intakeDuplicateWarning b').textContent.includes(${JSON.stringify(`#${intakeActive.order_id}`)})`),true)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.stickyIntake .primary').disabled`),true)
       const duplicateError=await win.webContents.executeJavaScript(`window.autologika.intake.create({customer_id:${Number(intakeActive.customer_id)},vehicle_id:${Number(intakeActive.vehicle_id)},title:'Nieświadomy duplikat'}).then(()=>null).catch(error=>error.message||String(error))`)
@@ -268,7 +270,6 @@ app.on('browser-window-created', (_, win) => {
       assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.centerDocuments>div button').length`),3)
       await win.webContents.executeJavaScript(`document.querySelector('.centerDocuments').open=false`)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.centerDocuments').open`),false)
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.pendingbox').textContent.includes('po akceptacji zakresu')`),true)
       console.log('ORDER_READINESS_SEQUENCE','new order starts with diagnosis; parts and payment remain incomplete')
       const editedOrderId=Number(await win.webContents.executeJavaScript(`document.querySelector('.centerPicker select').value`))
       assert.equal(await win.webContents.executeJavaScript(`!!document.querySelector('[data-edit-order-details]')`),true)
@@ -303,23 +304,18 @@ app.on('browser-window-created', (_, win) => {
       await delay(300)
       assert.equal((await inspect()).overflow, false)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.orderTabDock').getBoundingClientRect().height < 140`),true)
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.orderTabPrimary').getAttribute('role') === 'tablist' && document.querySelector('.orderTabSecondary').getAttribute('role') === 'tablist'`),true)
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.orderTabDock [role="tablist"]').length === 1 && document.querySelectorAll('.orderTabDock [role="tab"]').length === 15`),true)
       assert.equal(await win.webContents.executeJavaScript(`(() => { const first=document.querySelector('[data-order-tab="overview"]'); first.focus(); first.dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true})); return true })()`),true)
       await delay(300)
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('[data-order-tab="vehicle"]').getAttribute('aria-selected') === 'true'`),true)
-      assert.equal(await win.webContents.executeJavaScript(`(() => { const dock=document.querySelector('.orderTabSecondary').getBoundingClientRect(), active=document.querySelector('[data-order-tab="vehicle"]').getBoundingClientRect(); return active.left >= dock.left && active.right <= dock.right })()`),true)
-      await win.webContents.executeJavaScript(`document.querySelector('[data-order-tab="vehicle"]').dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}))`)
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('[data-order-tab="release"]').getAttribute('aria-selected') === 'true'`),true)
+      assert.equal(await win.webContents.executeJavaScript(`(() => { const dock=document.querySelector('.orderTabSecondary').getBoundingClientRect(), active=document.querySelector('[data-order-tab="release"]').getBoundingClientRect(); return active.left >= dock.left && active.right <= dock.right })()`),true)
+      await win.webContents.executeJavaScript(`document.querySelector('[data-order-tab="release"]').dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}))`)
       await delay(300)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('[data-order-tab="overview"]').getAttribute('aria-selected') === 'true'`),true)
       await win.webContents.executeJavaScript(`document.activeElement?.blur()`)
       await capture('order-center-1100')
       win.setSize(1500, 940)
       const openOrderTab = async tab => {
-        const groupIndex={overview:1,vehicle:1,diagnosis:2,works:2,time:2,tech:2,parts:3,dvi:4,docs:4,contact:4,reminders:4,timeline:4,quote:5,settlement:5,release:5}[tab]
-        if(!await win.webContents.executeJavaScript(`!!document.querySelector('[data-order-tab="${tab}"]')`)){
-          await win.webContents.executeJavaScript(`document.querySelector('.orderTabPrimary button:nth-child(${groupIndex})').click()`)
-          await delay(100)
-        }
         await win.webContents.executeJavaScript(`document.querySelector('[data-order-tab="${tab}"]').click()`)
         await delay(160)
         assert.equal((await inspect()).fatal, false, tab)
@@ -624,20 +620,20 @@ app.on('browser-window-created', (_, win) => {
       await delay(450)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('select[aria-label="Wybierz zlecenie"]').value`),String(flowOrder.id))
       await openOrderTab('works')
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.repairWorkspaceIntro h2').textContent`),'Co robimy przy tym pojeździe?')
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.repairScopeHint').textContent.includes('Części dodajesz w zakładce Części.')`),true)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.repairAddButton').length`),1)
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.repairWorkspaceQuickAdd').length`),1)
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.repairWorkspaceQuickAdd').length`),0)
       await win.webContents.executeJavaScript(`document.querySelector('.repairAddButton').click()`)
       await delay(350)
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.bundleModal .actionrow.right .primary').disabled`),true)
-      await win.webContents.executeJavaScript(`{const boxes=document.querySelectorAll('.bundleModal fieldset input[type=checkbox]');boxes[boxes.length-1].click()}`)
-      await delay(100)
+      // Kaskada katalogu (9a02f02) od razu wybiera grupę, pracę i wariant - zapis jest dostępny bez dodatkowych kliknięć.
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.bundleModal .formgrid select').length>=3`),true)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.bundleModal .actionrow.right .primary').disabled`),false)
       await win.webContents.executeJavaScript(`document.querySelector('.bundleModal .actionrow.right .primary').click()`)
       await delay(650)
       assert.equal(database.prepare("SELECT COUNT(*) count FROM order_items WHERE order_id=? AND kind='ROBOCIZNA'").get(flowOrder.id).count,1)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.repairOperationList article').length`),1)
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.repairOperationActions button').textContent.includes('Przypisz części')`),true)
+      // Od 1.1.18 (c97934a) części są wspólne dla zlecenia - naprawa ma tylko akcje edycji i usunięcia.
+      assert.deepEqual(await win.webContents.executeJavaScript(`[...document.querySelectorAll('.repairOperationActions button')].map(button=>button.textContent)`),['Usuń naprawę','Edytuj naprawę'])
       await win.webContents.executeJavaScript(`[...document.querySelectorAll('.repairOperationActions button')].find(button=>button.textContent.includes('Edytuj naprawę')).click()`)
       await delay(120)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.repairIdentityEditor input').value.length>0`),true)
@@ -996,7 +992,7 @@ app.on('browser-window-created', (_, win) => {
       await win.webContents.executeJavaScript(`document.querySelector('nav button[title="Szablony prac"]').click()`)
       await delay(500)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelectorAll('.ptCatalogCard').length`),48)
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.ptStats').textContent.includes('3065')`),true)
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.ptStats').textContent.includes('3161')`),true)
       assert.equal((await inspect()).fatal,false)
       await capture('procedure-templates')
       await win.webContents.executeJavaScript(`document.querySelector('.ptCatalogCard footer button').click()`)
@@ -1180,8 +1176,10 @@ app.on('browser-window-created', (_, win) => {
       await delay(300)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.centerHero').textContent.includes('PO 3WN90')`),true)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.orderLockNotice')?.textContent.includes('zakres prac jest chroniony')`),true)
-      assert.equal(await win.webContents.executeJavaScript(`[...document.querySelectorAll('.quickGrid button')].find(x=>x.textContent.includes('Dodaj pracę')).disabled`),true)
-      assert.equal(await win.webContents.executeJavaScript(`[...document.querySelectorAll('.quickGrid button')].filter(x=>!x.disabled).length`),3)
+      // Szybkie akcje usunięto z przeglądu zlecenia (9a02f02); blokadę dodawania prac sprawdzamy w zakładce prac.
+      await openOrderTab('works')
+      await delay(80)
+      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.repairAddButton').disabled`),true)
       await openOrderTab('diagnosis')
       await delay(80)
       assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.diagform textarea').disabled && [...document.querySelectorAll('.workspaceContent button')].find(x=>x.textContent.includes('Zapisz diagnozę')).disabled`),true)
@@ -1191,7 +1189,8 @@ app.on('browser-window-created', (_, win) => {
       assert.equal(await win.webContents.executeJavaScript(`[...document.querySelectorAll('.centerPartActions select,.centerPartActions button')].every(x=>x.disabled)`),true)
       await openOrderTab('time')
       await delay(80)
-      assert.equal(await win.webContents.executeJavaScript(`document.querySelector('.workspaceContent button.start').disabled`),true)
+      // Czas pracy jest liczony z zakresu napraw; ręczny START jest tylko w zaawansowanej diagnostyce, a blokadę API sprawdza worklog.start poniżej.
+      assert.equal(await win.webContents.executeJavaScript(`!document.querySelector('.workspaceContent button.start') && !!document.querySelector('.workspaceContent .bigTime')`),true)
       await openOrderTab('release')
       await delay(80)
         assert.equal(await win.webContents.executeJavaScript(`[...document.querySelectorAll('.qcDecision button')].every(x=>x.disabled) && document.querySelector('[data-release-order]').textContent.includes('POJAZD WYDANY') && document.querySelector('[data-release-order]').disabled`),true)

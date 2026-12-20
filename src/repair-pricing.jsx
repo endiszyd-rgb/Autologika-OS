@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react'
 import {calculateLabor,DEFAULT_PRICING,PRICING_KEY,validatePricing,pricingDescription,describePriceHistory} from './repair-pricing.mjs'
 import {moneyExact} from './format.mjs'
+import {parseDbTime,formatDbDateTime,dbTimeIso} from './db-time.mjs'
 
 export function useWorkshopRate(api,setForm){
  useEffect(()=>{let active=true;api.settings.catalogOverrides().then(map=>{const rate=map[PRICING_KEY]?.hourlyRate;if(active&&rate!=null)setForm(current=>current.labor_rate===''?{...current,labor_rate:rate}:current)}).catch(()=>{});return()=>{active=false}},[api,setForm])
@@ -49,6 +50,6 @@ export function LaborCalculator({config,hours,setHours,initialPrice,onChange}){
 
 export function QuoteHistory({api,orderId}){
  const [events,setEvents]=useState([]),[error,setError]=useState('')
- useEffect(()=>{api.timeline.list(orderId).then(rows=>setEvents(rows.filter(row=>/QUOTE|ORDER_ITEM|SMART_JOB|REPAIR|PART/.test(row.event_type||row.type||'')).reverse())).catch(e=>setError(e.message))},[api,orderId])
- return <details className="panel quoteHistory"><summary>Historia zmian wyceny i zakresu ({events.length})</summary>{error&&<p role="alert">{error}</p>}{events.map((row,index)=><article key={row.id||index}><b>{row.title}</b><small> · {row.created_at}</small><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{describePriceHistory(row.details)}</p></article>)}{!events.length&&!error&&<p>Brak zarejestrowanych zmian. Historia nie odtwarza wstecz edycji sprzed jej wprowadzenia.</p>}</details>
+ useEffect(()=>{let active=true;setError('');setEvents([]);api.timeline.list(orderId).then(rows=>{if(!active)return;const time=row=>parseDbTime(row.created_at)?.getTime()??0;setEvents(rows.filter(row=>/QUOTE|ORDER_ITEM|SMART_JOB|REPAIR|PART/.test(row.event_type||row.type||'')).reverse().map((row,index)=>({row,index})).sort((a,b)=>time(a.row)-time(b.row)||a.index-b.index).map(x=>x.row))}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[api,orderId])
+ return <details className="panel quoteHistory"><summary>Historia zmian wyceny i zakresu ({events.length})</summary>{error&&<p role="alert">{error}</p>}{events.map((row,index)=><article key={row.id||index}><b>{row.title}</b><small> · <time dateTime={dbTimeIso(row.created_at)} title={formatDbDateTime(row.created_at,{relative:false})}>{formatDbDateTime(row.created_at)}</time></small><p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{describePriceHistory(row.details)}</p></article>)}{!events.length&&!error&&<p>Brak zarejestrowanych zmian. Historia nie odtwarza wstecz edycji sprzed jej wprowadzenia.</p>}</details>
 }

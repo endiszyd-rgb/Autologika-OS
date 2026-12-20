@@ -12,14 +12,17 @@ const SYSTEMS=[
 
 const clamp=value=>Math.max(0,Math.min(100,Math.round(value)))
 const dateMs=value=>{const ms=new Date(value||'').getTime();return Number.isFinite(ms)?ms:0}
-const daysBetween=(later,earlier)=>Math.floor((later-earlier)/86400000)
+const pad2=value=>String(value).padStart(2,'0')
+const localDateKey=ms=>{const date=new Date(ms);return `${date.getFullYear()}-${pad2(date.getMonth()+1)}-${pad2(date.getDate())}`}
+// Calendar days between the workshop's local date of `now` and a due date (0 = due today, -1 = yesterday), same rule as service-reminders.cjs.
+const calendarDaysUntil=(value,now)=>{const text=String(value||'').trim(),key=/^\d{4}-\d{2}-\d{2}/.test(text)?text.slice(0,10):(dateMs(text)?localDateKey(dateMs(text)):'');if(!key)return null;const [y,m,d]=key.split('-').map(Number),[ty,tm,td]=localDateKey(now).split('-').map(Number);const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(ty,tm-1,td))/86400000);return Number.isFinite(days)?days:null}
 const systemFor=text=>{const value=fold(text);let best=null,bestHits=0;for(const system of SYSTEMS){const hits=system.terms.filter(term=>value.includes(term)).length;if(hits>bestHits){best=system;bestHits=hits}}return best}
 const severityPenalty={CRITICAL:38,HIGH:24,MEDIUM:12,INFO:5}
 
 function stateFor(score){if(score>=90)return{label:'DOBRY',tone:'good'};if(score>=75)return{label:'STABILNY',tone:'stable'};if(score>=55)return{label:'WYMAGA UWAGI',tone:'warn'};return{label:'PILNY',tone:'critical'}}
 
 function reminderUrgency(reminder,vehicle,now){
- const dueDate=dateMs(reminder.due_date),days=dueDate?daysBetween(dueDate,now):Infinity
+ const days=calendarDaysUntil(reminder.due_date,now)??Infinity
  const mileageLeft=reminder.due_mileage!=null?Number(reminder.due_mileage)-Number(vehicle.mileage||0):Infinity
  if(days<0||mileageLeft<0)return{penalty:20,label:'termin przekroczony'}
  if(days<=30||mileageLeft<=1000)return{penalty:12,label:'termin bliski'}

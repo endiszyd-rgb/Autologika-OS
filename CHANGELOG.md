@@ -1,3 +1,14 @@
+## 1.1.25 — 2026-12-20
+
+- Zintegrowano ukończone poprawki PC i wspólnego interfejsu PWA: przyjęcie pojazdu, wyszukiwanie, terminarz, nawigacja i obsługa formularzy.
+- Pulpit zużywa mniej procesora w bezczynności i poprawnie kończy wolne odświeżanie danych.
+- Import dostaw chroni ręczne poprawki, wskazuje błędne wiersze i poprawnie odczytuje kwoty z separatorami tysięcy.
+- Naprawiono ilości i rozliczanie części oraz zwrot na magazyn przy usuwaniu aktywnego zlecenia na PC.
+- Bezpieczniejsze płatności, akceptacje, DVI, diagnoza i wydanie pojazdu: widoczne błędy i ochrona przed podwójnym zapisem.
+- Archiwizacja na PC zatrzymuje aktywne timery, a archiwum akceptacji używa lokalnej daty decyzji.
+- Poprawiono terminy lokalne, duplikaty rejestracji, dyktowanie i wyszukiwanie napraw automatycznych skrzyń.
+- Usunięto stare, nieużywane widoki; testy PR obejmują kompilację, układ i scenariusze UI.
+
 ## 1.1.24 — 2026-12-16
 
 - Katalog „Skrzynie automatyczne / DSG” rozszerzony o 46 operacji i 96 wariantów napraw automatycznych skrzyń.

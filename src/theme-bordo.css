@@ -147,67 +147,32 @@ html:not(.pwaPlatform) .shell>aside:not(:hover):not(:focus-within) .sideModeButt
 .shell button:active:not(:disabled){transform:scale(.97)}
 
 /* Pulpit */
-.studioHeading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2px}
 .dashSummary{margin:0;color:var(--b-muted);font-size:15px}
 .dashSummary b{color:var(--b-text);font-weight:600}
-.studioKpis>.studioKpi:first-child{background:linear-gradient(160deg,rgba(190,50,85,.5),rgba(90,16,36,.6));border-color:rgba(255,150,175,.28)}
-.studioOverview{grid-template-columns:minmax(0,1fr) 300px}
-.flowPanel{display:flex;flex-direction:column;gap:18px;padding:20px}
-.flowPanel .studioPanelHead{padding:0}
-.flowHint{display:block;margin-top:3px;color:var(--b-muted);font-size:13px}
-.flowBars{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;flex:1}
-.flowStage{
- display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;
- padding:12px 10px;border-radius:14px;
- border:1px solid rgba(255,150,175,.1)!important;background:rgba(28,8,14,.4)!important;
- color:var(--b-text);text-align:left;cursor:pointer;
-}
-.flowStage:hover{border-color:var(--b-line-strong)!important}
-.flowStage.selected{border-color:rgba(255,120,150,.6)!important;background:rgba(200,56,94,.16)!important}
-.flowLabel{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--b-muted);font-size:12px}
-.flowStage strong{font-size:24px;font-weight:600;line-height:1}
-.flowTrack{display:flex;align-items:flex-end;width:100%;height:110px;margin-top:4px;border-radius:10px;background:rgba(28,8,14,.55);overflow:hidden}
-.flowTrack i{
- display:block;width:100%;height:100%;border-radius:10px;
- background:linear-gradient(180deg,rgba(220,70,110,.5),rgba(163,32,63,.3));
- transform-origin:bottom;transform:scaleY(var(--h,.06));
- animation:flowGrow .7s var(--b-ease) both;animation-delay:calc(.2s + var(--i,0) * .05s);
-}
-.flowStage.selected .flowTrack i{background:linear-gradient(180deg,#e85a80,#a3203f)}
-@keyframes flowGrow{from{transform:scaleY(0)}to{transform:scaleY(var(--h,.06))}}
 @keyframes bordoRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.studioHeading{animation:bordoRise .4s var(--b-ease) backwards}
-.studioKpis{animation:bordoRise .45s .05s var(--b-ease) backwards}
-.studioOverview{animation:bordoRise .45s .1s var(--b-ease) backwards}
-.studioWorkGrid{animation:bordoRise .5s .15s var(--b-ease) backwards}
 .shell .pageBody{animation:bordoRise .35s var(--b-ease) backwards}
-
-@media(max-width:1250px){.studioOverview{grid-template-columns:minmax(0,1fr) 270px}.flowBars{gap:6px}.flowTrack{height:90px}}
-@media(max-width:1050px){.studioOverview{grid-template-columns:1fr}.flowBars{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:620px){
  html:not(.pwaPlatform) .shell{display:block}
  html:not(.pwaPlatform) .shell>aside{display:none}
  .shell>main{padding:12px 13px 24px}
  .shell .topBar .dateChip,.shell .topBar .live,.crumbs{display:none}
- .flowBars{grid-template-columns:repeat(3,minmax(0,1fr))}
  .shell .appTop .titleBlock h1{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){
  .navPill{transition:none!important}
- .flowTrack i,.studioHeading,.studioKpis,.studioOverview,.studioWorkGrid,.shell .pageBody{animation:none}
+ .shell .pageBody{animation:none}
  .shell>aside,html:not(.pwaPlatform) .shell>aside .navSection button em,html:not(.pwaPlatform) .shell>aside .brandLogo{transition:none}
 }
 
 /* Spokojny ruch: dekoracje nie animują się bez końca. Zapętlone animacje radaru, pulsujących kropek
    i pływających teł zużywały w bezczynności do ~23% CPU (Workshop LIVE). Zostają tylko animacje,
    które coś komunikują w danej chwili: ładowanie, nasłuchiwanie mikrofonu, skanowanie kamerą. */
-.studioSweep,.studioBlip>i::after,.studioEqualizer i,
-.heroGlow,.scanLine,.commandKicker i,.radarSweep,.radarBlip,.livePip,.timerWave i,
+.heroGlow,.scanLine,.commandKicker i,.livePip,.timerWave i,
 .wlBackdrop>i,.wlHeadline>span i,.wlSectionHead>span i,.wlSweep,.wlBlip>i,.wlCar.isWorking::after,.wlTimer i,
 .diagnosticCopilot::before,.copilotOrb::after,.copilotOrb i,.localAiOrb i{animation:none!important}
 
 /* Przejścia ekranów z 1.1.3 zostają, ale bez utrwalania stanu końcowego (fill-mode both) i bez will-change.
    Utrwalona animacja robi z ekranu stały kontekst nakładania i okna dialogowe w środku
    nie mogą przykryć menu bocznego. */
-.shell .pageBody,.shell .pageBody>*:first-child,.shell .studioKpi,.shell .studioPanel{animation-fill-mode:backwards!important}
+.shell .pageBody,.shell .pageBody>*:first-child,.shell .studioKpi{animation-fill-mode:backwards!important}
 .shell .pageBody{will-change:auto!important}

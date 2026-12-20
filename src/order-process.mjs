@@ -24,8 +24,6 @@ export function deriveOrderAdvice({order={},diagnosis,items=[],parts=[],approval
   const approved=approval?.status==='APPROVED'
   const pending=approval?.status==='PENDING'
   const blockingParts=parts.filter(item=>['DO_ZAMOWIENIA','ZAMOWIONE','W_DRODZE'].includes(item.status))
-  const incompleteProcedures=procedures.map(procedureProgress).filter(progress=>!progress.complete)
-  const remainingProcedureSteps=incompleteProcedures.reduce((sum,progress)=>sum+progress.remaining,0)
   const hasWorkScope=items.length>0||procedures.length>0
   const workLogged=logs.some(item=>Boolean(item.ended_at)||Number(item.duration_minutes)>0)
   const qcDone=qcRows.length>=8&&qcRows.filter(item=>item.checked).length>=8
@@ -44,7 +42,8 @@ export function deriveOrderAdvice({order={},diagnosis,items=[],parts=[],approval
   if(order.status==='AKCEPTACJA')return {title:'Rozpocznij naprawę',detail:'Zakres zaakceptowany i brak blokady części.',status:'NAPRAWA',wait:'BRAK',tab:'works'}
   if(order.status==='NAPRAWA'&&blockingParts.length)return {title:'Sprawdź zamówione części',detail:`Zakres jest zaakceptowany, ale ${blockingParts.length} pozycji nadal wymaga dostawy.`,wait:'CZESCI',tab:'parts'}
   if(order.status==='NAPRAWA'&&!hasWorkScope)return {title:'Dodaj zakres wykonanych prac',detail:'Zapisz co zostało wykonane, zanim przejdziesz do czasu pracy i kontroli jakości.',tab:'works'}
-  if(order.status==='NAPRAWA'&&incompleteProcedures.length)return {title:'Dokończ procedurę naprawy',detail:`Pozostało ${remainingProcedureSteps} punktów w ${incompleteProcedures.length} ${incompleteProcedures.length===1?'procedurze':'procedurach'}.`,tab:'works'}
+  // Checklisty procedur nie są już edytowalne w UI (9a02f02: pakiety tylko jako robocizna),
+  // więc starsze, niedokończone checklisty nie mogą blokować kolejnego kroku zlecenia.
   if(order.status==='NAPRAWA'&&!workLogged)return {title:'Zarejestruj czas pracy',detail:'Zakres jest zapisany. Dodaj zakończony wpis czasu pracy.',tab:'time'}
   if(order.status==='NAPRAWA')return {title:'QC wykonanej naprawy',detail:'Prace i czas są zapisane. Sprawdź efekt każdej wykonanej naprawy.',status:'QC_NAPRAWY',wait:'BRAK',tab:'release'}
   if(order.status==='QC_NAPRAWY'&&!qcDone)return {title:'Wykonaj kontrolę naprawy',detail:'Potwierdź punkty kontroli jakości wykonanych prac.',tab:'release'}

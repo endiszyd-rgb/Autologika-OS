@@ -57,3 +57,34 @@ export function analyzeDiagnostic({order={},diagnostic={},symptoms='',knowledge=
    basis:{rules:rules.length,dtcs:codes.length,measurements:Boolean(String(diagnostic.measurements||'').trim()),cases:similarCases.length}
  }
 }
+
+const ipcPrefix=/^Error invoking remote method '[^']+': (?:Error:\s*)?/
+export const copilotErrorText=reason=>String(reason?.message||reason||'Nieznany błąd').replace(ipcPrefix,'').trim()||'Nieznany błąd'
+
+export function copilotPlan({result=null,aiResult=null}={}){
+ const aiHypotheses=Array.isArray(aiResult?.hypotheses)?aiResult.hypotheses:[],ruleHypotheses=Array.isArray(result?.hypotheses)?result.hypotheses:[]
+ const hypothesis=aiHypotheses.length?aiHypotheses.map((item,index)=>`${index+1}. ${item.title}: ${item.reason} [pewność: ${item.confidence}]`).join('\n'):ruleHypotheses.map((item,index)=>`${index+1}. ${item.title}: ${item.text}${item.evidence?.length?` [przesłanki: ${item.evidence.join(', ')}]`:''}`).join('\n')
+ const checks=Array.isArray(aiResult?.next_tests)&&aiResult.next_tests.length?aiResult.next_tests:Array.isArray(result?.checklist)?result.checklist:[]
+ const recommendation=checks.length?['Plan weryfikacji:',...checks.map((item,index)=>`${index+1}. ${item}`)].join('\n'):''
+ return {hypothesis,recommendation}
+}
+
+const clean=value=>String(value||'').replace(/\r\n/g,'\n').trim()
+const COPILOT_HEADER='— Copilot diagnostyczny —'
+const mergeField=(current,incoming)=>{
+ const before=clean(current),add=clean(incoming)
+ if(!add||before.includes(add))return {value:String(current||''),changed:false,kept:Boolean(before)}
+ if(!before)return {value:add,changed:true,kept:false}
+ return {value:`${before}\n\n${COPILOT_HEADER}\n${add}`,changed:true,kept:true}
+}
+
+// Plan przeniesienia wyniku do karty: puste pola są wypełniane, wpisany tekst mechanika zostaje, wynik trafia pod nim.
+export function copilotApplyPlan(diag={},plan={},symptoms=''){
+ const fields={hypothesis:mergeField(diag?.hypothesis,plan.hypothesis),recommendation:mergeField(diag?.recommendation,plan.recommendation)}
+ const symptom=clean(diag?.symptom_confirmed)?diag.symptom_confirmed:clean(symptoms)
+ const next={...(diag||{}),symptom_confirmed:symptom||diag?.symptom_confirmed||'',hypothesis:fields.hypothesis.value,recommendation:fields.recommendation.value}
+ const appended=Object.entries(fields).filter(([,field])=>field.changed&&field.kept).map(([key])=>key)
+ const changed=Object.values(fields).some(field=>field.changed)||next.symptom_confirmed!==(diag?.symptom_confirmed||'')
+ const labels={hypothesis:'Hipotezy i plan testów',recommendation:'Zalecenie'}
+ return {next,changed,needsConfirm:appended.length>0,appendedLabels:appended.map(key=>labels[key]),empty:!clean(plan.hypothesis)&&!clean(plan.recommendation)}
+}

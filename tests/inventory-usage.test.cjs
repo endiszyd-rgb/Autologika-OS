@@ -178,3 +178,36 @@ test('cofnięcie statusu zamontowane usuwa powiązane naliczenie',()=>{
  assert.equal(db.prepare("SELECT COUNT(*) count FROM order_items WHERE technical_description='AUTOLOGIKA_JOB_PART:job-part-cloud-12'").get().count,0)
  assert.deepEqual({...db.prepare('SELECT parts_cost,parts_sale FROM orders WHERE id=3').get()},{parts_cost:0,parts_sale:0})
 })
+
+// Edytor OrderItemEditor (main.jsx) inicjuje ilość z hours_snapshot ?? qty i odsyła ją przy każdym zapisie.
+const editorQty=item=>item.hours_snapshot??item.qty
+test('kolejne edycje ilości części nie zostawiają starej ilości w snapshot i ponowny zapis jej nie cofa',()=>{
+ const db=database(),issued=issueInventoryPart(db,{inventoryPartId:7,orderId:3,qty:1})
+ const row=()=>db.prepare('SELECT * FROM order_items WHERE id=?').get(issued.id)
+ updateOrderItem(db,issued.id,{name:'Filtr oleju',qty:2,unit_cost:24.5,unit_price:49})
+ updateOrderItem(db,issued.id,{name:'Filtr oleju',qty:3,unit_cost:24.5,unit_price:50})
+ assert.equal(row().qty,3)
+ assert.equal(row().hours_snapshot,null)
+ assert.equal(row().price_snapshot,150)
+ assert.equal(editorQty(row()),3)
+ // Ponowne otwarcie edytora i zapis samego opisu nie może zmienić ilości ani stanu.
+ updateOrderItem(db,issued.id,{name:'Filtr oleju',qty:editorQty(row()),unit_cost:24.5,unit_price:50,customer_description:'Filtr z magazynu'})
+ assert.equal(row().qty,3)
+ assert.equal(db.prepare('SELECT stock FROM inventory_parts WHERE id=7').get().stock,1)
+ assert.equal(db.prepare('SELECT parts_sale FROM orders WHERE id=3').get().parts_sale,150)
+})
+
+test('materiał dodany ręcznie i edytowany trzyma ilość tylko w qty, robocizna zachowuje snapshot czasu',()=>{
+ const db=database()
+ const material=createOrderItem(db,3,{kind:'MATERIAL',name:'Smar miedziany',qty:2,unit_price:10})
+ assert.equal(db.prepare('SELECT hours_snapshot FROM order_items WHERE id=?').get(material.id).hours_snapshot,null)
+ updateOrderItem(db,material.id,{name:'Smar miedziany',qty:5,unit_price:10})
+ const item=db.prepare('SELECT * FROM order_items WHERE id=?').get(material.id)
+ assert.equal(editorQty(item),5)
+ assert.equal(item.price_snapshot,50)
+ const labor=createOrderItem(db,3,{kind:'ROBOCIZNA',name:'Wymiana',qty:1.5,unit_price:200,hours_snapshot:1.5,price_snapshot:300})
+ updateOrderItem(db,labor.id,{name:'Wymiana',qty:2,unit_price:200})
+ const work=db.prepare('SELECT * FROM order_items WHERE id=?').get(labor.id)
+ assert.equal(work.hours_snapshot,2)
+ assert.equal(work.price_snapshot,400)
+})

@@ -16,3 +16,17 @@
 .intakeVehicleAlerts ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
 .intakeVehicleAlerts li{display:grid;gap:4px;padding:10px 12px;border:1px solid #6f5630;border-radius:10px;background:#21190e}
 .intakeVehicleAlerts li b{font-size:13px}.intakeVehicleAlerts li span{font-size:12px;color:#d4be9e;overflow-wrap:anywhere}
+
+/* UI-03: jedno wyszukiwanie klienta i pojazdu */
+.intakeQuickSearch{grid-template-columns:1fr}
+.intakeSearchResults{display:grid;gap:6px;max-height:320px;overflow:auto;padding:2px}
+.intakeSearchResults button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center;min-height:44px;padding:8px 11px;text-align:left;border:1px solid #3b4a3d;border-radius:9px;background:#1b0d11;color:inherit;cursor:pointer}
+.intakeSearchResults button:hover,.intakeSearchResults button:focus-visible{border-color:#a9dc75;background:#24121a}
+.intakeSearchResults button.exact{border-color:#a9dc75;box-shadow:inset 3px 0 0 #a9dc75}
+.intakeSearchResults i{grid-row:span 2;padding:3px 6px;border-radius:5px;background:#2b3a2b;color:#c9e7aa;font-size:10px;font-style:normal;font-weight:850;letter-spacing:.8px}
+.intakeSearchResults b{overflow:hidden;color:#f1ece4;font-size:13px;white-space:nowrap;text-overflow:ellipsis}
+.intakeSearchResults span{overflow:hidden;color:#95a397;font-size:11px;white-space:nowrap;text-overflow:ellipsis}
+.intakeSearchEmpty{margin:0;padding:8px 2px;color:#aab5ad;font-size:12px}
+.stickyIntake .intakeBlockers{flex-basis:100%;color:#e5bd55;font-size:11px;text-align:right}
+@media(max-width:720px){.stickyIntake .intakeBlockers{text-align:left}}
+.stickyIntake{flex-wrap:wrap}

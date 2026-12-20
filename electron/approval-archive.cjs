@@ -19,8 +19,17 @@ function vehicleArchiveFolder(db,base,vehicle){
   else if(String(existing.vin||'')!==String(vehicle.vin||''))db.prepare('UPDATE approval_archive_vehicles SET vin=?,updated_at=CURRENT_TIMESTAMP WHERE vehicle_id=?').run(vehicle.vin||'',vehicle.id)
   fs.mkdirSync(base,{recursive:true});const root=fs.realpathSync(base),folder=ensureInside(root,path.join(root,folderName));fs.mkdirSync(folder,{recursive:true});const realFolder=ensureInside(root,fs.realpathSync(folder));return {folder:realFolder,folderName}
 }
+// Data w nazwie pliku = lokalny dzień kalendarzowy decyzji (decyzja o 00:30 czasu polskiego należy do nowego dnia).
+// Znacznik SQLite CURRENT_TIMESTAMP („YYYY-MM-DD HH:MM:SS”, bez strefy) jest w UTC.
+function localDecisionDate(decidedAt){
+  const text=typeof decidedAt==='string'?decidedAt.trim():''
+  const sqliteUtc=/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(text)
+  let date=decidedAt instanceof Date?decidedAt:new Date(sqliteUtc?`${text.replace(' ','T')}Z`:(text||decidedAt||Date.now()))
+  if(!Number.isFinite(date.getTime()))date=new Date()
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`
+}
 function approvalFileName(snapshot,decidedAt){
-  const date=new Date(decidedAt||Date.now()).toISOString().slice(0,10),orderNo=safeFileSegment(snapshot.documentNo||`AL-${snapshot.orderId}`,'ZLECENIE')
+  const date=localDecisionDate(decidedAt),orderNo=safeFileSegment(snapshot.documentNo||`AL-${snapshot.orderId}`,'ZLECENIE')
   return `${date}_${orderNo}_Akceptacja-${String(snapshot.approvalSequence||1).padStart(2,'0')}${snapshot.additionalScope?'_Dodatkowy-zakres':''}.pdf`
 }
 function fileHash(file){return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')}

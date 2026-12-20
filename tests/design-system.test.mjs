@@ -5,6 +5,7 @@ import {buttonClass,badgeClass,initialsFor,greetingFor} from '../src/design-syst
 import {applyUiShell,isUi2Enabled,readUiPreference,writeUiPreference,UI_PREFERENCE_KEYS} from '../src/design-system/ui-preferences.mjs'
 
 const read=path=>readFile(new URL(`../${path}`,import.meta.url),'utf8')
+const hala=await read('src/hala/hala.css')
 const tokens=await read('src/design-system/tokens.css')
 const components=await read('src/design-system/components.css')
 const shell=await read('src/design-system/shell.css')
@@ -111,8 +112,10 @@ test('shell keeps the hooks used by smoke tests and assistive technology',()=>{
 test('touch ergonomics: outdoor mode enlarges shell controls and the rail opens on hover only with a fine pointer',()=>{
   assert.match(tokens,/html\.ui2\.workshopOutdoor\{[^}]*--ui-touch-min:52px/)
   const outdoor=shell.slice(shell.indexOf('Tryb warsztatowy — większe cele dotyku'))
-  for(const target of ['.navSection button{height:var(--ui-touch-min)','.ui-btn{--btn-h:var(--ui-touch-min)','.studioFilters button'])
+  for(const target of ['.navSection button{height:var(--ui-touch-min)','.ui-btn{--btn-h:var(--ui-touch-min)','.sideModeButtons button{height:var(--ui-touch-min)'])
     assert.ok(outdoor.includes(target),`tryb warsztatowy nie powiększa: ${target}`)
+  assert.match(hala,/html\.workshopOutdoor #hala \.halaFilter\{[^}]*min-height:44px/,'filtry wiadomości na pulpicie Hala')
+  assert.match(hala,/html\.workshopOutdoor #hala \.halaBtn\{[^}]*min-height:50px/,'przyciski skanowania i przyjęcia na pulpicie Hala')
   const marker='and (hover:hover) and (pointer:fine){'
   const hoverBlocks=shell.split('@media').filter(block=>block.includes(marker)).join('\n')
   const otherBlocks=shell.split('@media').filter(block=>!block.includes(marker)).join('\n')

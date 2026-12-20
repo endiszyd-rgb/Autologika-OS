@@ -63,9 +63,6 @@ jobs:
     name: Scenariusze UI (Electron)
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    # QA-02: ui-preview.cjs pada już na main (brak .pendingbox w centrum zlecenia).
-    # Do czasu naprawy QA-02 wynik jest raportowany, ale nie blokuje PR.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

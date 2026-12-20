@@ -69,3 +69,24 @@ export function applyIntakeScan(current,scan,vehicles=[],customers=[]){
  next.intake_notes=[current.intake_notes,form.intake_notes].filter(Boolean).join('\n')
  return next
 }
+
+const compactId=value=>clean(value).replace(/[\s-]/g,'').toUpperCase()
+
+export function searchIntakeRecords(customers,vehicles,query,limit=8){
+ const text=clean(query),words=text.toLocaleLowerCase('pl-PL').split(/\s+/).filter(Boolean),id=compactId(text)
+ if(!words.length)return {customers:[],vehicles:[],total:0}
+ const owners=new Map((customers||[]).map(customer=>[String(customer.id),customer]))
+ const vehicleRows=id.length>=2?(vehicles||[]).filter(vehicle=>compactId(vehicle.plate).includes(id)||compactId(vehicle.vin).includes(id)).map(vehicle=>{const plate=compactId(vehicle.plate),vin=compactId(vehicle.vin);return {vehicle,owner:owners.get(String(vehicle.customer_id))||null,exact:plate===id||vin===id}}).sort((a,b)=>Number(b.exact)-Number(a.exact)):[]
+ const customerRows=filterIntakeCustomers(customers,text)
+ return {customers:customerRows.slice(0,limit),vehicles:vehicleRows.slice(0,limit),total:customerRows.length+vehicleRows.length}
+}
+
+export function intakeSaveBlockers(d,{activeOrder=null,allowDuplicate=false,mileageInvalid=false}={}){
+ const blockers=[]
+ if(!clean(d?.customer_name))blockers.push({field:'customer',label:'UZUPEŁNIJ KLIENTA',text:'Wybierz klienta z kartoteki lub wpisz imię / firmę.'})
+ if(!clean(d?.plate)&&!clean(d?.vin))blockers.push({field:'vehicle',label:'PODAJ REJESTRACJĘ LUB VIN',text:'Pojazd musi mieć numer rejestracyjny albo VIN.'})
+ if(!clean(d?.title))blockers.push({field:'title',label:'PODAJ TYTUŁ ZLECENIA',text:'Tytuł zlecenia nie może być pusty.'})
+ if(mileageInvalid)blockers.push({field:'mileage',label:'POPRAW PRZEBIEG',text:'Przebieg jest niższy niż zapisany w kartotece.'})
+ if(activeOrder&&!allowDuplicate)blockers.push({field:'duplicate',label:'NAJPIERW SPRAWDŹ AKTYWNE ZLECENIE',text:`To auto ma aktywne zlecenie #${activeOrder.id}.`})
+ return blockers
+}

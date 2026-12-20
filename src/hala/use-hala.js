@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
 import halaSettings from '../../shared/hala-settings.cjs'
 import {bayView,buildActions,buildBays,buildPulse,closedOn,easeOutCubic,greeting} from './hala-model.mjs'
+import {createRefreshGate,localDayKey,needsClosed} from './hala-refresh.mjs'
 
 const prefersReducedMotion=()=>typeof window!=='undefined'&&window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 const EMPTY={layout:{bays:[],openingHour:8,closingHour:18},settings:halaSettings.normalizeHalaSettings(),orders:[],closed:[],appointments:[],active:[],attention:[]}
@@ -38,13 +39,18 @@ export function useHala({api,labels={},refresh=0}={}){
  const[data,setData]=useState(EMPTY)
  const[state,setState]=useState({loading:true,error:'',updated:null})
  const[picked,setPicked]=useState(0)
- const sequence=useRef(0),polls=useRef(0),closedRef=useRef(null)
+ const gate=useRef(null),polls=useRef(0),closedRef=useRef(null),closedDay=useRef(null)
+ if(!gate.current)gate.current=createRefreshGate()
  const now=useMinuteClock()
 
- const load=useCallback(async(manual=false)=>{
-  const id=++sequence.current
+ // manual = przycisk / start ekranu (pokazuje wczytywanie), force = po zapisie przypisania;
+ // cykl w tle jest pomijany, gdy poprzednie wczytanie jeszcze trwa
+ const load=useCallback(async(manual=false,force=manual)=>{
+  const id=gate.current.begin(force)
+  if(!id)return
+  const today=localDayKey(new Date())
   // wydane dziś (obrót) liczymy rzadziej — lista archiwum bywa duża
-  const withClosed=manual||closedRef.current===null||polls.current++%20===0
+  const withClosed=needsClosed({manual,cycle:manual?0:polls.current++,closedDay:closedDay.current,today})
   if(manual)setState(current=>({...current,loading:true,error:''}))
   try{
    const from=new Date();from.setHours(0,0,0,0)
@@ -61,14 +67,17 @@ export function useHala({api,labels={},refresh=0}={}){
     withClosed?settle(api.orders.list('WYDANE'),[]):null,
     withClosed?settle(api.orders.list('ARCHIVE'),[]):null
    ])
-   if(id!==sequence.current)return
+   if(!gate.current.isCurrent(id))return
    const bays=Array.isArray(layout?.bays)&&layout.bays.length?layout.bays:['Stanowisko 1','Stanowisko 2','Diagnostyka','Plac / oczekuje']
    setData({layout:{...layout,bays},settings,orders:(orders||[]).filter(row=>row.status!=='WYDANE'&&!row.archived_at),closed:withClosed?(closedRef.current=closedOn([...(released||[]),...(archived||[])],new Date())):closedRef.current,appointments:appointments||[],active:active||[],attention:attention||[]})
+   if(withClosed)closedDay.current=today
    setState({loading:false,error:'',updated:new Date()})
   }catch(error){
-   if(id!==sequence.current)return
+   if(!gate.current.isCurrent(id))return
    console.error('Hala refresh failed',error)
    setState(current=>({...current,loading:false,error:'Nie udało się wczytać danych hali. Sprawdź połączenie i spróbuj ponownie.'}))
+  }finally{
+   gate.current.finish(id)
   }
  },[api])
 
@@ -77,7 +86,7 @@ export function useHala({api,labels={},refresh=0}={}){
   const poll=()=>{if(!document.hidden)load(false)}
   const timer=setInterval(poll,POLL_MS)
   document.addEventListener('visibilitychange',poll)
-  return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',poll);sequence.current++}
+  return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',poll);gate.current.cancel()}
  },[load,refresh])
 
  const t=useCountUp(1500,Boolean(state.updated))
@@ -95,7 +104,8 @@ export function useHala({api,labels={},refresh=0}={}){
   const next=halaSettings.assignBay(current,bayName,order)
   const saved=await api.settings.setHala(next)
   setData(current=>({...current,settings:saved||next}))
-  load(false)
+  // wymuszone: wczytanie trwające w tle mogło odczytać ustawienia sprzed zapisu
+  load(false,true)
  },[api,data.settings,load])
 
  return{...state,bays:views,selected:views[safePicked]||null,picked:safePicked,pick:setPicked,t,now,hello,actions,attentionCount:data.attention.length,pulse,orders:data.orders,settings:data.settings,assign,reload:()=>load(true)}

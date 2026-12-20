@@ -3,12 +3,14 @@ import {useModalBehavior} from './modal-behavior.js'
 import {confirmationQueue} from './confirmation-queue.mjs'
 export {confirmAction} from './confirmation-queue.mjs'
 
+let requestCounter=0
 export function ConfirmationHost(){
  const[queue,setQueue]=useState([])
  const current=queue[0]
- useEffect(()=>confirmationQueue.subscribe(request=>setQueue(items=>[...items,request])),[])
+ useEffect(()=>confirmationQueue.subscribe(request=>setQueue(items=>[...items,{...request,key:++requestCounter}])),[])
  const finish=result=>{if(!current)return;current.resolve(result);setQueue(items=>items.slice(1))}
- return current?<ConfirmationDialog request={current} finish={finish}/>:null
+ // key: każde potwierdzenie z kolejki dostaje świeży stan (bez dziedziczenia „Wykonywanie…” i błędu poprzedniego)
+ return current?<ConfirmationDialog key={current.key} request={current} finish={finish}/>:null
 }
 
 function ConfirmationDialog({request,finish}){

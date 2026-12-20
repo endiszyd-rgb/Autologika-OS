@@ -2,7 +2,9 @@ const {formatMoney}=require('./money-format.cjs')
 const textKey=value=>String(value||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9]/gi,'').toUpperCase()
 const roundMoney=value=>Math.round((Number(value)||0)*100)/100
 const polishNumber=value=>{
-  const normalized=String(value||'').trim().replace(/\s/g,'').replace(/(?<=\d)[:](?=\d{2}\b)/g,'.').replace(',','.')
+  let normalized=String(value||'').trim().replace(/\s/g,'').replace(/(?<=\d)[:](?=\d{2}\b)/g,'.')
+  if(normalized.includes(','))normalized=normalized.replace(/\.(?=\d{3}(?:\D|$))/g,'')
+  normalized=normalized.replace(',','.')
   const number=Number(normalized.replace(/[^\d.-]/g,''))
   return Number.isFinite(number)?number:0
 }
@@ -17,8 +19,34 @@ function findSupplier(lines,documentIndex){
   return strong?.replace(/^[^A-ZĄĆĘŁŃÓŚŹŻ]+/,'').trim()||''
 }
 
+// Kwota z separatorem tysięcy: „1 234,56” / „12 345.00” albo „1.234,56”.
+const GROUPED_AMOUNT=/\b\d{1,3}(?: \d{3})+[.,]\d{2}\b|\b\d{1,3}(?:\.\d{3})+,\d{2}\b/g
+const MAX_GROUPED_AMOUNTS=8
+
+// Ten sam wiersz może mieć kolumnę VAT „23” tuż przed kwotą VAT („23 283,95”), więc nie wiadomo z góry,
+// które grupy cyfr to separator tysięcy. Sprawdzamy warianty i wybieramy spójny arytmetycznie
+// (ilość × cena = netto, netto + VAT = brutto, VAT = netto × stawka); przy remisie – najmniej połączeń.
 function parseItemLine(line){
   const normalized=line.replace(/[|;]/g,' ').replace(/(?<=\d):(?=\d{2}\b)/g,'.').replace(/\s+/g,' ').trim().replace(/(\s)(\d{1,5})\s+(SZT\.?|SZTUK|PCS)\b/i,'$1$2.00 $3')
+  const groups=[...normalized.matchAll(GROUPED_AMOUNT)].slice(0,MAX_GROUPED_AMOUNTS)
+  let best=null
+  for(let mask=0;mask<(1<<groups.length);mask++){
+    let variant='',cursor=0,joins=0
+    groups.forEach((group,index)=>{
+      if(!(mask&(1<<index)))return
+      variant+=normalized.slice(cursor,group.index)+group[0].replace(/[ .](?=\d{3})/g,'')
+      cursor=group.index+group[0].length
+      joins++
+    })
+    variant+=normalized.slice(cursor)
+    const parsed=parseNormalizedItemLine(variant,line)
+    if(!parsed)continue
+    if(!best||parsed.score<best.score||parsed.score===best.score&&joins<best.joins)best={...parsed,joins}
+  }
+  return best?.row||null
+}
+
+function parseNormalizedItemLine(normalized,line){
   const decimals=[...normalized.matchAll(/\b\d{1,6}[.,]\d{2}\b/g)]
   if(decimals.length<4)return null
   const qtyIndex=decimals.findIndex((match,index)=>index<2&&polishNumber(match[0])>0&&polishNumber(match[0])<=999)
@@ -49,7 +77,9 @@ function parseItemLine(line){
   const unitCost=roundMoney((lineMismatch||taxMismatch)&&qty>0?correctedNet/qty:scannedUnitCost)
   const mismatch=lineMismatch||taxMismatch
   const suspicious=/[^A-Z0-9./-]/i.test(partNo)||partNo.length<5||mismatch
-  return{part_no:partNo,name,qty,unit_cost:unitCost,net_total:netTotal,vat_rate:vatRate,vat_amount:vatAmount,gross_total:grossTotal,confidence:suspicious?'CHECK':'GOOD',source_line:line}
+  const vatMismatch=vatRate>0&&Math.abs(roundMoney(netTotal*vatRate/100)-roundMoney(vatAmount))>Math.max(.05,Math.abs(vatAmount)*.01)
+  const score=Number(lineMismatch)+Number(taxMismatch)+Number(vatMismatch)
+  return{score,row:{part_no:partNo,name,qty,unit_cost:unitCost,net_total:netTotal,vat_rate:vatRate,vat_amount:vatAmount,gross_total:grossTotal,confidence:suspicious?'CHECK':'GOOD',source_line:line}}
 }
 
 function parseDeliveryDocument(rawText){
@@ -60,7 +90,7 @@ function parseDeliveryDocument(rawText){
   const datedLine=lines.find(line=>/(data\s+(dostaw|wystaw|wykon)|wydrukowano)/i.test(line))||''
   const dateMatch=datedLine.match(/(\d{1,2}[./-]\d{1,2}[./-]\d{4})/)
   const totalLine=lines.find(line=>/wartość\s+dokumentu/i.test(line))||''
-  const totalMatches=[...totalLine.matchAll(/\d+[.,]\d{2}/g)]
+  const totalMatches=[...totalLine.matchAll(/\b\d{1,3}(?: \d{3})+[.,]\d{2}\b|\b\d{1,3}(?:\.\d{3})+,\d{2}\b|\d+[.,]\d{2}/g)]
   const rows=[]
   let current=null
   for(const line of lines){

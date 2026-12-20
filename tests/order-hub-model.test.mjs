@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {ORDER_FLOW,ORDER_MILESTONES,docCategory,documentationStats,isImageFile,itemCategory,newestFirst,orderFinance,orderProgress,orderSections,partStats,percentShares,vehicleSpecs,vehicleTitle} from '../src/order-hub-model.mjs'
+import {ORDER_FLOW,ORDER_MILESTONES,PL_FORMS,balanceSummary,countLabel,financeBadge,documentationLabel,pluralForm,docCategory,documentationStats,isImageFile,itemCategory,newestFirst,orderFinance,orderProgress,orderSections,partStats,percentShares,vehicleSpecs,vehicleTitle} from '../src/order-hub-model.mjs'
 
 test('progress maps every workflow status to a milestone and marks earlier ones done',()=>{
   for(const status of ORDER_FLOW)assert.ok(ORDER_MILESTONES.some(step=>step.statuses.includes(status)),`status ${status} bez etapu`)
@@ -149,4 +149,99 @@ test('quick intake renders a single vehicle card instead of the duplicated previ
   const intake=await readFile(new URL('../src/quick-intake-screen.jsx',import.meta.url),'utf8')
   assert.equal((intake.match(/IntakeVehicleCard vehicle=/g)||[]).length,1)
   assert.doesNotMatch(intake,/intakeVehiclePhotoPreview/)
+})
+
+test('Polish plural forms for order counters (1 / 2-4 / 5+, 12-14, 22-24)',()=>{
+  const forms=PL_FORMS.photo
+  assert.deepEqual([0,1,2,4,5,11,12,14,21,22,24,25,101,102,112].map(n=>pluralForm(n,forms)),
+    ['zdjęć','zdjęcie','zdjęcia','zdjęcia','zdjęć','zdjęć','zdjęć','zdjęć','zdjęć','zdjęcia','zdjęcia','zdjęć','zdjęć','zdjęcia','zdjęć'])
+  assert.equal(countLabel(1,PL_FORMS.file),'1 plik')
+  assert.equal(countLabel(3,PL_FORMS.laborItem),'3 pozycje robocizny')
+  assert.equal(countLabel(undefined,PL_FORMS.repair),'0 napraw')
+  assert.equal(documentationLabel({photos:1,documents:2,cloud:1},{cloud:true}),'1 zdjęcie · 2 dokumenty · 1 w chmurze')
+  assert.equal(documentationLabel({photos:5,documents:1}),'5 zdjęć · 1 dokument')
+})
+
+test('order sections use correct plural forms and skip empty labor count',()=>{
+  const sections=orderSections({
+    repairs:[{id:1}],items:[{kind:'ROBOCIZNA'},{kind:'ROBOCIZNA'}],
+    parts:[{status:'ZAMONTOWANE'},{status:'ZAMOWIONE'}],files:[{name:'a.jpg',category:'PRZYJECIE'},{name:'b.pdf'}],finance:orderFinance({order:{total:100},payments:[]})
+  })
+  assert.equal(sections[0].detail,'1 naprawa · 2 pozycje robocizny')
+  assert.equal(sections[1].detail,'1 w zamówieniu · 1 zamontowana')
+  assert.equal(sections[3].detail,'1 zdjęcie · 1 dokument')
+  assert.equal(orderSections({repairs:[{id:1},{id:2}],items:[]})[0].detail,'2 naprawy')
+})
+
+test('balance summary shows overpayment instead of hiding it as zero due',()=>{
+  const over=balanceSummary(orderFinance({order:{total:100},payments:[{amount:150}]}))
+  assert.deepEqual(over,{label:'Nadpłata',amount:50,due:false,overpaid:true})
+  const due=balanceSummary(orderFinance({order:{total:100},payments:[{amount:40}]}))
+  assert.deepEqual(due,{label:'Do zapłaty',amount:60,due:true,overpaid:false})
+  assert.deepEqual(balanceSummary(orderFinance({order:{total:100},payments:[{amount:100}]})),{label:'Do zapłaty',amount:0,due:false,overpaid:false})
+  const costs=orderSections({finance:orderFinance({order:{total:100},payments:[{amount:150}]})})[2]
+  assert.equal(costs.detail,'Nadpłata – sprawdź rozliczenie')
+  assert.equal(costs.tone,'warning')
+  assert.equal(orderSections({finance:orderFinance({order:{total:100},payments:[{amount:100}]})})[2].detail,'Rozliczone')
+})
+
+test('order preview and photo card use balanceSummary and plural helpers',async()=>{
+  const hub=await readFile(new URL('../src/order-hub.jsx',import.meta.url),'utf8')
+  assert.doesNotMatch(hub,/zdjęć · |plików`|<span>Do zapłaty<\/span>/)
+  assert.equal((hub.match(/balanceSummary\(finance\)/g)||[]).length,2)
+})
+
+test('finance badge puts overpayment before settled (BUG-07)',()=>{
+  const fin=(total,amounts)=>orderFinance({order:{total},payments:amounts.map(amount=>({amount}))})
+  const over=fin(100,[150])
+  assert.equal(over.settled,true,'settled pozostaje true przy nadpłacie')
+  assert.deepEqual(financeBadge(over),{label:'Nadpłata',tone:'warning'})
+  assert.deepEqual(financeBadge(fin(100,[100])),{label:'Rozliczone',tone:'success'})
+  assert.deepEqual(financeBadge(fin(100,[40])),{label:'Wpłacono 40%',tone:'info'})
+  assert.deepEqual(financeBadge(fin(100,[])),{label:'Brak wpłat',tone:'warning'})
+  assert.deepEqual(financeBadge(fin(0,[])),{label:'Brak należności',tone:'success'})
+  assert.deepEqual(financeBadge(fin(100,[100.005])),{label:'Rozliczone',tone:'success'},'grosz zaokrąglenia to nie nadpłata')
+  assert.deepEqual(financeBadge(fin(0,[20])),{label:'Nadpłata',tone:'warning'})
+})
+
+test('OrderFinanceSummary badge comes from financeBadge',async()=>{
+  const hub=await readFile(new URL('../src/order-hub.jsx',import.meta.url),'utf8')
+  assert.match(hub,/financeBadge\(finance\)/)
+  assert.doesNotMatch(hub,/settled\?\(total>0\?'Rozliczone'/)
+})
+
+test('split payments preserve the same overpayment warning across finance surfaces',()=>{
+  const finance=orderFinance({order:{total:100},payments:[{amount:'75.25'},{amount:'74.75'}]})
+  assert.equal(finance.paid,150)
+  assert.deepEqual(balanceSummary(finance),{label:'Nadpłata',amount:50,due:false,overpaid:true})
+  assert.deepEqual(financeBadge(finance),{label:'Nadpłata',tone:'warning'})
+  const costs=orderSections({finance})[2]
+  assert.equal(costs.tone,'warning')
+  assert.equal(costs.detail,'Nadpłata – sprawdź rozliczenie')
+})
+
+test('finance surfaces agree at the one-cent tolerance boundary',()=>{
+  for(const [amount,warning] of [[100.01,false],[100.02,true]]){
+    const finance=orderFinance({order:{total:100},payments:[{amount:String(amount)}]})
+    assert.equal(finance.overpaid,Number((amount-100).toFixed(2)))
+    assert.equal(balanceSummary(finance).overpaid,warning)
+    assert.equal(financeBadge(finance).tone,warning?'warning':'success')
+    const costs=orderSections({finance})[2]
+    assert.equal(costs.tone,warning?'warning':'success')
+    assert.equal(costs.detail,warning?'Nadpłata – sprawdź rozliczenie':'Rozliczone')
+  }
+})
+
+test('finance surfaces agree at the one-cent outstanding balance boundary',()=>{
+  for(const [amount,due] of [[99.99,false],[99.98,true]]){
+    const finance=orderFinance({order:{total:100},payments:[{amount:String(amount)}]})
+    assert.equal(finance.balance,Number((100-amount).toFixed(2)))
+    assert.equal(finance.settled,!due)
+    assert.equal(balanceSummary(finance).due,due)
+    assert.equal(balanceSummary(finance).overpaid,false)
+    assert.equal(financeBadge(finance).tone,due?'info':'success')
+    const costs=orderSections({finance})[2]
+    assert.equal(costs.tone,due?'info':'success')
+    assert.equal(costs.detail,due?'Wpłacono 100%':'Rozliczone')
+  }
 })

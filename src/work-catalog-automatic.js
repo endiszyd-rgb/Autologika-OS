@@ -124,7 +124,7 @@ export const AUTOMATIC_TRANSMISSION_JOBS=[
         "technical_description": "Robocizna na wymontowanym i udostępnionym zespole. Demontaż skrzyni z pojazdu, rozbiórka główna, części i płyny są oddzielnymi pozycjami. Nie doliczać powtórnie pracy zawartej w pakiecie remontowym. Ocena tarczek i powierzchni współpracujących, wymiana uzgodnionego materiału ciernego oraz kontrola kolejności i luzu pakietu. Przygotowanie nowych tarczek zgodnie z zaleceniami ich producenta. Wariant: komplet uzgodnionych pakietów. Czas to orientacyjny szacunek AutoLogika, nie norma producenta; skorygować po identyfikacji skrzyni i ocenie stanu. Wartości pomiarowe, momenty, dobór ATF i procedury sprawdzić w dokumentacji konkretnego kodu przekładni."
       }
     ],
-    "searchTerms": "tarczki cierne tarcze cierne lamelki friction plates clutch pack"
+    "searchTerms": "tarczki cierne tarcze cierne płytki cierne okładziny cierne lamelki friction plates clutch pack"
   },
   {
     "name": "Wymiana przekładek stalowych skrzyni automatycznej",
@@ -146,7 +146,7 @@ export const AUTOMATIC_TRANSMISSION_JOBS=[
         "technical_description": "Robocizna na wymontowanym i udostępnionym zespole. Demontaż skrzyni z pojazdu, rozbiórka główna, części i płyny są oddzielnymi pozycjami. Nie doliczać powtórnie pracy zawartej w pakiecie remontowym. Kontrola przegrzania, zużycia i odkształcenia przekładek. Montaż właściwego zestawu stalek i weryfikacja wysokości oraz luzu pakietu według dokumentacji. Wariant: komplet pakietów – przekładki / stalki. Czas to orientacyjny szacunek AutoLogika, nie norma producenta; skorygować po identyfikacji skrzyni i ocenie stanu. Wartości pomiarowe, momenty, dobór ATF i procedury sprawdzić w dokumentacji konkretnego kodu przekładni."
       }
     ],
-    "searchTerms": "przekładki stalowe stalki steel plates przekladki"
+    "searchTerms": "przekładki stalowe stalki tarczki stalowe tarcze stalowe płytki stalowe lamelki stalowe steel plates przekladki"
   },
   {
     "name": "Pomiar i ustawienie luzu pakietów sprzęgieł automatu",
@@ -1038,7 +1038,7 @@ export const AUTOMATIC_TRANSMISSION_JOBS=[
         "technical_description": "Operacja na rozebranym CVT, jeśli technologia naprawy danego modelu na to pozwala. Bez rozbiórki głównej, części, montażu w pojeździe i obsługi e-CVT; nie dublować pełnego remontu. Weryfikacja powierzchni współpracujących i wymiana zatwierdzonego zestawu przeniesienia napędu. Dobór części i nastaw wyłącznie dla rozpoznanego modelu CVT. Wariant: pas / łańcuch z zespołem kół stożkowych. Czas to orientacyjny szacunek AutoLogika, nie norma producenta; skorygować po identyfikacji skrzyni i ocenie stanu. Wartości pomiarowe, momenty, dobór ATF i procedury sprawdzić w dokumentacji konkretnego kodu przekładni."
       }
     ],
-    "searchTerms": "łańcuch pas CVT koła stożkowe wariatora"
+    "searchTerms": "łańcuch pas pasek pchający pasek CVT koła stożkowe wariatora push belt"
   }
 ]
 

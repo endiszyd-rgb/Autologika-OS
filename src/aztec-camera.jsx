@@ -71,6 +71,8 @@ export default function AztecCamera({onDetected,onClose}){
    void decodeFrame(attempt)
   }catch(reason){
    if(attempt!==attemptRef.current)return
+   // A rejected video.play() can leave an acquired camera stream active.
+   stop()
    setStarting(false);setError(cameraErrorMessage(reason))
    setStatus('Możesz również wykonać zdjęcie lub wybrać je z galerii.')
   }

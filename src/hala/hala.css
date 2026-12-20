@@ -1,9 +1,16 @@
 /* Ekran „Hala na żywo” — przeniesione z design/hala/Hala.dc.html.
    Paleta bordo/czerń jest stała; motyw zmienia tylko --hala-accent (domyślnie #F43F5E).
-   Klatki kluczowe mają prefiks hala-, żeby nie kolidować z globalnymi (pulse, rise…). */
+   Klatki kluczowe mają prefiks hala-, żeby nie kolidować z globalnymi (pulse, rise…).
+   PERF-01: Pulpit stoi otwarty w warsztacie cały dzień. Ozdobny ruch (radar, iskry, kołysanie aut,
+   linia skanera, puls kropki) gra ~30 s po wejściu na Pulpit i zatrzymuje się w spoczynku – wygląd
+   statyczny bez zmian. Bez tego bezczynny Pulpit zajmował ~17% CPU renderera i ~65% procesu GPU
+   (Electron/Xvfb, perf-probe). Pasek wiadomości ma treść, więc przewija się dalej (30 kl./s).
+   Liczbę powtórzeń można nadpisać zmiennymi --hala-ambient-* (np. infinite) na .halaPage. */
 
 @keyframes hala-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes hala-pulse{0%{box-shadow:0 0 0 0 rgba(244,63,94,.6)}70%{box-shadow:0 0 0 14px rgba(244,63,94,0)}100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}}
+/* PERF-01: puls kropki jako skalowany krążek (transform/opacity – składanie bez przemalowania).
+   Ten sam wygląd co dawny box-shadow 0→14px: krążek 8px rośnie do 36px (×4.5) i gaśnie. */
+@keyframes hala-pulse{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(4.5);opacity:0}}
 @keyframes hala-radar{to{transform:rotate(360deg)}}
 @keyframes hala-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes hala-hoist{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -50,7 +57,10 @@
 .halaGreeting{flex:1 1 320px;min-width:0}
 .halaEyebrow{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--hala-soft);letter-spacing:.14em;font-weight:600}
 .halaEyebrow.plain{display:block}
-.halaDot{width:8px;height:8px;border-radius:50%;background:var(--hala-accent);animation:hala-pulse 1.8s infinite;flex:none}
+.halaDot{position:relative;isolation:isolate;width:8px;height:8px;border-radius:50%;flex:none}
+.halaDot::before,.halaDot::after{content:"";position:absolute;inset:0;border-radius:50%}
+.halaDot::before{z-index:1;background:var(--hala-accent)}
+.halaDot::after{background:rgba(244,63,94,.6);opacity:0;animation:hala-pulse 1.8s var(--hala-ambient-dot,16)}
 .halaGreeting h2{margin:6px 0 0;font:800 38px/1.05 var(--hala-display);letter-spacing:-.03em}
 .halaGreeting p{font-size:15px;color:var(--hala-muted);margin:8px 0 0}
 .halaGreeting p .halaMono{color:var(--hala-text)}
@@ -84,7 +94,7 @@
 .halaPanelHead p{margin:2px 0 0;font-size:13px;color:var(--hala-muted)}
 
 /* BayMap */
-.halaRadar{position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,color-mix(in srgb,var(--hala-accent) 22%,transparent) 90%,transparent 100%);animation:hala-radar 6s linear infinite;filter:blur(2px);pointer-events:none}
+.halaRadar{position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,color-mix(in srgb,var(--hala-accent) 22%,transparent) 90%,transparent 100%);animation:hala-radar 6s linear var(--hala-ambient-radar,5);filter:blur(2px);pointer-events:none}
 .halaLegend{display:flex;gap:14px;font-size:12px;color:var(--hala-muted)}
 .halaLegend span{display:flex;gap:6px;align-items:center}
 .halaLegend i{width:10px;height:10px;border-radius:50%}
@@ -102,11 +112,13 @@
 .halaBayTop>.halaMono{flex:1 1 auto}
 .halaBayTop>.halaMono{font-size:11px;color:var(--hala-muted);letter-spacing:.1em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .halaFloor{position:absolute;left:0;right:0;bottom:64px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent)}
-.halaScanline{position:absolute;top:60px;bottom:70px;width:3px;background:linear-gradient(180deg,transparent,#FB7185,transparent);filter:blur(1px);animation:hala-scan 3.4s ease-in-out infinite alternate;opacity:.8}
+.halaScanline{position:absolute;top:60px;bottom:70px;width:3px;background:linear-gradient(180deg,transparent,#FB7185,transparent);filter:blur(1px);animation:hala-scan 3.4s ease-in-out var(--hala-ambient-scan,9) alternate;opacity:.8}
 .halaBayStage{flex:1;display:grid;place-items:end center;padding-top:10px;position:relative}
 .halaCar{width:100%;max-width:300px;height:auto;overflow:visible}
-.halaCarIdle{animation:hala-idle 3.2s ease-in-out infinite}
-.halaCarLift{animation:hala-hoist 5s ease-in-out infinite}
+/* Animacja grup SVG nie składa się na GPU – każda klatka przemalowuje auto. Ruch to 3/10 px,
+   więc kroki co ~0,5 px (≈4/8 kl./s) wyglądają tak samo, a kosztują kilka razy mniej. */
+.halaCarIdle{animation:hala-idle 3.2s steps(12) var(--hala-ambient-car,9)}
+.halaCarLift{animation:hala-hoist 5s steps(40) var(--hala-ambient-lift,6)}
 .halaBayFoot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:12px}
 .halaBayFoot>span{display:block;min-width:0}
 .halaBayFoot b{display:block;font:700 18px var(--hala-display)}
@@ -119,7 +131,7 @@
 
 /* BayDetails */
 .halaDetails{display:flex;flex-direction:column;gap:16px}
-.halaSparkle{position:absolute;top:30px;right:40px;width:10px;height:10px;border-radius:50%;background:#FFB3C1;animation:hala-spark 2.6s ease-out infinite;pointer-events:none}
+.halaSparkle{position:absolute;top:30px;right:40px;width:10px;height:10px;border-radius:50%;background:#FFB3C1;opacity:0;animation:hala-spark 2.6s ease-out var(--hala-ambient-spark,11);pointer-events:none}
 .halaSparkle.late{top:80px;right:90px;animation-delay:1.1s}
 .halaDetailsCar{font:700 26px/1.1 var(--hala-display);letter-spacing:-.02em}
 .halaChips{display:flex;gap:8px;flex-wrap:wrap}
@@ -147,7 +159,7 @@
 #hala .halaFilter{border-radius:99px;min-height:26px;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--hala-muted);cursor:pointer;box-shadow:none}
 #hala .halaFilter.active,#hala .halaFilter.active:hover{border-color:transparent;background:color-mix(in srgb,var(--hala-accent) 18%,transparent);color:#FB7185}
 .halaTicker{margin:16px -24px 0;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden;background:rgba(0,0,0,.2)}
-.halaTickerTrack{display:flex;gap:48px;width:max-content;white-space:nowrap;animation:hala-ticker 40s linear infinite}
+.halaTickerTrack{display:flex;gap:48px;width:max-content;white-space:nowrap;animation:hala-ticker 40s steps(1200) infinite}
 .halaTickerTrack>span{font-size:12px;color:var(--hala-soft)}
 .halaTickerTrack b{color:var(--hala-text);font-weight:500}
 .halaTickerTrack em{font-style:normal}
@@ -292,3 +304,9 @@ html.workshopOutdoor #hala .halaFilter{border-radius:99px;min-height:44px;paddin
 .halaAccentPicker button{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .halaAccentPicker button i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
 .halaAccentPicker button.active{outline:2px solid currentColor;outline-offset:1px}
+
+/* UI-25: stanowisko po terminie (koniec wizyty / termin zlecenia już minął) */
+#hala .halaBay.late:not(.picked){border-color:rgba(245,181,68,.55)}
+.halaLateText{color:#F5C86E;font-weight:600}
+.halaBayPct small.halaLateText{display:block;color:#F5C86E;font-weight:600;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.halaLateNote{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 9px;border-radius:999px;background:rgba(245,181,68,.16);color:#F5C86E;font-size:12px;font-weight:600}

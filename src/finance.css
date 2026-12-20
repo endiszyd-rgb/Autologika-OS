@@ -5,3 +5,5 @@
 /* „Pokaż rozbicie” pod paskiem postępu zamiast na nim */
 .financeDashboard .financeKpi{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
 .financeDashboard .financeKpi>em{position:static;margin-top:auto;padding-top:10px;align-self:flex-end}
+.financeLoadError{display:grid;gap:10px;justify-items:start;max-width:640px;margin:24px auto;padding:22px 24px;border:1px solid #8a3b3b;border-radius:15px;background:#2a1215;color:#f3dede}.financeLoadError b{font-size:17px}.financeLoadError span{color:#e2b9b9;overflow-wrap:anywhere}
+.financeLoadNotice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border:1px solid #6b5a2a;border-radius:12px;background:#2a2412;color:#f1e3b8}.financeLoadNotice.error{border-color:#8a3b3b;background:#2a1215;color:#f3dede}.financeLoadNotice span{min-width:0;overflow-wrap:anywhere}
