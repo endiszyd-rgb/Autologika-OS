@@ -2199,7 +2199,7 @@
       "title": "Pulpit (Hala): nakładające się odświeżenia co 15 s nie zagładzają danych na wolnym łączu, „Wydane dziś” po północy",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": null,
       "pr": "#83",
@@ -2213,7 +2213,8 @@
       "scope": "useHala: każdy cykl (15 s) unieważnia poprzedni (sequence) – gdy wczytanie trwa >15 s (PWA na słabym łączu, duże archiwum co 20. cykl), wynik zawsze jest odrzucany i Pulpit nigdy się nie aktualizuje, a zapytania się mnożą. Pominąć cykl w tle, gdy poprzedni trwa (z limitem wieku na zawieszone żądanie), ręczne odświeżenie zawsze wygrywa. „Wydane dziś” liczone ponownie po zmianie dnia. Logika w czystym module + test. Bez HalaPage.jsx (OS2-01), bez CSS.",
       "acceptance": "Test jednostkowy bramki; npm test, vite build, ui-layout-audit OK; scenariusz z syntetycznym wolnym API. Bez merge.",
       "commit": "6a7e34a",
-      "successor": "RV-44"
+      "successor": "RV-44",
+      "mergeCommit": "18273e9"
     },
     "RV-44": {
       "title": "Recenzja PR #83 (PERF-02 Pulpit: wolne wczytanie nie jest odrzucane przez cykl co 15 s)",
@@ -6046,6 +6047,13 @@
       "agent": "Codex",
       "id": "REL-INTEGRATION-20261220",
       "detail": "Local 299 CJS+537 MJS passed; one optional Playwright skipped; catalog, Vite, PWA checks passed. PR #95 full integration tree matches local d074832. Waiting mandatory CI."
+    },
+    {
+      "at": "2026-12-20T12:50:40.389Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "PERF-02",
+      "detail": "PR #83 zmergowany przez Andreasa 2026-12-20T12:50:15Z (18273e9). RV-44 (Codex) pozostaje jako recenzja na main."
     }
   ]
 }

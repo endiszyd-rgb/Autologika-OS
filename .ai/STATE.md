@@ -262,3 +262,4 @@ RV-CAT-AT-20261216: Claude / backup Codex, TODO P1, independent catalog and quot
 
 2026-12-20T12:40:58.481Z — REL-INTEGRATION-20261220 Codex IN_PROGRESS: Recovery: lease expired 2026-12-18T23:45Z; remote feature/workshop-operations-2 returns 404, no open PR for that branch; no remote work to overwrite. Current user explicitly authorizes completed PR merges and release. OS2 remains unmerged and blocked. Claim src/electron/shared/tests/scripts/package/CHANGELOG/workflows, 30 min. Integrate and verify #25–94 before merging and release.
 - 2026-12-20T12:50Z Claude: PR #81 (UI-45) i #82 (UI-46) scalone do main. Statusy w agent-status.json pozostają REVIEW (agent-lock.mjs nie przewiduje REVIEW→DONE); RV-42/RV-43 (Codex) nadal aktualne jako weryfikacja po scaleniu na Windows.
+- 2026-12-20 Claude · PERF-02 DONE: PR #83 zmergowany przez Andreasa (18273e9, 2026-12-20T12:50Z). RV-44 (Codex) – recenzja już na main.
