@@ -2,61 +2,64 @@ const test=require('node:test')
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const path=require('node:path')
-const {DatabaseSync}=require('node:sqlite')
+const {execFileSync}=require('node:child_process')
 const {localDueReachedSql}=require('../electron/local-due.cjs')
 
-const pad=n=>String(n).padStart(2,'0')
-// Format pola <input type="datetime-local"> – czas lokalny bez strefy.
-const localInput=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+// SQLite uses the native C clock. Windows CRT does not share Node/ICU's IANA
+// timezone setting. Start a fresh process with a portable fixed-offset CRT TZ;
+// obtain local fixture timestamps from that clock and verify its actual offset.
+// UTC ISO fixtures still come from JavaScript, independently of SQLite.
+const probe=`
+const {DatabaseSync}=require('node:sqlite')
+const {localDueReachedSql}=require(${JSON.stringify(path.join(__dirname,'..','electron','local-due.cjs'))})
+const db=new DatabaseSync(':memory:')
+db.exec('CREATE TABLE t(id INTEGER PRIMARY KEY,due TEXT)')
+const localInput=minutes=>db.prepare("SELECT strftime('%Y-%m-%dT%H:%M','now','localtime',?) stamp").get(minutes+' minutes').stamp
 const shift=minutes=>new Date(Date.now()+minutes*60000)
-
-function dueRows(db,values,op){
+function dueRows(values,op){
   db.exec('DELETE FROM t')
   const insert=db.prepare('INSERT INTO t(id,due) VALUES (?,?)')
   values.forEach((v,i)=>insert.run(i+1,v))
-  return db.prepare(`SELECT id FROM t WHERE ${localDueReachedSql('t.due',op)} ORDER BY id`).all().map(r=>r.id)
+  return db.prepare('SELECT id FROM t WHERE '+localDueReachedSql('t.due',op)+' ORDER BY id').all().map(r=>r.id)
 }
-
-for(const tz of ['UTC','Europe/Warsaw','America/New_York','Asia/Tokyo']){
-  test(`termin lokalny i ze strefą (TZ=${tz})`,()=>{
-    const previous=process.env.TZ
-    process.env.TZ=tz
-    try{
-      const db=new DatabaseSync(':memory:')
-      db.exec('CREATE TABLE t(id INTEGER PRIMARY KEY,due TEXT)')
       const values=[
-        localInput(shift(-10)),             // 1: lokalnie 10 min temu – minął
-        localInput(shift(+10)),             // 2: lokalnie za 10 min – nie
+        localInput(-10),                    // 1: lokalnie 10 min temu – minął
+        localInput(+10),                    // 2: lokalnie za 10 min – nie
         shift(-10).toISOString(),           // 3: UTC 'Z' 10 min temu – minął
         shift(+10).toISOString(),           // 4: UTC 'Z' za 10 min – nie
         null,                               // 5: brak terminu
         'jutro',                            // 6: nieczytelne – nie
-        localInput(shift(-90)).replace('T',' ')+':00', // 7: lokalnie z sekundami i spacją, 1,5 h temu
-        localInput(shift(+90)),             // 8: lokalnie za 1,5 h – nie
+        localInput(-90).replace('T',' ')+':00', // 7: lokalnie z sekundami i spacją, 1,5 h temu
+        localInput(+90),                    // 8: lokalnie za 1,5 h – nie
       ]
-      assert.deepEqual(dueRows(db,values,'<='),[1,3,7])
-      assert.deepEqual(dueRows(db,values,'<'),[1,3,7])
-    }finally{
-      if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous
-    }
-  })
+const reached=dueRows(values,'<='),strict=dueRows(values,'<')
+const old=db.prepare("SELECT COUNT(*) c FROM t WHERE id=1 AND datetime(due)<=datetime('now')").get().c
+const fixed=db.prepare('SELECT COUNT(*) c FROM t WHERE id=1 AND '+localDueReachedSql('due')).get().c
+const offset=db.prepare("SELECT round((julianday('now','localtime')-julianday('now'))*1440) minutes").get().minutes
+process.stdout.write(JSON.stringify({reached,strict,old,fixed,offset}))
+`
+
+function inZone(tz){
+ return JSON.parse(execFileSync(process.execPath,['-e',probe],{env:{...process.env,TZ:tz},encoding:'utf8'}))
 }
 
-test('Warszawa: dawne porównanie z UTC przegapiało miniony termin lokalny',()=>{
-  const previous=process.env.TZ
-  process.env.TZ='Europe/Warsaw'
-  try{
-    const db=new DatabaseSync(':memory:')
-    db.exec('CREATE TABLE t(id INTEGER PRIMARY KEY,due TEXT)')
-    db.prepare('INSERT INTO t VALUES (1,?)').run(localInput(shift(-10)))
-    const old=db.prepare(`SELECT COUNT(*) c FROM t WHERE datetime(due)<=datetime('now')`).get().c
-    const fixed=db.prepare(`SELECT COUNT(*) c FROM t WHERE ${localDueReachedSql('due')}`).get().c
-    assert.equal(old,0)
-    assert.equal(fixed,1)
-  }finally{
-    if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous
-  }
-})
+for(const [tz,offset] of [['UTC0',0],['CET-1',60],['EST5',-300],['JST-9',540]]){
+ test(`termin lokalny i ze strefą (natywny TZ=${tz})`,()=>{
+  const result=inZone(tz)
+  assert.equal(result.offset,offset,'SQLite must actually use the requested offset')
+  assert.deepEqual(result.reached,[1,3,7])
+  assert.deepEqual(result.strict,[1,3,7])
+ })
+}
+
+for(const [season,tz,offset] of [['zima','CET-1',60],['lato','EET-2',120]]){
+ test(`Warszawa ${season}: dawne porównanie z UTC przegapiało miniony termin lokalny`,()=>{
+  const result=inZone(tz)
+  assert.equal(result.offset,offset)
+  assert.equal(result.old,0)
+  assert.equal(result.fixed,1)
+ })
+}
 
 test('odrzuca nazwę kolumny i operator spoza listy',()=>{
   assert.throws(()=>localDueReachedSql("due) OR 1=1 --"),/kolumny/)
