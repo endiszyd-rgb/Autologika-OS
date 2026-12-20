@@ -455,7 +455,7 @@
       "title": "Do uwagi (Centrum priorytetów): wyszukiwanie klienta/auta, poprawny wiek spraw, obsługa błędów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "scope": "Notifications page (Do uwagi) in src/main.jsx + src/attention-center.mjs. Verified defects: search placeholder promises Auto/klient but filterAttention ignores customer/make/model/order id and displayed text (Czekamy na klienta); plate must match without spaces, words any order. ageLabel parses SQLite UTC CURRENT_TIMESTAMP (opened_at, decided_at, created_at) as local time (1-2 h off) and says 1 dni temu; sort mixes UTC/local strings. api.notifications.list rejection unhandled (no error/retry), Zalatwione: no busy/double-click guard, rejection unhandled; 1 widocznych plural. Enter opens single result, Esc clears. No electron/data/PWA API change.",
       "paths": [
@@ -6070,6 +6070,13 @@
       "agent": "Claude",
       "id": "RV-CAT-AT-20261216",
       "detail": "PR #78 zmergowany przez endiszyd-rgb 2026-12-20T12:50:15Z (merge 18273e9)"
+    },
+    {
+      "at": "2026-12-20T12:52:47.883Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "UI-17",
+      "detail": "PR #45 (815ccd6) merged into main 2026-12-20T12:50Z by repository owner. Successor RV-07 (Codex, review) remains TODO as post-merge review."
     }
   ]
 }
