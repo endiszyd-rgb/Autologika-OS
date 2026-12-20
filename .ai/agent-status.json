@@ -2748,8 +2748,9 @@
       ],
       "scope": "User-authorized merge of completed PR #25-94, integration checks, Windows and PWA release; exclude obsolete #21 and WIP #3.",
       "depends": [],
-      "lastCommit": "7ce77130a7504c4098daec5f68a546e1695f2287",
-      "nextAction": "Local integration and tests before main updates"
+      "lastCommit": "18273e9071c6ba65f00bdc9ba5a40c6b79bad503",
+      "nextAction": "CI 50627119363 mandatory test/build/layout/UI, then merge and Windows/PWA release",
+      "pr": "#95"
     }
   },
   "claims": {
@@ -2767,7 +2768,7 @@
         "CHANGELOG.md",
         ".github/workflows"
       ],
-      "expires": "2026-12-20T13:10:58.482Z"
+      "expires": "2026-12-20T13:18:21.466Z"
     }
   },
   "history": [
@@ -6038,6 +6039,13 @@
       "agent": "Codex",
       "id": "REL-INTEGRATION-20261220",
       "detail": "User-authorized integration and release"
+    },
+    {
+      "at": "2026-12-20T12:48:21.466Z",
+      "action": "renew",
+      "agent": "Codex",
+      "id": "REL-INTEGRATION-20261220",
+      "detail": "Local 299 CJS+537 MJS passed; one optional Playwright skipped; catalog, Vite, PWA checks passed. PR #95 full integration tree matches local d074832. Waiting mandatory CI."
     }
   ]
 }
