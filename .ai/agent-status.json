@@ -186,7 +186,7 @@
     },
     "UI-11": {
       "title": "Centrum części: wyszukiwanie w bazie części przy dodawaniu do zlecenia",
-      "status": "REVIEW",
+      "status": "DONE",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -6077,6 +6077,13 @@
       "agent": "Claude",
       "id": "UI-17",
       "detail": "PR #45 (815ccd6) merged into main 2026-12-20T12:50Z by repository owner. Successor RV-07 (Codex, review) remains TODO as post-merge review."
+    },
+    {
+      "at": "2026-12-20T12:53:06.391Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "UI-11",
+      "detail": "PR #38 (14e0ee6) merged into main 2026-12-20T12:50:16Z by repository owner. Successor RV-02 (Codex, review) remains TODO as post-merge review."
     }
   ]
 }
