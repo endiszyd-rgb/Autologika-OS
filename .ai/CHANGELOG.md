@@ -132,3 +132,4 @@
 2026-12-19: BUG-20 PR #93 cc53de0 (Claude): archiwizacja zlecenia GOTOWE zatrzymuje aktywne liczniki czasu (electron/order-lifecycle.cjs) + 2 testy regresji. npm test 264+245, vite build, ui-layout-audit OK. Następca RV-54 (Codex).
 2026-12-19: BUG-21 PR #94 bf0dc9c (Claude): nazwa pliku PDF w archiwum akceptacji zdalnych ma lokalną datę decyzji zamiast UTC (electron/approval-archive.cjs) + test regresji w TZ Europe/Warsaw i UTC. npm test 266+245, vite build, ui-layout-audit OK. Następca RV-55 (Codex).
 2026-12-20: PR #77 (BUG-12) i #78 (RV-CAT-AT) zmergowane przez Andreasa; zadania DONE.
+- 2026-12-20 (Claude) BUG-11 → DONE: PR #71 zmergowany przez Andreasa (18273e9).

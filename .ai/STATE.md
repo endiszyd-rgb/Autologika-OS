@@ -271,3 +271,5 @@ RV-CAT-AT-20261216: Claude / backup Codex, TODO P1, independent catalog and quot
 - 2026-12-20 12:50 UTC: PR #85 (BUG-13) zmergowany przez endiszyd-rgb do main (merge 18273e9). Status BUG-13 w agent-status.json pozostaje REVIEW do recenzji RV-46 (Codex), która teraz dotyczy kodu na main.
 
 2026-12-20 ~12:55 UTC (Claude) BUG-09 (#63) i UI-34 (#64) zmergowane przez endiszyd-rgb w wydaniu 1.1.25 (merge 18273e9; 43ace69 i 648ab4e w main) -> DONE. RV-25/RV-26 (Codex) pozostają TODO jako recenzje po merge.
+
+2026-12-20 12:50 UTC (Claude) BUG-11 -> DONE: PR #71 zmergowany przez Andreasa (merge 18273e9). RV-33 (Codex) nadal TODO jako recenzja po merge.

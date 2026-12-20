@@ -1561,7 +1561,7 @@
       "title": "Lista i archiwum zleceń: archiwizacja w PWA zgłaszana jako błąd; nieobsłużone błędy wczytania, archiwizacji i usuwania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "REVIEW",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": null,
       "scope": "Orders w src/main.jsx l.226-239 (wolne od hunków otwartych PR): w PWA api.orders.archive zwraca rekord bez pola ok -> !result.ok = toast „Nie udało się zarchiwizować” mimo udanej archiwizacji i brak odświeżenia; w Electron wyjątek archive/deletePreview/orders.list = Uncaught (in promise) bez komunikatu, błąd wczytania = pusta lista jak brak zleceń. Poprawka: src/order-archive-model.mjs (archiveOutcome, loadOrderLists) + test; pwa-api orders.archive zwraca {ok} z tą samą regułą statusu co electron/order-lifecycle.cjs (l.154, poza hunkami #21/#55); komunikat błędu z „Spróbuj ponownie”.",
@@ -1576,7 +1576,8 @@
       "depends": [],
       "acceptance": "PWA: archiwizacja GOTOWE = sukces + odświeżenie, status inny = komunikat; Electron: wyjątki archive/deletePreview/list z komunikatem, brak Uncaught; npm test, vite build, ui-layout-audit, ui-preview (skrypt #30) bez regresji; merge-tree vs otwarte PR bez nowych konfliktów; PR draft; następnik Codex.",
       "lastCommit": "694b39d",
-      "successor": "RV-33"
+      "successor": "RV-33",
+      "merged": "PR #71 merged 2026-12-20T12:50:15Z by endiszyd-rgb, merge 18273e9"
     },
     "RV-33": {
       "title": "Recenzja PR #71 (BUG-11 Lista i archiwum: archiwizacja PWA, błędy listy/archiwizacji/usuwania)",
@@ -6100,6 +6101,13 @@
       "agent": "Claude",
       "id": "UI-34",
       "detail": "PR #64 zmergowany przez endiszyd-rgb 2026-12-20T12:50 (commit 648ab4e w main, merge 18273e9). Następnik RV-26 (recenzja po merge) pozostaje TODO."
+    },
+    {
+      "at": "2026-12-20T12:53:24.263Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "BUG-11",
+      "detail": "PR #71 zmergowany przez Andreasa (18273e9). RV-33 (Codex) pozostaje jako recenzja po merge."
     }
   ]
 }
