@@ -2979,9 +2979,50 @@
       ],
       "scope": "Potwierdzona sonda syntetyczna na wspólnym kodzie 1.1.25: api.orders.archive(GOTOWE) -> ok:true, archived_at ustawiony, work_logs.ended_at nadal null i worklog.active() nadal 1. PC naprawione w #93, PWA bez odpowiednika. Naprawić archiwizację PWA: zakończenie powiązanych aktywnych timerów i archiwizacja w jednym atomowym zapisie, duration_minutes zgodne z worklog.stop. Zachować blokady/idempotencję, nie modyfikować danych produkcyjnych.",
       "acceptance": "Test regresji czerwony na main; po poprawce archived order nie ma aktywnych timerów, czasy nie rosną, błąd zapisu nie zostawia częściowych skutków; istniejące timery zakończone i odmowa archiwizacji bez zmian. Testy PWA i wspólne, PR do recenzji."
+    },
+    "UI-RESTORE-ORDER-TABS-20261220": {
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "IN_PROGRESS",
+      "priority": "P1",
+      "branch": "fix/restore-order-category-bar",
+      "pr": null,
+      "paths": [
+        "src/main.jsx",
+        "src/workshop-ergonomics.css",
+        "scripts/ui-preview.cjs",
+        "scripts/ui-layout-audit.cjs",
+        "scripts/pwa-audit-fixture.cjs",
+        "scripts/pwa-browser-smoke.cjs",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md"
+      ],
+      "depends": [],
+      "scope": "User requests previous order-center category bar. Restore five primary groups and contextual secondary tabs from 1.1.24, preserving all integrated business fixes; adapt UI smoke navigation and publish update.",
+      "acceptance": "Grouped categories restored on PC/mobile, all 15 sections reachable, keyboard and programmatic section jumps work; CI test/build/layout/UI green; PC and PWA update published.",
+      "lastCommit": "cab9eac45951c3f13c8674a39153382bc4ee1988",
+      "nextAction": "Restore only navigation and matching CSS; update smoke selectors"
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-RESTORE-ORDER-TABS-20261220": {
+      "agent": "Codex",
+      "branch": "fix/restore-order-category-bar",
+      "paths": [
+        "src/main.jsx",
+        "src/workshop-ergonomics.css",
+        "scripts/ui-preview.cjs",
+        "scripts/ui-layout-audit.cjs",
+        "scripts/pwa-audit-fixture.cjs",
+        "scripts/pwa-browser-smoke.cjs",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md"
+      ],
+      "expires": "2026-12-20T13:49:58.653Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6327,6 +6368,13 @@
       "agent": "Codex",
       "id": "REL-INTEGRATION-20261220",
       "detail": "Published v1.1.25 at main cab9eac45951c3f13c8674a39153382bc4ee1988; all 69 selected PR heads verified ancestors. #47 closed as integrated (target #31); obsolete #21 closed; #3 and #80 remain open. PR #95 CI 50627119363 and #96 CI 50627793106 green, including Windows+Ubuntu test/build, UI renderer errors [], layout 45 views/14 dialogs. Final Windows release 50628067035 SUCCESS; PWA 50628064151 SUCCESS. Stable release assets uploaded: EXE 127865088 bytes, blockmap 133241, latest.yml 1328. Final tests: 300 CJS+537 MJS passed; one optional Playwright DOM test skipped. Catalog 3161/PWA/build audits passed. Initial Windows run failed timezone fixture (not app code), fixed #96 and confirmed on Windows. Local main clean. Physical iPhone and installed-user-PC upgrade not tested. Successor BUG-22 Claude: confirmed PWA archive leaves timer active; reuse QA-PC-1.1.23 for installed 1.1.25 upgrade verification."
+    },
+    {
+      "at": "2026-12-20T13:19:58.652Z",
+      "action": "claim",
+      "agent": "Codex",
+      "id": "UI-RESTORE-ORDER-TABS-20261220",
+      "detail": "User-requested restoration of pre-1.1.25 category navigation; ongoing release authorization from session."
     }
   ]
 }
