@@ -41,3 +41,29 @@ export function summarizeQc(rows=[]){
   map
  }
 }
+
+// Zbiorcze „OK” etapu: zapisuje wyłącznie punkty jeszcze niesprawdzone.
+// Punkty „Poprawa” (ISSUE) i „N/D” (NA) zostają nietknięte, a przy punktach
+// do poprawy zbiorcze OK jest zablokowane – najpierw trzeba je rozwiązać.
+export function phaseBulkPass(phase,rowMap={}){
+ const checks=(phase?.checks||[]).map(([key,label])=>({key,label,result:parseQcDecision(rowMap[key]).result}))
+ const pending=checks.filter(check=>check.result==='PENDING').map(({key,label})=>[key,label])
+ const issues=checks.filter(check=>check.result==='ISSUE').length
+ const total=checks.length
+ const disabledReason=issues?'Najpierw usuń zaznaczone problemy.':!pending.length?'Etap udokumentowany.':''
+ return{
+  pending,
+  issues,
+  enabled:!disabledReason,
+  disabledReason,
+  label:pending.length&&pending.length<total?`✓ Pozostałe OK (${pending.length})`:'✓ Wszystko OK'
+ }
+}
+
+// Wynik zapisu wielu punktów (Promise.allSettled) jako jeden komunikat albo ''.
+export function bulkSaveError(results=[]){
+ const failed=results.filter(item=>item?.status==='rejected')
+ if(!failed.length)return''
+ const reason=failed[0].reason,message=reason?.message||String(reason||'nieznany błąd')
+ return `Nie zapisano ${failed.length} z ${results.length} ${results.length===1?'punktu':'punktów'} kontroli: ${message}`
+}

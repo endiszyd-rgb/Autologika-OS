@@ -98,12 +98,12 @@ body{
 .pageBody{animation:androidDesktopPageIn .24s cubic-bezier(.2,.8,.2,1)}
 
 .metric,.panel,.case,.kanCol,
-.card,.workspaceCard,.stockCard,.deliveryHistoryCard{
+.card,.stockCard,.deliveryHistoryCard{
   background:linear-gradient(155deg,rgba(36,18,23,.98),rgba(23,12,15,.98));
   border-color:var(--mobile-line);
   box-shadow:0 14px 38px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.025);
 }
-.metric,.panel,.case,.card,.workspaceCard{border-radius:var(--mobile-radius)}
+.metric,.panel,.case,.card{border-radius:var(--mobile-radius)}
 .metric{min-height:116px}
 .metric:before{background:#65414a}
 .metric:hover,.panel:hover{border-color:#58414a}
@@ -200,17 +200,17 @@ tbody tr:hover{background:#291218}
 code{background:#0f080a;border:1px solid #412129;color:#e9dfe2}
 
 /* Shared workspace navigation follows the mobile segmented controls. */
-.workspaceNav,.orderTabDock,.partsTabs,.scheduleViewTabs{
+.orderTabDock,.partsTabs,.scheduleViewTabs{
   background:rgba(28,14,18,.96);
   border-color:#47353d;
   border-radius:18px;
   box-shadow:0 12px 30px rgba(0,0,0,.22);
 }
-.workspaceNav button,.orderTabGroup button,.partsTabs button,.scheduleViewTabs button{
+.orderTabGroup button,.partsTabs button,.scheduleViewTabs button{
   color:#b5a8ae;
   border-radius:11px;
 }
-.workspaceNav button.active,.orderTabGroup button.active,.partsTabs button.active,.scheduleViewTabs button.active{
+.orderTabGroup button.active,.partsTabs button.active,.scheduleViewTabs button.active{
   color:#fff1f2;
   border-color:#8f4650;
   background:linear-gradient(180deg,#461b26,#35141c);
@@ -249,81 +249,28 @@ code{background:#0f080a;border:1px solid #412129;color:#e9dfe2}
 .centerManualProcess>div{border-top-color:#43222a}
 
 /* Dashboard and live views keep their information colours, with a red brand core. */
-.dashboardHero,.workshopHero,.workflowSummary,.partsHero,.pricingHero,.deliveryHistoryHero{
+.workshopHero,.workflowSummary,.partsHero,.pricingHero,.deliveryHistoryHero{
   border-color:#593941!important;
   background:
     radial-gradient(circle at 88% 0,rgba(255,70,81,.13),transparent 35%),
     linear-gradient(135deg,#250f15,#150b0e 74%)!important;
   box-shadow:0 18px 46px rgba(0,0,0,.25)!important;
 }
-.dashboardHero .eyebrow,.workshopHero .eyebrow,.workflowSummary small,.partsHero .eyebrow,.pricingHero .eyebrow,.sectionEyebrow{color:var(--mobile-red-bright)!important}
-.dashboardHero h2,.workshopHero h2,.workflowSummary h2,.partsHero h2,.pricingHero h2{color:#fff7f7}
-.radarCore,.radarSweep{filter:hue-rotate(286deg) saturate(1.45)}
+.workshopHero .eyebrow,.workflowSummary small,.partsHero .eyebrow,.pricingHero .eyebrow,.sectionEyebrow{color:var(--mobile-red-bright)!important}
+.workshopHero h2,.workflowSummary h2,.partsHero h2,.pricingHero h2{color:#fff7f7}
 .workflowLegend button{border-color:#49373e;background:linear-gradient(145deg,#1f1114,#130a0c)}
 .workflowLegend button:hover,.workflowLegend button:focus-visible{background:#2e1118}
 .workflowPage .kanCol{border-color:#46363d;background:#150b0e}
 .workflowPage .kanCard{border-color:#49373f;background:linear-gradient(155deg,#261318,#180d10)}
 
 /* Dashboard uses the same burgundy glass surfaces as mobile. */
-.studioHeading h2 span{color:#bdadb3}
-.studioHeading p{color:#978b91}
-.studioDocumentScan{
-  border-color:#70414a;
-  background:linear-gradient(145deg,#32131b,#1c0c10);
-  color:#ffb3b8;
-}
-.studioDocumentScan:hover{border-color:#a64e59;background:#3b161f;color:#fff0f1}
-.studioRadarPanel{
-  border-color:#49363e;
-  background:radial-gradient(ellipse at 72% 44%,rgba(111,28,40,.2),transparent 65%),#140a0d;
-}
-.studioRadarPanel:before{background-image:linear-gradient(rgba(255,105,114,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,105,114,.035) 1px,transparent 1px)}
-.radarIntro .sectionEyebrow,.radarIntro p{color:#c09198}
-.studioLiveDot{background:var(--mobile-red-bright);box-shadow:0 0 11px rgba(255,70,81,.52)}
-.studioTextButton{color:#ff9da4}
-.studioTextButton:hover{color:#ffd4d7}
-.radarLegend{color:#a49399}.radarLegend i{background:var(--mobile-red-bright)}
-.studioRing{border-color:rgba(255,105,114,.13)}
-.studioRing.outer{border-color:rgba(255,105,114,.2)}
-.studioRing.inner{background:rgba(81,27,36,.2)}
-.radarCross{background:rgba(255,105,114,.08)}
-.studioSweep{background:conic-gradient(from 0deg,transparent 0deg,transparent 285deg,rgba(255,70,81,.015) 310deg,rgba(255,70,81,.14) 357deg,rgba(255,105,114,.6) 360deg)}
-.radarBearing{color:#88515b}
-.studioRadarCore{color:#d99ca2}.studioRadarCore strong{color:#fff0f1}.studioRadarCore span{color:#b27179}
-.studioBlip{color:#ffc1c5}.studioBlip>i{background:#ff6972;box-shadow:0 0 10px rgba(255,70,81,.65)}
-.studioBlip>i:after{border-color:rgba(255,105,114,.42)}
-.studioBlip>span{background:rgba(22,9,12,.9);border-color:rgba(255,105,114,.22)}
-.radarTooltip{background:#2a1117;border-color:#78444e}.radarTooltip small{color:#c49ba1}
-.radarPanelFooter{border-top-color:rgba(255,105,114,.16);color:#99757c;background:rgba(19,8,11,.82)}
-.studioGoal,.studioKpi,.studioPanel{
+.studioKpi{
   border-color:#403239;
   background:linear-gradient(145deg,#201115,#150b0e);
 }
-.studioGoal{background:radial-gradient(circle at 50% 58%,rgba(255,70,81,.06),transparent 45%),linear-gradient(145deg,#251015,#150b0e)}
-.studioPanelTitle,.goalCaption,.goalVisual span,.goalTarget{color:#aa9198}
-.goalArcTrack{stroke:#411e27}.goalArcValue{stroke:var(--mobile-red-bright)}
-.goalVisual strong small{color:#df9aa1}.goalTarget b{color:#eadde1}
-.goalBottom{color:#ffb2b7;border-top-color:rgba(255,105,114,.15);background:rgba(255,70,81,.035)}
 .studioKpi:hover{background:#2a1218;border-color:#75464f}
 .kpiTop{color:#b1a4a9}.kpiTop svg,.kpiBottom svg{color:#9a6871}.kpiBottom{color:#87777e}
-.studioFilters{border-bottom-color:#41222a}
-.studioFilters button{color:#a19197}
-.studioFilters button.active{background:#3b161f;color:#fff0f1;border-color:#7d414b}
-.studioFilters button:hover{background:#2e1219;color:#f7e8eb}
-.studioOrderLabels{color:#8f7d84;background:#13090c}
-.studioOrder{border-top-color:#3d2027}.studioOrder:hover{background:#291218;border-color:#3d2027}
 .vehicleMonogram{background:#2f131a;border-color:#4a343c;color:#e4bec2}
-.studioVehicle b span,.studioVehicle small{color:#9f8c93}.studioOrder>svg{color:#a06a74}
-.studioTableFoot{border-top-color:#412129;color:#8e777f}
-.studioStages button{background:#1f1014;border-color:#3d2e34}
-.studioStages button:hover,.studioStages button.selected{background:#38151e;border-color:#914852}
-.studioStages small{color:#94656d}.studioStages button>span{color:#ae979e}
-.studioFullButton{border-color:#4a353d;background:#261116;color:#dfc8cd}
-.studioAppointment,.studioAttention,.studioTimer{border-top-color:#42222a}
-.studioAppointment:hover,.studioAttention:hover,.studioTimer:hover{background:#2a1218}
-.appointmentTime{border-right-color:#503740}.appointmentTime b{color:#ffb2b7}
-.studioSourceTrack{background:#3d1d25}.studioSourceTrack i{background:linear-gradient(90deg,#b52d3a,#ff6972)}
-.studioFooter{border-top-color:#3d2027;color:#806d74}.studioFooter b{color:#c28189}
 
 /* Inventory, schedule and technical workspaces share the same card depth. */
 .partsWorkspace,.schedulePage,.manualWorkspace,.financePage,.settingsPage{color:var(--mobile-text)}
@@ -848,6 +795,11 @@ code{background:#0f080a;border:1px solid #412129;color:#e9dfe2}
 .diagnosticsOrderPicker b{font-size:14px}
 .diagnosticsOrderPicker select{min-height:44px;border-color:#59404a;background:#11090b}
 .diagnosticsOrderPicker select:focus{border-color:#a64e59;box-shadow:0 0 0 3px rgba(255,70,81,.11)}
+.diagnosticsOrderControls{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.6fr);gap:10px;min-width:0}
+.diagnosticsOrderControls>:only-child{grid-column:1/-1}
+.diagnosticsOrderControls select{min-width:0;width:100%}
+.diagnosticsOrderSearch{min-height:44px;min-width:0;border-color:#59404a;background:#11090b}
+.diagnosticsOrderPicker .diagnosticsOrderCount{color:#a99ba0;font-size:11px;font-weight:600;letter-spacing:0}
 .diagnosticsPage>.panel{border-color:#45323a!important;background:linear-gradient(145deg,#1d0f13,#130a0c)!important}
 .diagnosisIntro{
   border-color:#5d3d46!important;
@@ -995,7 +947,7 @@ code{background:#0f080a;border:1px solid #412129;color:#e9dfe2}
   background:linear-gradient(180deg,#471b26,#34141c)!important;
   color:#fff3f4!important;
 }
-.orderCenterPage .panel,.orderCenterPage .workspaceCard{
+.orderCenterPage .panel{
   border-color:#443239!important;
   background:linear-gradient(150deg,#1f1114,#140a0d)!important;
 }
@@ -1097,6 +1049,7 @@ code{background:#0f080a;border:1px solid #412129;color:#e9dfe2}
 
 @media(max-width:850px){
   .diagnosticsOrderPicker{grid-template-columns:1fr}
+  .diagnosticsOrderControls{grid-template-columns:1fr}
 }
 
 @keyframes androidDesktopPageIn{

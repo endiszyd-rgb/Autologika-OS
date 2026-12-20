@@ -1,4 +1,4 @@
-const clean=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim()
+const clean=value=>String(value||'').replace(/ł/g,'l').replace(/Ł/g,'L').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim()
 
 export function vehicleLabel(vehicle={}){
   const identity=[vehicle.make,vehicle.model,vehicle.generation,vehicle.year].filter(Boolean).join(' ')
@@ -23,10 +23,26 @@ export function vehiclePartScore(part={},vehicle={}){
   return score
 }
 
+const words=value=>clean(value).split(' ').filter(Boolean)
+
+// Każde słowo zapytania musi wystąpić w danych części (dowolna kolejność, bez polskich znaków).
+// Numery porównujemy też bez spacji/kresek: "W 712 95" = "W712/95", "5Q0411315A" = "5Q0 411 315 A".
+export function partMatchesQuery(part={},query=''){
+  const needle=words(query)
+  if(!needle.length)return true
+  const text=clean(`${part.name||''} ${part.part_no||''} ${part.brand||''} ${part.cross_numbers||''} ${part.barcode||''}`)
+  const compactText=text.replace(/ /g,'')
+  const compactNeedle=needle.join('')
+  if(compactNeedle.length>=3&&compactText.includes(compactNeedle))return true
+  return needle.every(word=>text.includes(word)||(word.length>=3&&compactText.includes(word)))
+}
+
+// Bez zapytania: tylko części dopasowane do pojazdu. Z zapytaniem dodatkowo części uniwersalne
+// (bez opisu dopasowania, np. oleje, żarówki) – po dopasowanych. Części opisane dla innego auta pozostają ukryte.
 export function matchingVehicleParts(parts,vehicle,query=''){
-  const needle=clean(query)
-  return parts.map(part=>({part,score:vehiclePartScore(part,vehicle)}))
-    .filter(x=>x.score>0&&(!needle||clean(`${x.part.name} ${x.part.part_no} ${x.part.brand} ${x.part.cross_numbers}`).includes(needle)))
+  const hasQuery=words(query).length>0
+  return (Array.isArray(parts)?parts:[]).map(part=>({part,score:vehiclePartScore(part,vehicle||{}),universal:!clean(part?.vehicle_fitment)}))
+    .filter(x=>(x.score>0||(hasQuery&&x.universal))&&partMatchesQuery(x.part,query))
     .sort((a,b)=>b.score-a.score||String(a.part.name).localeCompare(String(b.part.name),'pl'))
     .map(x=>x.part)
 }

@@ -139,7 +139,11 @@ test('cloud approval uses the same complete and idempotent quote materialization
   assert.equal(labor.technical_description, 'Sprawdź napięcie odniesienia.')
   assert.equal(labor.qty, 1.5)
   assert.equal(labor.unit_price, 240)
-  assert.equal(db.prepare("SELECT unit_price FROM order_items WHERE kind='MATERIAL'").get().unit_price, 15)
+  const material = db.prepare("SELECT * FROM order_items WHERE kind='MATERIAL'").get()
+  assert.equal(material.unit_price, 15)
+  assert.equal(material.qty, 2)
+  // Edytor pozycji czyta ilość z hours_snapshot ?? qty: 0 z wyceny (labor_hours) pokazywał ilość 0.
+  assert.equal(material.hours_snapshot, null)
 })
 
 test('closed order rejects quote changes until it is reopened', t => {

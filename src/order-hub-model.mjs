@@ -31,6 +31,44 @@ export function orderProgress(status,waitState='BRAK'){
  return{steps,currentIndex,percent,waiting:Boolean(WAIT_LABELS[wait]),waitLabel:WAIT_LABELS[wait]||''}
 }
 
+// Polska odmiana liczebników: 1 zdjęcie · 2–4 zdjęcia (ale 12–14 zdjęć) · 0, 5+ zdjęć.
+export function pluralForm(count,[one,few,many]){
+ const n=Math.abs(Math.trunc(number(count))),last=n%10,lastTwo=n%100
+ if(n===1)return one
+ return last>=2&&last<=4&&(lastTwo<12||lastTwo>14)?few:many
+}
+export const countLabel=(count,forms)=>`${Math.trunc(number(count))} ${pluralForm(count,forms)}`
+export const PL_FORMS=Object.freeze({
+ photo:['zdjęcie','zdjęcia','zdjęć'],
+ document:['dokument','dokumenty','dokumentów'],
+ file:['plik','pliki','plików'],
+ repair:['naprawa','naprawy','napraw'],
+ laborItem:['pozycja robocizny','pozycje robocizny','pozycji robocizny'],
+ mounted:['zamontowana','zamontowane','zamontowanych']
+})
+// „3 zdjęcia · 1 dokument” (+ „· 2 w chmurze”, gdy cloud=true).
+export function documentationLabel(stats={},{cloud=false}={}){
+ const parts=[countLabel(stats.photos,PL_FORMS.photo),countLabel(stats.documents,PL_FORMS.document)]
+ if(cloud)parts.push(`${Math.trunc(number(stats.cloud))} w chmurze`)
+ return parts.join(' · ')
+}
+// Saldo do kafelka/podglądu: nadpłata nie może znikać jako „Do zapłaty 0,00”.
+export function balanceSummary(finance={}){
+ const overpaid=number(finance.overpaid)>0.01
+ return{label:overpaid?'Nadpłata':'Do zapłaty',amount:overpaid?round2(finance.overpaid):round2(finance.balance),due:number(finance.balance)>0.01,overpaid}
+}
+
+// Plakietka „Podsumowanie finansowe”: nadpłata ma pierwszeństwo przed „Rozliczone”
+// (settled=true także przy wpłacie większej niż kwota zlecenia), żeby obok „Nadpłata X zł”
+// nie stała zielona „Rozliczone” (BUG-07).
+export function financeBadge(finance={}){
+ const saldo=balanceSummary(finance)
+ if(saldo.overpaid)return{label:'Nadpłata',tone:'warning'}
+ if(finance.settled)return{label:number(finance.total)>0?'Rozliczone':'Brak należności',tone:'success'}
+ if(number(finance.paid)>0)return{label:`Wpłacono ${Math.round(number(finance.paidPercent))}%`,tone:'info'}
+ return{label:'Brak wpłat',tone:'warning'}
+}
+
 // Jedna klasyfikacja pozycji rozliczenia (te same rodzaje co w electron/main.cjs i pwa-data.mjs).
 export function itemCategory(item){
  const kind=String(item?.kind||'').toUpperCase()
@@ -140,9 +178,9 @@ export function orderSections({repairs=[],items=[],parts=[],files=[],finance,pro
  const labor=items.filter(item=>kindOf(item)==='labor').length
  const stats=partStats(parts),docs=documentationStats(files)
  return [
-  {key:'works',tab:'works',label:'Naprawy',value:repairs.length||labor,detail:repairs.length?`${repairs.length} napraw · ${labor} pozycji robocizny`:labor?`${labor} pozycji robocizny`:'Dodaj pierwszą naprawę',tone:procedures?.remaining>0?'warning':repairs.length||labor?'accent':'neutral'},
-  {key:'parts',tab:'parts',label:'Części',value:stats.open,detail:stats.total?`${stats.pending} w zamówieniu · ${stats.mounted} zamontowanych`:'Brak przypisanych części',tone:stats.pending?'warning':stats.total?'accent':'neutral'},
-  {key:'costs',tab:'settlement',label:'Koszty',value:finance?finance.total:0,money:true,detail:finance?(finance.settled?'Rozliczone':finance.paid>0?`Wpłacono ${finance.paidPercent}%`:'Brak wpłat'):'—',tone:finance?.settled&&finance.total>0?'success':finance?.paid>0?'info':'neutral'},
-  {key:'docs',tab:'docs',label:'Dokumentacja',value:docs.photos,detail:docs.total?`${docs.photos} zdjęć · ${docs.documents} dokumentów`:'Brak zdjęć z przyjęcia',tone:docs.byCategory.PRZYJECIE.photos?'accent':'warning'}
+  {key:'works',tab:'works',label:'Naprawy',value:repairs.length||labor,detail:repairs.length?[countLabel(repairs.length,PL_FORMS.repair),labor?countLabel(labor,PL_FORMS.laborItem):''].filter(Boolean).join(' · '):labor?countLabel(labor,PL_FORMS.laborItem):'Dodaj pierwszą naprawę',tone:procedures?.remaining>0?'warning':repairs.length||labor?'accent':'neutral'},
+  {key:'parts',tab:'parts',label:'Części',value:stats.open,detail:stats.total?`${stats.pending} w zamówieniu · ${countLabel(stats.mounted,PL_FORMS.mounted)}`:'Brak przypisanych części',tone:stats.pending?'warning':stats.total?'accent':'neutral'},
+  {key:'costs',tab:'settlement',label:'Koszty',value:finance?finance.total:0,money:true,detail:finance?(number(finance.overpaid)>0.01?'Nadpłata – sprawdź rozliczenie':finance.settled?'Rozliczone':finance.paid>0?`Wpłacono ${finance.paidPercent}%`:'Brak wpłat'):'—',tone:number(finance?.overpaid)>0.01?'warning':finance?.settled&&finance.total>0?'success':finance?.paid>0?'info':'neutral'},
+  {key:'docs',tab:'docs',label:'Dokumentacja',value:docs.photos,detail:docs.total?documentationLabel(docs):'Brak zdjęć z przyjęcia',tone:docs.byCategory.PRZYJECIE.photos?'accent':'warning'}
  ]
 }

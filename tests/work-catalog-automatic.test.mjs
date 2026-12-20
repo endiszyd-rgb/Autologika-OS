@@ -22,3 +22,9 @@ test('package, standalone work and CVT operations explain scope without universa
  assert.match(job('Remont przekładni bezstopniowej CVT').variants[0].customer_description,/Nie dotyczy.*e-CVT/)
  assert.match(job('Regeneracja konwertera – obsługa usługi zewnętrznej').variants[0].customer_description,/Czas dotyczy obsługi usługi zewnętrznej/)
 })
+test('workshop slang for steel and friction plates and the CVT belt finds the right standalone job (RV-CAT-AT)',()=>{
+ const cases=[['tarczki stalowe','Wymiana przekładek stalowych skrzyni automatycznej'],['tarczek stalowych','Wymiana przekładek stalowych skrzyni automatycznej'],['plytki stalowe','Wymiana przekładek stalowych skrzyni automatycznej'],['tarcze stalowe','Wymiana przekładek stalowych skrzyni automatycznej'],['płytki cierne','Wymiana tarczek ciernych skrzyni automatycznej'],['plytki cierne','Wymiana tarczek ciernych skrzyni automatycznej'],['pasek cvt','Wymiana pasa lub łańcucha i kół stożkowych CVT']]
+ for(const[query,name]of cases)assert.equal(searchCatalogRows(query,200)[0]?.job.name,name,query)
+ assert.ok(!searchCatalogRows('tarczki cierne',200).some(row=>row.job.name==='Wymiana przekładek stalowych skrzyni automatycznej'),'friction query must not offer steel plates')
+ assert.ok(!searchCatalogRows('tarczki stalowe',200).some(row=>row.job.name==='Wymiana tarczek ciernych skrzyni automatycznej'),'steel query must not offer friction plates')
+})

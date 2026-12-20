@@ -10,15 +10,15 @@
    ========================================================================== */
 
 /* Awaryjny powrót do starego wyglądu (autologika.ui = legacy): elementy dodane przez UI 2.0 znikają. */
-html:not(.ui2) :is(.brandMark2,.sidebarToggle,.sideStatusIcon svg,.titleBlock>.eyebrow,.dashHeroCopy>.ui-eyebrow,.dashGreeting){display:none!important}
-html:not(.ui2) :is(.sideModeButtons button svg,.kpiIcon){display:none}
+html:not(.ui2) :is(.brandMark2,.sidebarToggle,.sideStatusIcon svg,.titleBlock>.eyebrow){display:none!important}
+html:not(.ui2) .sideModeButtons button svg{display:none}
 
 /* ---------- Podstawa typograficzna ---------- */
 html.ui2,html.ui2 body{background:var(--ui-bg);color:var(--ui-text)}
 html.ui2 body{font-family:var(--ui-font-sans);font-size:var(--ui-text-sm);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"ss01","cv11"}
 html.ui2 ::selection{background:var(--ui-accent-soft-strong);color:#fff}
 html.ui2 :where(button,input,select,textarea){font-family:var(--ui-font-sans)}
-html.ui2 :where(.tabular,.goalAmount,.studioKpi strong,.financeKpi strong,td.num,.money){font-variant-numeric:tabular-nums}
+html.ui2 :where(.tabular,.studioKpi strong,.financeKpi strong,td.num,.money){font-variant-numeric:tabular-nums}
 
 /* Fokus z klawiatury — jeden, wyraźny styl w całej aplikacji. */
 html.ui2 :where(button,a,[tabindex],input,select,textarea,summary):focus-visible{outline:2px solid var(--ui-border-focus);outline-offset:2px;box-shadow:none}
@@ -198,13 +198,13 @@ html.ui2 :where(.shell,.modal,.plannerModal) :where(input,textarea)::placeholder
 html.ui2 :where(input[type=checkbox],input[type=radio],input[type=range],progress){accent-color:var(--ui-accent)}
 
 /* Panele i karty istniejących ekranów */
-html.ui2 .shell :where(.panel,.metric,.case,.kanCol,.studioPanel,.studioGoal,.studioKpi,.financeKpi,.careCard,.stockCard){
+html.ui2 .shell :where(.panel,.metric,.case,.kanCol,.studioKpi,.financeKpi,.careCard,.stockCard){
  border-color:var(--ui-border);border-radius:var(--ui-radius-lg);
  background:var(--ui-surface-1);
  box-shadow:var(--ui-shadow-inset),var(--ui-shadow-sm);
 }
 html.ui2 .shell :where(.panelhead){border-color:var(--ui-border)}
-html.ui2 .shell :where(.panelhead h2,.panelhead h3,.studioPanelHead h3){color:var(--ui-text);font-weight:var(--ui-weight-semibold);letter-spacing:-.01em}
+html.ui2 .shell :where(.panelhead h2,.panelhead h3){color:var(--ui-text);font-weight:var(--ui-weight-semibold);letter-spacing:-.01em}
 html.ui2 .shell :where(.muted){color:var(--ui-text-3)}
 
 /* Tabele */

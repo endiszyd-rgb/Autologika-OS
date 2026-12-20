@@ -7,7 +7,7 @@ Aplikacja desktopowa do prowadzenia warsztatu samochodowego na Windows 10/11 x64
 ## Co oferuje aplikacja
 
 - **Centrum zlecenia i Workflow** — zgłoszenie klienta, diagnoza, zakres naprawy, akceptacje, części, czas pracy, kontrola jakości, rozliczenie i wydanie. Panel następnego kroku pomaga prowadzić zlecenie przez kolejne etapy.
-- **Workshop LIVE** — pulpit z radarem aktywnych zleceń, bieżącymi sprawami, timerami i wskaźnikami warsztatu.
+- **Pulpit Hala** — zajętość stanowisk, terminy odbioru, sprawy wymagające uwagi oraz skróty do przyjęcia auta i skanowania dostaw. Widok Workshop LIVE jest dostępny osobno.
 - **Klienci i pojazdy** — szybkie przyjęcie, historia pojazdu, katalog marek i wariantów silnikowych oraz możliwość ręcznego uzupełnienia danych.
 - **Kosztorysy i katalog prac** — wyszukiwanie prac i wariantów, edycja opisów, czasu oraz ceny. Pozycje zlecenia zachowują kopię danych katalogowych, więc późniejsze zmiany cennika nie zmieniają historycznej wyceny.
 - **Decyzje klienta** — prezentacja kosztorysu w trybie klienta oraz, po konfiguracji Supabase i portalu, zdalna akceptacja zakresu naprawy.
@@ -29,6 +29,8 @@ Praca na lokalnych danych nie wymaga skonfigurowanej chmury. Synchronizacja, zda
 Numer wersji kodu znajduje się w [package.json](package.json); dostępne wydania i instalatory są publikowane w Releases.
 
 ## Uruchomienie ze źródeł
+
+[Mapa kodu i testy](DEVELOPMENT.md) · [Konfiguracja PWA](PWA_DEPLOYMENT.md)
 
 Wymagania: Windows, Git i Node.js 22 LTS z npm. Projekt używa natywnego modułu `better-sqlite3`; jego przebudowa wymaga środowiska kompilacji dla Windows, jeśli nie jest dostępny gotowy plik binarny.
 
@@ -99,7 +101,7 @@ Przed wdrożeniem synchronizacji w warsztacie sprawdź obieg Desktop ↔ Supabas
 | `docs/` | Portal zdalnej akceptacji klienta |
 | `documents/` | Zasoby dokumentów dołączane do aplikacji |
 | `scripts/`, `tests/` | Audyty, testy i narzędzia weryfikacji |
-| `.github/workflows/` | Automatyzacja wydań Windows |
+| `.github/workflows/` | Wydania Windows, publikacja PWA i kontrola zdjęć pojazdów |
 
 Stos technologiczny: **Electron · React · Vite · SQLite / better-sqlite3 · Supabase · electron-builder**.
 

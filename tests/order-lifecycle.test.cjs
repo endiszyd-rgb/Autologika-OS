@@ -112,3 +112,29 @@ test('wydanie automatycznie kończy aktywne liczniki czasu tego zlecenia',()=>{
  assert.equal(db.prepare('SELECT ended_at FROM work_logs WHERE id=8').get().ended_at,null)
  assert.match(db.prepare("SELECT details FROM order_events WHERE event_type='ORDER_RELEASED'").get().details,/1 \(35 min\)/)
 })
+
+test('archiwizacja zlecenia GOTOWE zatrzymuje działające liczniki czasu',()=>{
+ const db=database()
+ db.exec(`INSERT INTO work_logs(id,order_id,started_at,ended_at,duration_minutes) VALUES
+  (1,3,'2026-10-15 10:00:00',NULL,NULL),
+  (2,3,'2026-10-15 08:00:00','2026-10-15 09:00:00',60),
+  (3,1,'2026-10-15 10:00:00',NULL,NULL)`)
+ const result=archiveOrder(db,3,{now:Date.parse('2026-10-15T10:45:00Z')})
+ assert.equal(result.ok,true)
+ assert.equal(result.stopped_timers,1)
+ assert.deepEqual({...db.prepare('SELECT ended_at,duration_minutes FROM work_logs WHERE id=1').get()},{ended_at:'2026-10-15 10:45:00',duration_minutes:45})
+ assert.deepEqual({...db.prepare('SELECT ended_at,duration_minutes FROM work_logs WHERE id=2').get()},{ended_at:'2026-10-15 09:00:00',duration_minutes:60})
+ assert.equal(db.prepare('SELECT ended_at FROM work_logs WHERE id=3').get().ended_at,null,'timer innego zlecenia nie jest zatrzymywany')
+ assert.match(db.prepare("SELECT details FROM order_events WHERE event_type='ORDER_ARCHIVED'").get().details,/zakończono aktywne timery: 1 \(45 min\)/)
+})
+
+test('odmowa archiwizacji i ponowna archiwizacja nie zatrzymują liczników',()=>{
+ const db=database()
+ db.exec(`INSERT INTO work_logs(id,order_id,started_at,ended_at,duration_minutes) VALUES (1,1,'2026-10-15 10:00:00',NULL,NULL),(2,3,'2026-10-15 10:00:00',NULL,NULL)`)
+ assert.equal(archiveOrder(db,1).ok,false)
+ assert.equal(db.prepare('SELECT ended_at FROM work_logs WHERE id=1').get().ended_at,null)
+ db.prepare("UPDATE orders SET archived_at='2026-10-15 09:00:00' WHERE id=3").run()
+ assert.deepEqual(archiveOrder(db,3),{ok:true})
+ assert.equal(db.prepare('SELECT ended_at FROM work_logs WHERE id=2').get().ended_at,null)
+ assert.equal(db.prepare('SELECT COUNT(*) count FROM order_events').get().count,0)
+})

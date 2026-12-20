@@ -156,7 +156,7 @@ function materializeApprovedQuote(db, approvalOrQuoteId) {
       quote.order_id, item.kind, item.name, quantity, unitCost, unitPrice, item.customer_description || item.notes || '',
       item.catalog_work_id || null, item.catalog_variant_id || null, item.work_name || item.name,
       item.variant_name || '', item.customer_description || item.notes || '', item.technical_description || '',
-      labor ? Number(item.hours_snapshot ?? item.labor_hours ?? 1) : (item.hours_snapshot ?? null),
+      labor ? Number(item.hours_snapshot ?? item.labor_hours ?? 1) : null,
       Number(item.price_snapshot ?? quantity * unitPrice),item.repair_operation_id||null
     )
   }

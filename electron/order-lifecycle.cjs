@@ -92,14 +92,18 @@ function releaseOrder(db,id,{completed=0,total=0,now=Date.now()}={}){
   })()
 }
 
-function archiveOrder(db,id){
+function archiveOrder(db,id,{now=Date.now()}={}){
   const order=getOrder(db,id)
   if(order.archived_at)return{ok:true}
   if(!['GOTOWE','WYDANE'].includes(order.status))return{ok:false,error:'Do archiwum można przenieść zlecenie gotowe lub wydane.'}
   return db.transaction(()=>{
+    // Zarchiwizowane zlecenie znika z aktywnych – działający licznik czasu liczyłby dalej (jak przy wydaniu: zatrzymujemy).
+    const stopped=stopActiveWorkLogs(db,order.id,now)
     db.prepare('UPDATE orders SET archived_at=CURRENT_TIMESTAMP WHERE id=?').run(order.id)
-    db.prepare('INSERT INTO order_events(order_id,event_type,title,details) VALUES (?,?,?,?)').run(order.id,'ORDER_ARCHIVED','Zlecenie przeniesiono do archiwum',`Status: ${order.status}`)
-    return{ok:true}
+    let details=`Status: ${order.status}`
+    if(stopped.count)details+=` · zakończono aktywne timery: ${stopped.count} (${stopped.minutes} min)`
+    db.prepare('INSERT INTO order_events(order_id,event_type,title,details) VALUES (?,?,?,?)').run(order.id,'ORDER_ARCHIVED','Zlecenie przeniesiono do archiwum',details)
+    return{ok:true,stopped_timers:stopped.count}
   })()
 }
 

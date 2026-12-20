@@ -1,5 +1,3 @@
-const DAY=86400000
-
 const RULES=[
   {id:'oil',title:'Olej silnikowy i filtr',months:12,km:15000,terms:['wymiana oleju','olej silnikowy','serwis olejowy']},
   {id:'inspection',title:'Przegląd okresowy',months:12,terms:['przeglad okresowy','przeglad roczny','serwis okresowy','inspekcja okresowa']},
@@ -12,13 +10,17 @@ const RULES=[
 const fold=value=>String(value||'').toLocaleLowerCase('pl').replaceAll('ł','l').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const dateMs=value=>{const ms=new Date(value||'').getTime();return Number.isFinite(ms)?ms:0}
 const isoDate=ms=>new Date(ms).toISOString().slice(0,10)
+const pad2=value=>String(value).padStart(2,'0')
+const localDateKey=ms=>{const date=new Date(ms);return `${date.getFullYear()}-${pad2(date.getMonth()+1)}-${pad2(date.getDate())}`}
+// Calendar days between the workshop's local date of `now` and a due date (0 = due today, -1 = yesterday), same rule as service-reminders.cjs.
+const calendarDaysUntil=(value,now)=>{const text=String(value||'').trim(),key=/^\d{4}-\d{2}-\d{2}/.test(text)?text.slice(0,10):(dateMs(text)?localDateKey(dateMs(text)):'');if(!key)return null;const [y,m,d]=key.split('-').map(Number),[ty,tm,td]=localDateKey(now).split('-').map(Number);const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(ty,tm-1,td))/86400000);return Number.isFinite(days)?days:null}
 const addMonths=(value,months)=>{const date=new Date(value);date.setUTCMonth(date.getUTCMonth()+months);return date.getTime()}
 const completed=order=>['GOTOWE','WYDANE','CLOSED','DONE'].includes(String(order.status||'').toUpperCase())
 const orderDate=order=>dateMs(order.released_at||order.closed_at||order.opened_at||order.created_at)
 const orderText=order=>fold([order.title,order.complaint,order.service_text,order.items_text,order.work_names].join(' '))
 
 function urgency(dueDate,dueMileage,currentMileage,now){
-  const days=dueDate?Math.ceil((dateMs(dueDate)-now)/DAY):null
+  const days=dueDate?calendarDaysUntil(dueDate,now):null
   const km=dueMileage!=null?Number(dueMileage)-Number(currentMileage||0):null
   if((days!=null&&days<0)||(km!=null&&km<0))return{state:'OVERDUE',label:'po terminie',rank:0,daysLeft:days,kmLeft:km}
   if((days!=null&&days<=30)||(km!=null&&km<=1500))return{state:'SOON',label:'wkrótce',rank:1,daysLeft:days,kmLeft:km}

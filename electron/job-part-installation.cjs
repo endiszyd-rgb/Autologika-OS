@@ -3,7 +3,9 @@ const { jobPartTechnicalDescription, syncOrderTotals } = require('./inventory-us
 function findInstalledJobPart(db,part,marker){
   let item=db.prepare('SELECT id FROM order_items WHERE order_id=? AND technical_description=? ORDER BY id DESC LIMIT 1').get(part.order_id,marker)
   if(!item){
-    item=db.prepare("SELECT id FROM order_items WHERE order_id=? AND kind='CZESC' AND name=? AND ABS(qty-?)<0.0001 AND ABS(unit_cost-?)<0.0001 ORDER BY id DESC LIMIT 1").get(part.order_id,part.name,part.qty,part.unit_cost)
+    // Legacy fallback: only billed parts not yet linked to any ordered part. A row already
+    // linked to another job part (e.g. a second identical brake disc) must never be taken over.
+    item=db.prepare("SELECT id FROM order_items WHERE order_id=? AND kind='CZESC' AND name=? AND ABS(qty-?)<0.0001 AND ABS(unit_cost-?)<0.0001 AND COALESCE(technical_description,'') NOT LIKE 'AUTOLOGIKA\\_JOB\\_PART:%' ESCAPE '\\' ORDER BY id DESC LIMIT 1").get(part.order_id,part.name,part.qty,part.unit_cost)
     if(item)db.prepare('UPDATE order_items SET technical_description=? WHERE id=?').run(marker,item.id)
   }
   return item||null
