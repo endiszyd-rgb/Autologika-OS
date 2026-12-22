@@ -3091,6 +3091,24 @@
       ],
       "scope": "Dodać claims-ui-smoke i claims-pwa-smoke do pr-checks.yml. Rozszerzyć extract.cjs o układy kosztorysów, które dostarczy Andreas (Audatex, DAT, Eurotax). Do repo trafia wyłącznie tekst bez danych osobowych, VIN i numerów spraw. Nie zgadywać układów bez próbek.",
       "acceptance": "Oba testy blokują PR. Dla każdej próbki: suma pozycji równa kwocie netto dokumentu albo jawne ostrzeżenie, brak pominiętych pozycji bez oznaczenia, istniejące testy odczytu zielone. Bez próbek od Andreasa wykonać część CI i oznaczyć resztę BLOCKED."
+    },
+    "CLM-03": {
+      "title": "Szkody: bogatszy wygląd (pulpit, karta szkody, schemat auta)",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "CLM-01",
+      "branch": "feature/insurance-claims",
+      "pr": "#98",
+      "depends": [],
+      "paths": [
+        "src/claims",
+        "scripts/claims-ui-smoke.cjs",
+        "scripts/claims-pwa-smoke.cjs"
+      ],
+      "scope": "Na prośbę Andreasa. Tylko src/claims, bez zmian reguł i innych modułów.",
+      "acceptance": "claims-ui-smoke, claims-pwa-smoke, test:layout i npm test zielone; zrzuty PC i telefon."
     }
   },
   "claims": {},
@@ -6516,6 +6534,13 @@
       "agent": "Claude",
       "id": "CLM-01",
       "detail": "PR #98 (szkic) 04fe2bb0770fbb5a8122b4628531d98236058a3e. npm test 312 CJS + 555 MJS, 0 błędów; CI: Windows i Ubuntu testy+build, UI, układ zielone. claims-ui-smoke OK; claims-pwa-smoke OK na wymiarach iOS i Android z podstawioną chmurą. PGlite: RLS, zasobnik, walidacja, dziennik. Baza v18→v19: dane bez zmian, integrity ok. Niesprawdzone: fizyczne telefony, produkcyjny Supabase, prawdziwe kosztorysy TU, import iFirma. Następcy: RV-CLM-01, CLM-02."
+    },
+    {
+      "at": "2026-12-22T15:54:52.756Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "CLM-03",
+      "detail": "Prośba właściciela"
     }
   ]
 }
