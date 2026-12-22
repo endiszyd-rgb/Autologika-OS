@@ -339,3 +339,19 @@ Dowód: R-VAT-INVOICE-ONLY: faktura 1000 netto + 230 VAT, zlecenie 1230 i koszt 
 Kryteria: Testy aktywny/zwolniony, brak kosztorysu, faktury niezależne i częściowe, odliczenie poszkodowanego 0/50/100%, koszt netto, mieszanina zakresów; żadnego nieuzasadnionego szacowania netto.
 
 Następny krok: Po naprawieniu wszystkich 4 BUG ponownie zarezerwować RV-CLM-01 i wykonać pełną recenzję, w tym odizolowany Supabase i kolizję OS2-01. Nie scalać ani nie wdrażać przed pozytywną recenzją.
+
+2026-12-22T19:58:44.781Z — PR #98 · Four claims blocker fixes · REVIEW · final head eb5b94d9e52c24fbed92b666b2b620ab986cf0f0
+BUG-CLM-SIGNATURE-APPEND · ChatGPT/Claude · REVIEW · PR #98 · 219edaee2e572fa16f8d659a1c104a9814568fc9
+Code pushed to PR #98; 47/47 targeted tests pass (SQL migration 2x, existing signature append-only/status/type, concurrent two roles on PC/PWA and idempotent retry, PC remote conflict preserves local signed document); conflict held visibly for resolution instead of overwriting. GitHub CI started/pending. Actual isolated Supabase and physical phones not yet tested. Successor existing RV-CLM-01.
+
+BUG-CLM-FINANCE-RACE · ChatGPT/Codex · REVIEW · PR #98 · 3f96396e9f37b84476229866426727c229a2611f
+PR #98: stable deterministic mirror cloud_id from claim payment cloud_id; serial local linking/addition. Original R-FINANCE-CONCURRENT independently rerun: one order payment 700, one claim payment 700 after two POST instead of 1400; added regression PC/PWA. 67/67 targeted pass. CI pending. Real test Supabase, simultaneous differing-order conflict and device tests remaining; no merge/release. Successor RV-CLM-01.
+
+BUG-CLM-PHOTO-HASH · ChatGPT/Claude · REVIEW · PR #98 · 93777a5ce34e58ff9cf494dac84a60550fdb7eec
+PR #98: validation on signed snapshot matches current photo metadata/hash and existence of private object; deny object overwrite also before signing; snapshot captures only photos actually printed. PC/PWA PDF verify bytes against snapshot and refuse missing/changed pictures. SQL regressions missing object, changed hash, prior deletion/restore and object replacement, plus service regression. 68/68 targeted green. Actual test Supabase Storage API, concurrent transactions/browser PDF still require independent review. Successor RV-CLM-01.
+
+BUG-CLM-VAT-INVOICE-PROFIT · ChatGPT/Codex · REVIEW · PR #98 · eb5b94d9e52c24fbed92b666b2b620ab986cf0f0
+PR #98: use net sum of invoices covering total order, exact estimate if matching gross, explicit exempt mode if no conflicting VAT, leave net/profit unknown for incomplete active VAT instead of guessing. Display net revenue and condition. R-VAT-INVOICE-ONLY now profit=200 / margin=20 (was 430/35). Regression tests active/exempt, all injured VAT statuses, partial and mixed invoices. 70 targeted pass; full suite/CI pending. Successor RV-CLM-01.
+Final head eb5b94d local full regression: 318 CJS pass + 565 MJS pass = 883, 1 optional skip, 0 failures; exact 70/70 targeted; audit 523 buttons / 235 API / 273 IPC / 24 screens and Vite/PWA build pass. GitHub CI runs 51155448599 and 51155448589 queued at last check. Production untouched. All four bug implementations REVIEW; not independent sign-off. Test Supabase branch authorization/cost pending; missing physical device checks and OS2 local branch (404).
+
+RV-CLM-01 · Codex/ChatGPT · BLOCKED pending isolated Supabase and independent review · All four fix tasks now REVIEW at eb5b94d; independent review on exact final head, full CI, isolated real Supabase (permission/cost pending), actual mobile smoke and check OS2 schema. No merge/release before positive review.
