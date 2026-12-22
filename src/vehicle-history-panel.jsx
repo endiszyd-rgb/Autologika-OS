@@ -12,7 +12,7 @@ function Visit({group,initialOpen,hasOpenOrder,onOpenOrder,money}){
  return <article className="vehicleVisit">
   <div className="vehicleVisitHead">
    <button className="vehicleVisitToggle" type="button" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}><span aria-hidden="true">{expanded?'▾':'▸'}</span><div><small>{dayLabel(group.openedAt)} · #{group.orderId}</small><b>{group.title}</b><span>{statusLabel(group.status)}{group.archived?' · Archiwum':''} · {group.items.length} poz.</span></div></button>
-   {hasOpenOrder&&<button type="button" className="vehicleVisitOrder" onClick={()=>onOpenOrder(group.orderId)}>Zlecenie →</button>}
+   <div className="vehicleVisitMeta">{group.total!=null&&<strong>{money(group.total)}</strong>}{hasOpenOrder&&<button type="button" className="vehicleVisitOrder" onClick={()=>onOpenOrder(group.orderId)}>Zlecenie →</button>}</div>
   </div>
   {expanded&&<div className="vehicleVisitContent">
    {group.items.length?<div className="vehicleVisitItems">{group.items.slice(current*PAGE,(current+1)*PAGE).map((row,index)=><div className="vehicleWork" key={row.id??index}><div><b>{row.name||'Pozycja bez nazwy'}</b><small>{kindLabel(row.kind)} · {itemQuantity(row)}{row.part_no?' · '+row.part_no:''}</small></div>{row.unit_price!=null&&row.qty!=null&&<strong>{money(Number(row.qty)*Number(row.unit_price))}</strong>}</div>)}</div>:<p className="vehicleHistoryEmpty">Brak zapisanych prac i części.</p>}

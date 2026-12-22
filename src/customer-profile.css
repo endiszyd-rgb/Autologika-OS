@@ -70,3 +70,5 @@
 .vehicleProfileDetails .profileFinding:last-child,.vehicleProfileDetails .profileDiag:last-child{border-bottom:0}
 .vehicleProfileDetails .profileFinding>b,.vehicleProfileDetails .profileFinding>span,.vehicleProfileDetails .profileFinding>small,.vehicleProfileDetails .profileDiag>b,.vehicleProfileDetails .profileDiag>span,.vehicleProfileDetails .profileDiag>small{display:block;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
 @media(max-width:600px){.vehicleHistoryPrint{width:100%}.vehicleVisitHead{grid-template-columns:minmax(0,1fr)}.vehicleVisitOrder{justify-self:end}.vehicleHistoryList article{grid-template-columns:minmax(0,1fr)}.vehicleHistoryList article>button{justify-self:end}.vehicleWork{grid-template-columns:minmax(0,1fr)}.vehicleWork>strong{justify-self:end}}
+
+.vehicleVisitMeta{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0}.vehicleVisitMeta strong{font-size:13px;color:#edb3c5;white-space:nowrap}

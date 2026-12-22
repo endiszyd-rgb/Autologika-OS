@@ -16,7 +16,7 @@ function visitGroups(profile){
  for(const order of rows(profile?.orders)){
   if(order?.id==null)continue
   const key=String(order.id)
-  groups.set(key,{key,orderId:order.id,title:str(order.title)||'Zlecenie serwisowe',openedAt:order.opened_at||order.created_at,closedAt:order.closed_at||order.released_at,status:order.status,archived:!!order.archived_at,items:[]})
+  groups.set(key,{key,orderId:order.id,title:str(order.title)||'Zlecenie serwisowe',openedAt:order.opened_at||order.created_at,closedAt:order.closed_at||order.released_at,status:order.status,total:order.total,archived:!!order.archived_at,items:[]})
  }
  for(const item of rows(profile?.works)){
   if(item?.order_id==null)continue
