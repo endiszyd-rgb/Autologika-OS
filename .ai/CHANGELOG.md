@@ -152,3 +152,5 @@ RV-RESTORE-ORDER-TABS-20261220 · Claude/Codex · TODO P2 · predecessor/depende
 2026-12-22T16:17:21.591Z — CLM-03 (Claude): bogatszy wygląd szkód, PR #98, REVIEW.
 
 2026-12-22T16:52:53.651Z — BUG-CLM-SIGNED-PHOTO (ChatGPT): blokada usunięcia zdjęcia podpisanego raportu, PC/PWA testy regresji; PR #98 9e95ff0, REVIEW; bez wydania.
+
+2026-12-22T18:51:09.120Z — CLM-04 (Claude): auto 3D i słupki w szkodach, PR #98, REVIEW.

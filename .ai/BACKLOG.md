@@ -213,3 +213,7 @@ PR #98 (szkic) 328f84634204f29b938fc8d0b7037b82096940a4. Nowy wygląd src/claims
 RV-CLM-01 rozszerzone: 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet.
 
 2026-12-22T16:52:53.651Z — BUG-CLM-SIGNED-PHOTO · ChatGPT/Claude · REVIEW P1 · PR #98 · 9e95ff0 · wspólna blokada usunięcia zdjęcia podpisanego dokumentu + test PC/PWA (29/29). Następca RV-CLM-01 (Codex) TODO na nowym HEAD, pełna recenzja, ochrona plików w chmurze i równoległa synchronizacja. Release wstrzymany do pełnej weryfikacji.
+
+2026-12-22T18:51:09.120Z — CLM-04 · Claude · REVIEW · claim released
+PR #98 (szkic) c9fc83d1da8e89419137b01a2ffe2139a06082af. Model 3D (three.js, geometria w src/claims/car-body.mjs), 6 nadwozi, tryb Konstrukcja, miniatury 3D, schemat 2D jako zapas. Nowe strefy w model.cjs, wskazówka hint-structure, kolumna insurance_claims.body_type w schemacie 19 (ALTER, gdy brak). npm test 314 CJS + 559 MJS, 0 błędów; claims-ui-smoke z prawdziwym kliknięciem w model, claims-pwa-smoke ios i android, układ 47 widoków, ui-preview, CI zielone. Niesprawdzone: fizyczne telefony i zwykła karta graficzna (testy na programowym WebGL). Następca: RV-CLM-01.
+RV-CLM-01 rozszerzone: 8) CLM-04: commit c9fc83d, model 3D, nowe strefy, body_type, zachowanie bez WebGL i na telefonie.
