@@ -3096,7 +3096,7 @@
       "title": "Szkody: bogatszy wygląd (pulpit, karta szkody, schemat auta)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "CLM-01",
       "branch": "feature/insurance-claims",
@@ -3111,20 +3111,7 @@
       "acceptance": "claims-ui-smoke, claims-pwa-smoke, test:layout i npm test zielone; zrzuty PC i telefon."
     }
   },
-  "claims": {
-    "CLM-03": {
-      "agent": "Claude",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "src/claims",
-        "shared/claims/service.cjs",
-        "scripts/claims-ui-smoke.cjs",
-        "scripts/claims-pwa-smoke.cjs",
-        "tests/claims-service.test.cjs"
-      ],
-      "expires": "2026-12-22T16:47:08.639Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6596,6 +6583,13 @@
       "agent": "Claude",
       "id": "CLM-03",
       "detail": ""
+    },
+    {
+      "at": "2026-12-22T16:17:19.762Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "CLM-03",
+      "detail": "PR #98 (szkic) 328f84634204f29b938fc8d0b7037b82096940a4. Nowy wygląd src/claims; overview() zwraca też damages. npm test 312 CJS + 555 MJS, 0 błędów; claims-ui-smoke, claims-pwa-smoke (ios, android), układ 47 widoków i ui-preview OK; CI zielone. Po ostatniej poprawce CSS (wyśrodkowanie karty) lokalnie powtórzono tylko claims-ui-smoke, resztę sprawdziło CI (bez claims-pwa-smoke). Niesprawdzone: fizyczne telefony. Następca: RV-CLM-01."
     }
   ]
 }
