@@ -3131,6 +3131,30 @@
       "acceptance": "Test czerwony na 328f846, zielony po zmianie; niesygnowane zdjęcia nadal możliwe do usunięcia. Ocena zabezpieczenia bezpośrednio w chmurze pozostaje w niezależnej recenzji.",
       "evidence": "PR #98 9e95ff00847d7a6f17831fcbb0e80c995afd432e; regression R-01 failed on 328f846: signed RAPORT lost photo on S.removeFile, hash unchanged. Fixed shared service guard via snapshot, PC and PWA regressions pass; targeted tests claims-model/service/PWA 29/29. GitHub new CI 51115023851 in progress; vehicle photos CI 51115022668 success. No release, no production migration. Follow-up existing RV-CLM-01 (Codex): re-review at new head, check direct cloud storage/metadata tampering and concurrent sync, full release-gate tests. Physical phone unavailable here.\nCI for 9e95ff0 verified complete: PR checks 51115023851 success (Windows + Ubuntu tests/build, Electron UI scenarios, layout); Vehicle photos quality checks 51115022668 success. Only one active Supabase project found, no confirmed isolated test project; no migration applied. Physical iPhone/Android not tested. No merge or release.",
       "lastCommit": "9e95ff00847d7a6f17831fcbb0e80c995afd432e"
+    },
+    "CLM-04": {
+      "title": "Szkody: auto 3D, typ nadwozia, słupki i elementy konstrukcyjne",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "CLM-03",
+      "branch": "feature/insurance-claims",
+      "pr": "#98",
+      "depends": [],
+      "paths": [
+        "src/claims",
+        "shared/claims",
+        "electron/claims-schema.cjs",
+        "scripts/claims-ui-smoke.cjs",
+        "scripts/claims-pwa-smoke.cjs",
+        "tests/claims-model.test.mjs",
+        "tests/claims-service.test.cjs",
+        "package.json",
+        "package-lock.json"
+      ],
+      "scope": "Na prośbę Andreasa z 2026-12-22. Model 3D w module szkód, nowe elementy pojazdu. Bez merge i wydania.",
+      "acceptance": "npm test, claims-ui-smoke, claims-pwa-smoke, test:layout zielone; bez WebGL działa schemat 2D; zrzuty PC i telefon."
     }
   },
   "claims": {},
