@@ -3238,14 +3238,14 @@
     },
     "BUG-CLM-SIGNATURE-APPEND": {
       "predecessor": "RV-CLM-01",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "branch": "feature/insurance-claims",
       "pr": "#98",
       "depends": [],
       "lastCommit": "d58ae7a2300e6d0502e356d0e7c03c06df960975",
       "title": "Nieusuwalne podpisy i status dokumentu",
-      "owner": "Claude",
-      "backup": "Codex",
+      "owner": "ChatGPT",
+      "backup": "Claude",
       "priority": "P0",
       "paths": [
         "supabase/migrations/20261222_insurance_claims.sql",
@@ -3338,7 +3338,23 @@
       "acceptance": "Testy aktywny/zwolniony, brak kosztorysu, faktury niezależne i częściowe, odliczenie poszkodowanego 0/50/100%, koszt netto, mieszanina zakresów; żadnego nieuzasadnionego szacowania netto."
     }
   },
-  "claims": {},
+  "claims": {
+    "BUG-CLM-SIGNATURE-APPEND": {
+      "agent": "ChatGPT",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "supabase/migrations/20261222_insurance_claims.sql",
+        "cloud_schema_supabase.sql",
+        "tests/claims-sql.test.mjs",
+        "shared/claims/service.cjs",
+        "tests/claims-service.test.cjs",
+        "tests/claims-pwa.test.mjs",
+        "shared/claims/documents.cjs",
+        "electron/claims-sync.cjs"
+      ],
+      "expires": "2026-12-22T20:17:28.629Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7027,6 +7043,20 @@
       "agent": "ChatGPT",
       "id": "RV-CLM-01",
       "detail": "Niezależna recenzja PR #98, d58ae7a: CI 51144824560 (Windows/Ubuntu tests+build, Electron UI+layout) i 51144824551 zielone. Lokalnie 314 CJS pass / 1 optional skip + 561 MJS pass (Node 24 wymaga uruchomienia MJS bez usuniętej flagi experimental-default-type); 62/62 targeted, Vite build i audit 523 przycisków/235 API/273 IPC/24 ekranów OK. PGlite: dokładna migracja dwa razy, obce konto bez dostępu, prywatny bucket i istniejące sekwencyjne testy podpisu przechodzą. Nowe niezależne repro: R-SIGNATURE, R-PHOTO-OFFLINE, R-FINANCE-CONCURRENT, R-VAT-INVOICE-ONLY — cztery potwierdzone defekty, blokada produkcji. Skrypty .ai/reviews/RV-CLM-01. Brak izolowanego aktywnego projektu/gałęzi Supabase (jedna aktywna baza produkcyjna i inny nieaktywny projekt; nie zmieniono żadnego), brak prawdziwego testu Storage API. Xorg dummy nie może otworzyć gniazd, brak fizycznych urządzeń; test:claims i claims-pwa-smoke iOS/Android wyłącznie wcześniejsze dowody Claude, nie niezależne wykonanie; CI UI/layout zweryfikowane. OS2-01 ref feature/workshop-operations-2 zwraca 404, kolizja schematu 19 z lokalną gałęzią pozostaje niezweryfikowana. Użytkownik zezwolił na merge/migrację/wydanie wyłącznie po pozytywnej recenzji; warunek niespełniony. Brak merge, release i zmian produkcji."
+    },
+    {
+      "at": "2026-12-22T19:47:28.629Z",
+      "action": "reassign",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-SIGNATURE-APPEND",
+      "detail": "Previous owner: Claude"
+    },
+    {
+      "at": "2026-12-22T19:47:28.629Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-SIGNATURE-APPEND",
+      "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql tests/claims-sql.test.mjs shared/claims/service.cjs tests/claims-service.test.cjs tests/claims-pwa.test.mjs shared/claims/documents.cjs electron/claims-sync.cjs (equivalent optimistic API per AGENTS)"
     }
   ]
 }
