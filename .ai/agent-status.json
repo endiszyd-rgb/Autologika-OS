@@ -3210,7 +3210,7 @@
       "title": "Blokada usuwania i podmiany zdjęć podpisanych dokumentów w chmurze i synchronizacji",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "BUG-CLM-SIGNED-PHOTO",
       "branch": "feature/insurance-claims",
@@ -3229,7 +3229,28 @@
       "acceptance": "Testy PGlite: usunięcie, podmiana, wyścig usunięcia z podpisem w obu kolejnościach; test PC; npm test zielone."
     }
   },
-  "claims": {},
+  "claims": {
+    "BUG-CLM-SIGNED-CLOUD": {
+      "agent": "Claude",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "supabase/migrations/20261222_insurance_claims.sql",
+        "cloud_schema_supabase.sql",
+        "shared/claims/service.cjs",
+        "electron/cloud-sync.cjs",
+        "electron/claims-sync.cjs",
+        "electron/claims.cjs",
+        "src/platform/pwa-claims.mjs",
+        "tests/claims-sql.test.mjs",
+        "tests/claims-service.test.cjs",
+        "tests/claims-pwa.test.mjs",
+        "tests/cloud-sync.test.cjs",
+        "tests/fixtures/pwa-cloud.mjs",
+        "docs/SZKODY_KOMUNIKACYJNE.md"
+      ],
+      "expires": "2026-12-22T19:30:17.035Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6848,6 +6869,13 @@
       "agent": "ChatGPT",
       "id": "UI-VEHICLE-HISTORY-20261222",
       "detail": "PR #99 (draft), f70cd85a087c682e8eb9039df79277100f318da4. GitHub CI 51141740328 complete SUCCESS: Ubuntu and Windows tests/build, Electron UI scenarios (42 works, long text, 8/page, fold/unfold, overflow at 1500/1100/430px), Electron layout audit. Vehicle photos quality checks 51141740561 SUCCESS. Three local model/report tests passed, including full 42 entries regardless of UI pagination and HTML escaping/privacy. No physical phone test or actual PDF print on installed desktop/PWA; no merge/release. Successor: RV-VEHICLE-HISTORY-20261222"
+    },
+    {
+      "at": "2026-12-22T19:00:17.035Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-CLM-SIGNED-CLOUD",
+      "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql shared/claims/service.cjs electron/cloud-sync.cjs electron/claims-sync.cjs electron/claims.cjs src/platform/pwa-claims.mjs tests/claims-sql.test.mjs tests/claims-service.test.cjs tests/claims-pwa.test.mjs tests/cloud-sync.test.cjs tests/fixtures/pwa-cloud.mjs docs/SZKODY_KOMUNIKACYJNE.md"
     }
   ]
 }
