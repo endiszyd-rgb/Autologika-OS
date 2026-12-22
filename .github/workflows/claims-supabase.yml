@@ -1,0 +1,69 @@
+name: Claims Supabase integration
+
+# A fresh local Supabase stack on a standard public-repository runner.
+# No production credentials, project link, hosted branch, or deployment.
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/**'
+      - 'cloud_schema_supabase.sql'
+      - 'scripts/claims-supabase-integration.mjs'
+      - '.github/workflows/claims-supabase.yml'
+      - 'electron/cloud-sync.cjs'
+      - 'src/platform/pwa-claims.mjs'
+      - 'src/platform/pwa-client.js'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: claims-supabase-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  local-storage:
+    name: Lokalny Supabase (Auth, REST, Storage)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.79.0
+      - name: Start fresh unlinked local Supabase
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/autologika-claims-ci"
+          cd "$RUNNER_TEMP/autologika-claims-ci"
+          supabase init
+          supabase start > "$RUNNER_TEMP/claims-start.log" 2>&1 || { tail -n 40 "$RUNNER_TEMP/claims-start.log"; exit 1; }
+          supabase status -o json > "$RUNNER_TEMP/claims-supabase-status.json"
+      - name: Apply exact baseline and claims migration twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          project_id=$(sed -n 's/^project_id = "\([^"]*\)"/\1/p' "$RUNNER_TEMP/autologika-claims-ci/supabase/config.toml")
+          test "$project_id" = autologika-claims-ci
+          db="supabase_db_${project_id}"
+          # Extract the pre-claims baseline from the application's full SQL.
+          awk '/^-- AutoLogika OS: szkody komunikacyjne OC\/AC\./ {found=1; exit} {print} END {if(!found) exit 1}' cloud_schema_supabase.sql > "$RUNNER_TEMP/claims-baseline.sql"
+          docker exec -i "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < "$RUNNER_TEMP/claims-baseline.sql"
+          for attempt in 1 2; do
+            docker exec -i "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/migrations/20261222_insurance_claims.sql
+          done
+          docker exec "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema';"
+      - name: Real Auth, PostgREST and Storage requests with synthetic users
+        run: node scripts/claims-supabase-integration.mjs "$RUNNER_TEMP/claims-supabase-status.json"
+      - name: Stop isolated stack
+        if: always()
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/autologika-claims-ci"
+          supabase stop --no-backup
