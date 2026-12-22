@@ -211,3 +211,5 @@ CLM-02 · Codex/Claude · TODO P2 · zależy od RV-CLM-01 DONE i scalenia #98 ·
 2026-12-22T16:17:21.591Z — CLM-03 · Claude · REVIEW · claim released
 PR #98 (szkic) 328f84634204f29b938fc8d0b7037b82096940a4. Nowy wygląd src/claims; overview() zwraca też damages. npm test 312 CJS + 555 MJS, 0 błędów; claims-ui-smoke, claims-pwa-smoke (ios, android), układ 47 widoków i ui-preview OK; CI zielone. Po ostatniej poprawce CSS (wyśrodkowanie karty) lokalnie powtórzono tylko claims-ui-smoke, resztę sprawdziło CI (bez claims-pwa-smoke). Niesprawdzone: fizyczne telefony. Następca: RV-CLM-01.
 RV-CLM-01 rozszerzone: 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet.
+
+2026-12-22T16:52:53.651Z — BUG-CLM-SIGNED-PHOTO · ChatGPT/Claude · REVIEW P1 · PR #98 · 9e95ff0 · wspólna blokada usunięcia zdjęcia podpisanego dokumentu + test PC/PWA (29/29). Następca RV-CLM-01 (Codex) TODO na nowym HEAD, pełna recenzja, ochrona plików w chmurze i równoległa synchronizacja. Release wstrzymany do pełnej weryfikacji.
