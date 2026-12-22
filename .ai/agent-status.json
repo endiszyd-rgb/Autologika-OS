@@ -3155,6 +3155,30 @@
       ],
       "scope": "Na prośbę Andreasa z 2026-12-22. Model 3D w module szkód, nowe elementy pojazdu. Bez merge i wydania.",
       "acceptance": "npm test, claims-ui-smoke, claims-pwa-smoke, test:layout zielone; bez WebGL działa schemat 2D; zrzuty PC i telefon."
+    },
+    "UI-VEHICLE-HISTORY-20261222": {
+      "title": "Profil pojazdu — kompaktowa historia i wydruk napraw",
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
+      "priority": "P1",
+      "branch": "ui/vehicle-history-print",
+      "pr": null,
+      "depends": [],
+      "paths": [
+        "src/main.jsx",
+        "src/customer-profile.css",
+        "src/vehicle-history-panel.jsx",
+        "shared/vehicle-history-report.cjs",
+        "electron/main.cjs",
+        "electron/preload.cjs",
+        "src/platform/pwa-api.js",
+        "tests/vehicle-history-report.test.cjs",
+        "scripts/ui-preview.cjs"
+      ],
+      "scope": "Zgłoszenie Andreasa: błędne przepełnienia w karcie historii, 42 prace w kolumnie; lista grupowana per zlecenie, zwijana, doc/akceptacje responsywne, wspólny raport A4 PC/PWA bez kosztów wewnętrznych.",
+      "acceptance": "Testy modelu i HTML, 42+ pozycji, długie nazwy, brak przepełnienia, daty zleceń i statusy, wydruk wszystkich zapisanych pozycji z rozróżnieniem zakończonych; CI i PR bez automatycznego merge.",
+      "lastCommit": "71c78fa580098580a49366fe608a4c6f58b09fdf"
     }
   },
   "claims": {
@@ -3173,6 +3197,22 @@
         "package-lock.json"
       ],
       "expires": "2026-12-22T19:10:30.397Z"
+    },
+    "UI-VEHICLE-HISTORY-20261222": {
+      "agent": "ChatGPT",
+      "branch": "ui/vehicle-history-print",
+      "paths": [
+        "src/main.jsx",
+        "src/customer-profile.css",
+        "src/vehicle-history-panel.jsx",
+        "shared/vehicle-history-report.cjs",
+        "electron/main.cjs",
+        "electron/preload.cjs",
+        "src/platform/pwa-api.js",
+        "tests/vehicle-history-report.test.cjs",
+        "scripts/ui-preview.cjs"
+      ],
+      "expires": "2026-12-22T19:16:17.235Z"
     }
   },
   "history": [
@@ -6737,6 +6777,20 @@
       "agent": "Claude",
       "id": "CLM-04",
       "detail": ""
+    },
+    {
+      "at": "2026-12-22T18:46:17.234Z",
+      "action": "register",
+      "agent": "ChatGPT",
+      "id": "UI-VEHICLE-HISTORY-20261222",
+      "detail": "User requested vehicle profile redesign and print."
+    },
+    {
+      "at": "2026-12-22T18:46:17.234Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "UI-VEHICLE-HISTORY-20261222",
+      "detail": "src/main.jsx src/customer-profile.css src/vehicle-history-panel.jsx shared/vehicle-history-report.cjs electron/main.cjs electron/preload.cjs src/platform/pwa-api.js tests/vehicle-history-report.test.cjs scripts/ui-preview.cjs"
     }
   ]
 }
