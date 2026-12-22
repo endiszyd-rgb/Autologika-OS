@@ -3051,7 +3051,7 @@
       "title": "Niezależna recenzja PR #98 (Szkody komunikacyjne OC/AC)",
       "owner": "Codex",
       "backup": "ChatGPT",
-      "status": "BLOCKED",
+      "status": "TODO",
       "predecessor": "CLM-01",
       "priority": "P1",
       "branch": "feature/insurance-claims",
@@ -3067,10 +3067,10 @@
         "src/platform/pwa-claims.mjs",
         "supabase/migrations/20261222_insurance_claims.sql"
       ],
-      "scope": "Recenzja bez zgody na merge. 1) Finanse: jedna płatność w zleceniu i szkodzie, usuwanie z obu stron, zmiana powiązania zlecenia. 2) VAT: warsztat zwolniony i czynny, poszkodowany 0/50/100%. 3) Terminy OC i AC, dni wolne. 4) Synchronizacja PC↔PWA w dwie strony, konflikt, brak zasobnika claim-files nie blokuje reszty kolejki. 5) Podpis: zamrożenie treści i zdjęć, kontrola sumy. 6) Kolizja schematu 19 z lokalną gałęzią OS2-01. 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet.",
+      "scope": "Recenzja bez zgody na merge. 1) Finanse: jedna płatność w zleceniu i szkodzie, usuwanie z obu stron, zmiana powiązania zlecenia. 2) VAT: warsztat zwolniony i czynny, poszkodowany 0/50/100%. 3) Terminy OC i AC, dni wolne. 4) Synchronizacja PC↔PWA w dwie strony, konflikt, brak zasobnika claim-files nie blokuje reszty kolejki. 5) Podpis: zamrożenie treści i zdjęć, kontrola sumy. 6) Kolizja schematu 19 z lokalną gałęzią OS2-01. 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet. 8) Nowa poprawka BUG-CLM-SIGNED-PHOTO: regresja ochrony pliku w podpisanym raporcie (w tym podpis częściowy); niezależnie sprawdź ochronę chmury (bezpośrednie kasowanie pliku, tombstone, aktualizacja metadanych i równoległa synchronizacja) oraz brak regresji innych modułów. 9) Pełna recenzja kodu na 9e95ff0; żadnej publikacji przed akceptacją.",
       "acceptance": "Wnioski z dowodami w STATE. npm test, test:claims, claims-pwa-smoke (ios, android), test:layout i test:ui zielone. Migracja SQL uruchomiona dwa razy na testowym projekcie Supabase i odczyt pliku innego konta odrzucony. Każda wada jako osobne BUG-xx.",
       "evidence": "328f846: oba CI zielone; 25 testów Node (claims-model + claims-service) przeszło; niezależny test syntetyczny R-01 wykazał, że usunięcie claim_files po podpisaniu RAPORT zmienia wygenerowany dokument mimo niezmiennego content_hash (hasImageBefore true, hasImageAfter false). Pełny review, rzeczywiste telefony i testowy Supabase pozostają niewykonane. Blokada wydania. Następca BUG-CLM-SIGNED-PHOTO.",
-      "lastCommit": "328f84634204f29b938fc8d0b7037b82096940a4"
+      "lastCommit": "9e95ff00847d7a6f17831fcbb0e80c995afd432e"
     },
     "CLM-02": {
       "title": "Szkody: testy modułu w CI i odczyt prawdziwych, zanonimizowanych kosztorysów",
@@ -3117,7 +3117,7 @@
       "owner": "ChatGPT",
       "backup": "Claude",
       "predecessor": "RV-CLM-01",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "branch": "feature/insurance-claims",
       "pr": "#98",
@@ -3128,21 +3128,12 @@
         "tests/claims-pwa.test.mjs"
       ],
       "scope": "Wspólna usługa PC/PWA: zablokuj usunięcie pliku należącego do podpisanego (także częściowo) raportu na podstawie zachowanej migawki; regresja obu klientów. Nie zmieniaj istniejących podpisów.",
-      "acceptance": "Test czerwony na 328f846, zielony po zmianie; niesygnowane zdjęcia nadal możliwe do usunięcia. Ocena zabezpieczenia bezpośrednio w chmurze pozostaje w niezależnej recenzji."
+      "acceptance": "Test czerwony na 328f846, zielony po zmianie; niesygnowane zdjęcia nadal możliwe do usunięcia. Ocena zabezpieczenia bezpośrednio w chmurze pozostaje w niezależnej recenzji.",
+      "evidence": "PR #98 9e95ff00847d7a6f17831fcbb0e80c995afd432e; regression R-01 failed on 328f846: signed RAPORT lost photo on S.removeFile, hash unchanged. Fixed shared service guard via snapshot, PC and PWA regressions pass; targeted tests claims-model/service/PWA 29/29. GitHub new CI 51115023851 in progress; vehicle photos CI 51115022668 success. No release, no production migration. Follow-up existing RV-CLM-01 (Codex): re-review at new head, check direct cloud storage/metadata tampering and concurrent sync, full release-gate tests. Physical phone unavailable here.",
+      "lastCommit": "9e95ff00847d7a6f17831fcbb0e80c995afd432e"
     }
   },
-  "claims": {
-    "BUG-CLM-SIGNED-PHOTO": {
-      "agent": "ChatGPT",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "shared/claims/service.cjs",
-        "tests/claims-service.test.cjs",
-        "tests/claims-pwa.test.mjs"
-      ],
-      "expires": "2026-12-22T17:20:31.232Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6656,6 +6647,20 @@
       "agent": "ChatGPT",
       "id": "BUG-CLM-SIGNED-PHOTO",
       "detail": "Implement minimal shared guard and regression tests."
+    },
+    {
+      "at": "2026-12-22T16:52:53.651Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-SIGNED-PHOTO",
+      "detail": "PR #98 9e95ff00847d7a6f17831fcbb0e80c995afd432e; regression R-01 failed on 328f846: signed RAPORT lost photo on S.removeFile, hash unchanged. Fixed shared service guard via snapshot, PC and PWA regressions pass; targeted tests claims-model/service/PWA 29/29. GitHub new CI 51115023851 in progress; vehicle photos CI 51115022668 success. No release, no production migration. Follow-up existing RV-CLM-01 (Codex): re-review at new head, check direct cloud storage/metadata tampering and concurrent sync, full release-gate tests. Physical phone unavailable here."
+    },
+    {
+      "at": "2026-12-22T16:52:53.651Z",
+      "action": "handoff",
+      "agent": "ChatGPT",
+      "id": "RV-CLM-01",
+      "detail": "Existing meaningful follow-up; review at new head; no automatic merge. PR #98 9e95ff00847d7a6f17831fcbb0e80c995afd432e; regression R-01 failed on 328f846: signed RAPORT lost photo on S.removeFile, hash unchanged. Fixed shared service guard via snapshot, PC and PWA regressions pass; targeted tests claims-model/service/PWA 29/29. GitHub new CI 51115023851 in progress; vehicle photos CI 51115022668 success. No release, no production migration. Follow-up existing RV-CLM-01 (Codex): re-review at new head, check direct cloud storage/metadata tampering and concurrent sync, full release-gate tests. Physical phone unavailable here."
     }
   ]
 }
