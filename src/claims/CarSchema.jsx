@@ -25,6 +25,7 @@ const SIDE={
  'DRZWI_P*':'M241 127L309 77C340 68 376 66 398 66L399 221L241 221Z','DRZWI_T*':'M403 66C450 66 500 74 534 87L559 126L559 167A54 54 0 0 0 534 214L533 221L403 221Z',
  'BLOTNIK_T*':'M538 87L545 85L608 123L688 131L665 150L668 174L633 184A54 54 0 0 0 563 166L563 125Z',SZYBA_T:'M550 80C578 92 602 107 618 119L609 122L546 84Z',
  KLAPA:'M620 119L692 125Q711 129 716 145L692 130L611 122Z','LAMPA_*':'M669 150L692 132L717 147L717 165L671 172Z',ZDERZAK_T:'M671 176L718 168L721 196L709 218L642 218L642 214A54 54 0 0 0 635 188Z',
+ 'SLUPEK_A*':'M239 126L306 74L322 72L258 124Z','SLUPEK_B*':'M392 68L409 67L409 126L392 126Z','SLUPEK_C*':'M522 88L538 87L563 126L545 126Z',
  'PROG_*':'M226 224L530 224L527 236L232 236Z','LUSTERKO_*':'M247 127Q240 109 261 109L275 114L271 129Z'
 }
 const SIDE_WHEELS={'KOLO_P*':[168,214],'KOLO_T*':[588,214]}
@@ -35,7 +36,7 @@ const VIEWS=[['TOP','Z góry'],['L','Lewy bok'],['R','Prawy bok']]
 const shapesOf=view=>view==='TOP'?Object.entries(TOP):withSide(SIDE,view)
 const wheelsOf=view=>view==='TOP'?Object.entries(TOP_WHEELS):withSide(SIDE_WHEELS,view)
 export const zoneInView=(zone,view)=>[...shapesOf(view),...wheelsOf(view)].some(([key])=>key===zone)
-const preferredView=zone=>zoneInView(zone,'TOP')?'TOP':'L'
+const preferredView=zone=>zoneInView(zone,'TOP')?'TOP':zone.endsWith('R')?'R':'L'
 const center=d=>{const n=d.replace(/A[^A-Z]*?(-?[\d.]+ -?[\d.]+)(?=[A-Z])/g,'L$1').match(/-?\d+(\.\d+)?/g).map(Number),x=n.filter((_,i)=>i%2===0),y=n.filter((_,i)=>i%2);return[(Math.min(...x)+Math.max(...x))/2,(Math.min(...y)+Math.max(...y))/2]}
 const material=zone=>zone.startsWith('SZYBA')?'glass':zone.startsWith('REFLEKTOR')?'lamp':zone.startsWith('LAMPA')?'tail':zone.startsWith('PROG')?'trim':'paint'
 export const zoneState=(damages,zone)=>{const own=damages.filter(d=>d.zone===zone);return own.length?own.some(d=>d.confirmed)?'confirmed':'pending':''}
@@ -55,22 +56,23 @@ export function MiniCar({damages=[]}){
  return <svg className="clMiniCar" viewBox="14 24 612 352" aria-hidden="true"><Defs id={id}/>{Object.values(TOP_WHEELS).map(([x,y])=><circle key={x+'-'+y} cx={x} cy={y} r="22" className="tyre"/>)}{Object.entries(TOP).map(([zone,d])=><path key={zone} d={d} fill={material(zone)==='trim'?'#3a3236':`url(#${id}${material(zone)})`} className={zoneState(damages,zone)}/>)}</svg>
 }
 
-export function CarSchema({damages,selected,onSelect,disabled=false}){
+export function CarSchema({damages,selected,onSelect,disabled=false,tools=null}){
  const id='c'+useId().replace(/\W/g,''),[view,setView]=useState(()=>selected?preferredView(selected):'TOP')
- useEffect(()=>{if(selected&&M.ZONES[selected]&&!['PODWOZIE','WNETRZE','MECHANIKA'].includes(selected)&&!zoneInView(selected,view))setView(preferredView(selected))},[selected])
+ useEffect(()=>{if(selected&&M.ZONES[selected]&&Object.hasOwn(M.ZONES,selected)&&[...shapesOf('TOP'),...shapesOf('L'),...shapesOf('R')].some(([key])=>key===selected)&&!zoneInView(selected,view))setView(preferredView(selected))},[selected])
  const shapes=useMemo(()=>shapesOf(view),[view]),wheels=useMemo(()=>wheelsOf(view),[view]),top=view==='TOP',mirror=view==='R'
  const count=zone=>damages.filter(d=>d.zone===zone).length,title=zone=>`${M.ZONES[zone].label}${{confirmed:', uszkodzenie potwierdzone',pending:', do potwierdzenia'}[zoneState(damages,zone)]||''}`
  const props=zone=>({role:'button',tabIndex:disabled?-1:0,'aria-label':title(zone),'aria-pressed':selected===zone,'data-zone':zone,className:`clZone ${zoneState(damages,zone)} ${selected===zone?'selected':''}`,onClick:()=>!disabled&&onSelect(zone),onKeyDown:event=>{if(!disabled&&(event.key==='Enter'||event.key===' ')){event.preventDefault();onSelect(zone)}}})
  const pins=[...shapes.map(([zone,d])=>[zone,...center(d)]),...wheels.map(([zone,[x,y]])=>[zone,x,y])].filter(([zone])=>count(zone)).map(([zone,x,y])=>[zone,mirror?760-x:x,y])
- return <div className="clStage"><div className="clStageBar"><Segmented label="Widok pojazdu" value={view} onChange={setView} options={VIEWS}/><div className="clLegend"><span className="confirmed">potwierdzone</span><span className="pending">do potwierdzenia</span></div></div>
+ return <div className="clStage"><div className="clStageBar"><Segmented label="Widok pojazdu" value={view} onChange={setView} options={VIEWS}/>{tools}<div className="clLegend"><span className="confirmed">potwierdzone</span><span className="pending">do potwierdzenia</span></div></div>
   <svg viewBox={top?'8 14 624 372':'0 20 760 268'} role="group" aria-label={`Schemat uszkodzeń: ${VIEWS.find(([key])=>key===view)[1].toLowerCase()}`}><Defs id={id}/>
    {top?<><ellipse cx="320" cy="200" rx="312" ry="180" fill={`url(#${id}floor)`}/><text x="28" y="34">przód</text><text x="612" y="34" textAnchor="end">tył</text><text x="312" y="34" textAnchor="middle">prawa strona</text><text x="312" y="378" textAnchor="middle">lewa strona</text></>
     :<><ellipse className="ring" cx="380" cy="252" rx="368" ry="26"/><ellipse className="ring ticks" cx="380" cy="252" rx="360" ry="22"/><ellipse cx="380" cy="254" rx="350" ry="20" fill={`url(#${id}floor)`}/></>}
    <g transform={mirror?'translate(760 0) scale(-1 1)':undefined}>
     {!top&&<path className="under" d="M112 224Q112 152 168 152Q224 152 224 224ZM532 224Q532 152 588 152Q644 152 644 224Z"/>}
     {wheels.map(([zone,[x,y]])=><g key={zone} {...props(zone)}><title>{title(zone)}</title><Wheel x={x} y={y} r={top?23:43}/><circle cx={x} cy={y} r={top?23:43} className="tint"/></g>)}
-    {shapes.map(([zone,d])=><g key={zone} {...props(zone)}><title>{title(zone)}</title><path d={d} fill={material(zone)==='trim'?'#4a4145':`url(#${id}${material(zone)})`}/><path d={d} className="tint"/></g>)}
+    {shapes.filter(([zone])=>!zone.startsWith('SLUPEK')).map(([zone,d])=><g key={zone} {...props(zone)}><title>{title(zone)}</title><path d={d} fill={material(zone)==='trim'?'#4a4145':`url(#${id}${material(zone)})`}/><path d={d} className="tint"/></g>)}
     {!top&&<g className="clCarDetail">{GLASS.map(d=><path key={d} d={d} fill={`url(#${id}glass)`}/>)}<path className="shine" d="M270 122L322 80L340 77L296 122Z M430 122L450 74L466 76L452 122Z"/>{HANDLES.map(d=><path key={d} className="handle" d={d}/>)}<path className="crease" d="M126 170Q330 148 664 166"/></g>}
+    {shapes.filter(([zone])=>zone.startsWith('SLUPEK')).map(([zone,d])=><g key={zone} {...props(zone)}><title>{title(zone)}</title><path d={d} fill={material(zone)==='trim'?'#4a4145':`url(#${id}${material(zone)})`}/><path d={d} className="tint"/></g>)}
    </g>
    {pins.map(([zone,x,y])=><g key={zone} className={`clPin ${zoneState(damages,zone)}`} aria-hidden="true"><circle cx={x} cy={y} r="11"/><text x={x} y={y+4} textAnchor="middle">{count(zone)}</text></g>)}
   </svg></div>

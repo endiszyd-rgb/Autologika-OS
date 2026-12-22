@@ -1,21 +1,34 @@
 import React,{useState} from 'react'
 import {Icon} from '../ui.jsx'
 import {Badge,Segmented} from '../design-system/components.jsx'
-import {CarSchema,zoneState} from './CarSchema.jsx'
+import {Car3D} from './Car3D.jsx'
+import {zoneState} from './CarSchema.jsx'
 import {M,cash,ClaimImage,Empty,Field,FileButton,plDay,uploadFiles} from './claims-common.jsx'
 
 const STAGES=[['PRZED','Przed naprawą'],['DEMONTAZ','Demontaż'],['PO','Po naprawie']]
-const PARTS=[['Przód',['ZDERZAK_P','MASKA','REFLEKTOR_L','REFLEKTOR_R','SZYBA_P']],['Lewa strona',['BLOTNIK_PL','DRZWI_PL','DRZWI_TL','BLOTNIK_TL','PROG_L','LUSTERKO_L','KOLO_PL','KOLO_TL']],['Prawa strona',['BLOTNIK_PR','DRZWI_PR','DRZWI_TR','BLOTNIK_TR','PROG_R','LUSTERKO_R','KOLO_PR','KOLO_TR']],['Tył',['ZDERZAK_T','KLAPA','LAMPA_L','LAMPA_R','SZYBA_T']],['Dach i wnętrze',['DACH','WNETRZE','PODWOZIE','MECHANIKA']]]
+const both=(...names)=>['L','R'].flatMap(side=>names.map(n=>n+side))
+const PARTS=[
+ ['Przód',['ZDERZAK_P','GRILL','MASKA','REFLEKTOR_L','REFLEKTOR_R','HALOGEN_L','HALOGEN_R']],
+ ['Lewa strona',['BLOTNIK_PL','NADKOLE_PL','DRZWI_PL','DRZWI_TL','PROG_L','BLOTNIK_TL','NADKOLE_TL','LUSTERKO_L','KOLO_PL','KOLO_TL']],
+ ['Prawa strona',['BLOTNIK_PR','NADKOLE_PR','DRZWI_PR','DRZWI_TR','PROG_R','BLOTNIK_TR','NADKOLE_TR','LUSTERKO_R','KOLO_PR','KOLO_TR']],
+ ['Tył',['ZDERZAK_T','KLAPA','LAMPA_L','LAMPA_R']],
+ ['Słupki i dach',['DACH',...both('SLUPEK_A','SLUPEK_B','SLUPEK_C','SLUPEK_D','BELKA_')]],
+ ['Szyby',['SZYBA_P','SZYBA_T',...both('SZYBA_DP','SZYBA_DT','SZYBA_BT')]],
+ ['Pod poszyciem',['WZMOCNIENIE_P','PAS_P','PODLUZNICA_PL','PODLUZNICA_PR','PODWOZIE','PODLUZNICA_TL','PODLUZNICA_TR','PODLOGA_T','PAS_T','WZMOCNIENIE_T','MECHANIKA','WNETRZE']]
+]
+// Słupek D i tylna szyba boczna istnieją tylko w dłuższych nadwoziach.
+const onlyLong=/^(SLUPEK_D|SZYBA_BT)/
 const defaultStage=status=>['NAPRAWA','DODATKOWE_OGLEDZINY'].includes(status)?'DEMONTAZ':['WYPLATA','NIEDOPLATA','ODWOLANIE','ROZLICZONA','ZAMKNIETA'].includes(status)?'PO':'PRZED'
 export function ClaimPhotos({api,Modal,detail,run,busy,locked}){
  const c=detail.claim,[stage,setStage]=useState(()=>defaultStage(c.status)),[zone,setZone]=useState(null),[view,setView]=useState(null),[progress,setProgress]=useState('')
  const photos=detail.files.filter(f=>f.stage!=='DOKUMENT'),shown=photos.filter(f=>f.stage===stage),zoneDamages=detail.damages.filter(d=>d.zone===zone),file=view&&detail.files.find(f=>M.same(f.id,view))
  const add=(files,damageId=null,forStage=stage)=>run('upload',async()=>{try{return await uploadFiles(api,files,{claimId:c.id,stage:forStage,damageId},(n,all)=>setProgress(all>1?`Zapisuję ${n} z ${all}…`:'Zapisuję zdjęcie…'))}finally{setProgress('')}})
+ const long=['KOMBI','SUV','VAN','BUS'].includes(M.bodyType(c))
  const damageName=id=>{const d=detail.damages.find(x=>M.same(x.id,id));return d?M.ZONES[d.zone].label:''}
  const report=()=>run('report',async()=>{const draft=await api.claims.draftDocument({claimId:c.id,type:'ZDJECIA'}),doc=await api.claims.saveDocument({claimId:c.id,data:draft});return api.claims.exportDocument({id:doc.id})})
  const costOf=d=>{const ids=new Set(photos.filter(f=>M.same(f.damage_id,d.id)&&f.estimate_item_id).map(f=>String(f.estimate_item_id)));return M.sum(M.itemsOf(detail.items,M.latestEstimate(detail.estimates,'WORKSHOP')).filter(i=>ids.has(String(i.id))),M.itemTotal)}
- return <div className="clInspect"><nav className="clParts" aria-label="Elementy pojazdu">{PARTS.map(([label,zones])=>{const n=detail.damages.filter(d=>zones.includes(d.zone)).length;return <details key={label} open={n>0||zones.includes(zone)||undefined}><summary>{label}{n>0&&<i>{n}</i>}</summary><div>{zones.map(z=>{const count=detail.damages.filter(d=>d.zone===z).length;return <button type="button" key={z} aria-pressed={zone===z} onClick={()=>{setZone(z);requestAnimationFrame(()=>document.querySelector('.clZonePanel')?.scrollIntoView({block:'nearest'}))}}>{M.ZONES[z].label}{count>0&&<i className={zoneState(detail.damages,z)}>{count}</i>}</button>})}</div></details>})}</nav>
-  <div className="clStack"><CarSchema damages={detail.damages} selected={zone} onSelect={setZone}/>
+ return <div className="clInspect"><nav className="clParts" aria-label="Elementy pojazdu">{PARTS.map(([label,all])=>{const zones=all.filter(z=>long||!onlyLong.test(z)||detail.damages.some(d=>d.zone===z)),n=detail.damages.filter(d=>zones.includes(d.zone)).length;return <details key={label} open={n>0||zones.includes(zone)||undefined}><summary>{label}{n>0&&<i>{n}</i>}</summary><div>{zones.map(z=>{const count=detail.damages.filter(d=>d.zone===z).length;return <button type="button" key={z} data-zone={z} aria-pressed={zone===z} onClick={()=>{setZone(z);requestAnimationFrame(()=>document.querySelector('.clZonePanel')?.scrollIntoView({block:'nearest'}))}}>{M.ZONES[z].label}{count>0&&<i className={zoneState(detail.damages,z)}>{count}</i>}</button>})}</div></details>})}</nav>
+  <div className="clStack"><Car3D claim={c} damages={detail.damages} selected={zone} onSelect={setZone} disabled={locked||!!busy} onBody={body_type=>run('body',()=>api.claims.update({id:c.id,data:{body_type}}))}/>
    {zone?<div className="clCard clZonePanel"><header><h2>{M.ZONES[zone].label}</h2><button type="button" className="ui-btn ui-btn--sm" onClick={()=>setZone(null)}>Wszystkie uszkodzenia</button></header>{zoneDamages.map(d=><Damage key={d.id} {...{api,d,run,busy,locked,c,add,stage}} count={photos.filter(f=>M.same(f.damage_id,d.id)).length}/>)}{!locked&&<div className="clChips"><span>Dodaj:</span>{Object.entries(M.DAMAGE_TYPES).map(([type,label])=><button type="button" key={type} disabled={!!busy} onClick={()=>run('damage',()=>api.claims.saveDamage({claimId:c.id,data:{zone,damage_type:type,confirmed:false}}))}>{label}</button>)}</div>}</div>
     :detail.damages.length?<div className="clDamageCards">{detail.damages.map(d=>{const own=photos.filter(f=>M.same(f.damage_id,d.id)),cost=costOf(d);return <button type="button" key={d.id} onClick={()=>setZone(d.zone)}><span className="clDamageShot">{own[0]?<ClaimImage api={api} file={own[0]}/>:<Icon name="camera" size={22}/>}{own.length>0&&<em>{own.length}</em>}</span><span><b>{M.ZONES[d.zone].label}</b><small>{M.DAMAGE_TYPES[d.damage_type]}{d.note?`, ${d.note}`:''}</small>{cost>0&&<strong>{cash(cost)}</strong>}</span><Badge tone={d.confirmed?'success':'warning'}>{d.confirmed?'potwierdzone':'do potwierdzenia'}</Badge></button>})}</div>:<div className="clCard"><Empty>Dotknij uszkodzonego elementu na aucie albo wybierz go z listy.</Empty></div>}</div>
   <div className="clCard"><header><div><h2>Zdjęcia</h2><p>{progress||'Oryginały zostają bez zmian i mają zapisaną sumę kontrolną.'}</p></div>{photos.length>0&&<button type="button" className="ui-btn ui-btn--sm" disabled={!!busy} onClick={report}>Raport PDF</button>}</header>

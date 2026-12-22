@@ -94,3 +94,9 @@ test('regresja: nie można usunąć zdjęcia należącego do podpisanego raportu
  const later=await S.registerFile({claimId:c.id,file:{cloud_id:'photo-test-2',stage:'PO',name:'later.jpg',mime:'image/jpeg',file_path:'later.jpg',size_bytes:10,sha256:'b'.repeat(64)}})
  await S.removeFile({id:later.id});assert.equal((await S.get({id:c.id})).files.length,1)
 })
+
+test('typ nadwozia: zapis w szkodzie, kontrola wartości, uzupełnienie starszej bazy',async()=>{
+ const {S,db}=setup(),c=await S.create({data:{order_id:1,claim_no:'BODY-1'}});await S.update({id:c.id,data:{body_type:'KOMBI'}});assert.equal(db.prepare('SELECT body_type FROM insurance_claims WHERE id=?').get(c.id).body_type,'KOMBI')
+ await assert.rejects(S.update({id:c.id,data:{body_type:'RAKIETA'}}),/nadwozia/)
+ db.exec('ALTER TABLE insurance_claims DROP COLUMN body_type');require('../electron/claims-schema.cjs').migrateSchemaV19(db);assert.equal(db.prepare('SELECT claim_no,body_type FROM insurance_claims WHERE id=?').get(c.id).claim_no,'BODY-1')
+})

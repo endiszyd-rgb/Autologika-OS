@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {LoadingState} from '../ui.jsx'
 import {PlateBadge} from '../order-hub.jsx'
-import {MiniCar} from './CarSchema.jsx'
+import {CarThumb} from './Car3D.jsx'
 import {PHASES,isDispute,paidShare,phaseIndex} from './claims-phases.mjs'
 import {confirmAction} from '../confirmation-dialog.jsx'
 import {M,Field,StatusTag,cash,cleanError,plDay,useAction} from './claims-common.jsx'
@@ -29,7 +29,7 @@ export function ClaimDetail({api,Modal,id,refresh,changed,back,openOrder,openCus
  const onKey=event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const i=TABS.findIndex(([key])=>key===tab),n=event.key==='Home'?0:event.key==='End'?TABS.length-1:(i+(event.key==='ArrowRight'?1:-1)+TABS.length)%TABS.length;setTab(TABS[n][0]);tabs.current.querySelectorAll('[role=tab]')[n].focus()}
  return <section className="clPage clDetail" data-tab={tab}>
   <div className="clHead"><button type="button" className="ui-btn ui-btn--sm" onClick={back}>← Szkody</button>
-   <div className="clHeadMain"><button type="button" className="clHeadCar" aria-label="Pokaż uszkodzenia na schemacie" onClick={()=>setTab('photos')}><MiniCar damages={detail.damages}/></button><div className="clHeadTitle"><PlateBadge plate={c.plate}/><h2>{c.vehicle_label||'Pojazd'}</h2><p>{c.claim_no?`Szkoda ${c.claim_no}`:'Numer szkody do uzupełnienia'} · {c.kind} · {detail.insurer?.name||'bez ubezpieczyciela'}</p></div>
+   <div className="clHeadMain"><button type="button" className="clHeadCar" aria-label="Pokaż uszkodzenia na schemacie" onClick={()=>setTab('photos')}><CarThumb claim={c} damages={detail.damages}/></button><div className="clHeadTitle"><PlateBadge plate={c.plate}/><h2>{c.vehicle_label||'Pojazd'}</h2><p>{c.claim_no?`Szkoda ${c.claim_no}`:'Numer szkody do uzupełnienia'} · {c.kind} · {detail.insurer?.name||'bez ubezpieczyciela'}</p></div>
     <div className="clHeadStatus"><StatusTag status={c.status}/><div className="clRow">{next.map((s,i)=><button type="button" key={s} className={'ui-btn'+(i?'':' ui-btn--primary')} disabled={!!busy} onClick={()=>setStatus(s)}>{M.STATUS_LABEL[s]}</button>)}<select aria-label="Zmień status szkody" value={c.status} disabled={!!busy} onChange={e=>setStatus(e.target.value)}>{M.CLAIM_STATUSES.map(([s,label])=><option key={s} value={s}>{label}</option>)}</select></div></div></div>
    <ol className="clTrack">{PHASES.map(([key,label],i)=>{const at=phaseIndex(c.status);return <li key={key} aria-current={i===at?'step':undefined} className={i<at?'done':i===at?isDispute(c.status)?'dispute':'now':''}><i aria-hidden="true"/><span>{label}</span></li>})}</ol>
    <div className="clFacts"><div><small>Dochodzona</small><b>{money.claimed==null?'bez kosztorysu':cash(money.claimed)}</b></div><div><small>Zaakceptowana</small><b>{money.accepted==null?'brak decyzji':cash(money.accepted)}</b></div><div><small>Wypłacona</small><b>{cash(money.paid)}</b><i className="clMeter" aria-hidden="true"><b style={{width:`${paidShare(money)}%`}}/></i></div><div className={money.underpaid&&money.paid?'bad':''}><small>{money.overpaid?'Nadpłata':'Pozostało'}</small><b>{money.balance==null?'brak danych':cash(money.overpaid||money.underpaid)}</b></div><div><small>Termin wypłaty</small><b>{plDay(deadline.date)||'brak daty'}</b></div></div></div>

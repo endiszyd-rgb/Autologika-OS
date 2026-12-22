@@ -36,10 +36,11 @@ function analyzeClaim(detail,{today=localDay()}={}){
  // Podpowiedzi z zależności między uszkodzeniami a pozycjami. To pytania kontrolne, nie ustalenia technologiczne.
  if(wsItems.length){
   const cats=new Set(wsItems.map(i=>i.category)),zone=pick=>damages.filter(d=>d.confirmed&&pick(ZONES[d.zone]||{})),names=rows=>rows.map(d=>ev('Uszkodzenie',ZONES[d.zone]?.label||d.zone,'Schemat auta'))
-  const outer=zone(z=>z.outer),adas=zone(z=>z.adas),wheel=zone(z=>z.wheel)
+  const outer=zone(z=>z.outer),adas=zone(z=>z.adas),wheel=zone(z=>z.wheel),structure=zone(z=>z.structure)
   if(outer.length&&!cats.has('LAKIERNICTWO'))add('hint-paint','medium','DO SPRAWDZENIA','Uszkodzone elementy zewnętrzne, a w kosztorysie nie ma lakiernictwa','Sprawdź, czy naprawa wymaga lakierowania.',names(outer),'estimate')
   if(cats.has('LAKIERNICTWO')&&!cats.has('MATERIAL_LAKIER'))add('hint-material','medium','DO SPRAWDZENIA','Jest robocizna lakiernicza, brak materiału lakierniczego','Uzupełnij materiał albo zaznacz, że jest w cenie robocizny.',[],'estimate')
   if(adas.length&&!cats.has('ADAS'))add('hint-adas','medium','DO SPRAWDZENIA','Uszkodzenie w strefie, gdzie bywają czujniki lub kamera, brak kalibracji ADAS','Potwierdź wyposażenie auta i wymagania w dokumentacji producenta.',names(adas),'estimate')
+  if(structure.length)add('hint-structure','medium','DO SPRAWDZENIA','Uszkodzony element konstrukcyjny nadwozia','Sprawdź, czy kosztorys obejmuje pomiar nadwozia i naprawę według dokumentacji producenta.',names(structure),'estimate')
   if(wheel.length&&!cats.has('GEOMETRIA'))add('hint-geometry','medium','DO SPRAWDZENIA','Uszkodzone koło lub podwozie, brak geometrii','Potwierdź pomiarem, czy geometria wymaga korekty.',names(wheel),'estimate')
  }
  const unconfirmed=damages.filter(d=>!d.confirmed);if(unconfirmed.length)add('unconfirmed','info','DO POTWIERDZENIA',`${unconfirmed.length} uszkodzeń bez potwierdzenia związku ze zdarzeniem`,'Potwierdza to człowiek po oględzinach. Niepotwierdzone nie trafiają do dokumentów.',unconfirmed.map(d=>ev(ZONES[d.zone]?.label||d.zone,d.note||'bez opisu','Schemat auta')),'photos')

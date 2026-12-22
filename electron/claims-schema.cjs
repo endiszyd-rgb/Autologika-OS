@@ -21,7 +21,7 @@ function migrateSchemaV19(db){
  CREATE TABLE IF NOT EXISTS insurance_claims(id INTEGER PRIMARY KEY AUTOINCREMENT,
   order_id INTEGER REFERENCES orders(id) ON DELETE SET NULL,vehicle_id INTEGER REFERENCES vehicles(id) ON DELETE SET NULL,customer_id INTEGER REFERENCES customers(id) ON DELETE SET NULL,insurer_id INTEGER REFERENCES insurers(id) ON DELETE SET NULL,
   kind TEXT NOT NULL DEFAULT 'OC' CHECK(kind IN ('OC','AC')),status TEXT NOT NULL DEFAULT 'PRZYJETA',settlement_method TEXT NOT NULL DEFAULT 'BEZGOTOWKOWA',
-  claim_no TEXT,policy_no TEXT,vin TEXT,plate TEXT,vehicle_label TEXT,mileage INTEGER,
+  claim_no TEXT,policy_no TEXT,vin TEXT,plate TEXT,vehicle_label TEXT,body_type TEXT,mileage INTEGER,
   injured_name TEXT,injured_phone TEXT,injured_email TEXT,injured_address TEXT,injured_vat TEXT NOT NULL DEFAULT 'FULL',
   perpetrator_name TEXT,perpetrator_policy TEXT,perpetrator_plate TEXT,event_date TEXT,event_place TEXT,event_description TEXT,
   reported_at TEXT,report_due_at TEXT,deadline_basis TEXT NOT NULL DEFAULT 'STANDARD',clarified_at TEXT,owu_days INTEGER,
@@ -40,6 +40,7 @@ function migrateSchemaV19(db){
  CREATE TABLE IF NOT EXISTS claim_invoices(id INTEGER PRIMARY KEY AUTOINCREMENT,${CLAIM_FK},number TEXT NOT NULL,issued_at TEXT NOT NULL,due_at TEXT NOT NULL,net REAL NOT NULL,vat REAL NOT NULL DEFAULT 0,gross REAL NOT NULL CHECK(gross>0),vat_rate REAL NOT NULL DEFAULT 0,payer TEXT NOT NULL,${SYNC_COLUMNS});
  CREATE TABLE IF NOT EXISTS claim_events(id INTEGER PRIMARY KEY AUTOINCREMENT,${CLAIM_FK},event_type TEXT NOT NULL,title TEXT NOT NULL,details TEXT,${SYNC_COLUMNS});
  `)
+ if(!db.prepare('PRAGMA table_info(insurance_claims)').all().some(c=>c.name==='body_type'))db.exec('ALTER TABLE insurance_claims ADD COLUMN body_type TEXT')
  for(const table of CLAIM_TABLES){db.exec(syncTriggers(table));if(!['insurers','insurance_claims'].includes(table))db.exec(`CREATE INDEX IF NOT EXISTS idx_${table}_claim ON ${table}(claim_id)`)}
  const seed=db.prepare('INSERT OR IGNORE INTO insurers(name,cloud_id,created_at,updated_at) VALUES (?,?,?,?)')
  for(const insurer of SEED_INSURERS)seed.run(insurer.name,insurer.cloud_id,SEED_UPDATED_AT,SEED_UPDATED_AT)

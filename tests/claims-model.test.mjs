@@ -38,3 +38,22 @@ test('odczyt dokumentu ze źródłem każdej wartości',()=>{
 test('szablony: puste pola widoczne, brak przepisów w treści',()=>{for(const [type,def] of Object.entries(D.DOCUMENTS)){const f=D.fillTemplate(def.body,D.documentContext({claim:{kind:'OC',injured_vat:'FULL'},estimates:[],items:[],payments:[],invoices:[]},M.normalizeSettings({})));assert.ok(!f.body.includes('{{'),type);assert.ok(!f.missing.some(m=>/_/.test(m)),`${type}: ${f.missing}`);assert.doesNotMatch(def.body,/art\.\s*\d|§/,type)}assert.equal(Object.values(D.DOCUMENTS).length,14)})
 test('CSV: przecinek dziesiętny i ochrona przed formułą',()=>{const s=M.csv(['a','b'],[[1234.5,'=HYPERLINK("x")']]);assert.ok(s.startsWith('\ufeff'));assert.ok(s.includes('1234,5;"\'=HYPERLINK(""x"")"'))})
 test('plik rozpoznawany po zawartości',()=>{assert.equal(M.sniffFile(Uint8Array.from([255,216,255,0])),'image/jpeg');assert.equal(M.sniffFile(new TextEncoder().encode('%PDF-1.7 aaaa')),'application/pdf');assert.equal(M.sniffFile(new TextEncoder().encode('<script>alert(1)')),null)})
+
+test('typ nadwozia: zapis ma pierwszeństwo, inaczej podpowiedź z nazwy pojazdu',()=>{
+ const t=vehicle_label=>M.bodyType({vehicle_label});assert.deepEqual(['Volkswagen Touran 2011','Audi A4 Avant','Skoda Octavia Kombi','Volkswagen Tiguan','Volkswagen Golf 2012','Mercedes Sprinter','BMW 320d F30','Coś nieznanego',''].map(t),['VAN','KOMBI','KOMBI','SUV','HATCHBACK','BUS','SEDAN','SEDAN','SEDAN'])
+ assert.equal(M.bodyType({vehicle_label:'Volkswagen Touran',body_type:'SUV'}),'SUV')
+})
+
+test('model 3D: każde nadwozie ma słupki i wszystkie elementy zewnętrzne, a nazwy istnieją w słowniku',async()=>{
+ const {buildBody,BODY_KEYS,hasRearQuarterGlass}=await import('../src/claims/car-body.mjs');assert.deepEqual([...BODY_KEYS].sort(),Object.keys(M.BODY_TYPES).sort())
+ const separate=/^(KOLO|NADKOLE|LUSTERKO)/ // osobne bryły w car-scene.mjs
+ for(const type of BODY_KEYS){const {parts}=buildBody(type),zones=new Set(parts.map(p=>p.zone).filter(Boolean));for(const z of zones)assert.ok(M.ZONES[z],z)
+  for(const [z,info] of Object.entries(M.ZONES))if(!info.hidden&&!separate.test(z)&&(hasRearQuarterGlass(type)||!/^(SLUPEK_D|SZYBA_BT)/.test(z)))assert.ok(zones.has(z),`${type}: ${z}`)
+  assert.ok(parts.every(p=>p.index.length&&p.position.every(Number.isFinite)),type)
+  for(const p of parts.filter(p=>/^(DRZWI|SLUPEK)/.test(p.zone||'')))assert.equal(Math.sign(p.position[2]),/L$/.test(p.zone)?1:-1,p.zone)}
+})
+
+test('uszkodzony słupek przypomina o pomiarze nadwozia',()=>{
+ const base={claim:{id:1,kind:'OC',status:'KOSZTORYS',finding_decisions:{}},files:[],payments:[],invoices:[],messages:[],documents:[],estimates:[{id:1,source:'WORKSHOP',revision:1,vat_rate:0}],items:[{id:1,estimate_id:1,category:'BLACHARSTWO',name:'Naprawa',qty:1,unit_price:100}]}
+ const has=confirmed=>A.analyzeClaim({...base,damages:[{id:1,zone:'SLUPEK_BL',confirmed}]},{}).some(f=>f.id==='hint-structure');assert.equal(has(1),true);assert.equal(has(0),false)
+})

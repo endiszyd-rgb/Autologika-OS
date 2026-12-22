@@ -4,7 +4,7 @@ import {Badge,Segmented} from '../design-system/components.jsx'
 import {countPl} from '../format.mjs'
 import {M,Empty,StatusTag,cash,cleanError,plDay,useAction} from './claims-common.jsx'
 import {PlateBadge} from '../order-hub.jsx'
-import {MiniCar} from './CarSchema.jsx'
+import {CarThumb} from './Car3D.jsx'
 import {PHASES,isDispute,owedByInsurer,paidShare,phaseIndex,upcoming} from './claims-phases.mjs'
 import {ClaimDetail} from './ClaimDetail.jsx'
 import {ClaimsSettings} from './ClaimsSettings.jsx'
@@ -47,7 +47,7 @@ function Summary({data,open,showMoney,showAction}){
 }
 function CaseCard({row,open}){
  const at=phaseIndex(row.status),late=row.days_left!=null&&row.days_left<0&&!M.CLOSED.has(row.status)&&!(row.money.balance!=null&&row.money.balance<=.01)
- return <button type="button" className="clCase" data-claim={row.id} onClick={open}><span className="clCaseCar"><MiniCar damages={row.damages}/></span>
+ return <button type="button" className="clCase" data-claim={row.id} onClick={open}><span className="clCaseCar"><CarThumb claim={row} damages={row.damages}/></span>
   <span className="clCaseBody"><span className="clCaseTop"><PlateBadge plate={row.plate}/><StatusTag status={row.status}/></span><b className="clCaseTitle">{row.vehicle_label||'Pojazd'}</b><small>{row.injured_name||'Bez poszkodowanego'}</small><small>{row.claim_no||'Numer do uzupełnienia'}, {row.kind} {row.insurer}</small>
    <span className="clSteps" role="img" aria-label={`Etap ${at+1} z ${PHASES.length}: ${PHASES[at]?.[1]}`}>{PHASES.map(([key],i)=><i key={key} className={i<at?'done':i===at?isDispute(row.status)?'dispute':'now':''}/>)}</span></span>
   <span className="clCaseFoot"><span><b>{row.money.claimed==null?'Bez kosztorysu':cash(row.money.claimed)}</b><small>{row.money.paid?`wypłacono ${cash(row.money.paid)}`:countPl(row.photos,['zdjęcie','zdjęcia','zdjęć'])}</small></span><small className={late?'late':''}>{deadlineText(row)}</small><i className="clMeter" aria-hidden="true"><b style={{width:`${paidShare(row.money)}%`}}/></i></span></button>

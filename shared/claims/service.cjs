@@ -24,6 +24,7 @@ function claimPatch(input){
  if(own(input,'kind'))out.kind=choice(input.kind,{OC:1,AC:1},'Rodzaj ubezpieczenia')
  if(own(input,'settlement_method'))out.settlement_method=choice(input.settlement_method,M.SETTLEMENTS,'Sposób rozliczenia')
  if(own(input,'injured_vat'))out.injured_vat=choice(input.injured_vat,M.VAT_STATUS,'Status VAT poszkodowanego')
+ if(own(input,'body_type'))out.body_type=input.body_type?choice(input.body_type,M.BODY_TYPES,'Typ nadwozia'):null
  if(own(input,'deadline_basis'))out.deadline_basis=choice(input.deadline_basis,M.DEADLINE_BASIS,'Podstawa terminu')
  for(const key of ['insurer_id','order_id','vehicle_id','customer_id'])if(own(input,key))out[key]=input[key]||null
  return out
@@ -93,7 +94,7 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
   }
   const changed=Object.entries(patch).filter(([k,v])=>(v??'')!==(before[k]??'')&&!M.same(v,before[k]));if(!changed.length)return before
   checkDates({...before,...patch})
-  const labels={...TEXT_FIELDS,...DATE_FIELDS,...NUMBER_FIELDS,kind:'rodzaj',settlement_method:'rozliczenie',injured_vat:'VAT poszkodowanego',deadline_basis:'podstawa terminu',insurer_id:'ubezpieczyciel',order_id:'zlecenie',vehicle_id:'pojazd',customer_id:'klient'}
+  const labels={...TEXT_FIELDS,...DATE_FIELDS,...NUMBER_FIELDS,kind:'rodzaj',settlement_method:'rozliczenie',injured_vat:'VAT poszkodowanego',deadline_basis:'podstawa terminu',body_type:'typ nadwozia',insurer_id:'ubezpieczyciel',order_id:'zlecenie',vehicle_id:'pojazd',customer_id:'klient'}
   const ops=[{entity:'insurance_claims',id,data:Object.fromEntries(changed)},event(id,'UPDATED','Zmieniono dane',changed.map(([k,v])=>`${labels[k]||k}: ${shown(before[k])} → ${shown(v)}`).join('; '))]
   if(linking&&patch.order_id)for(const p of (await payments(id)).filter(p=>p.payee==='WORKSHOP'&&!p.payment_id)){const at=ops.length;ops.push(mirror(patch.order_id,p,before),{entity:'claim_payments',id:p.id,data:{payment_id:{ref:at}}})}
   return one(ops)

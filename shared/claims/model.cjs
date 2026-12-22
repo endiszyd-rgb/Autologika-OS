@@ -38,6 +38,30 @@ const ZONES={
  KOLO_PL:{label:'Koło przednie lewe',wheel:true},KOLO_PR:{label:'Koło przednie prawe',wheel:true},KOLO_TL:{label:'Koło tylne lewe',wheel:true},KOLO_TR:{label:'Koło tylne prawe',wheel:true},
  PODWOZIE:{label:'Podwozie i zawieszenie',wheel:true},WNETRZE:{label:'Wnętrze i poduszki'},MECHANIKA:{label:'Mechanika i osprzęt'}
 }
+// Elementy z obu stron: szyby boczne, słupki, rama dachu, nadkola i podłużnice.
+// structure: element konstrukcyjny nadwozia; hidden: widoczny dopiero po zdjęciu poszycia.
+for(const [s,side] of [['L','lew'],['R','praw']]){
+ for(const p of ['A','B','C','D'])ZONES[`SLUPEK_${p}${s}`]={label:`Słupek ${p} ${side}y`,outer:true,structure:true}
+ Object.assign(ZONES,{[`BELKA_${s}`]:{label:`Rama dachu ${side}a`,outer:true,structure:true},[`SZYBA_DP${s}`]:{label:`Szyba drzwi przednich ${side}a`},[`SZYBA_DT${s}`]:{label:`Szyba drzwi tylnych ${side}a`},[`SZYBA_BT${s}`]:{label:`Szyba boczna tylna ${side}a`},
+  [`NADKOLE_P${s}`]:{label:`Nadkole przednie ${side}e`},[`NADKOLE_T${s}`]:{label:`Nadkole tylne ${side}e`},[`HALOGEN_${s}`]:{label:`Halogen ${side}y`},[`PODLUZNICA_P${s}`]:{label:`Podłużnica przednia ${side}a`,structure:true,hidden:true},[`PODLUZNICA_T${s}`]:{label:`Podłużnica tylna ${side}a`,structure:true,hidden:true}})
+ ZONES[`PROG_${s}`].structure=true
+}
+Object.assign(ZONES,{GRILL:{label:'Osłona chłodnicy (grill)',adas:true},WZMOCNIENIE_P:{label:'Belka zderzaka przedniego',hidden:true},WZMOCNIENIE_T:{label:'Belka zderzaka tylnego',hidden:true},PAS_P:{label:'Pas przedni i chłodnice',hidden:true},PAS_T:{label:'Pas tylny',structure:true,hidden:true},PODLOGA_T:{label:'Podłoga bagażnika',structure:true,hidden:true}})
+for(const z of ['PODWOZIE','WNETRZE','MECHANIKA'])ZONES[z].hidden=true
+const BODY_TYPES={SEDAN:'Sedan',HATCHBACK:'Hatchback',KOMBI:'Kombi',SUV:'SUV',VAN:'Minivan',BUS:'Bus'}
+// Podpowiedź z nazwy pojazdu. Wybór użytkownika zapisany w szkodzie ma pierwszeństwo.
+const BODY_HINTS=[
+ ['BUS',/\b(transporter|multivan|caravelle|crafter|sprinter|vito|viano|transit|tourneo|ducato|boxer|jumper|jumpy|master|trafic|movano|vivaro|expert|talento|scudo|daily)\b/],
+ ['VAN',/\b(touran|sharan|caddy|zafira|meriva|scenic|espace|galaxy|s-?max|c-?max|b-?max|alhambra|altea|verso|picasso|berlingo|partner|rifter|kangoo|doblo|combo|carens|carnival|5008|roomster|mpv|active tourer|gran tourer)\b/],
+ ['SUV',/\b(tiguan|touareg|t-?roc|t-?cross|kodiaq|karoq|kamiq|yeti|ateca|arona|q[2-8]|x[1-7]|gl[abces]|kuga|puma|ecosport|qashqai|juke|x-?trail|rav ?4|c-?hr|cr-?v|hr-?v|cx-?\d+|tucson|santa fe|kona|sportage|sorento|stonic|duster|captur|kadjar|koleos|mokka|crossland|grandland|antara|2008|3008|xc\d+|outlander|asx|forester|vitara|jimny|compass|renegade|cherokee|macan|cayenne|discovery|evoque|suv)\b/],
+ ['KOMBI',/\b(kombi|combi|variant|avant|touring|estate|allroad|alltrack|sportswagon|sports tourer|grandtour|sw|wagon|v[4579]0)\b/],
+ ['SEDAN',/\b(sedan|limousine|limuzyna|saloon|jetta|passat|vento|a[4568]|superb|toledo|mondeo|insignia|vectra|laguna|talisman|508|407|avensis|accord|mazda ?6|[357]\d\d[a-z]*|[cse]-?klasa|s60|s80|s90)\b/],
+ ['HATCHBACK',/\b(golf|polo|up|lupo|fabia|octavia|citigo|scala|rapid|ibiza|leon|a[123]|focus|fiesta|ka|astra|corsa|clio|megane|twingo|20[678]|30[678]|c[1345]|yaris|auris|corolla|civic|jazz|mazda ?[23]|i[123]0|ceed|rio|picanto|punto|bravo|tipo|panda|500|micra|note|leaf|swift|sandero|mini|v40)\b/]
+]
+function bodyType(claim={}){
+ if(Object.hasOwn(BODY_TYPES,claim.body_type||''))return claim.body_type
+ const name=text(claim.vehicle_label).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return BODY_HINTS.find(([,rule])=>rule.test(name))?.[0]||'SEDAN'
+}
 // Same nazwy. Danych kontaktowych i adresów portali nie zgadujemy: uzupełnia je warsztat.
 const SEED_INSURERS=[['pzu','PZU'],['warta','Warta'],['allianz','Allianz'],['ergo-hestia','ERGO Hestia'],['uniqa','UNIQA'],['generali','Generali'],['compensa','Compensa'],['link4','LINK4'],['interrisk','InterRisk'],['wiener','Wiener (marka Compensa)'],['tuz','TUZ Ubezpieczenia'],['tuw','TUW „TUW”'],['agro','AGRO Ubezpieczenia'],['pko','PKO Ubezpieczenia'],['balcia','Balcia'],['trasti','Trasti'],['euroins','Euroins'],['ominimo','Ominimo'],['ufg','UFG — Fundusz Gwarancyjny'],['pbuk','PBUK — Biuro Ubezpieczycieli']].map(([id,name])=>({cloud_id:`insurer-${id}`,name}))
 const SEED_UPDATED_AT='2000-01-01T00:00:00.000Z' // starsze od każdej ręcznej edycji, więc synchronizacja jej nie nadpisze
@@ -157,4 +181,4 @@ function sniffFile(bytes){const h=Array.from(bytes.slice(0,12)),ascii=String.fro
 const EXPORT_BOM='\ufeff'
 function csv(headers,rows){const cell=v=>{let s=typeof v==='number'?String(round(v)).replace('.',','):String(v??'').replace(/\r?\n/g,' ');if(typeof v!=='number'&&/^[=+\-@\t]/.test(s))s=`'${s}`;return /[;"]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};return EXPORT_BOM+[headers,...rows].map(r=>r.map(cell).join(';')).join('\r\n')+'\r\n'}
 
-module.exports={CLAIM_STATUSES,STATUS_LABEL,STATUS_TONE,NEXT_STATUSES,CLOSED,SETTLEMENTS,VAT_STATUS,DEADLINE_BASIS,FILE_STAGES,LABOR_CATEGORIES,OTHER_CATEGORIES,CATEGORIES,PART_QUALITY,DAMAGE_TYPES,ZONES,SEED_INSURERS,SEED_UPDATED_AT,DEFAULT_SETTINGS,round,text,sum,same,parseAmount,amount,day,isDay,localDay,addDays,dayDiff,isDayOff,nextWorkday,payoutDeadline,isLabor,itemTotal,itemCost,estimateTotals,vatSplit,latestEstimate,itemsOf,payableFactor,payableItems,claimMoney,compareEstimates,nameKey,partKey,normalizeSettings,workshopVatRate,rateFor,sniffFile,MAX_FILE,csv}
+module.exports={CLAIM_STATUSES,STATUS_LABEL,STATUS_TONE,NEXT_STATUSES,CLOSED,SETTLEMENTS,VAT_STATUS,DEADLINE_BASIS,FILE_STAGES,LABOR_CATEGORIES,OTHER_CATEGORIES,CATEGORIES,PART_QUALITY,DAMAGE_TYPES,ZONES,BODY_TYPES,bodyType,SEED_INSURERS,SEED_UPDATED_AT,DEFAULT_SETTINGS,round,text,sum,same,parseAmount,amount,day,isDay,localDay,addDays,dayDiff,isDayOff,nextWorkday,payoutDeadline,isLabor,itemTotal,itemCost,estimateTotals,vatSplit,latestEstimate,itemsOf,payableFactor,payableItems,claimMoney,compareEstimates,nameKey,partKey,normalizeSettings,workshopVatRate,rateFor,sniffFile,MAX_FILE,csv}
