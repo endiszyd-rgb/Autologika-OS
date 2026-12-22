@@ -1,5 +1,6 @@
 // Synchronizacja tabel szkód: klucze lokalne ↔ identyfikatory chmurowe oraz prywatny zasobnik plików.
 const {CLAIM_TABLES}=require('./claims-schema.cjs')
+const {DOCUMENTS}=require('../shared/claims/documents.cjs')
 const BUCKET='claim-files'
 const CLAIM=['claim_id','claim_cloud_id','insurance_claims',true]
 const LINKS={
@@ -54,10 +55,19 @@ function preservesSignatures(local,incoming){
   return old.every(s=>keys.has(signatureKey(s)))&&(local.status!=='SIGNED'||incoming.status==='SIGNED')
  }catch{return false}
 }
+// Dwie osoby podpisały tę samą treść na dwóch komputerach: składamy komplet. Null, gdy treść albo podpis tej samej roli się różni.
+function unionSignatures(local,incoming){
+ if(!local?.content_hash||!incoming?.content_hash||['type','title','body','content_hash','snapshot_json','claim_id'].some(k=>String(local[k]??'')!==String(incoming[k]??'')))return null
+ try{
+  const parse=v=>Array.isArray(v)?v:JSON.parse(v||'[]'),signs=[...parse(incoming.signatures_json)],signers=DOCUMENTS[local.type]?.signers||[]
+  for(const s of parse(local.signatures_json)){const twin=signs.find(x=>x.role===s.role);if(!twin)signs.push(s);else if(signatureKey(twin)!==signatureKey(s))return null}
+  return{signatures_json:JSON.stringify(signs),status:signers.length&&signers.every(role=>signs.some(s=>s.role===role))?'SIGNED':'PARTIAL'}
+ }catch{return null}
+}
 function holdSignatureConflict(db,row,remoteUpdated){
  requeueSigned(db,'claim_documents',row,remoteUpdated)
  db.prepare("UPDATE sync_queue SET last_error=? WHERE entity_type='claim_documents' AND row_id=?").run(SIGNATURE_CONFLICT,row.id)
 }
 const isMissingBucket=error=>/bucket not found|"statusCode":\s*"?404"?.*bucket/i.test(String(error?.message||error||''))
-module.exports={BUCKET,LINKS,CLAIM_TABLES,isClaimTable,claimPayload,claimColumns,keptBySignature,requeueSigned,isMissingBucket,preservesSignatures,holdSignatureConflict,SIGNATURE_CONFLICT}
+module.exports={BUCKET,LINKS,CLAIM_TABLES,isClaimTable,claimPayload,claimColumns,keptBySignature,requeueSigned,isMissingBucket,preservesSignatures,unionSignatures,holdSignatureConflict,SIGNATURE_CONFLICT}
 

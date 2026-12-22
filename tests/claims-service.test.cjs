@@ -124,7 +124,9 @@ test('PC: konflikt pobrania podpisów nie zastępuje ważnego podpisu brakując�
  assert.equal(claimsSync.preservesSignatures(row,{...row,signatures_json:'[]'}),false)
  applyPayload(db,'claim_documents',row.cloud_id,{...payload,signatures_json:'[]',status:'DRAFT'},'2030-01-01T00:00:00.000Z')
  assert.equal(db.prepare('SELECT signatures_json FROM claim_documents WHERE id=?').get(doc.id).signatures_json,row.signatures_json)
- assert.match(db.prepare("SELECT last_error FROM sync_queue WHERE entity_type='claim_documents' AND row_id=?").get(doc.id).last_error,/Konflikt podpisów/)
+ const queued=()=>db.prepare("SELECT operation,last_error FROM sync_queue WHERE entity_type='claim_documents' AND row_id=?").get(doc.id);assert.equal(queued().operation,'UPSERT');assert.equal(queued().last_error,null,'brakujący podpis wraca do chmury bez blokady')
+ applyPayload(db,'claim_documents',row.cloud_id,{...payload,signatures_json:JSON.stringify([{...signed.signatures[0],name:'Ktoś inny'}])},'2031-01-01T00:00:00.000Z')
+ assert.equal(db.prepare('SELECT signatures_json FROM claim_documents WHERE id=?').get(doc.id).signatures_json,row.signatures_json);assert.match(queued().last_error,/Konflikt podpisów/)
  assert.equal(claimsSync.preservesSignatures(row,{...row,signatures_json:JSON.stringify([...signed.signatures,{role:'Cesjonariusz',name:'B'}]),status:'SIGNED'}),true)
 })
 

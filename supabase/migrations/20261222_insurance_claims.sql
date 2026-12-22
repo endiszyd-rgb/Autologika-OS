@@ -208,6 +208,21 @@ end $$;
 drop trigger if exists restore_signed_claim_trigger on public.sync_records;
 create trigger restore_signed_claim_trigger after insert or update on public.sync_records for each row when (new.entity_type='claim_documents' and new.deleted_at is null and coalesce(new.payload->>'content_hash','')<>'') execute function public.restore_signed_claim();
 
+-- WPLATY: rekord finansow claim-payment-<wplata> istnieje tylko razem ze swoja wplata w szkodzie.
+-- Sprawdzenie na koncu transakcji daje ten sam wynik dla zapisu zbiorczego z PWA i osobnych zapisow z PC.
+create or replace function public.settle_claim_payment() returns trigger language plpgsql set search_path='' as $$
+declare v_payment text:=case when new.entity_type='payments' then substr(new.cloud_id,length('claim-payment-')+1) else new.cloud_id end;
+begin
+  if exists(select 1 from public.sync_records p where p.workshop_id=new.workshop_id and p.entity_type='claim_payments' and p.cloud_id=v_payment and p.deleted_at is not null) then
+    update public.sync_records set deleted_at=clock_timestamp(),version=version+1,updated_at=greatest(clock_timestamp(),updated_at)+interval '1 millisecond'
+     where workshop_id=new.workshop_id and entity_type='payments' and cloud_id='claim-payment-'||v_payment and deleted_at is null;
+  end if;
+  return null;
+end $$;
+drop trigger if exists settle_claim_payment_trigger on public.sync_records;
+create constraint trigger settle_claim_payment_trigger after insert or update on public.sync_records deferrable initially deferred for each row
+  when ((new.entity_type='claim_payments' and new.deleted_at is not null) or (new.entity_type='payments' and new.deleted_at is null and starts_with(new.cloud_id,'claim-payment-'))) execute function public.settle_claim_payment();
+
 -- Sciezka: konto/szkoda/idpliku-nazwa. Sprawdzamy ja tez bez rekordu, gdyby byl niekompletny.
 create or replace function public.claim_object_signed(p_name text) returns boolean language sql stable set search_path='' as $$
   select exists(select 1 from public.sync_records r where r.workshop_id=auth.uid() and r.entity_type='claim_files' and r.payload->>'storage_path'=p_name and public.claim_file_signed(r.workshop_id,r.payload->>'claim_cloud_id',r.cloud_id))

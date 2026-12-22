@@ -274,3 +274,26 @@ test('signed claim photos survive a deletion from another device and return to t
  db.exec(`UPDATE claim_files SET deleted_at='${gone}',file_path='',updated_at='${gone}' WHERE cloud_id='f1'`);applyPayload(db,'claim_files','f1',{claim_cloud_id:'c1',stage:'PRZED',name:'f1.jpg',storage_path:'w/c1/f1-a.jpg'},'2026-12-03T10:00:00.000Z');assert.equal(db.prepare("SELECT deleted_at FROM claim_files WHERE cloud_id='f1'").get().deleted_at,null)
  }finally{db.close();fs.rmSync(dir,{recursive:true,force:true})}
 })
+
+test('two roles signed offline on two computers end up as one complete document everywhere',async()=>{
+ const {migrateSchemaV19}=require('../electron/claims-schema.cjs'),{pushQueue}=require('../electron/cloud-sync.cjs')._testing,original=globalThis.fetch
+ const sign=(role,name=role)=>({role,name,at:'2026-12-01T10:00:00Z',strokes:[[[1,1],[2,2]]]}),doc=signs=>({claim_cloud_id:'c1',type:'CESJA',title:'C',body:'B',content_hash:'h',snapshot_json:'{"files":[]}',status:'PARTIAL',signatures_json:JSON.stringify(signs)})
+ const computer=(signs,at)=>{const db=new DatabaseSync(':memory:');db.exec("CREATE TABLE orders(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE vehicles(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE customers(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE order_items(id INTEGER PRIMARY KEY);CREATE TABLE job_part_orders(id INTEGER PRIMARY KEY);CREATE TABLE payments(id INTEGER PRIMARY KEY,cloud_id TEXT)");migrateSchemaV19(db);db.exec("INSERT OR REPLACE INTO sync_meta VALUES('applying_remote','1')");applyPayload(db,'insurance_claims','c1',{kind:'OC',status:'NAPRAWA'},'2026-12-01T09:00:00Z');applyPayload(db,'claim_documents','d1',doc(signs),at);db.exec("DELETE FROM sync_queue;INSERT INTO sync_queue(entity_type,row_id,cloud_id,operation) SELECT 'claim_documents',id,cloud_id,'UPSERT' FROM claim_documents;UPDATE sync_meta SET value='0'");return db}
+ const roles=row=>JSON.parse(row.signatures_json).map(s=>s.role).sort(),local=db=>db.prepare('SELECT * FROM claim_documents').get(),queue=db=>db.prepare("SELECT last_error FROM sync_queue WHERE entity_type='claim_documents'").all()
+ const config={url:'https://x.supabase.co',key:'k',accessToken:'t',workshopId:'w',deviceId:'d'};let server=null
+ globalThis.fetch=async(url,{method='GET',body}={})=>{
+  if(method==='GET')return new Response(JSON.stringify(server?[{...server,entity_type:'claim_documents',cloud_id:'d1'}]:[]))
+  const next=JSON.parse(body),had=server?JSON.parse(server.payload.signatures_json):[],now=JSON.parse(next.payload.signatures_json);if(had.some(o=>!now.some(n=>JSON.stringify(n)===JSON.stringify(o))))return new Response('Nie mozna usunac ani zmienic istniejacego podpisu',{status:400})
+  server=next;return new Response(null,{status:204})
+ }
+ try{
+  for(const [first,second] of [['2026-12-01T10:00:00.000Z','2026-12-01T10:05:00.000Z'],['2026-12-01T10:05:00.000Z','2026-12-01T10:00:00.000Z']]){
+   server=null;const A=computer([sign('Cedent')],first),B=computer([sign('Cesjonariusz')],second)
+   await pushQueue(config,A);await pushQueue(config,B);assert.deepEqual(roles(server.payload),['Cedent','Cesjonariusz']);assert.equal(server.payload.status,'SIGNED');assert.deepEqual(roles(local(B)),['Cedent','Cesjonariusz']);assert.equal(queue(B).length,0)
+   A.exec("UPDATE sync_meta SET value='1'");applyPayload(A,'claim_documents','d1',server.payload,server.updated_at);assert.equal(local(A).status,'SIGNED');assert.deepEqual(roles(local(A)),['Cedent','Cesjonariusz']);A.close();B.close()
+  }
+  // Ta sama rola podpisana przez dwie osoby to prawdziwy konflikt: nic nie ginie, reszta kolejki idzie dalej.
+  server=null;const A=computer([sign('Cedent','Jan')],'2026-12-01T10:00:00.000Z'),B=computer([sign('Cedent','Anna')],'2026-12-01T10:05:00.000Z');await pushQueue(config,A);const result=await pushQueue(config,B)
+  assert.equal(JSON.parse(server.payload.signatures_json)[0].name,'Jan');assert.equal(JSON.parse(local(B).signatures_json)[0].name,'Anna');assert.match(queue(B)[0].last_error,/Konflikt podpisów/);assert.equal(result.conflicts,0,'bez pełnego pobierania bazy co synchronizację');A.close();B.close()
+ }finally{globalThis.fetch=original}
+})

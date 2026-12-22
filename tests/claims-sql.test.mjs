@@ -92,3 +92,21 @@ test('podpis chroni zdjęcia w chmurze: usunięcie, podmiana i wyścig w obu kol
  }finally{await db.close()}
 })
 
+test('wpłata w zleceniu nigdy nie zostaje bez wpłaty w szkodzie, w żadnej kolejności zapisów',async()=>{
+ const db=new PGlite(),a='00000000-0000-4000-8000-000000000001',b='00000000-0000-4000-8000-000000000002'
+ try{
+  await db.exec(SCHEMA);await db.exec(await read('../supabase/migrations/20261222_insurance_claims.sql'));await db.query("select set_config('request.jwt.claim.sub',$1,false)",[a]);await db.exec('set role authenticated')
+  const put=(rows)=>db.query(`insert into sync_records(workshop_id,entity_type,cloud_id,payload,updated_at,deleted_at) values ${rows.map((_,i)=>`($${i*6+1},$${i*6+2},$${i*6+3},$${i*6+4},$${i*6+5},$${i*6+6})`).join(',')} on conflict(workshop_id,entity_type,cloud_id) do update set payload=excluded.payload,updated_at=excluded.updated_at,deleted_at=excluded.deleted_at`,rows.flatMap(([type,id,payload,hour,gone])=>[a,type,id,JSON.stringify(payload),`2026-12-01T${hour}:00:00Z`,gone?`2026-12-01T${hour}:00:00Z`:null]))
+  const live=async id=>(await db.query("select entity_type from sync_records where deleted_at is null and cloud_id in ($1,$2) order by 1",[id,'claim-payment-'+id])).rows.map(r=>r.entity_type),p={claim_cloud_id:'c1',amount:700,payee:'WORKSHOP'},linked=id=>({...p,payment_cloud_id:'claim-payment-'+id}),money={order_cloud_id:'o1',amount:700}
+  await put([['insurance_claims','c1',{kind:'OC',status:'WYPLATA'},'08']]);for(const id of ['p1','p2','p3','p4'])await put([['claim_payments',id,p,'08']])
+  // telefon księguje jednym zapisem, potem komputer offline usuwa wpłatę, o której zaksięgowaniu nie wie
+  await put([['payments','claim-payment-p1',money,'10'],['claim_payments','p1',linked('p1'),'10']]);assert.deepEqual(await live('p1'),['claim_payments','payments']);await put([['claim_payments','p1',p,'12',true]]);assert.deepEqual(await live('p1'),[])
+  // odwrotnie: usunięcie pierwsze, a komputer dosyła samo księgowanie
+  await put([['claim_payments','p2',p,'09',true]]);await put([['payments','claim-payment-p2',money,'10']]);assert.deepEqual(await live('p2'),[])
+  // zapis zbiorczy z telefonu po usunięciu przywraca obie strony naraz
+  await put([['claim_payments','p3',p,'09',true]]);await put([['payments','claim-payment-p3',money,'10'],['claim_payments','p3',linked('p3'),'10']]);assert.deepEqual(await live('p3'),['claim_payments','payments'])
+  // zwykłe płatności i cudze konto pozostają nietknięte
+  await put([['payments','p4',money,'10']]);await put([['claim_payments','p4',p,'12',true]]);assert.equal((await db.query("select count(*)::int n from sync_records where entity_type='payments' and cloud_id='p4' and deleted_at is null")).rows[0].n,1)
+  await db.query("select set_config('request.jwt.claim.sub',$1,false)",[b]);assert.equal((await db.query('select count(*)::int n from sync_records')).rows[0].n,0)
+ }finally{await db.close()}
+})
