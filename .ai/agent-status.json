@@ -3163,7 +3163,7 @@
       "status": "IN_PROGRESS",
       "priority": "P1",
       "branch": "ui/vehicle-history-print",
-      "pr": null,
+      "pr": "#99",
       "depends": [],
       "paths": [
         "src/main.jsx",
@@ -3178,7 +3178,8 @@
       ],
       "scope": "Zgłoszenie Andreasa: błędne przepełnienia w karcie historii, 42 prace w kolumnie; lista grupowana per zlecenie, zwijana, doc/akceptacje responsywne, wspólny raport A4 PC/PWA bez kosztów wewnętrznych.",
       "acceptance": "Testy modelu i HTML, 42+ pozycji, długie nazwy, brak przepełnienia, daty zleceń i statusy, wydruk wszystkich zapisanych pozycji z rozróżnieniem zakończonych; CI i PR bez automatycznego merge.",
-      "lastCommit": "71c78fa580098580a49366fe608a4c6f58b09fdf"
+      "lastCommit": "f70cd85a087c682e8eb9039df79277100f318da4",
+      "evidence": "PR #99 opened; 3 local tests passed, dates/grouping/all 42 rows/privacy. First CI all data tests passed, syntax error in diagnostic panel corrected in f70cd85; rerun 51141740328 pending. PC/PWA UI smoke includes 42 rows, long text and 1500/1100/430px overflow. No physical device or actual local Chromium PDF; no release."
     }
   },
   "claims": {
@@ -6796,6 +6797,13 @@
       "agent": "Claude",
       "id": "CLM-04",
       "detail": "PR #98 (szkic) c9fc83d1da8e89419137b01a2ffe2139a06082af. Model 3D (three.js, geometria w src/claims/car-body.mjs), 6 nadwozi, tryb Konstrukcja, miniatury 3D, schemat 2D jako zapas. Nowe strefy w model.cjs, wskazówka hint-structure, kolumna insurance_claims.body_type w schemacie 19 (ALTER, gdy brak). npm test 314 CJS + 559 MJS, 0 błędów; claims-ui-smoke z prawdziwym kliknięciem w model, claims-pwa-smoke ios i android, układ 47 widoków, ui-preview, CI zielone. Niesprawdzone: fizyczne telefony i zwykła karta graficzna (testy na programowym WebGL). Następca: RV-CLM-01."
+    },
+    {
+      "at": "2026-12-22T18:54:05.683Z",
+      "action": "progress",
+      "agent": "ChatGPT",
+      "id": "UI-VEHICLE-HISTORY-20261222",
+      "detail": "PR #99 opened; 3 local tests passed, dates/grouping/all 42 rows/privacy. First CI all data tests passed, syntax error in diagnostic panel corrected in f70cd85; rerun 51141740328 pending. PC/PWA UI smoke includes 42 rows, long text and 1500/1100/430px overflow. No physical device or actual local Chromium PDF; no release."
     }
   ]
 }
