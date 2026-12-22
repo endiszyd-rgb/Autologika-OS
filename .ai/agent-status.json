@@ -3255,7 +3255,10 @@
         "tests/claims-service.test.cjs",
         "tests/claims-pwa.test.mjs",
         "shared/claims/documents.cjs",
-        "electron/claims-sync.cjs"
+        "electron/claims-sync.cjs",
+        "electron/cloud-sync.cjs",
+        "tests/cloud-sync.test.cjs",
+        "electron/claims.cjs"
       ],
       "scope": "SQL validate_claim_record linie 53–56 nie chroni signatures_json/status/type. Stary zapis może skasować, zmienić albo zastąpić istniejące podpisy, pozostawiając poprawny SHA-256 treści. Zachować dodanie podpisu innej roli i bezpieczne ponowienie; ochrona na serwerze i w obu klientach, konflikty PC/PWA, bez modyfikacji istniejących podpisów; niezmienne metadane. Obie kopie SQL.",
       "evidence": "R-SIGNATURE (PGlite, migracja dwukrotnie, authenticated): przed=1, po=0, status=DRAFT, unchangedHash=true, verifyHash=true. .ai/reviews/RV-CLM-01/sql-repro.mjs.",
@@ -3350,9 +3353,12 @@
         "tests/claims-service.test.cjs",
         "tests/claims-pwa.test.mjs",
         "shared/claims/documents.cjs",
-        "electron/claims-sync.cjs"
+        "electron/claims-sync.cjs",
+        "electron/cloud-sync.cjs",
+        "tests/cloud-sync.test.cjs",
+        "electron/claims.cjs"
       ],
-      "expires": "2026-12-22T20:17:28.629Z"
+      "expires": "2026-12-22T20:18:44.402Z"
     }
   },
   "history": [
@@ -7057,6 +7063,13 @@
       "agent": "ChatGPT",
       "id": "BUG-CLM-SIGNATURE-APPEND",
       "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql tests/claims-sql.test.mjs shared/claims/service.cjs tests/claims-service.test.cjs tests/claims-pwa.test.mjs shared/claims/documents.cjs electron/claims-sync.cjs (equivalent optimistic API per AGENTS)"
+    },
+    {
+      "at": "2026-12-22T19:48:44.402Z",
+      "action": "renew",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-SIGNATURE-APPEND",
+      "detail": "Add desktop sync/store protection paths; no conflicts"
     }
   ]
 }
