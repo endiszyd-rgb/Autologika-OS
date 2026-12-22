@@ -1,8 +1,11 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react'
 import {Icon,LoadingState} from '../ui.jsx'
-import {Badge,Segmented,StatTile} from '../design-system/components.jsx'
+import {Badge,Segmented} from '../design-system/components.jsx'
 import {countPl} from '../format.mjs'
 import {M,Empty,StatusTag,cash,cleanError,plDay,useAction} from './claims-common.jsx'
+import {PlateBadge} from '../order-hub.jsx'
+import {MiniCar} from './CarSchema.jsx'
+import {PHASES,isDispute,owedByInsurer,paidShare,phaseIndex,upcoming} from './claims-phases.mjs'
 import {ClaimDetail} from './ClaimDetail.jsx'
 import {ClaimsSettings} from './ClaimsSettings.jsx'
 import './claims.css'
@@ -13,31 +16,41 @@ const matches=(row,query)=>{const words=M.nameKey(query).split(' ').filter(Boole
 export const deadlineText=row=>{if(M.CLOSED.has(row.status))return'zakończona';if(row.days_left==null)return'brak terminu';if(row.money.balance!=null&&row.money.balance<=.01)return'opłacona';return row.days_left<0?`${countPl(-row.days_left,['dzień','dni','dni'])} po terminie`:row.days_left===0?'termin dziś':`za ${countPl(row.days_left,['dzień','dni','dni'])}`}
 
 export function ClaimsPage({api,Modal,refresh,changed,target,openOrder,openCustomer,openVehicle}){
- const [data,setData]=useState(null),[error,setError]=useState(''),[view,setView]=useState('CASES'),[filter,setFilter]=useState('OPEN'),[query,setQuery]=useState(''),[openId,setOpenId]=useState(target?.id||null),[creating,setCreating]=useState(target?.newForOrder?{order_id:target.newForOrder}:null),request=useRef(0)
+ const [data,setData]=useState(null),[error,setError]=useState(''),[view,setView]=useState('CASES'),[filter,setFilter]=useState('OPEN'),[query,setQuery]=useState(''),[phase,setPhase]=useState(null),[openId,setOpenId]=useState(target?.id||null),[creating,setCreating]=useState(target?.newForOrder?{order_id:target.newForOrder}:null),request=useRef(0)
  const load=async()=>{const id=++request.current;try{const next=await api.claims.overview();if(id===request.current){setData(next);setError('')}}catch(reason){if(id===request.current)setError(cleanError(reason))}}
  useEffect(()=>{load();return()=>{request.current++}},[refresh,openId])
  useEffect(()=>{if(target?.id)setOpenId(target.id);if(target?.newForOrder){setOpenId(null);setCreating({order_id:target.newForOrder})}},[target?.nonce])
- const rows=data?.rows||[],visible=useMemo(()=>rows.filter(row=>filter==='ALL'||(filter==='OPEN'?!M.CLOSED.has(row.status):filter==='DONE'?M.CLOSED.has(row.status):isAction(row))).filter(row=>matches(row,query)),[rows,filter,query])
+ const rows=data?.rows||[],visible=useMemo(()=>rows.filter(row=>filter==='ALL'||(filter==='OPEN'?!M.CLOSED.has(row.status):filter==='DONE'?M.CLOSED.has(row.status):isAction(row))).filter(row=>!phase||PHASES[phaseIndex(row.status)]?.[0]===phase).filter(row=>matches(row,query)),[rows,filter,query,phase])
  if(openId)return <ClaimDetail key={openId} api={api} Modal={Modal} id={openId} refresh={refresh} changed={changed} back={()=>setOpenId(null)} openOrder={openOrder} openCustomer={openCustomer} openVehicle={openVehicle}/>
  return <section className="clPage">
   <div className="clBar"><Segmented label="Widok szkód" value={view} onChange={setView} options={[['CASES','Sprawy'],['MONEY','Należności'],['INSURERS','Ubezpieczyciele'],['SETTINGS','Stawki i wzory']]}/><button type="button" className="ui-btn ui-btn--primary" onClick={()=>setCreating({})}><Icon name="plus" size={16}/> Nowa szkoda</button></div>
   {error&&<div className="clAlert" role="alert"><span>Nie udało się wczytać szkód: {error}</span><button type="button" className="ui-btn ui-btn--sm" onClick={load}>Spróbuj ponownie</button></div>}
   {!data&&!error&&<LoadingState label="Wczytuję szkody" compact/>}
   {data&&view==='CASES'&&<>
-   <div className="clStats"><StatTile label="Otwarte sprawy" value={data.totals.open} meta={`z ${rows.length} zapisanych`} onClick={()=>setFilter('OPEN')}/><StatTile label="Do odzyskania" value={cash(data.totals.receivable)} meta="od ubezpieczycieli, bezgotówkowo" onClick={()=>setView('MONEY')}/><StatTile label="Po terminie wypłaty" value={data.totals.overdue} tone={data.totals.overdue?'danger':undefined} meta="termin ustawowy lub z OWU" onClick={()=>setFilter('ACTION')}/><StatTile label="Spory" value={data.totals.underpaid} meta="niedopłaty i odwołania" onClick={()=>setFilter('ACTION')}/></div>
-   <div className="clFilters"><Segmented label="Filtr spraw" value={filter} onChange={setFilter} options={FILTERS}/><label className="clSearch"><Icon name="search" size={15}/><input value={query} onChange={event=>setQuery(event.target.value)} aria-label="Szukaj szkody" placeholder="Nr szkody, rejestracja, klient, ubezpieczyciel…" onKeyDown={event=>{if(event.key==='Enter'&&visible.length===1)setOpenId(visible[0].id);if(event.key==='Escape')setQuery('')}}/></label></div>
-   {visible.length?<div className="clCases">{visible.map(row=><button type="button" key={row.id} className="clCase" data-claim={row.id} onClick={()=>setOpenId(row.id)}>
-    <span className="clCaseMain"><b>{row.plate||'bez rejestracji'}</b><span>{row.vehicle_label||'pojazd'}</span><small>{row.injured_name}</small></span>
-    <span className="clCaseNo"><b>{row.claim_no||'Numer do uzupełnienia'}</b><small>{[row.kind,row.insurer||'bez ubezpieczyciela'].join(' · ')}</small></span>
-    <span className="clCaseStatus"><StatusTag status={row.status}/><small className={row.days_left!=null&&row.days_left<0&&!M.CLOSED.has(row.status)?'late':''}>{deadlineText(row)}</small></span>
-    <span className="clCaseMoney"><b>{row.money.claimed==null?'bez kosztorysu':cash(row.money.claimed)}</b><small>{row.money.underpaid&&row.money.paid?`brakuje ${cash(row.money.underpaid)}`:row.money.paid?`wypłacono ${cash(row.money.paid)}`:`${countPl(row.photos,['zdjęcie','zdjęcia','zdjęć'])}`}</small></span><Icon name="chevron" size={16}/></button>)}</div>
-    :<Empty action={rows.length?<button type="button" className="ui-btn" onClick={()=>{setQuery('');setFilter('ALL')}}>Pokaż wszystkie</button>:<button type="button" className="ui-btn ui-btn--primary" onClick={()=>setCreating({})}>Przyjmij pierwszą szkodę</button>}>{rows.length?'Żadna sprawa nie pasuje do filtrów.':'Nie ma jeszcze żadnej szkody. Zacznij od zlecenia albo pojazdu z kartoteki.'}</Empty>}
+   <Summary data={data} open={setOpenId} showMoney={()=>setView('MONEY')} showAction={()=>{setPhase(null);setFilter('ACTION')}}/>
+   {rows.length>0&&<div className="clPhases" role="group" aria-label="Etapy spraw">{PHASES.map(([key,label,list])=>{const own=rows.filter(r=>list.includes(r.status)),sum=M.sum(own,r=>r.money.claimed||0),dispute=own.filter(r=>isDispute(r.status)).length;return <button type="button" key={key} aria-pressed={phase===key} className={own.length?'':'none'} onClick={()=>{const next=phase===key?null:key;setPhase(next);setFilter(next==='DONE'?'DONE':'OPEN')}}><span>{label}</span><b>{own.length}</b><small>{dispute?`spory: ${dispute}`:sum?cash(sum):'brak spraw'}</small></button>})}</div>}
+   <div className="clFilters"><Segmented label="Filtr spraw" value={filter} onChange={value=>{setPhase(null);setFilter(value)}} options={FILTERS}/><label className="clSearch"><Icon name="search" size={15}/><input value={query} onChange={event=>setQuery(event.target.value)} aria-label="Szukaj szkody" placeholder="Nr szkody, rejestracja, klient, ubezpieczyciel…" onKeyDown={event=>{if(event.key==='Enter'&&visible.length===1)setOpenId(visible[0].id);if(event.key==='Escape')setQuery('')}}/></label></div>
+   {visible.length?<div className="clCases">{visible.map(row=><CaseCard key={row.id} row={row} open={()=>setOpenId(row.id)}/>)}</div>
+    :<Empty action={rows.length?<button type="button" className="ui-btn" onClick={()=>{setQuery('');setPhase(null);setFilter('ALL')}}>Pokaż wszystkie</button>:<button type="button" className="ui-btn ui-btn--primary" onClick={()=>setCreating({})}>Przyjmij pierwszą szkodę</button>}>{rows.length?'Żadna sprawa nie pasuje do filtrów.':'Nie ma jeszcze żadnej szkody. Zacznij od zlecenia albo pojazdu z kartoteki.'}</Empty>}
   </>}
   {data&&view==='MONEY'&&<Receivables api={api} rows={rows} open={setOpenId}/>}
   {data&&view==='INSURERS'&&<Insurers api={api} Modal={Modal} stats={data.stats} reload={load}/>}
   {view==='SETTINGS'&&<ClaimsSettings api={api}/>}
   {creating&&<NewClaim api={api} Modal={Modal} initial={creating} close={()=>setCreating(null)} created={claim=>{setCreating(null);setOpenId(claim.id);changed?.()}}/>}
  </section>
+}
+
+function Summary({data,open,showMoney,showAction}){
+ const owed=owedByInsurer(data.rows),soon=upcoming(data.rows,4),max=owed[0]?.sum||1
+ return <div className="clSummary"><div className="clOwed"><button type="button" className="clOwedTotal" onClick={showMoney}><span>Do odzyskania od ubezpieczycieli</span><strong>{cash(data.totals.receivable)}</strong></button>{owed.length?<div className="clOwedList">{owed.slice(0,4).map(o=><div key={o.name}><span>{o.name}</span><i aria-hidden="true"><b style={{width:`${o.sum/max*100}%`}}/></i><em>{cash(o.sum)}</em></div>)}</div>:<p>Kwoty pojawią się po utworzeniu kosztorysu lub faktury.</p>}</div>
+  <div className="clSoon"><header><h2>Terminy wypłat</h2>{data.totals.overdue>0&&<button type="button" className="ui-btn ui-btn--sm ui-btn--danger" onClick={showAction}>Po terminie: {data.totals.overdue}</button>}</header>{soon.length?<ul>{soon.map(r=><li key={r.id}><button type="button" onClick={()=>open(r.id)}><time className={r.days_left<0?'late':r.days_left<=5?'near':''}><b>{plDay(r.deadline.date).slice(0,2)}</b><span>{new Date(r.deadline.date+'T12:00:00').toLocaleDateString('pl-PL',{month:'short'})}</span></time><span><b>{r.plate||r.vehicle_label}</b><small>{r.insurer||'bez ubezpieczyciela'}, {deadlineText(r)}</small></span></button></li>)}</ul>:<p>Brak nadchodzących terminów. Data zgłoszenia uruchamia licznik.</p>}</div></div>
+}
+function CaseCard({row,open}){
+ const at=phaseIndex(row.status),late=row.days_left!=null&&row.days_left<0&&!M.CLOSED.has(row.status)&&!(row.money.balance!=null&&row.money.balance<=.01)
+ return <button type="button" className="clCase" data-claim={row.id} onClick={open}><span className="clCaseCar"><MiniCar damages={row.damages}/></span>
+  <span className="clCaseBody"><span className="clCaseTop"><PlateBadge plate={row.plate}/><StatusTag status={row.status}/></span><b className="clCaseTitle">{row.vehicle_label||'Pojazd'}</b><small>{row.injured_name||'Bez poszkodowanego'}</small><small>{row.claim_no||'Numer do uzupełnienia'}, {row.kind} {row.insurer}</small>
+   <span className="clSteps" role="img" aria-label={`Etap ${at+1} z ${PHASES.length}: ${PHASES[at]?.[1]}`}>{PHASES.map(([key],i)=><i key={key} className={i<at?'done':i===at?isDispute(row.status)?'dispute':'now':''}/>)}</span></span>
+  <span className="clCaseFoot"><span><b>{row.money.claimed==null?'Bez kosztorysu':cash(row.money.claimed)}</b><small>{row.money.paid?`wypłacono ${cash(row.money.paid)}`:countPl(row.photos,['zdjęcie','zdjęcia','zdjęć'])}</small></span><small className={late?'late':''}>{deadlineText(row)}</small><i className="clMeter" aria-hidden="true"><b style={{width:`${paidShare(row.money)}%`}}/></i></span></button>
 }
 
 function NewClaim({api,Modal,initial,close,created}){
