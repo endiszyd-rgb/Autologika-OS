@@ -3049,9 +3049,9 @@
     },
     "RV-CLM-01": {
       "title": "Niezależna recenzja PR #98 (Szkody komunikacyjne OC/AC)",
-      "owner": "Codex",
-      "backup": "ChatGPT",
-      "status": "TODO",
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
       "predecessor": "CLM-01",
       "priority": "P1",
       "branch": "feature/insurance-claims",
@@ -3070,7 +3070,7 @@
       "scope": "Recenzja bez zgody na merge. 1) Finanse: jedna płatność w zleceniu i szkodzie, usuwanie z obu stron, zmiana powiązania zlecenia. 2) VAT: warsztat zwolniony i czynny, poszkodowany 0/50/100%. 3) Terminy OC i AC, dni wolne. 4) Synchronizacja PC↔PWA w dwie strony, konflikt, brak zasobnika claim-files nie blokuje reszty kolejki. 5) Podpis: zamrożenie treści i zdjęć, kontrola sumy. 6) Kolizja schematu 19 z lokalną gałęzią OS2-01. 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet. 8) Nowa poprawka BUG-CLM-SIGNED-PHOTO: regresja ochrony pliku w podpisanym raporcie (w tym podpis częściowy); niezależnie sprawdź ochronę chmury (bezpośrednie kasowanie pliku, tombstone, aktualizacja metadanych i równoległa synchronizacja) oraz brak regresji innych modułów. 9) Pełna recenzja kodu na 9e95ff0; żadnej publikacji przed akceptacją. 8) CLM-04: commit c9fc83d, model 3D, nowe strefy, body_type, zachowanie bez WebGL i na telefonie. 9) BUG-CLM-SIGNED-CLOUD: commit d58ae7a, uruchomić migrację na testowym Supabase i sprawdzić usunięcie, podmianę oraz obie kolejności podpisu i usunięcia przez Storage API.",
       "acceptance": "Wnioski z dowodami w STATE. npm test, test:claims, claims-pwa-smoke (ios, android), test:layout i test:ui zielone. Migracja SQL uruchomiona dwa razy na testowym projekcie Supabase i odczyt pliku innego konta odrzucony. Każda wada jako osobne BUG-xx.",
       "evidence": "328f846: oba CI zielone; 25 testów Node (claims-model + claims-service) przeszło; niezależny test syntetyczny R-01 wykazał, że usunięcie claim_files po podpisaniu RAPORT zmienia wygenerowany dokument mimo niezmiennego content_hash (hasImageBefore true, hasImageAfter false). Pełny review, rzeczywiste telefony i testowy Supabase pozostają niewykonane. Blokada wydania. Następca BUG-CLM-SIGNED-PHOTO.",
-      "lastCommit": "9e95ff00847d7a6f17831fcbb0e80c995afd432e"
+      "lastCommit": "d58ae7a2300e6d0502e356d0e7c03c06df960975"
     },
     "CLM-02": {
       "title": "Szkody: testy modułu w CI i odczyt prawdziwych, zanonimizowanych kosztorysów",
@@ -3229,7 +3229,30 @@
       "acceptance": "Testy PGlite: usunięcie, podmiana, wyścig usunięcia z podpisem w obu kolejnościach; test PC; npm test zielone."
     }
   },
-  "claims": {},
+  "claims": {
+    "RV-CLM-01": {
+      "agent": "ChatGPT",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "shared/claims",
+        "electron/claims.cjs",
+        "electron/claims-schema.cjs",
+        "electron/claims-sync.cjs",
+        "electron/cloud-sync.cjs",
+        "src/claims",
+        "src/platform/pwa-claims.mjs",
+        "supabase/migrations/20261222_insurance_claims.sql",
+        "cloud_schema_supabase.sql",
+        "tests/claims-sql.test.mjs",
+        "tests/claims-model.test.cjs",
+        "tests/claims-service.test.cjs",
+        "tests/claims-pwa.test.mjs",
+        "scripts/claims-ui-smoke.cjs",
+        "scripts/claims-pwa-smoke.mjs"
+      ],
+      "expires": "2026-12-22T19:53:33.958Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6869,6 +6892,20 @@
       "agent": "Claude",
       "id": "BUG-CLM-SIGNED-CLOUD",
       "detail": "PR #98 (szkic) d58ae7a2300e6d0502e356d0e7c03c06df960975. Migracja: protect_signed_claim (usunięcie i podmiana podpisanych rekordów cofane, twarde kasowanie przez użytkownika odrzucone), restore_signed_claim (podpis po usunięciu), polityki storage zależne od podpisu i 30 dni. PC: applyRemoteDeletion zachowuje podpisane i odsyła do chmury. purgeDeletedFiles sprząta po 30 dniach. PGlite: obie kolejności, podmiana, obce konto; test czerwony na starej migracji. npm test 315 CJS + 561 MJS, claims-ui-smoke, claims-pwa-smoke ios i android, ui-preview, CI zielone. Niesprawdzone: prawdziwy Supabase (testowy projekt), fizyczne urządzenia. Następca: RV-CLM-01."
+    },
+    {
+      "at": "2026-12-22T19:23:33.958Z",
+      "action": "reassign",
+      "agent": "ChatGPT",
+      "id": "RV-CLM-01",
+      "detail": "Previous owner: Codex"
+    },
+    {
+      "at": "2026-12-22T19:23:33.958Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "RV-CLM-01",
+      "detail": "feature/insurance-claims shared/claims electron/claims.cjs electron/claims-schema.cjs electron/claims-sync.cjs electron/cloud-sync.cjs src/claims src/platform/pwa-claims.mjs supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql tests/claims-sql.test.mjs tests/claims-model.test.cjs tests/claims-service.test.cjs tests/claims-pwa.test.mjs scripts/claims-ui-smoke.cjs scripts/claims-pwa-smoke.mjs (equivalent optimistic API per AGENTS; git transport SSL failure)"
     }
   ]
 }
