@@ -55,6 +55,17 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
   return task.finally(()=>{if(documentLocks.get(key)===task)documentLocks.delete(key)})
  }
  const hasSignature=doc=>!!(doc?.content_hash||doc?.signatures?.length)
+ // Powiązanie i dopisanie wpłaty w ramach tego samego klienta nie mogą się
+ // przeplatać. Między urządzeniami identyczny cloud_id lustrzanej wpłaty
+ // zapewnia ten sam klucz ON CONFLICT, niezależnie od kolejności synchronizacji.
+ const financeLocks=new Map()
+ const withFinanceLock=(id,fn)=>{
+  const key=String(id),previous=financeLocks.get(key)||Promise.resolve()
+  const task=previous.catch(()=>{}).then(fn)
+  financeLocks.set(key,task)
+  return task.finally(()=>{if(financeLocks.get(key)===task)financeLocks.delete(key)})
+ }
+
  const event=(claimId,event_type,title,details='')=>({entity:'claim_events',data:{claim_id:claimId,event_type,title,details:M.text(details).slice(0,2000),created_at:now()}})
  const need=async(entity,id,label)=>{const row=await store.get(entity,id);if(!row)throw new Error(`${label} już nie istnieje. Odśwież widok.`);return row}
  const claimOf=id=>need('insurance_claims',id,'Szkoda')
@@ -96,7 +107,7 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
   return one([{entity:'insurance_claims',data:row},event({ref:0},'CREATED','Przyjęto szkodę',row.claim_no||'Numer do uzupełnienia')])
  }
  const shown=v=>v==null||v===''?'puste':typeof v==='number'?String(v):String(v).slice(0,80)
- S.update=async({id,data})=>{
+ S.update=async({id,data})=>withFinanceLock(id,async()=>{
   const before=await openClaim(id),patch=claimPatch(data);if(patch.claim_no)await assertUniqueNo(patch.claim_no,id)
   const linking=own(patch,'order_id')&&!M.same(patch.order_id,before.order_id)&&(patch.order_id||before.order_id)
   if(linking){
@@ -109,7 +120,7 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
   const ops=[{entity:'insurance_claims',id,data:Object.fromEntries(changed)},event(id,'UPDATED','Zmieniono dane',changed.map(([k,v])=>`${labels[k]||k}: ${shown(before[k])} → ${shown(v)}`).join('; '))]
   if(linking&&patch.order_id)for(const p of (await payments(id)).filter(p=>p.payee==='WORKSHOP'&&!p.payment_id)){const at=ops.length;ops.push(mirror(patch.order_id,p,before),{entity:'claim_payments',id:p.id,data:{payment_id:{ref:at}}})}
   return one(ops)
- }
+ })
  S.setStatus=async({id,status,note=''})=>{
   const c=await claimOf(id);choice(status,M.STATUS_LABEL,'Status');if(c.status===status)return c
   const money=M.claimMoney(await S.get({id}));if(M.CLOSED.has(status)&&!M.CLOSED.has(c.status)&&money.underpaid&&!M.text(note))throw new Error(`Do rozliczenia brakuje ${formatMoney(money.underpaid)}. Podaj powód zamknięcia mimo niedopłaty.`)
@@ -209,13 +220,16 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
  S.resolveMessage=async({id})=>one([{entity:'claim_messages',id,data:{resolved:1}}])
  S.removeMessage=async({id})=>{const m=await need('claim_messages',id,'Wiadomość');if(m.status!=='DRAFT')throw new Error('Zapisana korespondencja zostaje w historii. Usunąć można tylko szkic.');await store.commit([{entity:'claim_messages',id,remove:true}]);return true}
 
- const mirror=(orderId,p,claim)=>({entity:'payments',data:{order_id:orderId,amount:p.amount,method:'PRZELEW',reference:p.reference||'',note:`Szkoda ${claim.claim_no||'bez numeru'} · ${p.payer==='CLIENT'?'dopłata klienta':'ubezpieczyciel'}`,paid_at:p.paid_at}})
- S.addPayment=async({claimId,data})=>{
+ const mirror=(orderId,p,claim)=>{
+  if(!p.cloud_id)throw new Error('Wpłata szkody nie ma identyfikatora synchronizacji. Odśwież dane.')
+  return {entity:'payments',cloudId:'claim-payment-'+p.cloud_id,data:{order_id:orderId,amount:p.amount,method:'PRZELEW',reference:p.reference||'',note:`Szkoda ${claim.claim_no||'bez numeru'} · ${p.payer==='CLIENT'?'dopłata klienta':'ubezpieczyciel'}`,paid_at:p.paid_at}}
+ }
+ S.addPayment=async({claimId,data})=>withFinanceLock(claimId,async()=>{
   const claim=await openClaim(claimId),row={claim_id:claimId,amount:M.amount(data.amount,'Kwota wpłaty',{min:.01,required:true}),paid_at:M.day(data.paid_at||M.localDay(),'Data wpłaty'),payer:choice(data.payer||'INSURER',{INSURER:1,CLIENT:1},'Płatnik'),payee:choice(data.payee||(claim.settlement_method==='BEZGOTOWKOWA'||data.payer==='CLIENT'?'WORKSHOP':'INJURED'),{WORKSHOP:1,INJURED:1},'Odbiorca'),reference:M.text(data.reference).slice(0,200),note:M.text(data.note).slice(0,500),created_at:now()}
   if(row.paid_at>M.localDay())throw new Error('Data wpłaty nie może być w przyszłości.');row.amount=M.round(row.amount)
-  const link=claim.order_id&&row.payee==='WORKSHOP',ops=link?[mirror(claim.order_id,row,claim),{entity:'claim_payments',data:{...row,payment_id:{ref:0}}}]:[{entity:'claim_payments',data:row}]
+  const cloudId=globalThis.crypto.randomUUID(),link=claim.order_id&&row.payee==='WORKSHOP',ops=link?[mirror(claim.order_id,{...row,cloud_id:cloudId},claim),{entity:'claim_payments',cloudId,data:{...row,payment_id:{ref:0}}}]:[{entity:'claim_payments',cloudId,data:row}]
   ops.push(event(claimId,'PAYMENT','Wpłata',`${formatMoney(row.amount)} · ${row.payer==='CLIENT'?'poszkodowany':'ubezpieczyciel'} → ${row.payee==='WORKSHOP'?'warsztat':'poszkodowany'}`));await store.commit(ops);return S.get({id:claimId})
- }
+ })
  S.removePayment=async({id})=>{const p=await need('claim_payments',id,'Wpłata');await openClaim(p.claim_id);await store.commit([{entity:'claim_payments',id,remove:true},...(p.payment_id&&await store.get('payments',p.payment_id)?[{entity:'payments',id:p.payment_id,remove:true}]:[]),event(p.claim_id,'PAYMENT','Usunięto wpłatę',formatMoney(p.amount))]);return true}
  S.addInvoice=async({claimId,data})=>{
   await openClaim(claimId);const number=M.text(data.number).slice(0,80);if(!number)throw new Error('Wpisz numer faktury.');if((await store.list('claim_invoices')).some(i=>M.partKey(i.number)===M.partKey(number)))throw new Error(`Faktura ${number} jest już zapisana.`)

@@ -51,3 +51,23 @@ test('PWA: równoczesne podpisy dwóch ról i ponowienie nie usuwają poprzednie
  assert.equal((await api.signDocument(first)).signatures.length,2)
  await assert.rejects(api.signDocument({...first,name:'Inny'}),/już złożony/)
 })
+
+test('PWA: dwa urządzenia równocześnie wiążą tę samą wpłatę — jeden wpis finansowy',async()=>{
+ const A=await PwaCloudClient(),order=await A.seed()
+ const api=cloud=>createPwaClaims(cloud,{getOrder:async id=>({...await cloud.get('orders',id),total:0,cost:0}),shareFile:async()=>{}}).api
+ const sa=api(A),c=await sa.create({data:{vehicle_id:order.vehicle_id}})
+ await sa.addPayment({claimId:c.id,data:{amount:700}})
+ const unlinked= A.raw('claim_payments')[0].cloud_id, B=await PwaCloudClient()
+ B.records=new Map(structuredClone([...A.records]));B.localToCloud=new Map(A.localToCloud)
+ const sb=api(B),server=new Map(structuredClone([...A.records])),pending=[]
+ const request=(path,{method='GET',body}={})=>{
+  if(method==='GET'){const params=new URLSearchParams(path.split('?')[1]),type=params.get('entity_type')?.slice(3),id=params.get('cloud_id')?.slice(3),r=server.get(A.key(type,id));return Promise.resolve(r?[structuredClone(r)]:[])}
+  if(method==='POST')return new Promise(resolve=>{pending.push({records:JSON.parse(body),resolve});if(pending.length===2)for(const p of pending){for(const r of p.records)server.set(A.key(r.entity_type,r.cloud_id),r);p.resolve(p.records)}})
+  throw new Error(method+' '+path)
+ }
+ A.request=request;B.request=request
+ await Promise.all([sa.update({id:c.id,data:{order_id:order.id}}),sb.update({id:c.id,data:{order_id:order.id}})])
+ const records=[...server.values()].filter(r=>!r.deleted_at),pay=records.filter(r=>r.entity_type==='payments'),claims=records.filter(r=>r.entity_type==='claim_payments')
+ assert.equal(pending.length,2);assert.equal(pay.length,1);assert.equal(pay[0].cloud_id,'claim-payment-'+unlinked)
+ assert.equal(pay[0].payload.amount,700);assert.equal(claims.length,1);assert.equal(claims[0].payload.payment_cloud_id,pay[0].cloud_id)
+})

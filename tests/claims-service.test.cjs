@@ -127,3 +127,13 @@ test('PC: konflikt pobrania podpisów nie zastępuje ważnego podpisu brakując�
  assert.match(db.prepare("SELECT last_error FROM sync_queue WHERE entity_type='claim_documents' AND row_id=?").get(doc.id).last_error,/Konflikt podpisów/)
  assert.equal(claimsSync.preservesSignatures(row,{...row,signatures_json:JSON.stringify([...signed.signatures,{role:'Cesjonariusz',name:'B'}]),status:'SIGNED'}),true)
 })
+
+test('PC: stable cloud_id lustrzanej wpłaty po powiązaniu i równoczesnym ponowieniu',async()=>{
+ const {S,db}=setup(),c=await S.create({data:{vehicle_id:1}})
+ await S.addPayment({claimId:c.id,data:{amount:700}})
+ const p=db.prepare('SELECT * FROM claim_payments').get()
+ await Promise.all([S.update({id:c.id,data:{order_id:1}}),S.update({id:c.id,data:{order_id:1}})])
+ const payments=db.prepare('SELECT * FROM payments').all()
+ assert.equal(payments.length,1);assert.equal(payments[0].amount,700);assert.equal(payments[0].cloud_id,'claim-payment-'+p.cloud_id)
+ await S.removePayment({id:p.id});assert.equal(db.prepare('SELECT COUNT(*) n FROM payments').get().n,0)
+})
