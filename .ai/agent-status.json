@@ -3210,7 +3210,7 @@
       "title": "Blokada usuwania i podmiany zdjęć podpisanych dokumentów w chmurze i synchronizacji",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "BUG-CLM-SIGNED-PHOTO",
       "branch": "feature/insurance-claims",
@@ -3229,28 +3229,7 @@
       "acceptance": "Testy PGlite: usunięcie, podmiana, wyścig usunięcia z podpisem w obu kolejnościach; test PC; npm test zielone."
     }
   },
-  "claims": {
-    "BUG-CLM-SIGNED-CLOUD": {
-      "agent": "Claude",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "supabase/migrations/20261222_insurance_claims.sql",
-        "cloud_schema_supabase.sql",
-        "shared/claims/service.cjs",
-        "electron/cloud-sync.cjs",
-        "electron/claims-sync.cjs",
-        "electron/claims.cjs",
-        "src/platform/pwa-claims.mjs",
-        "tests/claims-sql.test.mjs",
-        "tests/claims-service.test.cjs",
-        "tests/claims-pwa.test.mjs",
-        "tests/cloud-sync.test.cjs",
-        "tests/fixtures/pwa-cloud.mjs",
-        "docs/SZKODY_KOMUNIKACYJNE.md"
-      ],
-      "expires": "2026-12-22T19:33:01.554Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6883,6 +6862,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-SIGNED-CLOUD",
       "detail": ""
+    },
+    {
+      "at": "2026-12-22T19:10:46.970Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CLM-SIGNED-CLOUD",
+      "detail": "PR #98 (szkic) d58ae7a2300e6d0502e356d0e7c03c06df960975. Migracja: protect_signed_claim (usunięcie i podmiana podpisanych rekordów cofane, twarde kasowanie przez użytkownika odrzucone), restore_signed_claim (podpis po usunięciu), polityki storage zależne od podpisu i 30 dni. PC: applyRemoteDeletion zachowuje podpisane i odsyła do chmury. purgeDeletedFiles sprząta po 30 dniach. PGlite: obie kolejności, podmiana, obce konto; test czerwony na starej migracji. npm test 315 CJS + 561 MJS, claims-ui-smoke, claims-pwa-smoke ios i android, ui-preview, CI zielone. Niesprawdzone: prawdziwy Supabase (testowy projekt), fizyczne urządzenia. Następca: RV-CLM-01."
     }
   ]
 }
