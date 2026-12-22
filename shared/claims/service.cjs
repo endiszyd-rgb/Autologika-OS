@@ -153,7 +153,20 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
  }
  S.updateFile=async({id,data})=>{const row=await need('claim_files',id,'Plik');await openClaim(row.claim_id);const patch={};if(own(data,'stage'))patch.stage=choice(data.stage,M.FILE_STAGES,'Etap');for(const k of ['damage_id','estimate_item_id','estimate_id'])if(own(data,k))patch[k]=data[k]||null;if(own(data,'note'))patch.note=M.text(data.note).slice(0,500);if(own(data,'ocr_text')){patch.ocr_text=M.text(data.ocr_text).slice(0,200000);patch.ocr_vin=M.text(data.ocr_vin).slice(0,17)}return one([{entity:'claim_files',id,data:patch}])}
  S.fileText=async({id})=>(await need('claim_files',id,'Plik')).ocr_text||''
- S.removeFile=async({id})=>{const row=await need('claim_files',id,'Plik');await openClaim(row.claim_id);await store.commit([{entity:'claim_files',id,remove:true},event(row.claim_id,'FILE','Usunięto plik',`${row.name} · SHA-256 ${row.sha256||'—'}`)]);return true}
+ // Podpisany raport przechowuje migawkę metadanych, lecz druk pobiera obraz z żywego pliku.
+ // Nie wolno usunąć zdjęcia z takiej migawki, również przy częściowym podpisie.
+ S.removeFile=async({id})=>{
+  const row=await need('claim_files',id,'Plik');await openClaim(row.claim_id)
+  for(const doc of await store.list('claim_documents',{claim_id:row.claim_id})){
+   const photos=D.DOCUMENTS[doc.type]?.photos
+   if(!photos||!(doc.content_hash||doc.signatures?.length))continue
+   let snapshot;try{snapshot=JSON.parse(doc.snapshot_json)}catch{throw new Error('Nie można sprawdzić migawki podpisanego dokumentu. Plik pozostaje w aktach.')}
+   if(!Array.isArray(snapshot?.files))throw new Error('Nie można sprawdzić migawki podpisanego dokumentu. Plik pozostaje w aktach.')
+   const referenced=snapshot.files.some(f=>/^image\//.test(f.mime||'')&&f.stage!=='DOKUMENT'&&(photos==='ALL'||photos===f.stage)&&(f.cloud_id?M.same(f.cloud_id,row.cloud_id):M.same(f.id,row.id)))
+   if(referenced)throw new Error('Zdjęcie należy do podpisanego dokumentu i musi pozostać w aktach szkody.')
+  }
+  await store.commit([{entity:'claim_files',id,remove:true},event(row.claim_id,'FILE','Usunięto plik',`${row.name} · SHA-256 ${row.sha256||'—'}`)]);return true
+ }
 
  S.createEstimate=async({claimId,source,items=[],copyFrom=null,declared_net=null,document_date=null,fileId=null,vat_rate})=>{
   await openClaim(claimId);choice(source,{WORKSHOP:1,INSURER:1},'Źródło kosztorysu');const all=(await store.list('claim_estimates',{claim_id:claimId})).filter(e=>e.source===source),revision=Math.max(0,...all.map(e=>Number(e.revision)))+1,settings=await S.settings()
@@ -227,3 +240,4 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
  return S
 }
 module.exports={createClaimsService,CLAIM_ENTITIES,SETTINGS_KEY,sha256}
+

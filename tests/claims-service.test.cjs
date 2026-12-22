@@ -79,3 +79,18 @@ test('synchronizacja zamienia klucze lokalne na chmurowe i z powrotem',async()=>
  assert.equal(payload.payment_cloud_id,'p1');assert.ok(!('claim_id' in payload)&&!('id' in payload));assert.equal(claimsSync.claimColumns(db,'claim_payments',payload).claim_id,c.id);assert.equal(claimsSync.claimColumns(db,'claim_payments',{...payload,claim_cloud_id:'brak'}),null)
  for(const table of CLAIM_TABLES){const cols=db.prepare(`PRAGMA table_info(${table})`).all().map(x=>x.name);for(const [local] of claimsSync.LINKS[table])assert.ok(cols.includes(local),`${table}.${local}`);assert.ok(cols.filter(x=>x.endsWith('_id')&&!['cloud_id','catalog_work_id','catalog_variant_id'].includes(x)).every(x=>claimsSync.LINKS[table].some(([l])=>l===x)),table)}
 })
+
+
+test('regresja: nie można usunąć zdjęcia należącego do podpisanego raportu',async()=>{
+ const {S}=setup(),c=await S.create({data:{order_id:1,claim_no:'PHOTO-TEST'}})
+ const f=await S.registerFile({claimId:c.id,file:{cloud_id:'photo-test-1',stage:'PRZED',name:'test.jpg',mime:'image/jpeg',file_path:'synthetic.jpg',size_bytes:10,sha256:'a'.repeat(64)}})
+ const d=await S.saveDocument({claimId:c.id,data:await S.draftDocument({claimId:c.id,type:'RAPORT'})})
+ await S.signDocument({id:d.id,role:'Warsztat',name:'Test',strokes:[Array.from({length:12},(_,i)=>[i*10,20+i])]})
+ const before=(await S.renderDocument({id:d.id,imageFor:async(id)=>id?'data:image/jpeg;base64,AAAA':null})).html
+ assert.match(before,/data:image\/jpeg;base64,AAAA/)
+ await assert.rejects(S.removeFile({id:f.id}),/podpisanego dokumentu/)
+ const after=(await S.renderDocument({id:d.id,imageFor:async(id)=>id?'data:image/jpeg;base64,AAAA':null})).html
+ assert.match(after,/data:image\/jpeg;base64,AAAA/,'podpisany raport nie może utracić zdjęcia z momentu podpisania')
+ const later=await S.registerFile({claimId:c.id,file:{cloud_id:'photo-test-2',stage:'PO',name:'later.jpg',mime:'image/jpeg',file_path:'later.jpg',size_bytes:10,sha256:'b'.repeat(64)}})
+ await S.removeFile({id:later.id});assert.equal((await S.get({id:c.id})).files.length,1)
+})

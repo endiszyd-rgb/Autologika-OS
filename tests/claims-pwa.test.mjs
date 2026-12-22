@@ -19,3 +19,16 @@ test('PC i PWA wystawiają te same operacje',async()=>{
  assert.deepEqual(Object.keys(api).sort(),[...methods].sort())
  const ui=fs.readdirSync(new URL('../src/claims/',import.meta.url)).map(f=>fs.readFileSync(new URL(`../src/claims/${f}`,import.meta.url),'utf8')).join('\n');for(const [,name] of ui.matchAll(/api\.claims\.(\w+)/g))assert.ok(methods.includes(name),`api.claims.${name}`)
 })
+
+
+test('PWA: zdjęcie podpisanego raportu pozostaje w chmurze',async()=>{
+ const cloud=await PwaCloudClient(),order=await cloud.seed(),{api}=createPwaClaims(cloud,{getOrder:async id=>({...await cloud.get('orders',id),total:0,cost:0}),shareFile:async()=>{}})
+ const c=await api.create({data:{order_id:order.id,claim_no:'PHOTO-PWA'}}),bytes=Uint8Array.from([255,216,255,224,1,2])
+ const f=await api.addFile({claimId:c.id,stage:'PRZED',name:'signed.jpg',bytes})
+ const doc=await api.saveDocument({claimId:c.id,data:await api.draftDocument({claimId:c.id,type:'RAPORT'})})
+ await api.signDocument({id:doc.id,role:'Warsztat',name:'Test',strokes:[Array.from({length:12},(_,i)=>[10*i,20+i])]})
+ await assert.rejects(api.removeFile({id:f.id}),/podpisanego dokumentu/)
+ assert.equal(cloud.deleted.length,0);assert.equal((await api.get({id:c.id})).files.length,1)
+ const later=await api.addFile({claimId:c.id,stage:'PO',name:'later.jpg',bytes})
+ await api.removeFile({id:later.id});assert.equal(cloud.deleted.length,1);assert.equal((await api.get({id:c.id})).files.length,1)
+})
