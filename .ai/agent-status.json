@@ -3405,7 +3405,7 @@
         "tests/cloud-sync.test.cjs",
         "tests/claims-service.test.cjs"
       ],
-      "expires": "2026-12-22T20:30:17.315Z"
+      "expires": "2026-12-22T20:31:52.959Z"
     }
   },
   "history": [
@@ -7201,6 +7201,13 @@
       "agent": "ChatGPT",
       "id": "RV-CLM-01",
       "detail": "GitHub CI 51155448599 na eb5b94d: wszystkie 4 jobs SUCCESS (Ubuntu/Windows tests+build, Electron UI+layout). Nie dotyczy nowych commitów Claude. Produkcja bez zmian."
+    },
+    {
+      "at": "2026-12-22T20:01:52.959Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-CLM-OFFLINE-MERGE",
+      "detail": ""
     }
   ]
 }
