@@ -3160,7 +3160,7 @@
       "title": "Profil pojazdu — kompaktowa historia i wydruk napraw",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "branch": "ui/vehicle-history-print",
       "pr": "#99",
@@ -3179,13 +3179,19 @@
       "scope": "Zgłoszenie Andreasa: błędne przepełnienia w karcie historii, 42 prace w kolumnie; lista grupowana per zlecenie, zwijana, doc/akceptacje responsywne, wspólny raport A4 PC/PWA bez kosztów wewnętrznych.",
       "acceptance": "Testy modelu i HTML, 42+ pozycji, długie nazwy, brak przepełnienia, daty zleceń i statusy, wydruk wszystkich zapisanych pozycji z rozróżnieniem zakończonych; CI i PR bez automatycznego merge.",
       "lastCommit": "f70cd85a087c682e8eb9039df79277100f318da4",
-      "evidence": "PR #99 opened; 3 local tests passed, dates/grouping/all 42 rows/privacy. First CI all data tests passed, syntax error in diagnostic panel corrected in f70cd85; rerun 51141740328 pending. PC/PWA UI smoke includes 42 rows, long text and 1500/1100/430px overflow. No physical device or actual local Chromium PDF; no release."
-    }
-  },
-  "claims": {
-    "UI-VEHICLE-HISTORY-20261222": {
-      "agent": "ChatGPT",
+      "evidence": "PR #99 (draft), f70cd85a087c682e8eb9039df79277100f318da4. GitHub CI 51141740328 complete SUCCESS: Ubuntu and Windows tests/build, Electron UI scenarios (42 works, long text, 8/page, fold/unfold, overflow at 1500/1100/430px), Electron layout audit. Vehicle photos quality checks 51141740561 SUCCESS. Three local model/report tests passed, including full 42 entries regardless of UI pagination and HTML escaping/privacy. No physical phone test or actual PDF print on installed desktop/PWA; no merge/release.",
+      "successor": "RV-VEHICLE-HISTORY-20261222"
+    },
+    "RV-VEHICLE-HISTORY-20261222": {
+      "title": "Niezależna recenzja historii pojazdu i wydruku PDF (PR #99)",
+      "owner": "Codex",
+      "backup": "Claude",
+      "predecessor": "UI-VEHICLE-HISTORY-20261222",
+      "status": "TODO",
+      "priority": "P1",
       "branch": "ui/vehicle-history-print",
+      "pr": "#99",
+      "depends": [],
       "paths": [
         "src/main.jsx",
         "src/customer-profile.css",
@@ -3197,9 +3203,11 @@
         "tests/vehicle-history-report.test.cjs",
         "scripts/ui-preview.cjs"
       ],
-      "expires": "2026-12-22T19:16:17.235Z"
+      "scope": "Niezależna recenzja PR #99 na f70cd85: sprawdź układ historii pojazdu przy 390/430/1100/1500 px i długich opisach, 42+ pozycjach; sprawdź rzeczywisty zapis PDF w wersji Electron (pełna historia, poprawne daty wizyt, polskie znaki, podziały stron, tylko dane pojazdu, bez cen/kontaktów), podgląd/druk PWA Safari i Chrome, zamknięcie/anulowanie i ponowne otwarcie; weryfikacja zgodności z danymi SQLite/Supabase bez produkcyjnych zmian. Fizyczny iPhone/Android jeśli dostępny, inaczej jawny blocker. Niezależny review, bez automatycznego merge.",
+      "acceptance": "Dowody testów i ustalenia w STATE; porównanie PDF z 42+ pozycjami, brak przepełnienia w wąskich widokach, brak cen/danych kontaktowych, poprawny zakres dat/statusów; wszelkie wykryte wady jako BUG. Fizyczne urządzenia i faktyczne drukowanie wyraźnie oznaczone jako sprawdzone/niezweryfikowane. Bez wydania przed zgodą użytkownika."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6804,6 +6812,20 @@
       "agent": "ChatGPT",
       "id": "UI-VEHICLE-HISTORY-20261222",
       "detail": "PR #99 opened; 3 local tests passed, dates/grouping/all 42 rows/privacy. First CI all data tests passed, syntax error in diagnostic panel corrected in f70cd85; rerun 51141740328 pending. PC/PWA UI smoke includes 42 rows, long text and 1500/1100/430px overflow. No physical device or actual local Chromium PDF; no release."
+    },
+    {
+      "at": "2026-12-22T18:56:46.413Z",
+      "action": "register",
+      "agent": "ChatGPT",
+      "id": "RV-VEHICLE-HISTORY-20261222",
+      "detail": "Niezależna recenzja PR #99 na f70cd85: sprawdź układ historii pojazdu przy 390/430/1100/1500 px i długich opisach, 42+ pozycjach; sprawdź rzeczywisty zapis PDF w wersji Electron (pełna historia, poprawne daty wizyt, polskie znaki, podziały stron, tylko dane pojazdu, bez cen/kontaktów), podgląd/druk PWA Safari i Chrome, zamknięcie/anulowanie i ponowne otwarcie; weryfikacja zgodności z danymi SQLite/Supabase bez produkcyjnych zmian. Fizyczny iPhone/Android jeśli dostępny, inaczej jawny blocker. Niezależny review, bez automatycznego merge."
+    },
+    {
+      "at": "2026-12-22T18:56:46.413Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "UI-VEHICLE-HISTORY-20261222",
+      "detail": "PR #99 (draft), f70cd85a087c682e8eb9039df79277100f318da4. GitHub CI 51141740328 complete SUCCESS: Ubuntu and Windows tests/build, Electron UI scenarios (42 works, long text, 8/page, fold/unfold, overflow at 1500/1100/430px), Electron layout audit. Vehicle photos quality checks 51141740561 SUCCESS. Three local model/report tests passed, including full 42 entries regardless of UI pagination and HTML escaping/privacy. No physical phone test or actual PDF print on installed desktop/PWA; no merge/release. Successor: RV-VEHICLE-HISTORY-20261222"
     }
   ]
 }
