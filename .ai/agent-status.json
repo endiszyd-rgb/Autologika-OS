@@ -3348,7 +3348,7 @@
       "title": "Szkody: osierocona wpłata po usunięciu offline i blokada dwóch podpisów z różnych komputerów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "predecessor": "BUG-CLM-FINANCE-RACE",
       "branch": "feature/insurance-claims",
@@ -3366,7 +3366,23 @@
       "acceptance": "Usunięcie wpłaty i księgowanie w dowolnej kolejności: nigdy wpłata tylko w zleceniu. Dwie role podpisane offline: komplet podpisów na obu komputerach i w chmurze. Testy czerwone na eb5b94d."
     }
   },
-  "claims": {},
+  "claims": {
+    "BUG-CLM-OFFLINE-MERGE": {
+      "agent": "Claude",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "supabase/migrations/20261222_insurance_claims.sql",
+        "cloud_schema_supabase.sql",
+        "electron/claims-sync.cjs",
+        "electron/cloud-sync.cjs",
+        "shared/claims/service.cjs",
+        "tests/claims-sql.test.mjs",
+        "tests/cloud-sync.test.cjs",
+        "tests/claims-service.test.cjs"
+      ],
+      "expires": "2026-12-22T20:30:17.315Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7139,6 +7155,13 @@
       "agent": "ChatGPT",
       "id": "RV-CLM-01",
       "detail": "Final head eb5b94d local full regression: 318 CJS pass + 565 MJS pass = 883, 1 optional skip, 0 failures; exact 70/70 targeted; audit 523 buttons / 235 API / 273 IPC / 24 screens and Vite/PWA build pass. GitHub CI runs 51155448599 and 51155448589 queued at last check. Production untouched. All four bug implementations REVIEW; not independent sign-off. Test Supabase branch authorization/cost pending; missing physical device checks and OS2 local branch (404)."
+    },
+    {
+      "at": "2026-12-22T20:00:17.315Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-CLM-OFFLINE-MERGE",
+      "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql electron/claims-sync.cjs electron/cloud-sync.cjs shared/claims/service.cjs tests/claims-sql.test.mjs tests/cloud-sync.test.cjs tests/claims-service.test.cjs"
     }
   ]
 }
