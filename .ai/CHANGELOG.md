@@ -148,3 +148,5 @@ PR #97 merged, main 71c78fa580098580a49366fe608a4c6f58b09fdf, v1.1.26 published 
 RV-RESTORE-ORDER-TABS-20261220 · Claude/Codex · TODO P2 · predecessor/dependency UI-RESTORE-ORDER-TABS-20261220 DONE · main / PR #97 · docs/qa/order-category-bar-1.1.26.md · independent navigation review at 390/430/1100px, direct jumps and keyboard; Safari physical test only if available, record actual evidence.
 
 2026-12-22T15:12:51.365Z — CLM-01 (Claude): moduł szkód OC/AC, PR #98, REVIEW.
+
+2026-12-22T16:17:21.591Z — CLM-03 (Claude): bogatszy wygląd szkód, PR #98, REVIEW.
