@@ -3248,7 +3248,7 @@
         "tests/fixtures/pwa-cloud.mjs",
         "docs/SZKODY_KOMUNIKACYJNE.md"
       ],
-      "expires": "2026-12-22T19:30:17.035Z"
+      "expires": "2026-12-22T19:33:01.554Z"
     }
   },
   "history": [
@@ -6876,6 +6876,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-SIGNED-CLOUD",
       "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql shared/claims/service.cjs electron/cloud-sync.cjs electron/claims-sync.cjs electron/claims.cjs src/platform/pwa-claims.mjs tests/claims-sql.test.mjs tests/claims-service.test.cjs tests/claims-pwa.test.mjs tests/cloud-sync.test.cjs tests/fixtures/pwa-cloud.mjs docs/SZKODY_KOMUNIKACYJNE.md"
+    },
+    {
+      "at": "2026-12-22T19:03:01.554Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-CLM-SIGNED-CLOUD",
+      "detail": ""
     }
   ]
 }
