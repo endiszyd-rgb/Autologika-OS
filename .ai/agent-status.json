@@ -3076,7 +3076,7 @@
         "scripts/audit-ui-connections.cjs",
         "tests"
       ],
-      "expires": "2026-12-22T15:04:32.409Z"
+      "expires": "2026-12-22T15:16:48.388Z"
     }
   },
   "history": [
@@ -6466,6 +6466,13 @@
       "agent": "Claude",
       "id": "CLM-01",
       "detail": "feature/insurance-claims src/claims src/main.jsx src/ui.jsx src/settings-screen.jsx electron/claims electron/claims.cjs electron/claims-schema.cjs electron/claims-sync.cjs electron/db.cjs electron/main.cjs electron/preload.cjs electron/cloud-sync.cjs shared/claims src/platform/pwa-claims.mjs src/platform/pwa-api.js src/platform/pwa-identifiers.mjs src/platform/pwa-client.js src/attention-center.mjs supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql scripts/ui-layout-audit.cjs scripts/ui-preview.cjs scripts/audit-ui-connections.cjs tests"
+    },
+    {
+      "at": "2026-12-22T14:46:48.388Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "CLM-01",
+      "detail": ""
     }
   ]
 }
