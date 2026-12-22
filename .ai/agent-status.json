@@ -3070,7 +3070,7 @@
       "scope": "Recenzja bez zgody na merge. 1) Finanse: jedna płatność w zleceniu i szkodzie, usuwanie z obu stron, zmiana powiązania zlecenia. 2) VAT: warsztat zwolniony i czynny, poszkodowany 0/50/100%. 3) Terminy OC i AC, dni wolne. 4) Synchronizacja PC↔PWA w dwie strony, konflikt, brak zasobnika claim-files nie blokuje reszty kolejki. 5) Podpis: zamrożenie treści i zdjęć, kontrola sumy. 6) Kolizja schematu 19 z lokalną gałęzią OS2-01. 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet. 8) Nowa poprawka BUG-CLM-SIGNED-PHOTO: regresja ochrony pliku w podpisanym raporcie (w tym podpis częściowy); niezależnie sprawdź ochronę chmury (bezpośrednie kasowanie pliku, tombstone, aktualizacja metadanych i równoległa synchronizacja) oraz brak regresji innych modułów. 9) Pełna recenzja kodu na 9e95ff0; żadnej publikacji przed akceptacją. 8) CLM-04: commit c9fc83d, model 3D, nowe strefy, body_type, zachowanie bez WebGL i na telefonie. 9) BUG-CLM-SIGNED-CLOUD: commit d58ae7a, uruchomić migrację na testowym Supabase i sprawdzić usunięcie, podmianę oraz obie kolejności podpisu i usunięcia przez Storage API.",
       "acceptance": "Wnioski z dowodami w STATE. npm test, test:claims, claims-pwa-smoke (ios, android), test:layout i test:ui zielone. Migracja SQL uruchomiona dwa razy na testowym projekcie Supabase i odczyt pliku innego konta odrzucony. Każda wada jako osobne BUG-xx.",
       "evidence": "Niezależna recenzja PR #98, d58ae7a: CI 51144824560 (Windows/Ubuntu tests+build, Electron UI+layout) i 51144824551 zielone. Lokalnie 314 CJS pass / 1 optional skip + 561 MJS pass (Node 24 wymaga uruchomienia MJS bez usuniętej flagi experimental-default-type); 62/62 targeted, Vite build i audit 523 przycisków/235 API/273 IPC/24 ekranów OK. PGlite: dokładna migracja dwa razy, obce konto bez dostępu, prywatny bucket i istniejące sekwencyjne testy podpisu przechodzą. Nowe niezależne repro: R-SIGNATURE, R-PHOTO-OFFLINE, R-FINANCE-CONCURRENT, R-VAT-INVOICE-ONLY — cztery potwierdzone defekty, blokada produkcji. Skrypty .ai/reviews/RV-CLM-01. Brak izolowanego aktywnego projektu/gałęzi Supabase (jedna aktywna baza produkcyjna i inny nieaktywny projekt; nie zmieniono żadnego), brak prawdziwego testu Storage API. Xorg dummy nie może otworzyć gniazd, brak fizycznych urządzeń; test:claims i claims-pwa-smoke iOS/Android wyłącznie wcześniejsze dowody Claude, nie niezależne wykonanie; CI UI/layout zweryfikowane. OS2-01 ref feature/workshop-operations-2 zwraca 404, kolizja schematu 19 z lokalną gałęzią pozostaje niezweryfikowana. Użytkownik zezwolił na merge/migrację/wydanie wyłącznie po pozytywnej recenzji; warunek niespełniony. Brak merge, release i zmian produkcji.",
-      "lastCommit": "3f96396e9f37b84476229866426727c229a2611f",
+      "lastCommit": "93777a5ce34e58ff9cf494dac84a60550fdb7eec",
       "successor": "BUG-CLM-SIGNATURE-APPEND",
       "successors": [
         "BUG-CLM-SIGNATURE-APPEND",
@@ -3078,7 +3078,7 @@
         "BUG-CLM-FINANCE-RACE",
         "BUG-CLM-VAT-INVOICE-PROFIT"
       ],
-      "nextAction": "Signature and finance implementations REVIEW on 3f96396e9f37b84476229866426727c229a2611f; photo and VAT remain. Re-review on final head."
+      "nextAction": "Signature, finance and photo implementation REVIEW on 93777a5ce34e58ff9cf494dac84a60550fdb7eec; invoice profit remains. Full review after final commit."
     },
     "CLM-02": {
       "title": "Szkody: testy modułu w CI i odczyt prawdziwych, zanonimizowanych kosztorysów",
@@ -3267,11 +3267,11 @@
     },
     "BUG-CLM-PHOTO-HASH": {
       "predecessor": "RV-CLM-01",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "branch": "feature/insurance-claims",
       "pr": "#98",
       "depends": [],
-      "lastCommit": "3f96396e9f37b84476229866426727c229a2611f",
+      "lastCommit": "93777a5ce34e58ff9cf494dac84a60550fdb7eec",
       "title": "Integralność SHA-256 zdjęć z podpisu offline",
       "owner": "ChatGPT",
       "backup": "Claude",
@@ -3289,8 +3289,9 @@
         "src/platform/pwa-claims.mjs"
       ],
       "scope": "restore_signed_claim sprawdza jedynie identyfikatory i tombstone. Zmiana zdjęcia przed dosłaniem podpisu z offline: SQL akceptuje podpis do poprzedniego SHA, a renderDocument pobiera bieżące zdjęcie. Wymusić zgodność zawartości z migawką, również w lokalnej kopii i przy rejestracji podpisu, bez fałszywie poprawnego wydruku. Obie kolejności i wyścigi Storage API bez zatrzymania kolejki.",
-      "evidence": "R-PHOTO-OFFLINE PGlite: snapshotHash=original-hash, metadataHash=different-hash, replacement.jpg, accepted=true. .ai/reviews/RV-CLM-01/sql-repro.mjs; renderDocument l.240, ensureClaimFileLocal 111–119.",
-      "acceptance": "Dwa różne pliki z tym samym identyfikatorem nie mogą być przyjęte jako dowód pod starą sumą. Testy PC/PWA, oba porządki podpisu/usunięcia/podmiany i rzeczywiste równoczesne żądania na izolowanym Supabase."
+      "evidence": "PR #98: validation on signed snapshot matches current photo metadata/hash and existence of private object; deny object overwrite also before signing; snapshot captures only photos actually printed. PC/PWA PDF verify bytes against snapshot and refuse missing/changed pictures. SQL regressions missing object, changed hash, prior deletion/restore and object replacement, plus service regression. 68/68 targeted green. Actual test Supabase Storage API, concurrent transactions/browser PDF still require independent review. Successor RV-CLM-01.",
+      "acceptance": "Dwa różne pliki z tym samym identyfikatorem nie mogą być przyjęte jako dowód pod starą sumą. Testy PC/PWA, oba porządki podpisu/usunięcia/podmiany i rzeczywiste równoczesne żądania na izolowanym Supabase.",
+      "successor": "RV-CLM-01"
     },
     "BUG-CLM-FINANCE-RACE": {
       "predecessor": "RV-CLM-01",
@@ -3322,14 +3323,14 @@
     },
     "BUG-CLM-VAT-INVOICE-PROFIT": {
       "predecessor": "RV-CLM-01",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "branch": "feature/insurance-claims",
       "pr": "#98",
       "depends": [],
-      "lastCommit": "d58ae7a2300e6d0502e356d0e7c03c06df960975",
+      "lastCommit": "93777a5ce34e58ff9cf494dac84a60550fdb7eec",
       "title": "Zawyżony zysk szkody przy fakturze VAT bez kosztorysu",
-      "owner": "Codex",
-      "backup": "Claude",
+      "owner": "ChatGPT",
+      "backup": "Codex",
       "priority": "P1",
       "paths": [
         "shared/claims/model.cjs",
@@ -3344,22 +3345,17 @@
     }
   },
   "claims": {
-    "BUG-CLM-PHOTO-HASH": {
+    "BUG-CLM-VAT-INVOICE-PROFIT": {
       "agent": "ChatGPT",
       "branch": "feature/insurance-claims",
       "paths": [
-        "supabase/migrations/20261222_insurance_claims.sql",
-        "cloud_schema_supabase.sql",
-        "tests/claims-sql.test.mjs",
+        "shared/claims/model.cjs",
         "shared/claims/service.cjs",
-        "tests/claims-service.test.cjs",
-        "tests/claims-pwa.test.mjs",
-        "shared/claims/documents.cjs",
-        "electron/cloud-sync.cjs",
-        "electron/claims.cjs",
-        "src/platform/pwa-claims.mjs"
+        "src/claims/ClaimSettlement.jsx",
+        "tests/claims-model.test.mjs",
+        "tests/claims-service.test.cjs"
       ],
-      "expires": "2026-12-22T20:24:42.840Z"
+      "expires": "2026-12-22T20:26:34.167Z"
     }
   },
   "history": [
@@ -7099,6 +7095,20 @@
       "agent": "ChatGPT",
       "id": "BUG-CLM-PHOTO-HASH",
       "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql tests/claims-sql.test.mjs shared/claims/service.cjs tests/claims-service.test.cjs tests/claims-pwa.test.mjs shared/claims/documents.cjs electron/cloud-sync.cjs electron/claims.cjs src/platform/pwa-claims.mjs"
+    },
+    {
+      "at": "2026-12-22T19:56:34.167Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-PHOTO-HASH",
+      "detail": "PR #98: validation on signed snapshot matches current photo metadata/hash and existence of private object; deny object overwrite also before signing; snapshot captures only photos actually printed. PC/PWA PDF verify bytes against snapshot and refuse missing/changed pictures. SQL regressions missing object, changed hash, prior deletion/restore and object replacement, plus service regression. 68/68 targeted green. Actual test Supabase Storage API, concurrent transactions/browser PDF still require independent review. Successor RV-CLM-01."
+    },
+    {
+      "at": "2026-12-22T19:56:34.167Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-VAT-INVOICE-PROFIT",
+      "detail": "feature/insurance-claims shared/claims/model.cjs shared/claims/service.cjs src/claims/ClaimSettlement.jsx tests/claims-model.test.mjs tests/claims-service.test.cjs"
     }
   ]
 }
