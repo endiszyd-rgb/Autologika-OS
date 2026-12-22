@@ -3122,7 +3122,7 @@
         "scripts/claims-pwa-smoke.cjs",
         "tests/claims-service.test.cjs"
       ],
-      "expires": "2026-12-22T16:40:26.247Z"
+      "expires": "2026-12-22T16:47:08.639Z"
     }
   },
   "history": [
@@ -6585,6 +6585,13 @@
     },
     {
       "at": "2026-12-22T16:10:26.247Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "CLM-03",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-22T16:17:08.639Z",
       "action": "renew",
       "agent": "Claude",
       "id": "CLM-03",
