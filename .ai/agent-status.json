@@ -3370,7 +3370,7 @@
       "title": "Szkody: przesyłanie niezmiennych zdjęć bez upsert",
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "predecessor": "BUG-CLM-PHOTO-HASH",
       "priority": "P0",
       "branch": "feature/insurance-claims",
@@ -3391,21 +3391,7 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {
-    "BUG-CLM-IMMUTABLE-UPLOAD": {
-      "agent": "Claude",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "electron/cloud-sync.cjs",
-        "src/platform/pwa-client.js",
-        "src/platform/pwa-claims.mjs",
-        "tests/cloud-sync.test.cjs",
-        "tests/claims-pwa.test.mjs",
-        "tests/fixtures/pwa-cloud.mjs"
-      ],
-      "expires": "2026-12-22T20:38:24.701Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7227,6 +7213,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-IMMUTABLE-UPLOAD",
       "detail": ""
+    },
+    {
+      "at": "2026-12-22T20:11:11.356Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CLM-IMMUTABLE-UPLOAD",
+      "detail": "PR #98 (szkic) a9f8d6741076267e7e7b798379aa00e3ad67fcf2. x-upsert=false tylko dla claim-files na PC i PWA; ponowienie porównuje SHA; order-files bez zmian. npm test 321 CJS + 567 MJS, claims-ui-smoke, claims-pwa-smoke ios i android, CI zielone. Zawiera też BUG-CLM-OFFLINE-MERGE (7d6592e). Niesprawdzone: prawdziwe Storage API i fizyczne urządzenia. Następca RV-CLM-01."
     }
   ]
 }
