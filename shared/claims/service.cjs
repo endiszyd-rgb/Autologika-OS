@@ -44,6 +44,17 @@ async function sha256(value){const bytes=typeof value==='string'?new TextEncoder
 
 function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
  const S={}
+ // Serializujemy operacje dokumentu w obrębie jednej usługi. Dwa kliknięcia
+ // podpisu nie mogą bazować na tej samej starej liście podpisów.
+ const documentLocks=new Map()
+ const withDocumentLock=(id,fn)=>{
+  if(id==null)return fn()
+  const key=String(id),previous=documentLocks.get(key)||Promise.resolve()
+  const task=previous.catch(()=>{}).then(fn)
+  documentLocks.set(key,task)
+  return task.finally(()=>{if(documentLocks.get(key)===task)documentLocks.delete(key)})
+ }
+ const hasSignature=doc=>!!(doc?.content_hash||doc?.signatures?.length)
  const event=(claimId,event_type,title,details='')=>({entity:'claim_events',data:{claim_id:claimId,event_type,title,details:M.text(details).slice(0,2000),created_at:now()}})
  const need=async(entity,id,label)=>{const row=await store.get(entity,id);if(!row)throw new Error(`${label} już nie istnieje. Odśwież widok.`);return row}
  const claimOf=id=>need('insurance_claims',id,'Szkoda')
@@ -222,20 +233,23 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
  S.findings=async({id})=>analyzeClaim(await S.get({id}),{today:M.localDay(new Date(now()))})
  S.decideFinding=async({id,findingId,status})=>{const c=await openClaim(id),map={...(c.finding_decisions||{})};if(status)map[findingId]={status:choice(status,{CONFIRMED:1,REJECTED:1},'Decyzja'),at:now()};else delete map[findingId];await store.commit([{entity:'insurance_claims',id,data:{finding_decisions_json:JSON.stringify(map)}}]);return S.findings({id})}
  S.draftDocument=async({claimId,type})=>{const detail=await S.get({id:claimId}),settings=await S.settings();return D.createDraft(type,detail,settings,{now:new Date(now()),findings:analyzeClaim(detail)})}
- S.saveDocument=async({claimId,id=null,data})=>{
+ S.saveDocument=async({claimId,id=null,data})=>withDocumentLock(id,async()=>{
   await openClaim(claimId);if(!D.DOCUMENTS[data.type])throw new Error('Nieznany rodzaj dokumentu.');const body=M.text(data.body).slice(0,60000),title=M.text(data.title).slice(0,200)||D.DOCUMENTS[data.type].title;if(!body)throw new Error('Dokument jest pusty.')
-  if(id&&(await need('claim_documents',id,'Dokument')).signatures?.length)throw new Error('Podpisanego dokumentu nie można zmienić. Utwórz nowy.')
+  if(id&&hasSignature(await need('claim_documents',id,'Dokument')))throw new Error('Podpisanego dokumentu nie można zmienić. Utwórz nowy.')
   return one([{entity:'claim_documents',id,data:id?{title,body}:{claim_id:claimId,type:data.type,title,body,status:'DRAFT',signatures_json:'[]',created_at:now()}},...(id?[]:[event(claimId,'DOCUMENT','Utworzono dokument',title)])])
- }
- S.signDocument=async({id,role,name,strokes})=>{
-  const doc=await need('claim_documents',id,'Dokument'),def=D.DOCUMENTS[doc.type];await openClaim(doc.claim_id);if(!def.signers.includes(role))throw new Error('Ten dokument nie przewiduje takiego podpisu.');if((doc.signatures||[]).some(s=>s.role===role))throw new Error('Ten podpis jest już złożony.')
+ })
+ S.signDocument=async({id,role,name,strokes})=>withDocumentLock(id,async()=>{
+  const doc=await need('claim_documents',id,'Dokument'),def=D.DOCUMENTS[doc.type];await openClaim(doc.claim_id);if(!def?.signers.includes(role))throw new Error('Ten dokument nie przewiduje takiego podpisu.')
   const who=M.text(name).slice(0,120);if(!who)throw new Error('Wpisz imię i nazwisko podpisującego.')
   const clean=(Array.isArray(strokes)?strokes:[]).slice(0,200).map(s=>(Array.isArray(s)?s:[]).slice(0,2000).map(p=>[M.round(p?.[0]),M.round(p?.[1])]).filter(([x,y])=>x>=0&&x<=620&&y>=0&&y<=170)).filter(s=>s.length>1);if(clean.reduce((n,s)=>n+s.length,0)<8)throw new Error('Podpis jest zbyt krótki. Podpisz się w polu.')
   const snapshot=doc.snapshot_json||D.documentSnapshot(doc,await S.get({id:doc.claim_id}),await S.settings()),hash=await sha256(D.signedPayload(doc,snapshot));if(doc.content_hash&&doc.content_hash!==hash)throw new Error('Treść dokumentu nie zgadza się z pierwszym podpisem.')
+  const existing=(doc.signatures||[]).find(s=>s.role===role)
+  if(existing){if(existing.name===who&&JSON.stringify(existing.strokes)===JSON.stringify(clean))return doc;throw new Error('Ten podpis jest już złożony.')}
+  if(doc.content_hash&&!doc.signatures?.length)throw new Error('Brakuje wcześniejszego podpisu. Nie zmieniam podpisanego dokumentu.')
   const signatures=[...(doc.signatures||[]),{role,name:who,at:now(),strokes:clean}]
   return one([{entity:'claim_documents',id,data:{signatures_json:JSON.stringify(signatures),snapshot_json:snapshot,content_hash:hash,status:def.signers.every(r=>signatures.some(s=>s.role===r))?'SIGNED':'PARTIAL'}},event(doc.claim_id,'SIGNATURE',`Podpisano: ${doc.title}`,`${who} (${role}) · SHA-256 ${hash.slice(0,16)}…`)])
- }
- S.removeDocument=async({id})=>{const doc=await need('claim_documents',id,'Dokument');await openClaim(doc.claim_id);if(doc.signatures?.length)throw new Error('Podpisany dokument zostaje w aktach szkody.');await store.commit([{entity:'claim_documents',id,remove:true},event(doc.claim_id,'DOCUMENT','Usunięto szkic dokumentu',doc.title)]);return true}
+ })
+ S.removeDocument=async({id})=>withDocumentLock(id,async()=>{const doc=await need('claim_documents',id,'Dokument');await openClaim(doc.claim_id);if(hasSignature(doc))throw new Error('Podpisany dokument zostaje w aktach szkody.');await store.commit([{entity:'claim_documents',id,remove:true},event(doc.claim_id,'DOCUMENT','Usunięto szkic dokumentu',doc.title)]);return true})
  // imageFor(plik) zwraca data URI albo adres podpisany; brak obrazu jest widoczny w raporcie.
  S.renderDocument=async({id,imageFor,logo=''})=>{const doc=await need('claim_documents',id,'Dokument');if(doc.content_hash&&await sha256(D.signedPayload(doc,doc.snapshot_json))!==doc.content_hash)throw new Error('Suma kontrolna podpisanego dokumentu jest niezgodna. Nie generuję PDF.');const src=D.printSource(doc,await S.get({id:doc.claim_id}),await S.settings()),images={};if(D.DOCUMENTS[doc.type]?.photos)for(const f of src.detail.files){if(!/^image\//.test(f.mime||'')||f.stage==='DOKUMENT')continue;try{images[f.id]=await imageFor(f.live_id===undefined?f.id:f.live_id)}catch{}}return{html:D.documentHtml({doc,...src,images,logo}),title:doc.title,claimNo:src.detail.claim.claim_no||'bez-numeru'}}
  return S
@@ -252,3 +266,4 @@ async function purgeDeletedFiles({request,workshopId,bucket='claim-files',now=Da
  return due.length
 }
 module.exports={createClaimsService,CLAIM_ENTITIES,SETTINGS_KEY,FILE_GRACE_DAYS,purgeDeletedFiles,sha256}
+

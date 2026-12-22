@@ -38,3 +38,16 @@ test('sprzątanie: tylko pliki usunięte ponad 30 dni temu, potem rekord bez śc
  const request=async(route,{method,body}={})=>{calls.push([method,decodeURIComponent(route),body&&JSON.parse(body)]);return method==='GET'?[{cloud_id:'f1',payload:{claim_cloud_id:'c1',storage_path:'w/c1/f1.jpg'}}]:null}
  assert.equal(await service.purgeDeletedFiles({request,workshopId:'w',now}),1);assert.deepEqual(calls.map(c=>c[0]),['GET','DELETE','PATCH']);assert.match(calls[0][1],/deleted_at=lt\.2026-12-01T00:00:00\.000Z/);assert.match(calls[0][1],/payload->>storage_path=not\.is\.null/);assert.deepEqual(calls[1][2],{prefixes:['w/c1/f1.jpg']});assert.deepEqual(calls[2][2],{payload:{claim_cloud_id:'c1',storage_path:null}})
 })
+
+
+test('PWA: równoczesne podpisy dwóch ról i ponowienie nie usuwają poprzedniego podpisu',async()=>{
+ const cloud=await PwaCloudClient(),order=await cloud.seed(),{api}=createPwaClaims(cloud,{getOrder:async id=>({...await cloud.get('orders',id),total:0,cost:0}),shareFile:async()=>{}})
+ const c=await api.create({data:{order_id:order.id}}),doc=await api.saveDocument({claimId:c.id,data:await api.draftDocument({claimId:c.id,type:'CESJA'})})
+ const strokes=[Array.from({length:12},(_,i)=>[i*10,20+i])]
+ const first={id:doc.id,role:'Cedent',name:'A',strokes},second={id:doc.id,role:'Cesjonariusz',name:'B',strokes}
+ await Promise.all([api.signDocument(first),api.signDocument(second)])
+ const row=cloud.raw('claim_documents')[0].payload
+ assert.equal(row.status,'SIGNED');assert.deepEqual(JSON.parse(row.signatures_json).map(s=>s.role),['Cedent','Cesjonariusz'])
+ assert.equal((await api.signDocument(first)).signatures.length,2)
+ await assert.rejects(api.signDocument({...first,name:'Inny'}),/już złożony/)
+})

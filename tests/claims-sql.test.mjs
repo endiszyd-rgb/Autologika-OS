@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {PGlite} from '@electric-sql/pglite'
 const read=path=>readFile(new URL(path,import.meta.url),'utf8')
+const signEntry=role=>({role,name:'Test',at:'2026-12-01T10:00:00Z',strokes:[Array.from({length:8},(_,i)=>[i*5,i*3])]})
 
 const SCHEMA=`create role anon;create role authenticated;create schema auth;create schema storage;
    create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
@@ -28,8 +29,20 @@ test('migracja szkód: prywatny zasobnik, RLS, walidacja i dziennik zmian',async
   await assert.rejects(put('claim_damages','d1',{zone:'MASKA'}),/powiazania/)
   await assert.rejects(put('claim_files','f1',{claim_cloud_id:'c1',storage_path:`${b}/c1/x.jpg`}),/nalezec/)
   await put('claim_files','f1',{claim_cloud_id:'c1',storage_path:`${a}/c1/x.jpg`})
-  await put('claim_documents','doc',{claim_cloud_id:'c1',title:'Cesja',body:'A',content_hash:'h',snapshot_json:'{}'});await put('claim_documents','doc',{claim_cloud_id:'c1',title:'Cesja',body:'A',content_hash:'h',snapshot_json:'{}',signatures_json:'[1,2]'})
-  await assert.rejects(put('claim_documents','doc',{claim_cloud_id:'c1',title:'Cesja',body:'B',content_hash:'h',snapshot_json:'{}'}),/niezmienny/)
+  const doc={claim_cloud_id:'c1',type:'CESJA',title:'Cesja',body:'A',status:'DRAFT',signatures_json:'[]'},sign1=signEntry('Cedent'),sign2=signEntry('Cesjonariusz')
+  await put('claim_documents','doc',doc)
+  const part={...doc,status:'PARTIAL',content_hash:'h',snapshot_json:'{}',signatures_json:JSON.stringify([sign1])}
+  await put('claim_documents','doc',part)
+  const signed={...part,status:'SIGNED',signatures_json:JSON.stringify([sign1,sign2])}
+  await put('claim_documents','doc',signed);await put('claim_documents','doc',signed)
+  await assert.rejects(put('claim_documents','doc',{...signed,body:'B'}),/niezmienny/)
+  await assert.rejects(put('claim_documents','doc',{...signed,status:'DRAFT',signatures_json:'[]'}),/zachowac podpis/)
+  await assert.rejects(put('claim_documents','doc',part),/istniejacego podpisu/)
+  await assert.rejects(put('claim_documents','doc',{...signed,signatures_json:JSON.stringify([{...sign1,name:'Inny'},sign2])}),/istniejacego podpisu/)
+  await assert.rejects(put('claim_documents','doc',{...signed,signatures_json:JSON.stringify([sign1,sign1])}),/powtorzony podpis/)
+  await assert.rejects(put('claim_documents','doc',{...signed,status:'PARTIAL'}),/status podpisu/)
+  await assert.rejects(put('claim_documents','doc',{...part,status:'SIGNED'}),/status podpisu/)
+  await assert.rejects(put('claim_documents','doc',{...doc,type:'ODBIOR',status:'SIGNED',content_hash:'h',snapshot_json:'{}',signatures_json:JSON.stringify([signEntry('Upoważniający')])}),/niezmienny/)
   await db.query('insert into sync_records(workshop_id,entity_type,cloud_id,payload) values($1,$2,$3,$4)',[a,'orders','o1','{}']) // inne moduły bez zmian
   const log=(await db.query('select entity_type,action,changed_fields,claim_cloud_id from claim_audit_log order by id')).rows
   assert.deepEqual(log.slice(0,2).map(r=>[r.action,r.changed_fields]),[['INSERT',[]],['UPDATE',['status']]]);assert.ok(log.every(r=>r.claim_cloud_id==='c1'));assert.ok(!JSON.stringify(log).includes('Jan Testowy'))
@@ -47,7 +60,7 @@ test('podpis chroni zdjęcia w chmurze: usunięcie, podmiana i wyścig w obu kol
   // Dokładnie taki zapis, jaki wysyła PC i PWA: upsert całego rekordu z polem deleted_at.
   const put=(type,id,payload,{deleted=null,at='2026-12-01T10:00:00Z'}={})=>db.query('insert into sync_records(workshop_id,entity_type,cloud_id,payload,updated_at,deleted_at,device_id) values($1,$2,$3,$4,$5,$6,$7) on conflict(workshop_id,entity_type,cloud_id) do update set payload=excluded.payload,updated_at=excluded.updated_at,deleted_at=excluded.deleted_at',[a,type,id,JSON.stringify(payload),at,deleted,'test'])
   const row=async id=>(await db.query('select * from sync_records where cloud_id=$1',[id])).rows[0],path=id=>`${a}/c1/${id}-foto.jpg`,file=(id,x={})=>({claim_cloud_id:'c1',stage:'PRZED',mime:'image/jpeg',sha256:'s-'+id,storage_path:path(id),...x})
-  const sign=(id,files)=>put('claim_documents',id,{claim_cloud_id:'c1',type:'RAPORT',title:'R',body:'B',content_hash:'h-'+id,snapshot_json:JSON.stringify({files:files.map(cloud_id=>({cloud_id}))})})
+  const sign=(id,files)=>put('claim_documents',id,{claim_cloud_id:'c1',type:'RAPORT',title:'R',body:'B',content_hash:'h-'+id,status:'SIGNED',signatures_json:JSON.stringify([signEntry('Warsztat')]),snapshot_json:JSON.stringify({files:files.map(cloud_id=>({cloud_id}))})})
   const drop=async name=>(await db.query("delete from storage.objects where bucket_id='claim-files' and name=$1 returning name",[name])).rows.length,add=name=>db.query("insert into storage.objects(bucket_id,name) values('claim-files',$1)",[name])
   await put('insurance_claims','c1',{kind:'OC',status:'NAPRAWA'});for(const id of ['f1','f2','f3']){await put('claim_files',id,file(id));await add(path(id))}
   await sign('d1',['f1'])
@@ -68,8 +81,9 @@ test('podpis chroni zdjęcia w chmurze: usunięcie, podmiana i wyścig w obu kol
   await put('claim_files','f3',file('f3'),{deleted:now});assert.ok((await row('f3')).deleted_at);assert.equal(await drop(path('f3')),0)
   await db.query("update sync_records set deleted_at=now()-interval '31 days' where cloud_id='f3'");assert.equal(await drop(path('f3')),1)
   // 6. Nieczytelna migawka chroni wszystkie pliki szkody, obce konto nic nie widzi, administrator może usunąć całość.
-  await put('claim_files','f4',file('f4'));await put('claim_documents','d3',{claim_cloud_id:'c1',content_hash:'h',snapshot_json:'{uszkodzone'});await put('claim_files','f4',file('f4'),{deleted:now});assert.equal((await row('f4')).deleted_at,null)
+  await put('claim_files','f4',file('f4'));await put('claim_documents','d3',{claim_cloud_id:'c1',type:'RAPORT',status:'SIGNED',signatures_json:JSON.stringify([signEntry('Warsztat')]),content_hash:'h',snapshot_json:'{uszkodzone'});await put('claim_files','f4',file('f4'),{deleted:now});assert.equal((await row('f4')).deleted_at,null)
   await as(b);assert.equal(await drop(path('f1')),0);assert.equal((await db.query("update sync_records set deleted_at=now() returning id")).rows.length,0)
   await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub','',false)");await db.query('delete from sync_records where workshop_id=$1',[a]);assert.equal((await db.query('select count(*)::int n from sync_records')).rows[0].n,0)
  }finally{await db.close()}
 })
+

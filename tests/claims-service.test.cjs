@@ -100,3 +100,30 @@ test('typ nadwozia: zapis w szkodzie, kontrola wartości, uzupełnienie starszej
  await assert.rejects(S.update({id:c.id,data:{body_type:'RAKIETA'}}),/nadwozia/)
  db.exec('ALTER TABLE insurance_claims DROP COLUMN body_type');require('../electron/claims-schema.cjs').migrateSchemaV19(db);assert.equal(db.prepare('SELECT claim_no,body_type FROM insurance_claims WHERE id=?').get(c.id).claim_no,'BODY-1')
 })
+
+
+test('równoczesne podpisy dwóch ról zachowują oba podpisy, a ponowienie jest idempotentne',async()=>{
+ const {S,db}=setup(),c=await S.create({data:{order_id:1}}),doc=await S.saveDocument({claimId:c.id,data:await S.draftDocument({claimId:c.id,type:'CESJA'})})
+ const strokes=[Array.from({length:12},(_,i)=>[i*10,20+i])]
+ const first={id:doc.id,role:'Cedent',name:'A',strokes},second={id:doc.id,role:'Cesjonariusz',name:'B',strokes}
+ await Promise.all([S.signDocument(first),S.signDocument(second)])
+ const signed=(await S.get({id:c.id})).documents.find(d=>d.id===doc.id)
+ assert.equal(signed.status,'SIGNED');assert.deepEqual(signed.signatures.map(s=>s.role),['Cedent','Cesjonariusz'])
+ const retried=await S.signDocument(first);assert.deepEqual(retried.signatures,signed.signatures)
+ await assert.rejects(S.signDocument({...first,name:'Inny'}),/już złożony/)
+ db.prepare("UPDATE claim_documents SET signatures_json='[]' WHERE id=?").run(doc.id)
+ await assert.rejects(S.removeDocument({id:doc.id}),/zostaje/)
+ await assert.rejects(S.saveDocument({claimId:c.id,id:doc.id,data:{type:'CESJA',title:'A',body:'B'}}),/nie można zmienić/)
+})
+
+test('PC: konflikt pobrania podpisów nie zastępuje ważnego podpisu brakującą wersją',async()=>{
+ const {S,db}=setup(),c=await S.create({data:{order_id:1}}),doc=await S.saveDocument({claimId:c.id,data:await S.draftDocument({claimId:c.id,type:'CESJA'})})
+ const signed=await S.signDocument({id:doc.id,role:'Cedent',name:'A',strokes:[Array.from({length:12},(_,i)=>[i*10,20+i])]})
+ const row=db.prepare('SELECT * FROM claim_documents WHERE id=?').get(doc.id),payload=claimsSync.claimPayload(db,'claim_documents',row)
+ const {applyPayload}=require('../electron/cloud-sync.cjs')._testing
+ assert.equal(claimsSync.preservesSignatures(row,{...row,signatures_json:'[]'}),false)
+ applyPayload(db,'claim_documents',row.cloud_id,{...payload,signatures_json:'[]',status:'DRAFT'},'2030-01-01T00:00:00.000Z')
+ assert.equal(db.prepare('SELECT signatures_json FROM claim_documents WHERE id=?').get(doc.id).signatures_json,row.signatures_json)
+ assert.match(db.prepare("SELECT last_error FROM sync_queue WHERE entity_type='claim_documents' AND row_id=?").get(doc.id).last_error,/Konflikt podpisów/)
+ assert.equal(claimsSync.preservesSignatures(row,{...row,signatures_json:JSON.stringify([...signed.signatures,{role:'Cesjonariusz',name:'B'}]),status:'SIGNED'}),true)
+})

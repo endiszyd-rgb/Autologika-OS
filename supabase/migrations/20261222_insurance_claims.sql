@@ -40,7 +40,27 @@ create or replace function public.is_claim_entity(p_entity text) returns boolean
   select p_entity in ('insurers','insurance_claims','claim_damages','claim_estimates','claim_estimate_items','claim_files','claim_messages','claim_documents','claim_payments','claim_invoices','claim_events')
 $$;
 
+-- Role podpisow sa zgodne z shared/claims/documents.cjs. Nie dopuszczamy podpisu
+-- poza wzorem, cofania statusu ani zastapienia juz zapisanego podpisu.
+create or replace function public.claim_document_signers(p_type text) returns text[] language sql immutable set search_path='' as $$
+ select case p_type
+  when 'ZLECENIE' then array['Zleceniodawca']
+  when 'PRZYJECIE' then array['Przekazujący pojazd','Przyjmujący']
+  when 'CESJA' then array['Cedent','Cesjonariusz']
+  when 'PELNOMOCNICTWO' then array['Mocodawca']
+  when 'ODBIOR' then array['Upoważniający']
+  when 'VAT' then array['Oświadczający']
+  when 'OGLEDZINY' then array['Wnioskujący']
+  when 'DODATKOWE' then array['Warsztat','Rzeczoznawca']
+  when 'ODWOLANIE' then array['Składający odwołanie']
+  when 'WEZWANIE' then array['Wierzyciel']
+  when 'WYDANIE' then array['Odbierający pojazd','Wydający']
+  when 'RAPORT' then array['Warsztat']
+  else array[]::text[] end
+$$;
+
 create or replace function public.validate_claim_record() returns trigger language plpgsql set search_path='' as $$
+declare new_signs jsonb; old_signs jsonb; allowed text[]; expected_status text;
 begin
   if new.deleted_at is not null then return new; end if;
   if new.entity_type='insurance_claims' then
@@ -50,10 +70,36 @@ begin
     raise exception 'Rekord szkody bez powiazania ze szkoda';
   end if;
   if new.entity_type='claim_files' and coalesce(new.payload->>'storage_path','')<>'' and split_part(new.payload->>'storage_path','/',1)<>new.workshop_id::text then raise exception 'Plik musi nalezec do tego warsztatu'; end if;
-  -- Tresc podpisanego dokumentu jest niezmienna; mozna dodac kolejny podpis.
-  if tg_op='UPDATE' and new.entity_type='claim_documents' and coalesce(old.payload->>'content_hash','')<>'' and
-     (new.payload->>'content_hash' is distinct from old.payload->>'content_hash' or new.payload->>'body' is distinct from old.payload->>'body' or new.payload->>'title' is distinct from old.payload->>'title' or new.payload->>'snapshot_json' is distinct from old.payload->>'snapshot_json')
-  then raise exception 'Podpisany dokument jest niezmienny'; end if;
+  if new.entity_type='claim_documents' then
+    -- Sprawdzamy takze pierwszy zapis, w tym INSERT poprzedzajacy ON CONFLICT.
+    new_signs:=coalesce(new.payload->>'signatures_json','[]')::jsonb;
+    if jsonb_typeof(new_signs) is distinct from 'array' then raise exception 'Nieprawidlowa lista podpisow'; end if;
+    allowed:=public.claim_document_signers(new.payload->>'type');
+    if exists(select 1 from jsonb_array_elements(new_signs) x where jsonb_typeof(x) is distinct from 'object'
+      or coalesce(x->>'role','')='' or not (x->>'role'=any(allowed))
+      or coalesce(x->>'name','')='' or coalesce(x->>'at','')=''
+      or jsonb_typeof(x->'strokes') is distinct from 'array')
+      or (select count(distinct x->>'role') from jsonb_array_elements(new_signs) x)<>jsonb_array_length(new_signs)
+    then raise exception 'Nieprawidlowy lub powtorzony podpis dokumentu'; end if;
+    if jsonb_array_length(new_signs)>0 then
+      if coalesce(new.payload->>'content_hash','')='' or coalesce(new.payload->>'snapshot_json','')='' then raise exception 'Brak sumy lub migawki podpisanego dokumentu'; end if;
+      expected_status:=case when jsonb_array_length(new_signs)=cardinality(allowed) then 'SIGNED' else 'PARTIAL' end;
+    else
+      if coalesce(new.payload->>'content_hash','')<>'' then raise exception 'Podpisany dokument musi zachowac podpis'; end if;
+      expected_status:='DRAFT';
+    end if;
+    if coalesce(new.payload->>'status','') is distinct from expected_status then raise exception 'Nieprawidlowy status podpisu'; end if;
+    if tg_op='UPDATE' and coalesce(old.payload->>'content_hash','')<>'' then
+      if new.payload->>'content_hash' is distinct from old.payload->>'content_hash' or new.payload->>'body' is distinct from old.payload->>'body'
+        or new.payload->>'title' is distinct from old.payload->>'title' or new.payload->>'snapshot_json' is distinct from old.payload->>'snapshot_json'
+        or new.payload->>'type' is distinct from old.payload->>'type'
+      then raise exception 'Podpisany dokument jest niezmienny'; end if;
+      old_signs:=coalesce(old.payload->>'signatures_json','[]')::jsonb;
+      if jsonb_typeof(old_signs) is distinct from 'array' then raise exception 'Nieprawidlowa poprzednia lista podpisow'; end if;
+      if exists(select 1 from jsonb_array_elements(old_signs) o where not exists(select 1 from jsonb_array_elements(new_signs) n where n=o))
+      then raise exception 'Nie mozna usunac ani zmienic istniejacego podpisu'; end if;
+    end if;
+  end if;
   return new;
 end $$;
 drop trigger if exists validate_claim_record_trigger on public.sync_records;
@@ -162,3 +208,4 @@ create or replace function public.claim_object_removable(p_name text) returns bo
 $$;
 create policy "claim_files_owner_update" on storage.objects for update to authenticated using(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text and not public.claim_object_signed(name)) with check(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text and not public.claim_object_signed(name));
 create policy "claim_files_owner_delete" on storage.objects for delete to authenticated using(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text and public.claim_object_removable(name));
+

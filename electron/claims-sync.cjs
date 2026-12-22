@@ -38,5 +38,26 @@ function requeueSigned(db,table,row,remoteUpdated){
  db.prepare('DELETE FROM sync_queue WHERE entity_type=? AND row_id=?').run(table,row.id)
  db.prepare("INSERT INTO sync_queue(entity_type,row_id,cloud_id,operation) VALUES (?,?,?,'UPSERT')").run(table,row.id,row.cloud_id)
 }
+// Cloud moze dostac konkurencyjny podpis z innego urzadzenia. Nie zamieniaj
+// lokalnego podpisanego dokumentu na wersje bez wszystkich lokalnych podpisow.
+const SIGNATURE_CONFLICT='Konflikt podpisów dokumentu szkody. Lokalny dokument pozostaje zapisany; sprawdź wersje przed ponowną synchronizacją.'
+const canonical=value=>value&&typeof value==='object'?(Array.isArray(value)?value.map(canonical):Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])]))):value
+const signatureKey=value=>JSON.stringify(canonical(value))
+function preservesSignatures(local,incoming){
+ if(!local?.content_hash)return true
+ if(!incoming||['type','title','body','content_hash','snapshot_json','claim_id'].some(k=>String(local[k]??'')!==String(incoming[k]??'')))return false
+ try{
+  const parse=v=>Array.isArray(v)?v:JSON.parse(v||'[]')
+  const old=parse(local.signatures_json),next=parse(incoming.signatures_json)
+  if(!Array.isArray(old)||!old.length||!Array.isArray(next))return false
+  const keys=new Set(next.map(signatureKey))
+  return old.every(s=>keys.has(signatureKey(s)))&&(local.status!=='SIGNED'||incoming.status==='SIGNED')
+ }catch{return false}
+}
+function holdSignatureConflict(db,row,remoteUpdated){
+ requeueSigned(db,'claim_documents',row,remoteUpdated)
+ db.prepare("UPDATE sync_queue SET last_error=? WHERE entity_type='claim_documents' AND row_id=?").run(SIGNATURE_CONFLICT,row.id)
+}
 const isMissingBucket=error=>/bucket not found|"statusCode":\s*"?404"?.*bucket/i.test(String(error?.message||error||''))
-module.exports={BUCKET,LINKS,CLAIM_TABLES,isClaimTable,claimPayload,claimColumns,keptBySignature,requeueSigned,isMissingBucket}
+module.exports={BUCKET,LINKS,CLAIM_TABLES,isClaimTable,claimPayload,claimColumns,keptBySignature,requeueSigned,isMissingBucket,preservesSignatures,holdSignatureConflict,SIGNATURE_CONFLICT}
+
