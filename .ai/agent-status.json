@@ -3096,7 +3096,7 @@
       "title": "Szkody: bogatszy wygląd (pulpit, karta szkody, schemat auta)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "CLM-01",
       "branch": "feature/insurance-claims",
@@ -3111,7 +3111,20 @@
       "acceptance": "claims-ui-smoke, claims-pwa-smoke, test:layout i npm test zielone; zrzuty PC i telefon."
     }
   },
-  "claims": {},
+  "claims": {
+    "CLM-03": {
+      "agent": "Claude",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "src/claims",
+        "shared/claims/service.cjs",
+        "scripts/claims-ui-smoke.cjs",
+        "scripts/claims-pwa-smoke.cjs",
+        "tests/claims-service.test.cjs"
+      ],
+      "expires": "2026-12-22T16:27:24.729Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6555,6 +6568,13 @@
       "agent": "Claude",
       "id": "CLM-03",
       "detail": "rozszerzam zakres o shared/claims/service.cjs (strefy uszkodzeń na liście)"
+    },
+    {
+      "at": "2026-12-22T15:57:24.729Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "CLM-03",
+      "detail": "feature/insurance-claims src/claims shared/claims/service.cjs scripts/claims-ui-smoke.cjs scripts/claims-pwa-smoke.cjs tests/claims-service.test.cjs"
     }
   ]
 }
