@@ -3029,7 +3029,7 @@
       "title": "Szkody komunikacyjne OC/AC — moduł likwidacji szkód (P0–P2 + podstawa P3/P4)",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "branch": "feature/insurance-claims",
       "pr": null,
@@ -3046,7 +3046,39 @@
       "acceptance": "npm test, vite build, test:layout i test:ui zielone; migracja 18→19 zachowuje dane; RLS i prywatny zasobnik sprawdzone w PGlite; osobny PR bez merge."
     }
   },
-  "claims": {},
+  "claims": {
+    "CLM-01": {
+      "agent": "Claude",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "src/claims",
+        "src/main.jsx",
+        "src/ui.jsx",
+        "src/settings-screen.jsx",
+        "electron/claims",
+        "electron/claims.cjs",
+        "electron/claims-schema.cjs",
+        "electron/claims-sync.cjs",
+        "electron/db.cjs",
+        "electron/main.cjs",
+        "electron/preload.cjs",
+        "electron/cloud-sync.cjs",
+        "shared/claims",
+        "src/platform/pwa-claims.mjs",
+        "src/platform/pwa-api.js",
+        "src/platform/pwa-identifiers.mjs",
+        "src/platform/pwa-client.js",
+        "src/attention-center.mjs",
+        "supabase/migrations/20261222_insurance_claims.sql",
+        "cloud_schema_supabase.sql",
+        "scripts/ui-layout-audit.cjs",
+        "scripts/ui-preview.cjs",
+        "scripts/audit-ui-connections.cjs",
+        "tests"
+      ],
+      "expires": "2026-12-22T15:04:32.409Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -6427,6 +6459,13 @@
       "agent": "Claude",
       "id": "CLM-01",
       "detail": "Zadanie zlecone przez właściciela; CLM-01"
+    },
+    {
+      "at": "2026-12-22T14:34:32.409Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "CLM-01",
+      "detail": "feature/insurance-claims src/claims src/main.jsx src/ui.jsx src/settings-screen.jsx electron/claims electron/claims.cjs electron/claims-schema.cjs electron/claims-sync.cjs electron/db.cjs electron/main.cjs electron/preload.cjs electron/cloud-sync.cjs shared/claims src/platform/pwa-claims.mjs src/platform/pwa-api.js src/platform/pwa-identifiers.mjs src/platform/pwa-client.js src/attention-center.mjs supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql scripts/ui-layout-audit.cjs scripts/ui-preview.cjs scripts/audit-ui-connections.cjs tests"
     }
   ]
 }
