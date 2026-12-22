@@ -3205,6 +3205,28 @@
       ],
       "scope": "Niezależna recenzja PR #99 na f70cd85: sprawdź układ historii pojazdu przy 390/430/1100/1500 px i długich opisach, 42+ pozycjach; sprawdź rzeczywisty zapis PDF w wersji Electron (pełna historia, poprawne daty wizyt, polskie znaki, podziały stron, tylko dane pojazdu, bez cen/kontaktów), podgląd/druk PWA Safari i Chrome, zamknięcie/anulowanie i ponowne otwarcie; weryfikacja zgodności z danymi SQLite/Supabase bez produkcyjnych zmian. Fizyczny iPhone/Android jeśli dostępny, inaczej jawny blocker. Niezależny review, bez automatycznego merge.",
       "acceptance": "Dowody testów i ustalenia w STATE; porównanie PDF z 42+ pozycjami, brak przepełnienia w wąskich widokach, brak cen/danych kontaktowych, poprawny zakres dat/statusów; wszelkie wykryte wady jako BUG. Fizyczne urządzenia i faktyczne drukowanie wyraźnie oznaczone jako sprawdzone/niezweryfikowane. Bez wydania przed zgodą użytkownika."
+    },
+    "BUG-CLM-SIGNED-CLOUD": {
+      "title": "Blokada usuwania i podmiany zdjęć podpisanych dokumentów w chmurze i synchronizacji",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "BUG-CLM-SIGNED-PHOTO",
+      "branch": "feature/insurance-claims",
+      "pr": "#98",
+      "depends": [],
+      "paths": [
+        "supabase/migrations/20261222_insurance_claims.sql",
+        "cloud_schema_supabase.sql",
+        "shared/claims/service.cjs",
+        "electron/cloud-sync.cjs",
+        "electron/claims-sync.cjs",
+        "src/platform/pwa-claims.mjs",
+        "tests"
+      ],
+      "scope": "Zgoda Andreasa 2026-12-22 19:59. Bez merge, bez produkcyjnego Supabase.",
+      "acceptance": "Testy PGlite: usunięcie, podmiana, wyścig usunięcia z podpisem w obu kolejnościach; test PC; npm test zielone."
     }
   },
   "claims": {},
