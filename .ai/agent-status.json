@@ -3370,7 +3370,7 @@
       "title": "Szkody: przesyłanie niezmiennych zdjęć bez upsert",
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": "BUG-CLM-PHOTO-HASH",
       "priority": "P0",
       "branch": "feature/insurance-claims",
@@ -3391,7 +3391,21 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {},
+  "claims": {
+    "BUG-CLM-IMMUTABLE-UPLOAD": {
+      "agent": "Claude",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "electron/cloud-sync.cjs",
+        "src/platform/pwa-client.js",
+        "src/platform/pwa-claims.mjs",
+        "tests/cloud-sync.test.cjs",
+        "tests/claims-pwa.test.mjs",
+        "tests/fixtures/pwa-cloud.mjs"
+      ],
+      "expires": "2026-12-22T20:32:31.443Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7199,6 +7213,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-OFFLINE-MERGE",
       "detail": "PR #98 7d6592e77a9ba68a657857ed696c21704809311f. settle_claim_payment (constraint trigger na końcu transakcji), unionSignatures na PC. Testy PGlite i pushQueue z dwoma komputerami; oba scenariusze czerwone na eb5b94d. npm test zielony, CI w toku. Bez merge i produkcji. Następca RV-CLM-01."
+    },
+    {
+      "at": "2026-12-22T20:02:31.443Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-CLM-IMMUTABLE-UPLOAD",
+      "detail": "feature/insurance-claims electron/cloud-sync.cjs src/platform/pwa-client.js src/platform/pwa-claims.mjs tests/cloud-sync.test.cjs tests/claims-pwa.test.mjs tests/fixtures/pwa-cloud.mjs"
     }
   ]
 }
