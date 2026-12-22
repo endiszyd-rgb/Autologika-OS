@@ -3343,6 +3343,27 @@
       "evidence": "PR #98: use net sum of invoices covering total order, exact estimate if matching gross, explicit exempt mode if no conflicting VAT, leave net/profit unknown for incomplete active VAT instead of guessing. Display net revenue and condition. R-VAT-INVOICE-ONLY now profit=200 / margin=20 (was 430/35). Regression tests active/exempt, all injured VAT statuses, partial and mixed invoices. 70 targeted pass; full suite/CI pending. Successor RV-CLM-01.\nFinal head eb5b94d local full regression: 318 CJS pass + 565 MJS pass = 883, 1 optional skip, 0 failures; exact 70/70 targeted; audit 523 buttons / 235 API / 273 IPC / 24 screens and Vite/PWA build pass. GitHub CI runs 51155448599 and 51155448589 queued at last check. Production untouched. All four bug implementations REVIEW; not independent sign-off. Test Supabase branch authorization/cost pending; missing physical device checks and OS2 local branch (404).",
       "acceptance": "Testy aktywny/zwolniony, brak kosztorysu, faktury niezależne i częściowe, odliczenie poszkodowanego 0/50/100%, koszt netto, mieszanina zakresów; żadnego nieuzasadnionego szacowania netto.",
       "successor": "RV-CLM-01"
+    },
+    "BUG-CLM-OFFLINE-MERGE": {
+      "title": "Szkody: osierocona wpłata po usunięciu offline i blokada dwóch podpisów z różnych komputerów",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "BUG-CLM-FINANCE-RACE",
+      "branch": "feature/insurance-claims",
+      "pr": "#98",
+      "depends": [],
+      "paths": [
+        "supabase/migrations/20261222_insurance_claims.sql",
+        "cloud_schema_supabase.sql",
+        "electron/claims-sync.cjs",
+        "electron/cloud-sync.cjs",
+        "shared/claims/service.cjs",
+        "tests"
+      ],
+      "scope": "Andreas 2026-12-22 20:54: napraw. Na eb5b94d, bez zmiany pozostałych poprawek ChatGPT. Bez merge i produkcyjnego Supabase.",
+      "acceptance": "Usunięcie wpłaty i księgowanie w dowolnej kolejności: nigdy wpłata tylko w zleceniu. Dwie role podpisane offline: komplet podpisów na obu komputerach i w chmurze. Testy czerwone na eb5b94d."
     }
   },
   "claims": {},
