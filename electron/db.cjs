@@ -4,9 +4,10 @@ const fs = require('fs')
 const { app } = require('electron')
 const { seedTechnicalReference } = require('./technical-seed.cjs')
 const { migrateLegacyServiceReminders } = require('./service-reminders.cjs')
+const { migrateSchemaV19 } = require('./claims-schema.cjs')
 
 let db
-const SCHEMA_VERSION = 18
+const SCHEMA_VERSION = 19
 const databasePath = () => path.join(app.getPath('userData'), 'autologika.db')
 const backupDirectory = () => path.join(app.getPath('userData'), 'backups')
 const safeTimestamp = () => new Date().toISOString().replace(/[:.]/g,'-')
@@ -152,6 +153,10 @@ function migrate(db,currentVersion=0) {
   }
   if(currentVersion<18){
     db.transaction(()=>{migrateSchemaV18(db);db.pragma('user_version = 18')})()
+    currentVersion=18
+  }
+  if(currentVersion<19){
+    db.transaction(()=>{migrateSchemaV19(db);db.pragma('user_version = 19')})()
   }
 }
 
@@ -1139,4 +1144,4 @@ function seed(db) {
     .run(o.lastInsertRowid,v.lastInsertRowid,'Diagnostyka braku mocy',start.toISOString(),end.toISOString(),'Stanowisko 1','PLAN')
 }
 
-module.exports = { getDb, createVersionBackup, databasePath, backupDirectory, SCHEMA_VERSION, migrateSchemaV8, migrateSchemaV9, migrateSchemaV10, migrateSchemaV12, migrateSchemaV13, migrateSchemaV14, migrateSchemaV15, migrateSchemaV16, migrateSchemaV17, migrateSchemaV18 }
+module.exports = { getDb, createVersionBackup, databasePath, backupDirectory, SCHEMA_VERSION, migrateSchemaV8, migrateSchemaV9, migrateSchemaV10, migrateSchemaV12, migrateSchemaV13, migrateSchemaV14, migrateSchemaV15, migrateSchemaV16, migrateSchemaV17, migrateSchemaV18, migrateSchemaV19 }

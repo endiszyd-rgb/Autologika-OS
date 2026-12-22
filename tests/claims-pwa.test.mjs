@@ -1,0 +1,21 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {createPwaClaims} from '../src/platform/pwa-claims.mjs'
+import {PwaCloudClient} from './fixtures/pwa-cloud.mjs'
+
+test('PWA: pełny obieg szkody na rekordach chmury, zgodny z PC',async()=>{
+ const cloud=await PwaCloudClient(),order=await cloud.seed(),shared=[],{api,attention}=createPwaClaims(cloud,{getOrder:async id=>({...await cloud.get('orders',id),total:0,cost:0}),shareFile:async file=>shared.push(file)})
+ const c=await api.create({data:{order_id:order.id,claim_no:'PWA/1',reported_at:'2026-10-01'}});assert.equal(c.injured_name,'Jan Testowy');const raw=cloud.raw('insurance_claims')[0].payload
+ assert.equal(raw.order_cloud_id,'o1');assert.ok(!('order_id' in raw));assert.equal(cloud.raw('claim_events')[0].payload.claim_cloud_id,cloud.raw('insurance_claims')[0].cloud_id)
+ const file=await api.addFile({claimId:c.id,stage:'PRZED',name:'zażółć (1).jpg',bytes:Uint8Array.from([255,216,255,224,1,2])});assert.equal(cloud.uploads[0].bucket,'claim-files');assert.match(cloud.uploads[0].path,/^user-1\/[^/]+\/[\w-]+-zaz-o-c-1-\.jpg$/);assert.equal(file.sha256.length,64);await assert.rejects(api.addFile({claimId:c.id,stage:'PRZED',name:'x.html',bytes:new TextEncoder().encode('<script>')}),/zdjęcie/)
+ const e=await api.createEstimate({claimId:c.id,source:'WORKSHOP',items:[{name:'Zderzak',category:'CZESC',qty:1,unit_price:1000}]});assert.equal(cloud.raw('claim_estimate_items')[0].payload.estimate_cloud_id,e.cloud_id)
+ let d=await api.addPayment({claimId:c.id,data:{amount:600}});assert.equal(cloud.raw('payments')[0].payload.order_cloud_id,'o1');assert.equal(d.payments.length,1);assert.ok((await attention()).some(a=>/minął/.test(a.text)))
+ await cloud.remove('payments',d.payments[0].payment_id);d=await api.get({id:c.id});assert.equal(d.payments.length,0,'wpłata usunięta w zleceniu znika ze szkody')
+ await api.removeFile({id:file.id});assert.deepEqual(cloud.deleted,[cloud.uploads[0].path]);await assert.rejects(api.aiDraft({}),/Windows/);await api.exportCsv({type:'CLAIMS'});assert.match(await shared[0].text(),/PWA\/1/)
+})
+test('PC i PWA wystawiają te same operacje',async()=>{
+ const preload=fs.readFileSync(new URL('../electron/preload.cjs',import.meta.url),'utf8'),methods=eval(preload.match(/CLAIM_METHODS=(\[.*?\])/)[1]),{api}=createPwaClaims(await PwaCloudClient(),{getOrder:async()=>null,shareFile:async()=>{}})
+ assert.deepEqual(Object.keys(api).sort(),[...methods].sort())
+ const ui=fs.readdirSync(new URL('../src/claims/',import.meta.url)).map(f=>fs.readFileSync(new URL(`../src/claims/${f}`,import.meta.url),'utf8')).join('\n');for(const [,name] of ui.matchAll(/api\.claims\.(\w+)/g))assert.ok(methods.includes(name),`api.claims.${name}`)
+})

@@ -3,12 +3,14 @@ const META={
  REPLY:{group:'CONTACT',label:'Kontakt',tone:'warning',rank:2},
  PART_LATE:{group:'PARTS',label:'Spóźniona część',tone:'critical',rank:0},
  APPROVAL:{group:'DECISIONS',label:'Decyzja klienta',tone:'decision',rank:2},
- VEHICLE_FINDING:{group:'VEHICLE',label:'Stan pojazdu',tone:'warning',rank:1}
+ VEHICLE_FINDING:{group:'VEHICLE',label:'Stan pojazdu',tone:'warning',rank:1},
+ CLAIM:{group:'CLAIMS',label:'Szkoda OC/AC',tone:'warning',rank:2}
 }
 
 export function attentionMeta(row={}){
  const base=META[row.kind]||{group:'OTHER',label:'Inne',tone:'neutral',rank:4}
  if(row.kind==='VEHICLE_FINDING'&&row.severity==='CRITICAL')return {...base,tone:'critical',rank:0}
+ if(row.kind==='CLAIM'&&row.severity==='HIGH')return {...base,tone:'critical',rank:0}
  if(row.kind==='APPROVAL'&&row.text==='DECLINED')return {...base,tone:'critical',rank:1}
  if(row.kind==='APPROVAL'&&row.text==='APPROVED')return {...base,tone:'positive',rank:2}
  return base
@@ -24,6 +26,7 @@ const SEVERITY={CRITICAL:'KRYTYCZNE',HIGH:'WAŻNE'}
 export function attentionText(row={},money=value=>String(value??0)){
  const note=row.note?' · '+row.note:''
  if(row.kind==='WAIT')return WAIT_NAMES[row.text]||String(row.text||'')
+ if(row.kind==='CLAIM')return String(row.text||'')
  if(row.kind==='REPLY')return 'Oczekujemy odpowiedzi: '+String(row.text||'')
  if(row.kind==='APPROVAL')return (row.text==='APPROVED'?'✓ Klient zaakceptował ':'× Klient odrzucił ')+money(row.amount||0)+note
  if(row.kind==='VEHICLE_FINDING')return (SEVERITY[row.severity]||'DO KONTROLI')+' · '+String(row.text||'')+note
