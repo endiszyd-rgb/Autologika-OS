@@ -159,11 +159,11 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
  S.removeFile=async({id})=>{
   const row=await need('claim_files',id,'Plik');await openClaim(row.claim_id)
   for(const doc of await store.list('claim_documents',{claim_id:row.claim_id})){
-   const photos=D.DOCUMENTS[doc.type]?.photos
-   if(!photos||!(doc.content_hash||doc.signatures?.length))continue
-   let snapshot;try{snapshot=JSON.parse(doc.snapshot_json)}catch{throw new Error('Nie można sprawdzić migawki podpisanego dokumentu. Plik pozostaje w aktach.')}
+   if(!(doc.content_hash||doc.signatures?.length))continue
+   let snapshot;try{snapshot=typeof doc.snapshot_json==='string'?JSON.parse(doc.snapshot_json):doc.snapshot_json}catch{throw new Error('Nie można sprawdzić migawki podpisanego dokumentu. Plik pozostaje w aktach.')}
    if(!Array.isArray(snapshot?.files))throw new Error('Nie można sprawdzić migawki podpisanego dokumentu. Plik pozostaje w aktach.')
-   const referenced=snapshot.files.some(f=>/^image\//.test(f.mime||'')&&f.stage!=='DOKUMENT'&&(photos==='ALL'||photos===f.stage)&&(f.cloud_id?M.same(f.cloud_id,row.cloud_id):M.same(f.id,row.id)))
+   // Ten sam zakres co wyzwalacz w chmurze: każdy plik zapisany w migawce.
+   const referenced=snapshot.files.some(f=>f.cloud_id?M.same(f.cloud_id,row.cloud_id):M.same(f.id,row.id))
    if(referenced)throw new Error('Zdjęcie należy do podpisanego dokumentu i musi pozostać w aktach szkody.')
   }
   await store.commit([{entity:'claim_files',id,remove:true},event(row.claim_id,'FILE','Usunięto plik',`${row.name} · SHA-256 ${row.sha256||'—'}`)]);return true
@@ -240,5 +240,15 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
  S.renderDocument=async({id,imageFor,logo=''})=>{const doc=await need('claim_documents',id,'Dokument');if(doc.content_hash&&await sha256(D.signedPayload(doc,doc.snapshot_json))!==doc.content_hash)throw new Error('Suma kontrolna podpisanego dokumentu jest niezgodna. Nie generuję PDF.');const src=D.printSource(doc,await S.get({id:doc.claim_id}),await S.settings()),images={};if(D.DOCUMENTS[doc.type]?.photos)for(const f of src.detail.files){if(!/^image\//.test(f.mime||'')||f.stage==='DOKUMENT')continue;try{images[f.id]=await imageFor(f.live_id===undefined?f.id:f.live_id)}catch{}}return{html:D.documentHtml({doc,...src,images,logo}),title:doc.title,claimNo:src.detail.claim.claim_no||'bez-numeru'}}
  return S
 }
-module.exports={createClaimsService,CLAIM_ENTITIES,SETTINGS_KEY,sha256}
 
+// Pliki usuniętych zdjęć zostają w chmurze 30 dni, bo podpis z urządzenia offline może jeszcze do nich wrócić.
+// Starsze sprząta dowolne urządzenie; zasady dostępu w bazie i tak nie pozwolą ruszyć podpisanych.
+const FILE_GRACE_DAYS=30
+async function purgeDeletedFiles({request,workshopId,bucket='claim-files',now=Date.now()}){
+ const base=`/rest/v1/sync_records?workshop_id=eq.${encodeURIComponent(workshopId)}&entity_type=eq.claim_files`,before=encodeURIComponent(new Date(now-FILE_GRACE_DAYS*86400000).toISOString())
+ const rows=await request(`${base}&deleted_at=lt.${before}&payload-%3E%3Estorage_path=not.is.null&select=cloud_id,payload&limit=100`,{method:'GET'})||[],due=rows.filter(r=>r.payload?.storage_path);if(!due.length)return 0
+ await request(`/storage/v1/object/${bucket}`,{method:'DELETE',body:JSON.stringify({prefixes:due.map(r=>r.payload.storage_path)})})
+ for(const row of due)await request(`${base}&cloud_id=eq.${encodeURIComponent(row.cloud_id)}&deleted_at=lt.${before}`,{method:'PATCH',body:JSON.stringify({payload:{...row.payload,storage_path:null}})})
+ return due.length
+}
+module.exports={createClaimsService,CLAIM_ENTITIES,SETTINGS_KEY,FILE_GRACE_DAYS,purgeDeletedFiles,sha256}

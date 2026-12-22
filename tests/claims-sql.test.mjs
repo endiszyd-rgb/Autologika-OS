@@ -4,17 +4,19 @@ import {readFile} from 'node:fs/promises'
 import {PGlite} from '@electric-sql/pglite'
 const read=path=>readFile(new URL(path,import.meta.url),'utf8')
 
-test('migracja szkód: prywatny zasobnik, RLS, walidacja i dziennik zmian',async()=>{
- const db=new PGlite(),a='00000000-0000-4000-8000-000000000001',b='00000000-0000-4000-8000-000000000002'
- try{
-  await db.exec(`create role anon;create role authenticated;create schema auth;create schema storage;
+const SCHEMA=`create role anon;create role authenticated;create schema auth;create schema storage;
    create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
    create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
    create table storage.objects(id bigint generated always as identity primary key,bucket_id text,name text);alter table storage.objects enable row level security;
    create function storage.foldername(name text) returns text[] language sql immutable as $$select (string_to_array(name,'/'))[1:array_length(string_to_array(name,'/'),1)-1]$$;
    create table sync_records(id bigint generated always as identity primary key,workshop_id uuid not null,entity_type text not null,cloud_id text not null,payload jsonb not null default '{}',updated_at timestamptz not null default now(),deleted_at timestamptz,version bigint not null default 1,device_id text,unique(workshop_id,entity_type,cloud_id));
    alter table sync_records enable row level security;create policy own on sync_records to authenticated using(workshop_id=auth.uid()) with check(workshop_id=auth.uid());
-   grant usage on schema public,auth,storage to authenticated;grant select,insert,update,delete on sync_records,storage.objects to authenticated;grant usage,select on all sequences in schema public,storage to authenticated;`)
+   grant usage on schema public,auth,storage to authenticated;grant select,insert,update,delete on sync_records,storage.objects to authenticated;grant usage,select on all sequences in schema public,storage to authenticated;`
+
+test('migracja szkód: prywatny zasobnik, RLS, walidacja i dziennik zmian',async()=>{
+ const db=new PGlite(),a='00000000-0000-4000-8000-000000000001',b='00000000-0000-4000-8000-000000000002'
+ try{
+  await db.exec(SCHEMA)
   const sql=await read('../supabase/migrations/20261222_insurance_claims.sql');await db.exec(sql);await db.exec(sql) // powtarzalna
   assert.ok((await read('../cloud_schema_supabase.sql')).includes(sql.trim()),'schemat kopiowany z aplikacji zawiera tę samą migrację')
   const bucket=(await db.query("select public,file_size_limit from storage.buckets where id='claim-files'")).rows[0];assert.equal(bucket.public,false);assert.equal(Number(bucket.file_size_limit),26214400)
@@ -34,5 +36,40 @@ test('migracja szkód: prywatny zasobnik, RLS, walidacja i dziennik zmian',async
   await assert.rejects(db.query('delete from claim_audit_log'),/permission denied/);await assert.rejects(db.query("insert into claim_audit_log(workshop_id,entity_type,cloud_id,action) values($1,'x','x','INSERT')",[a]),/permission denied/)
   await db.query("insert into storage.objects(bucket_id,name) values('claim-files',$1)",[`${a}/c1/x.jpg`]);await assert.rejects(db.query("insert into storage.objects(bucket_id,name) values('claim-files',$1)",[`${b}/c1/x.jpg`]),/row-level security/)
   await as(b);for(const table of ['sync_records','claim_audit_log','storage.objects'])assert.equal((await db.query(`select count(*)::int n from ${table}`)).rows[0].n,0,table)
+ }finally{await db.close()}
+})
+
+test('podpis chroni zdjęcia w chmurze: usunięcie, podmiana i wyścig w obu kolejnościach',async()=>{
+ const db=new PGlite(),a='00000000-0000-4000-8000-000000000001',b='00000000-0000-4000-8000-000000000002'
+ try{
+  await db.exec(SCHEMA);const sql=await read('../supabase/migrations/20261222_insurance_claims.sql');await db.exec(sql);await db.exec(sql)
+  const as=async who=>{await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[who]);await db.exec('set role authenticated')};await as(a)
+  // Dokładnie taki zapis, jaki wysyła PC i PWA: upsert całego rekordu z polem deleted_at.
+  const put=(type,id,payload,{deleted=null,at='2026-12-01T10:00:00Z'}={})=>db.query('insert into sync_records(workshop_id,entity_type,cloud_id,payload,updated_at,deleted_at,device_id) values($1,$2,$3,$4,$5,$6,$7) on conflict(workshop_id,entity_type,cloud_id) do update set payload=excluded.payload,updated_at=excluded.updated_at,deleted_at=excluded.deleted_at',[a,type,id,JSON.stringify(payload),at,deleted,'test'])
+  const row=async id=>(await db.query('select * from sync_records where cloud_id=$1',[id])).rows[0],path=id=>`${a}/c1/${id}-foto.jpg`,file=(id,x={})=>({claim_cloud_id:'c1',stage:'PRZED',mime:'image/jpeg',sha256:'s-'+id,storage_path:path(id),...x})
+  const sign=(id,files)=>put('claim_documents',id,{claim_cloud_id:'c1',type:'RAPORT',title:'R',body:'B',content_hash:'h-'+id,snapshot_json:JSON.stringify({files:files.map(cloud_id=>({cloud_id}))})})
+  const drop=async name=>(await db.query("delete from storage.objects where bucket_id='claim-files' and name=$1 returning name",[name])).rows.length,add=name=>db.query("insert into storage.objects(bucket_id,name) values('claim-files',$1)",[name])
+  await put('insurance_claims','c1',{kind:'OC',status:'NAPRAWA'});for(const id of ['f1','f2','f3']){await put('claim_files',id,file(id));await add(path(id))}
+  await sign('d1',['f1'])
+  // 1. Podpis był pierwszy, usunięcie z urządzenia offline przychodzi później (także z zegarem ustawionym do przodu).
+  const future='2030-01-01T00:00:00Z';await put('claim_files','f1',file('f1',{deleted_at:future,ocr_text:null}),{deleted:future,at:future});let f1=await row('f1')
+  assert.equal(f1.deleted_at,null);assert.equal(f1.payload.deleted_at,null);assert.equal(f1.payload.storage_path,path('f1'));assert.ok(new Date(f1.updated_at)>new Date(future),'nowsza data wymusza ponowne pobranie')
+  await db.query("update sync_records set deleted_at=now() where cloud_id='f1'");assert.equal((await row('f1')).deleted_at,null,'PATCH z PWA')
+  // 2. Podmiana wskazania i samego obiektu.
+  await put('claim_files','f1',file('f1',{storage_path:`${a}/c1/inny.jpg`,sha256:'x',stage:'PO',note:'opis'}));f1=await row('f1');assert.equal(f1.payload.storage_path,path('f1'));assert.equal(f1.payload.sha256,'s-f1');assert.equal(f1.payload.note,'opis')
+  assert.equal(await drop(path('f1')),0);assert.equal((await db.query("update storage.objects set name=name where name=$1 returning name",[path('f1')])).rows.length,0)
+  await assert.rejects(db.query("update sync_records set cloud_id='zmiana' where cloud_id='f1'"),/identyfikatora/);await assert.rejects(put('claim_files','f1',file('f1',{claim_cloud_id:'c2'})),/innej szkody/)
+  // 3. Twarde kasowanie i kasowanie dokumentu lub całej szkody.
+  for(const id of ['f1','d1','c1']){await assert.rejects(db.query('delete from sync_records where cloud_id=$1',[id]),/w aktach szkody/);await db.query('update sync_records set deleted_at=now() where cloud_id=$1',[id]);assert.equal((await row(id)).deleted_at,null,id)}
+  // 4. Usunięcie dotarło pierwsze, podpis z drugiego komputera dopiero potem.
+  const now=new Date().toISOString();await put('claim_files','f2',file('f2',{deleted_at:now}),{deleted:now,at:now});assert.ok((await row('f2')).deleted_at);assert.equal(await drop(path('f2')),0,'obiekt czeka na możliwy podpis')
+  await sign('d2',['f2']);const f2=await row('f2');assert.equal(f2.deleted_at,null);assert.equal(f2.payload.deleted_at,null);assert.ok(new Date(f2.updated_at)>new Date(now))
+  // 5. Zdjęcie bez podpisu: rekord znika od razu, obiekt po 30 dniach.
+  await put('claim_files','f3',file('f3'),{deleted:now});assert.ok((await row('f3')).deleted_at);assert.equal(await drop(path('f3')),0)
+  await db.query("update sync_records set deleted_at=now()-interval '31 days' where cloud_id='f3'");assert.equal(await drop(path('f3')),1)
+  // 6. Nieczytelna migawka chroni wszystkie pliki szkody, obce konto nic nie widzi, administrator może usunąć całość.
+  await put('claim_files','f4',file('f4'));await put('claim_documents','d3',{claim_cloud_id:'c1',content_hash:'h',snapshot_json:'{uszkodzone'});await put('claim_files','f4',file('f4'),{deleted:now});assert.equal((await row('f4')).deleted_at,null)
+  await as(b);assert.equal(await drop(path('f1')),0);assert.equal((await db.query("update sync_records set deleted_at=now() returning id")).rows.length,0)
+  await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub','',false)");await db.query('delete from sync_records where workshop_id=$1',[a]);assert.equal((await db.query('select count(*)::int n from sync_records')).rows[0].n,0)
  }finally{await db.close()}
 })

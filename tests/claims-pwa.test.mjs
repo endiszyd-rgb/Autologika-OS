@@ -12,7 +12,7 @@ test('PWA: pełny obieg szkody na rekordach chmury, zgodny z PC',async()=>{
  const e=await api.createEstimate({claimId:c.id,source:'WORKSHOP',items:[{name:'Zderzak',category:'CZESC',qty:1,unit_price:1000}]});assert.equal(cloud.raw('claim_estimate_items')[0].payload.estimate_cloud_id,e.cloud_id)
  let d=await api.addPayment({claimId:c.id,data:{amount:600}});assert.equal(cloud.raw('payments')[0].payload.order_cloud_id,'o1');assert.equal(d.payments.length,1);assert.ok((await attention()).some(a=>/minął/.test(a.text)))
  await cloud.remove('payments',d.payments[0].payment_id);d=await api.get({id:c.id});assert.equal(d.payments.length,0,'wpłata usunięta w zleceniu znika ze szkody')
- await api.removeFile({id:file.id});assert.deepEqual(cloud.deleted,[cloud.uploads[0].path]);await assert.rejects(api.aiDraft({}),/Windows/);await api.exportCsv({type:'CLAIMS'});assert.match(await shared[0].text(),/PWA\/1/)
+ await api.removeFile({id:file.id});assert.deepEqual(cloud.deleted,[]);await assert.rejects(api.aiDraft({}),/Windows/);await api.exportCsv({type:'CLAIMS'});assert.match(await shared[0].text(),/PWA\/1/)
 })
 test('PC i PWA wystawiają te same operacje',async()=>{
  const preload=fs.readFileSync(new URL('../electron/preload.cjs',import.meta.url),'utf8'),methods=eval(preload.match(/CLAIM_METHODS=(\[.*?\])/)[1]),{api}=createPwaClaims(await PwaCloudClient(),{getOrder:async()=>null,shareFile:async()=>{}})
@@ -30,5 +30,11 @@ test('PWA: zdjęcie podpisanego raportu pozostaje w chmurze',async()=>{
  await assert.rejects(api.removeFile({id:f.id}),/podpisanego dokumentu/)
  assert.equal(cloud.deleted.length,0);assert.equal((await api.get({id:c.id})).files.length,1)
  const later=await api.addFile({claimId:c.id,stage:'PO',name:'later.jpg',bytes})
- await api.removeFile({id:later.id});assert.equal(cloud.deleted.length,1);assert.equal((await api.get({id:c.id})).files.length,1)
+ await api.removeFile({id:later.id});assert.equal(cloud.deleted.length,0,'plik czeka 30 dni na podpis z urządzenia offline');assert.equal((await api.get({id:c.id})).files.length,1)
+})
+
+test('sprzątanie: tylko pliki usunięte ponad 30 dni temu, potem rekord bez ścieżki',async()=>{
+ const {default:service}=await import('../shared/claims/service.cjs'),calls=[],now=Date.parse('2026-12-31T00:00:00Z')
+ const request=async(route,{method,body}={})=>{calls.push([method,decodeURIComponent(route),body&&JSON.parse(body)]);return method==='GET'?[{cloud_id:'f1',payload:{claim_cloud_id:'c1',storage_path:'w/c1/f1.jpg'}}]:null}
+ assert.equal(await service.purgeDeletedFiles({request,workshopId:'w',now}),1);assert.deepEqual(calls.map(c=>c[0]),['GET','DELETE','PATCH']);assert.match(calls[0][1],/deleted_at=lt\.2026-12-01T00:00:00\.000Z/);assert.match(calls[0][1],/payload->>storage_path=not\.is\.null/);assert.deepEqual(calls[1][2],{prefixes:['w/c1/f1.jpg']});assert.deepEqual(calls[2][2],{payload:{claim_cloud_id:'c1',storage_path:null}})
 })

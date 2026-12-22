@@ -257,3 +257,20 @@ test('claim records keep their local file and drop stale or orphaned remote data
  applyPayload(db,'insurance_claims','c1',{kind:'OC',status:'PRZYJETA',order_cloud_id:'o7'},'2026-11-01T10:00:00.000Z');assert.equal(db.prepare('SELECT status FROM insurance_claims').get().status,'ZGLOSZONA')
  db.close()
 })
+
+test('signed claim photos survive a deletion from another device and return to the cloud',()=>{
+ const {migrateSchemaV19}=require('../electron/claims-schema.cjs'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),db=new DatabaseSync(':memory:'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'claim-signed-'))
+ try{
+ db.exec("CREATE TABLE orders(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE vehicles(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE customers(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE order_items(id INTEGER PRIMARY KEY);CREATE TABLE job_part_orders(id INTEGER PRIMARY KEY);CREATE TABLE payments(id INTEGER PRIMARY KEY,cloud_id TEXT)")
+ migrateSchemaV19(db);db.exec("DELETE FROM sync_queue;INSERT OR REPLACE INTO sync_meta VALUES('applying_remote','1')")
+ const at='2026-12-01T10:00:00.000Z',gone='2026-12-02T10:00:00.000Z';applyPayload(db,'insurance_claims','c1',{kind:'OC',status:'NAPRAWA'},at)
+ for(const id of ['f1','f2']){applyPayload(db,'claim_files',id,{claim_cloud_id:'c1',stage:'PRZED',name:id+'.jpg',storage_path:`w/c1/${id}-a.jpg`},at);fs.writeFileSync(path.join(dir,id),id);db.prepare('UPDATE claim_files SET file_path=? WHERE cloud_id=?').run(path.join(dir,id),id)}
+ applyPayload(db,'claim_documents','d1',{claim_cloud_id:'c1',type:'RAPORT',title:'R',body:'B',content_hash:'h',snapshot_json:JSON.stringify({files:[{cloud_id:'f1'}]})},at)
+ for(const [table,id] of [['insurance_claims','c1'],['claim_files','f1'],['claim_documents','d1']])assert.equal(applyRemoteDeletion(db,table,{cloud_id:id,updated_at:gone,deleted_at:gone}),false,id)
+ assert.equal(applyRemoteDeletion(db,'claim_files',{cloud_id:'f2',updated_at:gone,deleted_at:gone}),true)
+ assert.ok(fs.existsSync(path.join(dir,'f1')));assert.ok(!fs.existsSync(path.join(dir,'f2')))
+ assert.deepEqual(db.prepare('SELECT cloud_id,operation FROM sync_queue ORDER BY id').all().map(r=>[r.cloud_id,r.operation]),[['c1','UPSERT'],['f1','UPSERT'],['d1','UPSERT']]);assert.ok(remoteWins({updated_at:db.prepare("SELECT updated_at FROM claim_files WHERE cloud_id='f1'").get().updated_at},gone))
+ // Urządzenie, które samo usunęło zdjęcie, dostaje je z chmury z powrotem; plik pobierze się przy otwarciu.
+ db.exec(`UPDATE claim_files SET deleted_at='${gone}',file_path='',updated_at='${gone}' WHERE cloud_id='f1'`);applyPayload(db,'claim_files','f1',{claim_cloud_id:'c1',stage:'PRZED',name:'f1.jpg',storage_path:'w/c1/f1-a.jpg'},'2026-12-03T10:00:00.000Z');assert.equal(db.prepare("SELECT deleted_at FROM claim_files WHERE cloud_id='f1'").get().deleted_at,null)
+ }finally{db.close();fs.rmSync(dir,{recursive:true,force:true})}
+})

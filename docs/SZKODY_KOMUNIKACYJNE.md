@@ -39,6 +39,8 @@ Nową operację dodaj w `service.cjs` i na liście `CLAIM_METHODS` w `electron/p
 - Prywatny zasobnik z limitem 25 MB i listą typów plików, dostęp tylko do folderu własnego konta.
 - `claim_audit_log`: dziennik zmian tylko do odczytu, zapisuje nazwy pól bez wartości.
 - Podpis zamraża treść i dane wydruku skrótem SHA-256. Zmianę blokuje usługa, a w chmurze dodatkowo wyzwalacz.
+- Zdjęcia zapisane w podpisanym dokumencie, sam dokument i jego szkoda nie dają się usunąć ani podmienić, także z pominięciem aplikacji. Usunięcie z urządzenia offline baza cofa: rekord dostaje nowszą datę i wraca na wszystkie urządzenia. Działa to również wtedy, gdy usunięcie dotarło przed podpisem.
+- Usunięte zdjęcie znika z aplikacji od razu. Jego plik zostaje w prywatnym zasobniku 30 dni, a potem usuwa go dowolne urządzenie przy synchronizacji.
 - Lokalne AI dostaje tylko dane sprawy. Przepisy, kwoty i numery spoza nich są oznaczane w szkicu.
 
 ## Testy

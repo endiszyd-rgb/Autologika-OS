@@ -3,22 +3,22 @@ import serviceModule from '../../shared/claims/service.cjs'
 import extractModule from '../../shared/claims/extract.cjs'
 import model from '../../shared/claims/model.cjs'
 import {sameId} from './pwa-data.mjs'
-const {createClaimsService,sha256}=serviceModule
+const {createClaimsService,purgeDeletedFiles,sha256}=serviceModule
 const BUCKET='claim-files'
 const safeName=name=>String(name||'plik').normalize('NFD').replace(/[^a-zA-Z0-9._-]+/g,'-').slice(-100)||'plik'
 const bucketHint=error=>/bucket not found/i.test(String(error?.message||''))?new Error('W Supabase brakuje zasobnika claim-files. Uruchom migrację szkód na PC: Ustawienia, kopiuj schemat chmury.'):error
 
 export function createPwaStore(cloud,{getOrder}){
+ let purged=false
  const setting=async key=>(await cloud.list('app_settings')).find(row=>row.setting_key===key)
  return{
   list:async(entity,{claim_id}={})=>(await cloud.list(entity)).filter(row=>claim_id==null||sameId(row.claim_id,claim_id)),
   get:(entity,id)=>cloud.get(entity,String(id)),
   async commit(ops){
-   const ids=ops.map(op=>op.id?cloud.resolveCloudId(op.entity,String(op.id)):op.cloudId||crypto.randomUUID()),paths=[]
-   for(const op of ops)if(op.remove&&op.entity==='claim_files'){const row=await cloud.get('claim_files',String(op.id));if(row?.storage_path)paths.push(row.storage_path)}
+   const ids=ops.map(op=>op.id?cloud.resolveCloudId(op.entity,String(op.id)):op.cloudId||crypto.randomUUID())
    const saved=await cloud.upsertMany(ops.map((op,i)=>({entity:op.entity,cloudId:ids[i],remove:!!op.remove,payload:op.remove?(op.entity==='claim_files'?{ocr_text:null}:{}):Object.fromEntries(Object.entries(op.data||{}).filter(([key])=>key!=='file_path').map(([key,value])=>[key,value&&typeof value==='object'&&'ref' in value?ids[value.ref]:value]))})))
-   // Rekord jest już usunięty. Nieudane skasowanie obiektu nie może cofnąć tej operacji.
-   if(paths.length)await cloud.request(`/storage/v1/object/${BUCKET}`,{method:'DELETE',body:JSON.stringify({prefixes:paths})}).catch(()=>{})
+   // Plik czeka w chmurze 30 dni na ewentualny podpis z urządzenia offline. Przy okazji znikają pliki po tym terminie.
+   if(!purged&&ops.some(op=>op.remove&&op.entity==='claim_files')){purged=true;await purgeDeletedFiles({request:(route,options)=>cloud.request(route,options),workshopId:cloud.user.id,bucket:BUCKET}).catch(()=>{})}
    return saved
   },
   order:id=>getOrder(id),

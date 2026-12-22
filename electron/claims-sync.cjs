@@ -24,5 +24,19 @@ function claimColumns(db,table,payload){
  if(table==='claim_payments'&&payload.payment_cloud_id&&!data.payment_id)return null
  return data
 }
+// Podpis na tym komputerze jest ważniejszy niż usunięcie z innego urządzenia. Rekord zostaje i wraca do chmury.
+function snapshotHas(doc,cloudId){try{const s=JSON.parse(doc.snapshot_json);return Array.isArray(s?.files)?s.files.some(f=>f.cloud_id===cloudId):true}catch{return true}}
+function keptBySignature(db,table,row){
+ if(!row||!['insurance_claims','claim_files','claim_documents'].includes(table))return false
+ if(table==='claim_documents')return !!row.content_hash
+ const docs=db.prepare("SELECT snapshot_json FROM claim_documents WHERE claim_id=? AND deleted_at IS NULL AND COALESCE(content_hash,'')!=''").all(table==='insurance_claims'?row.id:row.claim_id)
+ return table==='insurance_claims'?docs.length>0:docs.some(d=>snapshotHas(d,row.cloud_id))
+}
+function requeueSigned(db,table,row,remoteUpdated){
+ const at=new Date(Math.max(Date.now(),(Date.parse(remoteUpdated)||0)+1)).toISOString()
+ db.prepare(`UPDATE ${table} SET updated_at=?,version=COALESCE(version,1)+1 WHERE id=?`).run(at,row.id)
+ db.prepare('DELETE FROM sync_queue WHERE entity_type=? AND row_id=?').run(table,row.id)
+ db.prepare("INSERT INTO sync_queue(entity_type,row_id,cloud_id,operation) VALUES (?,?,?,'UPSERT')").run(table,row.id,row.cloud_id)
+}
 const isMissingBucket=error=>/bucket not found|"statusCode":\s*"?404"?.*bucket/i.test(String(error?.message||error||''))
-module.exports={BUCKET,LINKS,CLAIM_TABLES,isClaimTable,claimPayload,claimColumns,isMissingBucket}
+module.exports={BUCKET,LINKS,CLAIM_TABLES,isClaimTable,claimPayload,claimColumns,keptBySignature,requeueSigned,isMissingBucket}

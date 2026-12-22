@@ -1,6 +1,7 @@
 -- AutoLogika OS: szkody komunikacyjne OC/AC.
 -- Dane szkod korzystaja z istniejacej tabeli sync_records i jej RLS. Ta migracja dodaje:
--- 1) prywatny zasobnik claim-files, 2) kontrole poprawnosci rekordow szkod, 3) dziennik zmian tylko do odczytu.
+-- 1) prywatny zasobnik claim-files, 2) kontrole poprawnosci rekordow szkod, 3) dziennik zmian tylko do odczytu,
+-- 4) ochrone podpisanych dokumentow i zdjec, na ktore te dokumenty sie powoluja.
 -- Mozna ja uruchomic wielokrotnie. Nie zmienia istniejacych danych.
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
@@ -13,8 +14,7 @@ drop policy if exists "claim_files_owner_update" on storage.objects;
 drop policy if exists "claim_files_owner_delete" on storage.objects;
 create policy "claim_files_owner_select" on storage.objects for select to authenticated using(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text);
 create policy "claim_files_owner_insert" on storage.objects for insert to authenticated with check(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text);
-create policy "claim_files_owner_update" on storage.objects for update to authenticated using(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text) with check(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text);
-create policy "claim_files_owner_delete" on storage.objects for delete to authenticated using(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text);
+-- Polityki podmiany i usuwania plikow sa nizej: zaleza od podpisanych dokumentow.
 
 create table if not exists public.claim_audit_log(
   id bigint generated always as identity primary key,
@@ -80,3 +80,85 @@ drop trigger if exists audit_claim_record_write on public.sync_records;
 drop trigger if exists audit_claim_record_delete on public.sync_records;
 create trigger audit_claim_record_write after insert or update on public.sync_records for each row when (public.is_claim_entity(new.entity_type)) execute function public.audit_claim_record();
 create trigger audit_claim_record_delete after delete on public.sync_records for each row when (public.is_claim_entity(old.entity_type)) execute function public.audit_claim_record();
+
+-- OCHRONA PODPISANYCH DOKUMENTOW
+-- Lista plikow z migawki podpisu. NULL oznacza nieczytelna migawke: wtedy chronimy wszystkie pliki tej szkody.
+create or replace function public.claim_snapshot_files(p_payload jsonb) returns jsonb language plpgsql immutable set search_path='' as $$
+declare s jsonb;
+begin
+  s:=case when jsonb_typeof(p_payload->'snapshot_json')='string' then (p_payload->>'snapshot_json')::jsonb else p_payload->'snapshot_json' end;
+  return case when jsonb_typeof(s->'files')='array' then s->'files' else '[]'::jsonb end;
+exception when others then return null;
+end $$;
+
+create or replace function public.claim_file_signed(p_workshop uuid,p_claim text,p_file text) returns boolean language sql stable set search_path='' as $$
+  select exists(select 1 from public.sync_records d cross join lateral (select public.claim_snapshot_files(d.payload) files) f
+    where d.workshop_id=p_workshop and d.entity_type='claim_documents' and coalesce(d.payload->>'content_hash','')<>'' and coalesce(d.payload->>'claim_cloud_id','')=coalesce(p_claim,'')
+      and (f.files is null or f.files @> jsonb_build_array(jsonb_build_object('cloud_id',p_file))))
+$$;
+
+create or replace function public.claim_has_signed(p_workshop uuid,p_claim text) returns boolean language sql stable set search_path='' as $$
+  select exists(select 1 from public.sync_records d where d.workshop_id=p_workshop and d.entity_type='claim_documents' and coalesce(d.payload->>'content_hash','')<>'' and d.payload->>'claim_cloud_id'=p_claim)
+$$;
+
+-- Usuniecie podpisanego rekordu nie konczy sie bledem, bo zatrzymaloby kolejke synchronizacji urzadzenia.
+-- Rekord zostaje z nowsza data, wiec urzadzenie, ktore go skasowalo, pobierze go ponownie.
+create or replace function public.protect_signed_claim() returns trigger language plpgsql set search_path='' as $$
+declare guarded boolean; k text; restored jsonb;
+begin
+  guarded:=case old.entity_type
+    when 'claim_documents' then coalesce(old.payload->>'content_hash','')<>''
+    when 'claim_files' then public.claim_file_signed(old.workshop_id,old.payload->>'claim_cloud_id',old.cloud_id)
+    when 'insurance_claims' then public.claim_has_signed(old.workshop_id,old.cloud_id)
+    else false end;
+  if tg_op='DELETE' then
+    -- Kasowanie calego konta (kaskada) i administrator bazy pozostaja mozliwe.
+    if guarded and auth.uid() is not null and pg_trigger_depth()=1 then raise exception 'Podpisany dokument i jego zdjecia zostaja w aktach szkody'; end if;
+    return old;
+  end if;
+  if not guarded then return new; end if;
+  if (new.workshop_id,new.entity_type,new.cloud_id) is distinct from (old.workshop_id,old.entity_type,old.cloud_id) then raise exception 'Nie mozna zmienic identyfikatora podpisanego rekordu'; end if;
+  if new.deleted_at is not null then
+    new.payload:=old.payload||'{"deleted_at":null}'::jsonb; new.deleted_at:=null;
+    new.updated_at:=greatest(clock_timestamp(),new.updated_at,old.updated_at)+interval '1 millisecond'; new.version:=greatest(new.version,old.version)+1;
+    return new;
+  end if;
+  if old.entity_type<>'insurance_claims' and new.payload->>'claim_cloud_id' is distinct from old.payload->>'claim_cloud_id' then raise exception 'Nie mozna przeniesc podpisanego rekordu do innej szkody'; end if;
+  if old.entity_type='claim_files' then
+    restored:=new.payload;
+    foreach k in array array['storage_path','storage_bucket','sha256','mime'] loop
+      if coalesce(old.payload->>k,'')<>'' then restored:=jsonb_set(restored,array[k],old.payload->k); end if;
+    end loop;
+    if restored is distinct from new.payload then new.payload:=restored; new.updated_at:=greatest(clock_timestamp(),new.updated_at,old.updated_at)+interval '1 millisecond'; end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists protect_signed_claim_trigger on public.sync_records;
+create trigger protect_signed_claim_trigger before update or delete on public.sync_records for each row when (old.entity_type in ('insurance_claims','claim_files','claim_documents')) execute function public.protect_signed_claim();
+
+-- Odwrotna kolejnosc: usuniecie dotarlo pierwsze, a podpis zlozony w tym czasie na innym urzadzeniu dopiero potem.
+create or replace function public.restore_signed_claim() returns trigger language plpgsql set search_path='' as $$
+declare files jsonb:=public.claim_snapshot_files(new.payload);
+begin
+  update public.sync_records r set deleted_at=null,payload=r.payload||'{"deleted_at":null}'::jsonb,version=r.version+1,updated_at=greatest(clock_timestamp(),r.updated_at)+interval '1 millisecond'
+   where r.workshop_id=new.workshop_id and r.deleted_at is not null and (
+     (r.entity_type='insurance_claims' and r.cloud_id=new.payload->>'claim_cloud_id') or
+     (r.entity_type='claim_files' and r.payload->>'claim_cloud_id'=new.payload->>'claim_cloud_id' and (files is null or files @> jsonb_build_array(jsonb_build_object('cloud_id',r.cloud_id)))));
+  return null;
+end $$;
+drop trigger if exists restore_signed_claim_trigger on public.sync_records;
+create trigger restore_signed_claim_trigger after insert or update on public.sync_records for each row when (new.entity_type='claim_documents' and new.deleted_at is null and coalesce(new.payload->>'content_hash','')<>'') execute function public.restore_signed_claim();
+
+-- Sciezka: konto/szkoda/idpliku-nazwa. Sprawdzamy ja tez bez rekordu, gdyby byl niekompletny.
+create or replace function public.claim_object_signed(p_name text) returns boolean language sql stable set search_path='' as $$
+  select exists(select 1 from public.sync_records r where r.workshop_id=auth.uid() and r.entity_type='claim_files' and r.payload->>'storage_path'=p_name and public.claim_file_signed(r.workshop_id,r.payload->>'claim_cloud_id',r.cloud_id))
+   or exists(select 1 from public.sync_records d cross join lateral (select public.claim_snapshot_files(d.payload) files) s
+     where d.workshop_id=auth.uid() and d.entity_type='claim_documents' and coalesce(d.payload->>'content_hash','')<>'' and d.payload->>'claim_cloud_id'=split_part(p_name,'/',2)
+       and (s.files is null or exists(select 1 from jsonb_array_elements(s.files) f where coalesce(f->>'cloud_id','')<>'' and starts_with(split_part(p_name,'/',3),(f->>'cloud_id')||'-'))))
+$$;
+-- Plik usunietego zdjecia czeka 30 dni: tyle ma urzadzenie offline na doslanie podpisu, ktory sie na nie powoluje.
+create or replace function public.claim_object_removable(p_name text) returns boolean language sql stable set search_path='' as $$
+  select not public.claim_object_signed(p_name) and not exists(select 1 from public.sync_records r where r.workshop_id=auth.uid() and r.entity_type='claim_files' and r.payload->>'storage_path'=p_name and (r.deleted_at is null or r.deleted_at>now()-interval '30 days'))
+$$;
+create policy "claim_files_owner_update" on storage.objects for update to authenticated using(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text and not public.claim_object_signed(name)) with check(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text and not public.claim_object_signed(name));
+create policy "claim_files_owner_delete" on storage.objects for delete to authenticated using(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text and public.claim_object_removable(name));
