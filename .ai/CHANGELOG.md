@@ -154,3 +154,5 @@ RV-RESTORE-ORDER-TABS-20261220 · Claude/Codex · TODO P2 · predecessor/depende
 2026-12-22T16:52:53.651Z — BUG-CLM-SIGNED-PHOTO (ChatGPT): blokada usunięcia zdjęcia podpisanego raportu, PC/PWA testy regresji; PR #98 9e95ff0, REVIEW; bez wydania.
 
 2026-12-22T18:51:09.120Z — CLM-04 (Claude): auto 3D i słupki w szkodach, PR #98, REVIEW.
+
+2026-12-22T18:56:46.413Z — UI-VEHICLE-HISTORY-20261222 · ChatGPT · REVIEW · PR #99 (draft) f70cd85 · compact grouped vehicle history and A4 PDF for PC/PWA. PR #99 (draft), f70cd85a087c682e8eb9039df79277100f318da4. GitHub CI 51141740328 complete SUCCESS: Ubuntu and Windows tests/build, Electron UI scenarios (42 works, long text, 8/page, fold/unfold, overflow at 1500/1100/430px), Electron layout audit. Vehicle photos quality checks 51141740561 SUCCESS. Three local model/report tests passed, including full 42 entries regardless of UI pagination and HTML escaping/privacy. No physical phone test or actual PDF print on installed desktop/PWA; no merge/release. Successor: RV-VEHICLE-HISTORY-20261222 (Codex).
