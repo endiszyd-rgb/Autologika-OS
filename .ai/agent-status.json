@@ -3070,7 +3070,7 @@
       "scope": "Recenzja bez zgody na merge. 1) Finanse: jedna płatność w zleceniu i szkodzie, usuwanie z obu stron, zmiana powiązania zlecenia. 2) VAT: warsztat zwolniony i czynny, poszkodowany 0/50/100%. 3) Terminy OC i AC, dni wolne. 4) Synchronizacja PC↔PWA w dwie strony, konflikt, brak zasobnika claim-files nie blokuje reszty kolejki. 5) Podpis: zamrożenie treści i zdjęć, kontrola sumy. 6) Kolizja schematu 19 z lokalną gałęzią OS2-01. 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet. 8) Nowa poprawka BUG-CLM-SIGNED-PHOTO: regresja ochrony pliku w podpisanym raporcie (w tym podpis częściowy); niezależnie sprawdź ochronę chmury (bezpośrednie kasowanie pliku, tombstone, aktualizacja metadanych i równoległa synchronizacja) oraz brak regresji innych modułów. 9) Pełna recenzja kodu na 9e95ff0; żadnej publikacji przed akceptacją. 8) CLM-04: commit c9fc83d, model 3D, nowe strefy, body_type, zachowanie bez WebGL i na telefonie. 9) BUG-CLM-SIGNED-CLOUD: commit d58ae7a, uruchomić migrację na testowym Supabase i sprawdzić usunięcie, podmianę oraz obie kolejności podpisu i usunięcia przez Storage API.",
       "acceptance": "Wnioski z dowodami w STATE. npm test, test:claims, claims-pwa-smoke (ios, android), test:layout i test:ui zielone. Migracja SQL uruchomiona dwa razy na testowym projekcie Supabase i odczyt pliku innego konta odrzucony. Każda wada jako osobne BUG-xx.",
       "evidence": "Niezależna recenzja PR #98, d58ae7a: CI 51144824560 (Windows/Ubuntu tests+build, Electron UI+layout) i 51144824551 zielone. Lokalnie 314 CJS pass / 1 optional skip + 561 MJS pass (Node 24 wymaga uruchomienia MJS bez usuniętej flagi experimental-default-type); 62/62 targeted, Vite build i audit 523 przycisków/235 API/273 IPC/24 ekranów OK. PGlite: dokładna migracja dwa razy, obce konto bez dostępu, prywatny bucket i istniejące sekwencyjne testy podpisu przechodzą. Nowe niezależne repro: R-SIGNATURE, R-PHOTO-OFFLINE, R-FINANCE-CONCURRENT, R-VAT-INVOICE-ONLY — cztery potwierdzone defekty, blokada produkcji. Skrypty .ai/reviews/RV-CLM-01. Brak izolowanego aktywnego projektu/gałęzi Supabase (jedna aktywna baza produkcyjna i inny nieaktywny projekt; nie zmieniono żadnego), brak prawdziwego testu Storage API. Xorg dummy nie może otworzyć gniazd, brak fizycznych urządzeń; test:claims i claims-pwa-smoke iOS/Android wyłącznie wcześniejsze dowody Claude, nie niezależne wykonanie; CI UI/layout zweryfikowane. OS2-01 ref feature/workshop-operations-2 zwraca 404, kolizja schematu 19 z lokalną gałęzią pozostaje niezweryfikowana. Użytkownik zezwolił na merge/migrację/wydanie wyłącznie po pozytywnej recenzji; warunek niespełniony. Brak merge, release i zmian produkcji.",
-      "lastCommit": "d58ae7a2300e6d0502e356d0e7c03c06df960975",
+      "lastCommit": "219edaee2e572fa16f8d659a1c104a9814568fc9",
       "successor": "BUG-CLM-SIGNATURE-APPEND",
       "successors": [
         "BUG-CLM-SIGNATURE-APPEND",
@@ -3078,7 +3078,7 @@
         "BUG-CLM-FINANCE-RACE",
         "BUG-CLM-VAT-INVOICE-PROFIT"
       ],
-      "nextAction": "Po naprawieniu wszystkich 4 BUG ponownie zarezerwować RV-CLM-01 i wykonać pełną recenzję, w tym odizolowany Supabase i kolizję OS2-01. Nie scalać ani nie wdrażać przed pozytywną recenzją."
+      "nextAction": "Signature append implementation REVIEW on 219edaee2e572fa16f8d659a1c104a9814568fc9; other three blockers remain. Re-review after all fixes and real test Supabase."
     },
     "CLM-02": {
       "title": "Szkody: testy modułu w CI i odczyt prawdziwych, zanonimizowanych kosztorysów",
@@ -3238,11 +3238,11 @@
     },
     "BUG-CLM-SIGNATURE-APPEND": {
       "predecessor": "RV-CLM-01",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "branch": "feature/insurance-claims",
       "pr": "#98",
       "depends": [],
-      "lastCommit": "d58ae7a2300e6d0502e356d0e7c03c06df960975",
+      "lastCommit": "219edaee2e572fa16f8d659a1c104a9814568fc9",
       "title": "Nieusuwalne podpisy i status dokumentu",
       "owner": "ChatGPT",
       "backup": "Claude",
@@ -3261,8 +3261,9 @@
         "electron/claims.cjs"
       ],
       "scope": "SQL validate_claim_record linie 53–56 nie chroni signatures_json/status/type. Stary zapis może skasować, zmienić albo zastąpić istniejące podpisy, pozostawiając poprawny SHA-256 treści. Zachować dodanie podpisu innej roli i bezpieczne ponowienie; ochrona na serwerze i w obu klientach, konflikty PC/PWA, bez modyfikacji istniejących podpisów; niezmienne metadane. Obie kopie SQL.",
-      "evidence": "R-SIGNATURE (PGlite, migracja dwukrotnie, authenticated): przed=1, po=0, status=DRAFT, unchangedHash=true, verifyHash=true. .ai/reviews/RV-CLM-01/sql-repro.mjs.",
-      "acceptance": "Odrzucone usunięcie, podmiana i duplikat istniejącego podpisu; dozwolone dodanie nowej roli i idempotentne ponowienie. PC/PWA i SQL, częściowy i komplet podpisów, konflikt zapisu."
+      "evidence": "Code pushed to PR #98; 47/47 targeted tests pass (SQL migration 2x, existing signature append-only/status/type, concurrent two roles on PC/PWA and idempotent retry, PC remote conflict preserves local signed document); conflict held visibly for resolution instead of overwriting. GitHub CI started/pending. Actual isolated Supabase and physical phones not yet tested. Successor existing RV-CLM-01.",
+      "acceptance": "Odrzucone usunięcie, podmiana i duplikat istniejącego podpisu; dozwolone dodanie nowej roli i idempotentne ponowienie. PC/PWA i SQL, częściowy i komplet podpisów, konflikt zapisu.",
+      "successor": "RV-CLM-01"
     },
     "BUG-CLM-PHOTO-HASH": {
       "predecessor": "RV-CLM-01",
@@ -3293,14 +3294,14 @@
     },
     "BUG-CLM-FINANCE-RACE": {
       "predecessor": "RV-CLM-01",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "branch": "feature/insurance-claims",
       "pr": "#98",
       "depends": [],
-      "lastCommit": "d58ae7a2300e6d0502e356d0e7c03c06df960975",
+      "lastCommit": "219edaee2e572fa16f8d659a1c104a9814568fc9",
       "title": "Podwójna wpłata przy równoczesnym powiązaniu szkody",
-      "owner": "Codex",
-      "backup": "Claude",
+      "owner": "ChatGPT",
+      "backup": "Codex",
       "priority": "P0",
       "paths": [
         "supabase/migrations/20261222_insurance_claims.sql",
@@ -3342,7 +3343,7 @@
     }
   },
   "claims": {
-    "BUG-CLM-SIGNATURE-APPEND": {
+    "BUG-CLM-FINANCE-RACE": {
       "agent": "ChatGPT",
       "branch": "feature/insurance-claims",
       "paths": [
@@ -3352,13 +3353,12 @@
         "shared/claims/service.cjs",
         "tests/claims-service.test.cjs",
         "tests/claims-pwa.test.mjs",
-        "shared/claims/documents.cjs",
+        "electron/claims.cjs",
         "electron/claims-sync.cjs",
-        "electron/cloud-sync.cjs",
-        "tests/cloud-sync.test.cjs",
-        "electron/claims.cjs"
+        "src/platform/pwa-claims.mjs",
+        "src/platform/pwa-client.js"
       ],
-      "expires": "2026-12-22T20:18:44.402Z"
+      "expires": "2026-12-22T20:22:22.760Z"
     }
   },
   "history": [
@@ -7070,6 +7070,20 @@
       "agent": "ChatGPT",
       "id": "BUG-CLM-SIGNATURE-APPEND",
       "detail": "Add desktop sync/store protection paths; no conflicts"
+    },
+    {
+      "at": "2026-12-22T19:52:22.760Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-SIGNATURE-APPEND",
+      "detail": "Code pushed to PR #98; 47/47 targeted tests pass (SQL migration 2x, existing signature append-only/status/type, concurrent two roles on PC/PWA and idempotent retry, PC remote conflict preserves local signed document); conflict held visibly for resolution instead of overwriting. GitHub CI started/pending. Actual isolated Supabase and physical phones not yet tested. Successor existing RV-CLM-01."
+    },
+    {
+      "at": "2026-12-22T19:52:22.760Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-FINANCE-RACE",
+      "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql tests/claims-sql.test.mjs shared/claims/service.cjs tests/claims-service.test.cjs tests/claims-pwa.test.mjs electron/claims.cjs electron/claims-sync.cjs src/platform/pwa-claims.mjs src/platform/pwa-client.js"
     }
   ]
 }
