@@ -3136,7 +3136,7 @@
       "title": "Szkody: auto 3D, typ nadwozia, słupki i elementy konstrukcyjne",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "CLM-03",
       "branch": "feature/insurance-claims",
@@ -3182,22 +3182,6 @@
     }
   },
   "claims": {
-    "CLM-04": {
-      "agent": "Claude",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "src/claims",
-        "shared/claims",
-        "electron/claims-schema.cjs",
-        "scripts/claims-ui-smoke.cjs",
-        "scripts/claims-pwa-smoke.cjs",
-        "tests/claims-model.test.mjs",
-        "tests/claims-service.test.cjs",
-        "package.json",
-        "package-lock.json"
-      ],
-      "expires": "2026-12-22T19:20:54.837Z"
-    },
     "UI-VEHICLE-HISTORY-20261222": {
       "agent": "ChatGPT",
       "branch": "ui/vehicle-history-print",
@@ -6805,6 +6789,13 @@
       "agent": "Claude",
       "id": "CLM-04",
       "detail": ""
+    },
+    {
+      "at": "2026-12-22T18:51:06.817Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "CLM-04",
+      "detail": "PR #98 (szkic) c9fc83d1da8e89419137b01a2ffe2139a06082af. Model 3D (three.js, geometria w src/claims/car-body.mjs), 6 nadwozi, tryb Konstrukcja, miniatury 3D, schemat 2D jako zapas. Nowe strefy w model.cjs, wskazówka hint-structure, kolumna insurance_claims.body_type w schemacie 19 (ALTER, gdy brak). npm test 314 CJS + 559 MJS, 0 błędów; claims-ui-smoke z prawdziwym kliknięciem w model, claims-pwa-smoke ios i android, układ 47 widoków, ui-preview, CI zielone. Niesprawdzone: fizyczne telefony i zwykła karta graficzna (testy na programowym WebGL). Następca: RV-CLM-01."
     }
   ]
 }
