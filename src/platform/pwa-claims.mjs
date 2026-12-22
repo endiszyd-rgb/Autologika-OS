@@ -55,7 +55,7 @@ export function createPwaClaims(cloud,{getOrder,shareFile}){
    if(!bytes?.length)throw new Error('Plik jest pusty.');if(bytes.length>model.MAX_FILE)throw new Error('Plik jest większy niż 25 MB.')
    const mime=model.sniffFile(bytes);if(!mime)throw new Error('Dodaj zdjęcie (JPG, PNG, WEBP, HEIC) albo PDF.')
    const cloud_id=crypto.randomUUID(),storage_path=`${cloud.user.id}/${cloud.resolveCloudId('insurance_claims',String(claimId))}/${cloud_id}-${safeName(name)}`
-   try{await cloud.upload(BUCKET,storage_path,new Blob([bytes],{type:mime}))}catch(error){throw bucketHint(error)}
+   try{await cloud.upload(BUCKET,storage_path,new Blob([bytes],{type:mime}),{upsert:false})}catch(error){throw bucketHint(error)}
    return registerFile({claimId,file:{cloud_id,stage,damage_id:damageId,name,mime,storage_path,size_bytes:bytes.length,sha256:await sha256(bytes)}})
   },
   async fileUrl({id}){const hit=urls.get(String(id));if(hit&&hit.until>Date.now())return hit.src;const src=await signed(id,3600);if(src)urls.set(String(id),{src,until:Date.now()+3000000});return src},

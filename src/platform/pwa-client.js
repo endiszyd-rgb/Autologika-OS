@@ -242,9 +242,9 @@ export class PwaCloudClient{
     this.assertSession(epoch);this.localChanges.set(key,{revision:++this.changeRevision,record:null});this.records.delete(key);this.emit({type:'change',entity,id,deleted:true});return true
   }
 
-  async upload(bucket,path,file){
+  async upload(bucket,path,file,{upsert=true}={}){
     const token=await this.token(),encoded=String(path).split('/').map(encodeURIComponent).join('/')
-    const response=await fetch(`${this.url}/storage/v1/object/${encodeURIComponent(bucket)}/${encoded}`,{method:'POST',headers:{apikey:this.apiKey,Authorization:`Bearer ${token}`,'Content-Type':file.type||'application/octet-stream','x-upsert':'true'},body:file})
+    const response=await fetch(`${this.url}/storage/v1/object/${encodeURIComponent(bucket)}/${encoded}`,{method:'POST',headers:{apikey:this.apiKey,Authorization:`Bearer ${token}`,'Content-Type':file.type||'application/octet-stream','x-upsert':String(upsert)},body:file})
     const text=await response.text();if(!response.ok)throw new Error(messageFromResponse(response.status,text));return path
   }
 

@@ -71,3 +71,9 @@ test('PWA: dwa urządzenia równocześnie wiążą tę samą wpłatę — jeden 
  assert.equal(pending.length,2);assert.equal(pay.length,1);assert.equal(pay[0].cloud_id,'claim-payment-'+unlinked)
  assert.equal(pay[0].payload.amount,700);assert.equal(claims.length,1);assert.equal(claims[0].payload.payment_cloud_id,pay[0].cloud_id)
 })
+
+test('PWA: zdjęcie szkody idzie bez nadpisywania, pliki zleceń jak dotąd',async()=>{
+ const cloud=await PwaCloudClient(),real=Object.getPrototypeOf(cloud).upload,original=globalThis.fetch,sent=[];cloud.token=async()=>'t';cloud.upload=real
+ globalThis.fetch=async(url,{headers})=>{sent.push([String(url).includes('/claim-files/')?'claim-files':'order-files',headers['x-upsert']]);return new Response('{}')}
+ try{const order=await cloud.seed(),{api}=createPwaClaims(cloud,{getOrder:async id=>({...await cloud.get('orders',id),total:0,cost:0}),shareFile:async()=>{}}),c=await api.create({data:{order_id:order.id,claim_no:'UPLOAD'}});await api.addFile({claimId:c.id,stage:'PRZED',name:'a.jpg',bytes:Uint8Array.from([255,216,255,224,1,2])});await cloud.upload('order-files','u/x.jpg',new Blob(['x']));assert.deepEqual(sent,[['claim-files','false'],['order-files','true']])}finally{globalThis.fetch=original}
+})

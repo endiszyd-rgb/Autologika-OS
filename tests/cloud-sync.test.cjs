@@ -297,3 +297,19 @@ test('two roles signed offline on two computers end up as one complete document 
   assert.equal(JSON.parse(server.payload.signatures_json)[0].name,'Jan');assert.equal(JSON.parse(local(B).signatures_json)[0].name,'Anna');assert.match(queue(B)[0].last_error,/Konflikt podpisów/);assert.equal(result.conflicts,0,'bez pełnego pobierania bazy co synchronizację');A.close();B.close()
  }finally{globalThis.fetch=original}
 })
+
+test('claim photos are uploaded without overwrite; a retry accepts only the identical file',async()=>{
+ const {storageUpload,prepareClaimFileForPush}=require('../electron/cloud-sync.cjs')._testing,fs=require('node:fs'),os=require('node:os'),path=require('node:path'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'claim-upload-')),original=globalThis.fetch,config={url:'https://x.supabase.co',key:'k',accessToken:'t',workshopId:'w'},file=path.join(dir,'a.jpg'),store=new Map(),headers=[];fs.writeFileSync(file,'zdjęcie')
+ const db=new DatabaseSync(':memory:');db.exec("CREATE TABLE sync_meta(key TEXT PRIMARY KEY,value TEXT);CREATE TABLE insurance_claims(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE claim_files(id INTEGER PRIMARY KEY,claim_id INTEGER,cloud_id TEXT,name TEXT,mime TEXT,file_path TEXT,storage_path TEXT);INSERT INTO insurance_claims VALUES(1,'c1')");db.prepare("INSERT INTO claim_files VALUES(1,1,'f1','a.jpg','image/jpeg',?,NULL)").run(file)
+ // Zachowanie Storage API bez polityki UPDATE: upsert odrzucony zawsze, drugi zapis tej samej ścieżki to konflikt.
+ globalThis.fetch=async(url,{method='GET',headers:h={},body}={})=>{const name=decodeURIComponent(String(url).split('/claim-files/')[1]||'')
+  if(method==='GET')return store.has(name)?new Response(store.get(name)):new Response('not found',{status:404})
+  headers.push([String(url).includes('/claim-files/')?'claim-files':'order-files',h['x-upsert']]);if(!name)return new Response('{}');if(h['x-upsert']==='true')return new Response('new row violates row-level security policy',{status:403});if(store.has(name))return new Response('Duplicate',{status:409});store.set(name,Buffer.from(body));return new Response('{}')}
+ const row=()=>db.prepare('SELECT * FROM claim_files').get()
+ try{
+  assert.equal((await prepareClaimFileForPush(config,db,row())).storage_path,'w/c1/f1-a.jpg')
+  db.exec('UPDATE claim_files SET storage_path=NULL');assert.equal((await prepareClaimFileForPush(config,db,row())).storage_path,'w/c1/f1-a.jpg','ponowienie po zerwanym połączeniu')
+  db.exec('UPDATE claim_files SET storage_path=NULL');fs.writeFileSync(file,'inna treść');await assert.rejects(prepareClaimFileForPush(config,db,row()),/409/);assert.equal(row().storage_path,null);assert.equal(store.get('w/c1/f1-a.jpg').toString(),'zdjęcie')
+  await storageUpload(config,'w/orders/x.jpg',file,'image/jpeg');assert.deepEqual(headers.at(-1),['order-files','true'],'pliki zleceń bez zmian');assert.ok(headers.filter(([b])=>b==='claim-files').every(([,u])=>u==='false'))
+ }finally{globalThis.fetch=original;db.close();fs.rmSync(dir,{recursive:true,force:true})}
+})
