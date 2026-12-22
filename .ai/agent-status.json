@@ -3349,7 +3349,7 @@
       "title": "Szkody: osierocona wpłata po usunięciu offline i blokada dwóch podpisów z różnych komputerów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P0",
       "predecessor": "BUG-CLM-FINANCE-RACE",
       "branch": "feature/insurance-claims",
@@ -3391,23 +3391,7 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {
-    "BUG-CLM-OFFLINE-MERGE": {
-      "agent": "Claude",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "supabase/migrations/20261222_insurance_claims.sql",
-        "cloud_schema_supabase.sql",
-        "electron/claims-sync.cjs",
-        "electron/cloud-sync.cjs",
-        "shared/claims/service.cjs",
-        "tests/claims-sql.test.mjs",
-        "tests/cloud-sync.test.cjs",
-        "tests/claims-service.test.cjs"
-      ],
-      "expires": "2026-12-22T20:31:52.959Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7208,6 +7192,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-OFFLINE-MERGE",
       "detail": ""
+    },
+    {
+      "at": "2026-12-22T20:02:29.129Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CLM-OFFLINE-MERGE",
+      "detail": "PR #98 7d6592e77a9ba68a657857ed696c21704809311f. settle_claim_payment (constraint trigger na końcu transakcji), unionSignatures na PC. Testy PGlite i pushQueue z dwoma komputerami; oba scenariusze czerwone na eb5b94d. npm test zielony, CI w toku. Bez merge i produkcji. Następca RV-CLM-01."
     }
   ]
 }
