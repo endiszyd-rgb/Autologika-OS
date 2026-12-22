@@ -3129,7 +3129,7 @@
       ],
       "scope": "Wspólna usługa PC/PWA: zablokuj usunięcie pliku należącego do podpisanego (także częściowo) raportu na podstawie zachowanej migawki; regresja obu klientów. Nie zmieniaj istniejących podpisów.",
       "acceptance": "Test czerwony na 328f846, zielony po zmianie; niesygnowane zdjęcia nadal możliwe do usunięcia. Ocena zabezpieczenia bezpośrednio w chmurze pozostaje w niezależnej recenzji.",
-      "evidence": "PR #98 9e95ff00847d7a6f17831fcbb0e80c995afd432e; regression R-01 failed on 328f846: signed RAPORT lost photo on S.removeFile, hash unchanged. Fixed shared service guard via snapshot, PC and PWA regressions pass; targeted tests claims-model/service/PWA 29/29. GitHub new CI 51115023851 in progress; vehicle photos CI 51115022668 success. No release, no production migration. Follow-up existing RV-CLM-01 (Codex): re-review at new head, check direct cloud storage/metadata tampering and concurrent sync, full release-gate tests. Physical phone unavailable here.",
+      "evidence": "PR #98 9e95ff00847d7a6f17831fcbb0e80c995afd432e; regression R-01 failed on 328f846: signed RAPORT lost photo on S.removeFile, hash unchanged. Fixed shared service guard via snapshot, PC and PWA regressions pass; targeted tests claims-model/service/PWA 29/29. GitHub new CI 51115023851 in progress; vehicle photos CI 51115022668 success. No release, no production migration. Follow-up existing RV-CLM-01 (Codex): re-review at new head, check direct cloud storage/metadata tampering and concurrent sync, full release-gate tests. Physical phone unavailable here.\nCI for 9e95ff0 verified complete: PR checks 51115023851 success (Windows + Ubuntu tests/build, Electron UI scenarios, layout); Vehicle photos quality checks 51115022668 success. Only one active Supabase project found, no confirmed isolated test project; no migration applied. Physical iPhone/Android not tested. No merge or release.",
       "lastCommit": "9e95ff00847d7a6f17831fcbb0e80c995afd432e"
     }
   },
@@ -6661,6 +6661,13 @@
       "agent": "ChatGPT",
       "id": "RV-CLM-01",
       "detail": "Existing meaningful follow-up; review at new head; no automatic merge. PR #98 9e95ff00847d7a6f17831fcbb0e80c995afd432e; regression R-01 failed on 328f846: signed RAPORT lost photo on S.removeFile, hash unchanged. Fixed shared service guard via snapshot, PC and PWA regressions pass; targeted tests claims-model/service/PWA 29/29. GitHub new CI 51115023851 in progress; vehicle photos CI 51115022668 success. No release, no production migration. Follow-up existing RV-CLM-01 (Codex): re-review at new head, check direct cloud storage/metadata tampering and concurrent sync, full release-gate tests. Physical phone unavailable here."
+    },
+    {
+      "at": "2026-12-22T16:54:47.445Z",
+      "action": "progress",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-SIGNED-PHOTO",
+      "detail": "CI for 9e95ff0 verified complete: PR checks 51115023851 success (Windows + Ubuntu tests/build, Electron UI scenarios, layout); Vehicle photos quality checks 51115022668 success. Only one active Supabase project found, no confirmed isolated test project; no migration applied. Physical iPhone/Android not tested. No merge or release."
     }
   ]
 }
