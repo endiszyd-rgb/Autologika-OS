@@ -3070,7 +3070,7 @@
       "scope": "Recenzja bez zgody na merge. 1) Finanse: jedna płatność w zleceniu i szkodzie, usuwanie z obu stron, zmiana powiązania zlecenia. 2) VAT: warsztat zwolniony i czynny, poszkodowany 0/50/100%. 3) Terminy OC i AC, dni wolne. 4) Synchronizacja PC↔PWA w dwie strony, konflikt, brak zasobnika claim-files nie blokuje reszty kolejki. 5) Podpis: zamrożenie treści i zdjęć, kontrola sumy. 6) Kolizja schematu 19 z lokalną gałęzią OS2-01. 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet. 8) Nowa poprawka BUG-CLM-SIGNED-PHOTO: regresja ochrony pliku w podpisanym raporcie (w tym podpis częściowy); niezależnie sprawdź ochronę chmury (bezpośrednie kasowanie pliku, tombstone, aktualizacja metadanych i równoległa synchronizacja) oraz brak regresji innych modułów. 9) Pełna recenzja kodu na 9e95ff0; żadnej publikacji przed akceptacją. 8) CLM-04: commit c9fc83d, model 3D, nowe strefy, body_type, zachowanie bez WebGL i na telefonie. 9) BUG-CLM-SIGNED-CLOUD: commit d58ae7a, uruchomić migrację na testowym Supabase i sprawdzić usunięcie, podmianę oraz obie kolejności podpisu i usunięcia przez Storage API.",
       "acceptance": "Wnioski z dowodami w STATE. npm test, test:claims, claims-pwa-smoke (ios, android), test:layout i test:ui zielone. Migracja SQL uruchomiona dwa razy na testowym projekcie Supabase i odczyt pliku innego konta odrzucony. Każda wada jako osobne BUG-xx.",
       "evidence": "Niezależna recenzja PR #98, d58ae7a: CI 51144824560 (Windows/Ubuntu tests+build, Electron UI+layout) i 51144824551 zielone. Lokalnie 314 CJS pass / 1 optional skip + 561 MJS pass (Node 24 wymaga uruchomienia MJS bez usuniętej flagi experimental-default-type); 62/62 targeted, Vite build i audit 523 przycisków/235 API/273 IPC/24 ekranów OK. PGlite: dokładna migracja dwa razy, obce konto bez dostępu, prywatny bucket i istniejące sekwencyjne testy podpisu przechodzą. Nowe niezależne repro: R-SIGNATURE, R-PHOTO-OFFLINE, R-FINANCE-CONCURRENT, R-VAT-INVOICE-ONLY — cztery potwierdzone defekty, blokada produkcji. Skrypty .ai/reviews/RV-CLM-01. Brak izolowanego aktywnego projektu/gałęzi Supabase (jedna aktywna baza produkcyjna i inny nieaktywny projekt; nie zmieniono żadnego), brak prawdziwego testu Storage API. Xorg dummy nie może otworzyć gniazd, brak fizycznych urządzeń; test:claims i claims-pwa-smoke iOS/Android wyłącznie wcześniejsze dowody Claude, nie niezależne wykonanie; CI UI/layout zweryfikowane. OS2-01 ref feature/workshop-operations-2 zwraca 404, kolizja schematu 19 z lokalną gałęzią pozostaje niezweryfikowana. Użytkownik zezwolił na merge/migrację/wydanie wyłącznie po pozytywnej recenzji; warunek niespełniony. Brak merge, release i zmian produkcji.",
-      "lastCommit": "219edaee2e572fa16f8d659a1c104a9814568fc9",
+      "lastCommit": "3f96396e9f37b84476229866426727c229a2611f",
       "successor": "BUG-CLM-SIGNATURE-APPEND",
       "successors": [
         "BUG-CLM-SIGNATURE-APPEND",
@@ -3078,7 +3078,7 @@
         "BUG-CLM-FINANCE-RACE",
         "BUG-CLM-VAT-INVOICE-PROFIT"
       ],
-      "nextAction": "Signature append implementation REVIEW on 219edaee2e572fa16f8d659a1c104a9814568fc9; other three blockers remain. Re-review after all fixes and real test Supabase."
+      "nextAction": "Signature and finance implementations REVIEW on 3f96396e9f37b84476229866426727c229a2611f; photo and VAT remain. Re-review on final head."
     },
     "CLM-02": {
       "title": "Szkody: testy modułu w CI i odczyt prawdziwych, zanonimizowanych kosztorysów",
@@ -3267,14 +3267,14 @@
     },
     "BUG-CLM-PHOTO-HASH": {
       "predecessor": "RV-CLM-01",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "branch": "feature/insurance-claims",
       "pr": "#98",
       "depends": [],
-      "lastCommit": "d58ae7a2300e6d0502e356d0e7c03c06df960975",
+      "lastCommit": "3f96396e9f37b84476229866426727c229a2611f",
       "title": "Integralność SHA-256 zdjęć z podpisu offline",
-      "owner": "Claude",
-      "backup": "Codex",
+      "owner": "ChatGPT",
+      "backup": "Claude",
       "priority": "P0",
       "paths": [
         "supabase/migrations/20261222_insurance_claims.sql",
@@ -3294,11 +3294,11 @@
     },
     "BUG-CLM-FINANCE-RACE": {
       "predecessor": "RV-CLM-01",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "branch": "feature/insurance-claims",
       "pr": "#98",
       "depends": [],
-      "lastCommit": "219edaee2e572fa16f8d659a1c104a9814568fc9",
+      "lastCommit": "3f96396e9f37b84476229866426727c229a2611f",
       "title": "Podwójna wpłata przy równoczesnym powiązaniu szkody",
       "owner": "ChatGPT",
       "backup": "Codex",
@@ -3316,8 +3316,9 @@
         "src/platform/pwa-client.js"
       ],
       "scope": "Dwie równoczesne aktualizacje widzą niezaksięgowaną wpłatę i tworzą niezależne rekordy payments; GET head i POST nie są atomowym CAS. Wprowadzić idempotentne mapowanie jednej wpłaty i atomową kontrolę konfliktu/unikalności PC/PWA bez zmiany poprawnych historycznych danych i wpływu na inne płatności.",
-      "evidence": "R-FINANCE-CONCURRENT (dwa rzeczywiste klienty PWA, wspólny mock POST z barierą): dwie płatności po 700 w zleceniu (1400), jedna w szkodzie (700). .ai/reviews/RV-CLM-01/finance-repro.mjs; service.cjs 88–100, pwa-claims.mjs 18–19, pwa-client.js 205–227.",
-      "acceptance": "Równoczesne powiązanie i ponowienia PC/PWA: dokładnie jeden rekord finansów, zgodna kwota; usunięcie z obu stron, zmiana powiązania, synchronizacja powtórzona. Test regresji na realnym testowym Supabase."
+      "evidence": "PR #98: stable deterministic mirror cloud_id from claim payment cloud_id; serial local linking/addition. Original R-FINANCE-CONCURRENT independently rerun: one order payment 700, one claim payment 700 after two POST instead of 1400; added regression PC/PWA. 67/67 targeted pass. CI pending. Real test Supabase, simultaneous differing-order conflict and device tests remaining; no merge/release. Successor RV-CLM-01.",
+      "acceptance": "Równoczesne powiązanie i ponowienia PC/PWA: dokładnie jeden rekord finansów, zgodna kwota; usunięcie z obu stron, zmiana powiązania, synchronizacja powtórzona. Test regresji na realnym testowym Supabase.",
+      "successor": "RV-CLM-01"
     },
     "BUG-CLM-VAT-INVOICE-PROFIT": {
       "predecessor": "RV-CLM-01",
@@ -3343,7 +3344,7 @@
     }
   },
   "claims": {
-    "BUG-CLM-FINANCE-RACE": {
+    "BUG-CLM-PHOTO-HASH": {
       "agent": "ChatGPT",
       "branch": "feature/insurance-claims",
       "paths": [
@@ -3353,12 +3354,12 @@
         "shared/claims/service.cjs",
         "tests/claims-service.test.cjs",
         "tests/claims-pwa.test.mjs",
+        "shared/claims/documents.cjs",
+        "electron/cloud-sync.cjs",
         "electron/claims.cjs",
-        "electron/claims-sync.cjs",
-        "src/platform/pwa-claims.mjs",
-        "src/platform/pwa-client.js"
+        "src/platform/pwa-claims.mjs"
       ],
-      "expires": "2026-12-22T20:22:22.760Z"
+      "expires": "2026-12-22T20:24:42.840Z"
     }
   },
   "history": [
@@ -7084,6 +7085,20 @@
       "agent": "ChatGPT",
       "id": "BUG-CLM-FINANCE-RACE",
       "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql tests/claims-sql.test.mjs shared/claims/service.cjs tests/claims-service.test.cjs tests/claims-pwa.test.mjs electron/claims.cjs electron/claims-sync.cjs src/platform/pwa-claims.mjs src/platform/pwa-client.js"
+    },
+    {
+      "at": "2026-12-22T19:54:42.840Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-FINANCE-RACE",
+      "detail": "PR #98: stable deterministic mirror cloud_id from claim payment cloud_id; serial local linking/addition. Original R-FINANCE-CONCURRENT independently rerun: one order payment 700, one claim payment 700 after two POST instead of 1400; added regression PC/PWA. 67/67 targeted pass. CI pending. Real test Supabase, simultaneous differing-order conflict and device tests remaining; no merge/release. Successor RV-CLM-01."
+    },
+    {
+      "at": "2026-12-22T19:54:42.840Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "BUG-CLM-PHOTO-HASH",
+      "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql tests/claims-sql.test.mjs shared/claims/service.cjs tests/claims-service.test.cjs tests/claims-pwa.test.mjs shared/claims/documents.cjs electron/cloud-sync.cjs electron/claims.cjs src/platform/pwa-claims.mjs"
     }
   ]
 }
