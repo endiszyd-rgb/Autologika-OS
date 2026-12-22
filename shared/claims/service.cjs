@@ -265,7 +265,23 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
  })
  S.removeDocument=async({id})=>withDocumentLock(id,async()=>{const doc=await need('claim_documents',id,'Dokument');await openClaim(doc.claim_id);if(hasSignature(doc))throw new Error('Podpisany dokument zostaje w aktach szkody.');await store.commit([{entity:'claim_documents',id,remove:true},event(doc.claim_id,'DOCUMENT','Usunięto szkic dokumentu',doc.title)]);return true})
  // imageFor(plik) zwraca data URI albo adres podpisany; brak obrazu jest widoczny w raporcie.
- S.renderDocument=async({id,imageFor,logo=''})=>{const doc=await need('claim_documents',id,'Dokument');if(doc.content_hash&&await sha256(D.signedPayload(doc,doc.snapshot_json))!==doc.content_hash)throw new Error('Suma kontrolna podpisanego dokumentu jest niezgodna. Nie generuję PDF.');const src=D.printSource(doc,await S.get({id:doc.claim_id}),await S.settings()),images={};if(D.DOCUMENTS[doc.type]?.photos)for(const f of src.detail.files){if(!/^image\//.test(f.mime||'')||f.stage==='DOKUMENT')continue;try{images[f.id]=await imageFor(f.live_id===undefined?f.id:f.live_id)}catch{}}return{html:D.documentHtml({doc,...src,images,logo}),title:doc.title,claimNo:src.detail.claim.claim_no||'bez-numeru'}}
+ S.renderDocument=async({id,imageFor,logo=''})=>{
+  const doc=await need('claim_documents',id,'Dokument'),signed=!!doc.content_hash
+  if(signed&&await sha256(D.signedPayload(doc,doc.snapshot_json))!==doc.content_hash)throw new Error('Suma kontrolna podpisanego dokumentu jest niezgodna. Nie generuję PDF.')
+  const detail=await S.get({id:doc.claim_id}),src=D.printSource(doc,detail,await S.settings()),images={},photoMode=D.DOCUMENTS[doc.type]?.photos
+  if(photoMode)for(const f of src.detail.files){
+   if(!/^image\//.test(f.mime||'')||f.stage==='DOKUMENT'||(photoMode!=='ALL'&&f.stage!==photoMode))continue
+   const liveId=f.live_id===undefined?f.id:f.live_id
+   if(signed){
+    const live=detail.files.find(row=>f.cloud_id?M.same(row.cloud_id,f.cloud_id):M.same(row.id,liveId))
+    if(!live||!f.sha256||f.sha256!==live.sha256||f.mime!==live.mime)throw new Error('Zdjęcie w podpisanym dokumencie nie zgadza się z migawką. Nie generuję PDF.')
+    try{images[f.id]=await imageFor(liveId,f.sha256)}catch{throw new Error('Nie można potwierdzić sumy kontrolnej zdjęcia w podpisanym dokumencie. Nie generuję PDF.')}
+    if(!images[f.id])throw new Error('Brakuje zdjęcia z podpisanego dokumentu. Nie generuję PDF.')
+   }else try{images[f.id]=await imageFor(liveId)}catch{}
+  }
+  return{html:D.documentHtml({doc,...src,images,logo}),title:doc.title,claimNo:src.detail.claim.claim_no||'bez-numeru'}
+ }
+
  return S
 }
 

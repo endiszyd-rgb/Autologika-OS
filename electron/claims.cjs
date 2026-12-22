@@ -56,7 +56,7 @@ function registerClaims({app,BrowserWindow,dialog,shell,nativeImage,getDb,cloudS
  let service,serviceDb
  const S=()=>{const db=getDb();if(!service||db!==serviceDb){serviceDb=db;service=createClaimsService(createSqliteStore(db,{onOrderChange:id=>syncCloseout(id),unlink:file=>{try{if(path.resolve(file).startsWith(root()+path.sep))fs.unlinkSync(file)}catch{}}}))}return service}
  const localFile=id=>cloudSync.ensureClaimFileLocal(id)
- const imageData=async(id,width)=>{const file=await localFile(id),image=nativeImage.createFromPath(file);if(image.isEmpty())return null;const {width:w}=image.getSize();return `data:image/jpeg;base64,${(w>width?image.resize({width,quality:'good'}):image).toJPEG(82).toString('base64')}`}
+ const imageData=async(id,width,expectedSha)=>{const file=await localFile(id),bytes=expectedSha?fs.readFileSync(file):null;if(expectedSha&&crypto.createHash('sha256').update(bytes).digest('hex')!==expectedSha)throw new Error('Suma kontrolna zdjęcia jest niezgodna.');const image=bytes?nativeImage.createFromBuffer(bytes):nativeImage.createFromPath(file);if(image.isEmpty())return null;const {width:w}=image.getSize();return `data:image/jpeg;base64,${(w>width?image.resize({width,quality:'good'}):image).toJPEG(82).toString('base64')}`}
  const native={
   async addFile({claimId,stage,damageId=null,name,bytes}){
    const buffer=Buffer.from(bytes||[]);if(!buffer.length)throw new Error('Plik jest pusty.');if(buffer.length>MAX_FILE)throw new Error('Plik jest większy niż 25 MB.')
@@ -72,7 +72,7 @@ function registerClaims({app,BrowserWindow,dialog,shell,nativeImage,getDb,cloudS
    try{worker=await createWorker(language.code,1,{langPath:language.langPath,gzip:language.gzip,cachePath});await worker.setParameters({preserve_interword_spaces:'1'});const {data}=await worker.recognize(Buffer.from(bytes),{rotateAuto:true},{text:true});return{text:data.text,confidence:Math.round(data.confidence||0)}}finally{await worker?.terminate()}
   },
   async exportDocument({id}){
-   const {html,title,claimNo}=await S().renderDocument({id,imageFor:file=>file?imageData(file,1400):null,logo:logo()}),temp=path.join(app.getPath('temp'),`autologika-claim-${crypto.randomUUID()}.html`),window=new BrowserWindow({show:false,webPreferences:{sandbox:true,javascript:true}})
+   const {html,title,claimNo}=await S().renderDocument({id,imageFor:(file,expectedSha)=>file?imageData(file,1400,expectedSha):null,logo:logo()}),temp=path.join(app.getPath('temp'),`autologika-claim-${crypto.randomUUID()}.html`),window=new BrowserWindow({show:false,webPreferences:{sandbox:true,javascript:true}})
    try{
     fs.writeFileSync(temp,html,'utf8');await window.loadFile(temp);await window.webContents.executeJavaScript('Promise.all(Array.from(document.images).map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>true)')
     const {filePath,canceled}=await dialog.showSaveDialog({defaultPath:`${title} ${claimNo}`.replace(/[^\p{L}\p{N} ._-]+/gu,'-')+'.pdf',filters:[{name:'PDF',extensions:['pdf']}]});if(canceled||!filePath)return{canceled:true}
@@ -96,3 +96,4 @@ function registerClaims({app,BrowserWindow,dialog,shell,nativeImage,getDb,cloudS
  return{call,attention:()=>S().attention()}
 }
 module.exports={createSqliteStore,registerClaims}
+

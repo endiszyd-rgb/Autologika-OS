@@ -184,8 +184,21 @@ create trigger protect_signed_claim_trigger before update or delete on public.sy
 
 -- Odwrotna kolejnosc: usuniecie dotarlo pierwsze, a podpis zlozony w tym czasie na innym urzadzeniu dopiero potem.
 create or replace function public.restore_signed_claim() returns trigger language plpgsql set search_path='' as $$
-declare files jsonb:=public.claim_snapshot_files(new.payload);
+declare files jsonb:=public.claim_snapshot_files(new.payload); f jsonb; actual jsonb;
 begin
+  if files is null then raise exception 'Podpis: nieczytelna migawka zdjec'; end if;
+  -- Nie przyjmuj podpisu z urzadzenia offline do innego pliku o tym samym ID.
+  -- Blokada metadanych zapobiega zmianie miedzy walidacja a zatwierdzeniem.
+  for f in select value from jsonb_array_elements(files) loop
+    if coalesce(f->>'cloud_id','')='' or coalesce(f->>'sha256','')='' then raise exception 'Podpis: brak identyfikatora lub sumy zdjecia'; end if;
+    select r.payload into actual from public.sync_records r
+      where r.workshop_id=new.workshop_id and r.entity_type='claim_files' and r.cloud_id=f->>'cloud_id'
+       and r.payload->>'claim_cloud_id'=new.payload->>'claim_cloud_id' for update;
+    if not found or actual->>'sha256' is distinct from f->>'sha256' or actual->>'mime' is distinct from f->>'mime'
+      or coalesce(actual->>'storage_path','')=''
+      or not exists(select 1 from storage.objects o where o.bucket_id='claim-files' and o.name=actual->>'storage_path')
+    then raise exception 'Podpis: zdjecie nie jest dostepne lub jego suma kontrolna nie zgadza sie z migawka'; end if;
+  end loop;
   update public.sync_records r set deleted_at=null,payload=r.payload||'{"deleted_at":null}'::jsonb,version=r.version+1,updated_at=greatest(clock_timestamp(),r.updated_at)+interval '1 millisecond'
    where r.workshop_id=new.workshop_id and r.deleted_at is not null and (
      (r.entity_type='insurance_claims' and r.cloud_id=new.payload->>'claim_cloud_id') or
@@ -206,6 +219,7 @@ $$;
 create or replace function public.claim_object_removable(p_name text) returns boolean language sql stable set search_path='' as $$
   select not public.claim_object_signed(p_name) and not exists(select 1 from public.sync_records r where r.workshop_id=auth.uid() and r.entity_type='claim_files' and r.payload->>'storage_path'=p_name and (r.deleted_at is null or r.deleted_at>now()-interval '30 days'))
 $$;
-create policy "claim_files_owner_update" on storage.objects for update to authenticated using(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text and not public.claim_object_signed(name)) with check(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text and not public.claim_object_signed(name));
+-- Obiekty szkody sa niezmienne od przeslania. Nowe zdjecie dostaje nowe ID;
+-- ponowienie PC po bledzie sprawdza istniejący plik zamiast go nadpisywac.
 create policy "claim_files_owner_delete" on storage.objects for delete to authenticated using(bucket_id='claim-files' and (storage.foldername(name))[1]=auth.uid()::text and public.claim_object_removable(name));
 

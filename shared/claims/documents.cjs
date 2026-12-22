@@ -49,7 +49,7 @@ function documentHtml({doc,detail,settings,images={},logo=''}){
 // Przy pierwszym podpisie zamrażamy treść i wszystkie dane drukowane w dokumencie. Późniejsza zmiana
 // kosztorysu, zdjęć lub ustawień nie zmieni już podpisanego dokumentu.
 function documentSnapshot(doc,detail,settings){
- const def=DOCUMENTS[doc.type]||{},ests=def.estimate||def.compare?[latestEstimate(detail.estimates,'WORKSHOP'),latestEstimate(detail.estimates,'INSURER')].filter(Boolean):[],items=ests.flatMap(e=>itemsOf(detail.items,e)),files=def.photos?detail.files.filter(f=>f.stage!=='DOKUMENT'):[]
+ const def=DOCUMENTS[doc.type]||{},ests=def.estimate||def.compare?[latestEstimate(detail.estimates,'WORKSHOP'),latestEstimate(detail.estimates,'INSURER')].filter(Boolean):[],items=ests.flatMap(e=>itemsOf(detail.items,e)),files=def.photos?detail.files.filter(f=>/^image\//.test(f.mime||'')&&f.stage!=='DOKUMENT'&&(def.photos==='ALL'||f.stage===def.photos)):[]
  const pick=(row,keys)=>Object.fromEntries(keys.map(k=>[k,row[k]??null]))
  return JSON.stringify({claim:pick(detail.claim,['claim_no','kind','injured_vat']),damages:detail.damages.filter(d=>d.confirmed).map(d=>pick(d,['id','cloud_id','zone','damage_type','note','confirmed'])),estimates:ests.map(e=>pick(e,['id','source','revision','vat_rate','declared_net'])),items:items.map(i=>pick(i,['id','cloud_id','estimate_id','category','name','part_no','part_quality','qty','unit','unit_price'])),files:files.map(f=>pick(f,['id','cloud_id','stage','mime','note','sha256','created_at','damage_id','estimate_item_id'])),settings:{company:settings.company,reviewed:settings.reviewed?.[doc.type]?{[doc.type]:settings.reviewed[doc.type]}:{}}})
 }
@@ -62,3 +62,4 @@ function printSource(doc,detail,settings){
  return{detail:{...detail,...snap,files:snap.files.map(f=>({...f,live_id:live.get(f.cloud_id)??null}))},settings:{...settings,...snap.settings}}
 }
 module.exports={DOCUMENTS,BLANK,documentContext,templateBody,fillTemplate,createDraft,documentHtml,documentSnapshot,printSource,signedPayload,plDay}
+

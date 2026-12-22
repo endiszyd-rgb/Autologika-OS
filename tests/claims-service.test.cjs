@@ -137,3 +137,14 @@ test('PC: stable cloud_id lustrzanej wpłaty po powiązaniu i równoczesnym pono
  assert.equal(payments.length,1);assert.equal(payments[0].amount,700);assert.equal(payments[0].cloud_id,'claim-payment-'+p.cloud_id)
  await S.removePayment({id:p.id});assert.equal(db.prepare('SELECT COUNT(*) n FROM payments').get().n,0)
 })
+
+test('podpisany raport nie drukuje podmienionego pliku ani obrazu bez potwierdzonej sumy',async()=>{
+ const {S,db}=setup(),c=await S.create({data:{order_id:1}}),hash='a'.repeat(64)
+ const f=await S.registerFile({claimId:c.id,file:{cloud_id:'hash-test',stage:'PRZED',name:'test.jpg',mime:'image/jpeg',file_path:'synthetic.jpg',size_bytes:10,sha256:hash}})
+ const d=await S.saveDocument({claimId:c.id,data:await S.draftDocument({claimId:c.id,type:'RAPORT'})})
+ await S.signDocument({id:d.id,role:'Warsztat',name:'Test',strokes:[Array.from({length:12},(_,i)=>[i*10,20+i])]})
+ await assert.rejects(S.renderDocument({id:d.id,imageFor:async()=>null}),/Brakuje zdjęcia/)
+ await assert.rejects(S.renderDocument({id:d.id,imageFor:async(_id,expected)=>{assert.equal(expected,hash);throw Error('wrong digest')}}),/sumy kontrolnej zdjęcia/)
+ db.prepare('UPDATE claim_files SET sha256=? WHERE id=?').run('b'.repeat(64),f.id)
+ await assert.rejects(S.renderDocument({id:d.id,imageFor:async()=>{throw Error('not called')}}),/nie zgadza się z migawką/)
+})

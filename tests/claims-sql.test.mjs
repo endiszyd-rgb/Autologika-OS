@@ -60,7 +60,7 @@ test('podpis chroni zdjęcia w chmurze: usunięcie, podmiana i wyścig w obu kol
   // Dokładnie taki zapis, jaki wysyła PC i PWA: upsert całego rekordu z polem deleted_at.
   const put=(type,id,payload,{deleted=null,at='2026-12-01T10:00:00Z'}={})=>db.query('insert into sync_records(workshop_id,entity_type,cloud_id,payload,updated_at,deleted_at,device_id) values($1,$2,$3,$4,$5,$6,$7) on conflict(workshop_id,entity_type,cloud_id) do update set payload=excluded.payload,updated_at=excluded.updated_at,deleted_at=excluded.deleted_at',[a,type,id,JSON.stringify(payload),at,deleted,'test'])
   const row=async id=>(await db.query('select * from sync_records where cloud_id=$1',[id])).rows[0],path=id=>`${a}/c1/${id}-foto.jpg`,file=(id,x={})=>({claim_cloud_id:'c1',stage:'PRZED',mime:'image/jpeg',sha256:'s-'+id,storage_path:path(id),...x})
-  const sign=(id,files)=>put('claim_documents',id,{claim_cloud_id:'c1',type:'RAPORT',title:'R',body:'B',content_hash:'h-'+id,status:'SIGNED',signatures_json:JSON.stringify([signEntry('Warsztat')]),snapshot_json:JSON.stringify({files:files.map(cloud_id=>({cloud_id}))})})
+  const sign=(id,files)=>put('claim_documents',id,{claim_cloud_id:'c1',type:'RAPORT',title:'R',body:'B',content_hash:'h-'+id,status:'SIGNED',signatures_json:JSON.stringify([signEntry('Warsztat')]),snapshot_json:JSON.stringify({files:files.map(cloud_id=>({cloud_id,sha256:'s-'+cloud_id,mime:'image/jpeg'}))})})
   const drop=async name=>(await db.query("delete from storage.objects where bucket_id='claim-files' and name=$1 returning name",[name])).rows.length,add=name=>db.query("insert into storage.objects(bucket_id,name) values('claim-files',$1)",[name])
   await put('insurance_claims','c1',{kind:'OC',status:'NAPRAWA'});for(const id of ['f1','f2','f3']){await put('claim_files',id,file(id));await add(path(id))}
   await sign('d1',['f1'])
@@ -81,7 +81,12 @@ test('podpis chroni zdjęcia w chmurze: usunięcie, podmiana i wyścig w obu kol
   await put('claim_files','f3',file('f3'),{deleted:now});assert.ok((await row('f3')).deleted_at);assert.equal(await drop(path('f3')),0)
   await db.query("update sync_records set deleted_at=now()-interval '31 days' where cloud_id='f3'");assert.equal(await drop(path('f3')),1)
   // 6. Nieczytelna migawka chroni wszystkie pliki szkody, obce konto nic nie widzi, administrator może usunąć całość.
-  await put('claim_files','f4',file('f4'));await put('claim_documents','d3',{claim_cloud_id:'c1',type:'RAPORT',status:'SIGNED',signatures_json:JSON.stringify([signEntry('Warsztat')]),content_hash:'h',snapshot_json:'{uszkodzone'});await put('claim_files','f4',file('f4'),{deleted:now});assert.equal((await row('f4')).deleted_at,null)
+  await put('claim_files','f4',file('f4'));await add(path('f4'))
+  await assert.rejects(put('claim_documents','d3',{claim_cloud_id:'c1',type:'RAPORT',status:'SIGNED',signatures_json:JSON.stringify([signEntry('Warsztat')]),content_hash:'h',snapshot_json:'{uszkodzone'}),/nieczytelna migawka/)
+  await put('claim_files','f4',file('f4',{sha256:'changed'}))
+  await assert.rejects(sign('d4',['f4']),/suma kontrolna/)
+  assert.equal((await db.query("update storage.objects set name=name where name=$1 returning name",[path('f4')])).rows.length,0,'obiekt jest niezmienny również przed podpisem')
+  await put('claim_files','f5',file('f5'));await assert.rejects(sign('d5',['f5']),/nie jest dostepne/)
   await as(b);assert.equal(await drop(path('f1')),0);assert.equal((await db.query("update sync_records set deleted_at=now() returning id")).rows.length,0)
   await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub','',false)");await db.query('delete from sync_records where workshop_id=$1',[a]);assert.equal((await db.query('select count(*)::int n from sync_records')).rows[0].n,0)
  }finally{await db.close()}

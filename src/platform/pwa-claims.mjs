@@ -42,6 +42,14 @@ export function createPwaClaims(cloud,{getOrder,shareFile}){
  const urls=new Map()
  const {attention,registerFile,renderDocument,...shared}=service
  const fileOf=async id=>{const row=await cloud.get('claim_files',String(id));if(!row?.storage_path)throw new Error('Plik nie został jeszcze wysłany z komputera.');return{row,blob:await cloud.download(BUCKET,row.storage_path)}}
+ const verifiedImage=async(id,expectedSha)=>{
+  if(!id)return null
+  if(!expectedSha)return signed(id,3600)
+  const {blob}=await fileOf(id),bytes=new Uint8Array(await blob.arrayBuffer())
+  if(await sha256(bytes)!==expectedSha)throw new Error('Suma kontrolna zdjęcia jest niezgodna.')
+  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})
+ }
+
  const api={...shared,
   async addFile({claimId,stage,damageId=null,name,bytes}){
    if(!bytes?.length)throw new Error('Plik jest pusty.');if(bytes.length>model.MAX_FILE)throw new Error('Plik jest większy niż 25 MB.')
@@ -56,7 +64,7 @@ export function createPwaClaims(cloud,{getOrder,shareFile}){
   async exportDocument({id}){
    const target=window.open('','_blank');if(!target)throw new Error('Przeglądarka zablokowała podgląd. Zezwól na otwieranie okien dla AutoLogika.')
    target.document.write('<!doctype html><p style="font:16px system-ui;padding:24px">Przygotowuję dokument…</p>')
-   try{const {html}=await renderDocument({id,imageFor:file=>file?signed(file,3600):null,logo:new URL('brand/autologika-logo.png',document.baseURI).href});target.document.open();target.document.write(html.replace('</body>','<script>addEventListener("load",()=>setTimeout(()=>print(),300))</script></body>'));target.document.close();return{canceled:false}}catch(error){target.close();throw error}
+   try{const {html}=await renderDocument({id,imageFor:verifiedImage,logo:new URL('brand/autologika-logo.png',document.baseURI).href});target.document.open();target.document.write(html.replace('</body>','<script>addEventListener("load",()=>setTimeout(()=>print(),300))</script></body>'));target.document.close();return{canceled:false}}catch(error){target.close();throw error}
   },
   async exportCsv({type}){const name={INVOICES:'faktury',PAYMENTS:'wplaty'}[type]||'szkody';await shareFile(new File([await service.exportCsv({type})],`autologika-${name}-${model.localDay()}.csv`,{type:'text/csv'}));return{canceled:false}},
   recognize,
@@ -66,3 +74,4 @@ export function createPwaClaims(cloud,{getOrder,shareFile}){
  }
  return{api,attention}
 }
+
