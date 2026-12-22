@@ -3024,6 +3024,26 @@
       ],
       "scope": "Independent post-release navigation review, using synthetic data: compare restored five categories/contextual tabs with 1.1.24, inspect 390/430/1100px (Safari/iPhone when available), keyboard focus, category highlight after overview tile and workflow-advisor jumps, all 15 sections reachable. Review only; no unrelated UI redesign or production data. Reuse CI screenshots including order-category-bar-mobile.",
       "acceptance": "Record browser/device, screenshots and review verdict, distinguish automated 430px Electron checks from physical Safari. Any verified issue becomes a separate task/PR."
+    },
+    "CLM-01": {
+      "title": "Szkody komunikacyjne OC/AC — moduł likwidacji szkód (P0–P2 + podstawa P3/P4)",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "branch": "feature/insurance-claims",
+      "pr": null,
+      "depends": [],
+      "paths": [
+        "src/claims",
+        "electron/claims",
+        "shared/claims",
+        "src/platform/pwa-claims.mjs",
+        "supabase/migrations/20261222_insurance_claims.sql",
+        "tests/claims"
+      ],
+      "scope": "Zlecone przez Andreasa 2026-12-22. Baza (schemat SQLite 19), synchronizacja, centrum szkód, kosztorysy, zdjęcia, dokumenty z podpisem, rozliczenia, OCR/asystent regułowy, statystyki TU. Punkty wpięcia w pliki wspólne są małe i addytywne.",
+      "acceptance": "npm test, vite build, test:layout i test:ui zielone; migracja 18→19 zachowuje dane; RLS i prywatny zasobnik sprawdzone w PGlite; osobny PR bez merge."
     }
   },
   "claims": {},
@@ -6400,6 +6420,13 @@
       "agent": "Codex",
       "id": "UI-RESTORE-ORDER-TABS-20261220",
       "detail": "PR #97 merged, main 71c78fa580098580a49366fe608a4c6f58b09fdf, v1.1.26 published PC/PWA. Restored five primary categories and contextual tabs from 1.1.24, preserving 1.1.25 business fixes and responsive label wrapping. CI 50630653481: Windows/Ubuntu tests+build, UI scenarios including all 15 tabs at 430px, Home/End, category bounds passed; renderer errors []; layout audit 45 views/14 dialogs passed. Local 300 CJS+537 MJS passed, 1 optional Playwright skipped; Vite and PWA checks passed. Windows release 50630927524 SUCCESS; PWA deploy 50630925132 SUCCESS. Stable EXE 127864822 bytes, blockmap 133214 and latest.yml 651 uploaded. Physical iPhone not tested. Successor RV-RESTORE-ORDER-TABS-20261220 (Claude)."
+    },
+    {
+      "at": "2026-12-22T14:34:29.454Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "CLM-01",
+      "detail": "Zadanie zlecone przez właściciela; CLM-01"
     }
   ]
 }
