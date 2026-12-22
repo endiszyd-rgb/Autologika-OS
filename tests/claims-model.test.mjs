@@ -57,3 +57,21 @@ test('uszkodzony słupek przypomina o pomiarze nadwozia',()=>{
  const base={claim:{id:1,kind:'OC',status:'KOSZTORYS',finding_decisions:{}},files:[],payments:[],invoices:[],messages:[],documents:[],estimates:[{id:1,source:'WORKSHOP',revision:1,vat_rate:0}],items:[{id:1,estimate_id:1,category:'BLACHARSTWO',name:'Naprawa',qty:1,unit_price:100}]}
  const has=confirmed=>A.analyzeClaim({...base,damages:[{id:1,zone:'SLUPEK_BL',confirmed}]},{}).some(f=>f.id==='hint-structure');assert.equal(has(1),true);assert.equal(has(0),false)
 })
+
+
+test('rentowność: faktura pełnego zakresu bez kosztorysu, VAT nie zwiększa zysku',()=>{
+ for(const injured_vat of ['FULL','HALF','NONE']){
+  const m=M.claimMoney({claim:{injured_vat},invoices:[{payer:'INSURER',net:1000,vat:230,gross:1230,vat_rate:23}],order:{total:1230,cost:800},vatMode:'ACTIVE'})
+  assert.equal(m.netRevenue,1000);assert.equal(m.netRevenueSource,'INVOICES');assert.equal(m.profit,200);assert.equal(m.margin,20)
+ }
+})
+test('rentowność: faktury częściowe lub niepełne dane VAT nie uzasadniają szacowania netto',()=>{
+ const invoices=[{payer:'INSURER',net:1000,vat:230,gross:1230,vat_rate:23}],claim={injured_vat:'FULL'}
+ const m=M.claimMoney({claim,invoices,order:{total:2000,cost:800},vatMode:'ACTIVE'})
+ assert.equal(m.revenue,2000);assert.equal(m.netRevenue,null);assert.equal(m.profit,null)
+ assert.equal(M.claimMoney({claim,invoices,order:{total:2000,cost:800},vatMode:'EXEMPT'}).profit,null,'VAT w zarejestrowanej fakturze wyklucza założenie o pełnym zwolnieniu')
+ const free=M.claimMoney({claim,order:{total:2000,cost:800},vatMode:'EXEMPT'})
+ assert.equal(free.netRevenue,2000);assert.equal(free.profit,1200)
+ const mixed=M.claimMoney({claim,invoices:[...invoices,{payer:'CLIENT',net:500,vat:0,gross:500,vat_rate:0}],order:{total:1730,cost:800},vatMode:'ACTIVE'})
+ assert.equal(mixed.netRevenue,1500);assert.equal(mixed.profit,700)
+})

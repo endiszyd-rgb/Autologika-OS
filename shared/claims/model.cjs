@@ -134,7 +134,7 @@ const payableItems=(items,estimate,vatStatus)=>{const factor=payableFactor(estim
 const latestEstimate=(estimates,source)=>estimates.filter(e=>e.source===source).sort((a,b)=>Number(b.revision)-Number(a.revision))[0]||null
 const itemsOf=(items,estimate)=>estimate?items.filter(i=>same(i.estimate_id,estimate.id)):[]
 
-function claimMoney({claim,estimates=[],items=[],payments=[],invoices=[],order=null}){
+function claimMoney({claim,estimates=[],items=[],payments=[],invoices=[],order=null,vatMode=null}){
  const ws=latestEstimate(estimates,'WORKSHOP'),ins=latestEstimate(estimates,'INSURER')
  const workshop=ws?estimateTotals(ws,itemsOf(items,ws)):null,insurer=ins?estimateTotals(ins,itemsOf(items,ins)):null
  const split=workshop?vatSplit(workshop,claim.injured_vat):null,insurerInvoices=invoices.filter(i=>i.payer!=='CLIENT')
@@ -143,10 +143,21 @@ function claimMoney({claim,estimates=[],items=[],payments=[],invoices=[],order=n
  const paid=sum(payments.filter(p=>p.payer!=='CLIENT'),p=>p.amount),paidClient=sum(payments.filter(p=>p.payer==='CLIENT'),p=>p.amount)
  const financing=round(claim.financing_cost),cost=order?round(Number(order.cost||0)+financing):workshop?round(workshop.cost+financing):null
  const revenue=order&&Number(order.total)>0?round(order.total):invoices.length?sum(invoices,i=>i.gross):workshop?workshop.gross:null
- // VAT należny nie jest przychodem warsztatu.
- const vat=ws&&workshop.gross?workshop.vat/workshop.gross:0,netRevenue=revenue==null?null:round(revenue*(1-vat))
+ // VAT należny nie jest przychodem warsztatu. Nie uśredniamy stawki
+ // z kosztorysu dla innej kwoty zlecenia. Faktury pełnego zakresu są
+ // dokładniejszym źródłem netto; dla niepełnych danych nie zgadujemy.
+ const validInvoice=i=>[i.net,i.vat,i.gross].every(v=>v!=null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0)&&Math.abs(round(Number(i.net)+Number(i.vat))-round(i.gross))<=.01
+ const invGross=invoices.length?sum(invoices,i=>i.gross):null,invNet=invoices.length&&invoices.every(validInvoice)?sum(invoices,i=>i.net):null
+ const matches=(a,b)=>a!=null&&b!=null&&Math.abs(round(a-b))<=.01
+ const invoiceVat=invoices.some(i=>Number(i.vat)>0||Number(i.vat_rate)>0),estimateVat=Number(ws?.vat_rate||0)>0
+ let netRevenue=null,netRevenueSource=null
+ if(revenue!=null){
+  if(invNet!=null&&matches(revenue,invGross)){netRevenue=invNet;netRevenueSource='INVOICES'}
+  else if(workshop&&matches(revenue,workshop.gross)){netRevenue=workshop.net;netRevenueSource='ESTIMATE'}
+  else if(vatMode==='EXEMPT'&&!invoiceVat&&!estimateVat){netRevenue=revenue;netRevenueSource='EXEMPT'}
+ }
  const profit=netRevenue==null||cost==null?null:round(netRevenue-cost),balance=claimed==null?null:round(claimed-paid)
- return{workshop,insurer,clientVat:split?.client||0,claimed,claimedSource:insurerInvoices.length?'INVOICES':split?'ESTIMATE':null,accepted,paid,paidClient,cost,costSource:order?'ORDER':workshop?'ESTIMATE':null,revenue,profit,margin:profit!=null&&netRevenue?Math.round(profit/netRevenue*1000)/10:null,balance,underpaid:balance!=null&&balance>.01?balance:0,overpaid:balance!=null&&balance<-.01?round(-balance):0,acceptedUnpaid:accepted==null?0:round(Math.max(0,accepted-paid)),disputed:claimed!=null&&accepted!=null?round(Math.max(0,claimed-accepted)):0,financing}
+ return{workshop,insurer,clientVat:split?.client||0,claimed,claimedSource:insurerInvoices.length?'INVOICES':split?'ESTIMATE':null,accepted,paid,paidClient,cost,costSource:order?'ORDER':workshop?'ESTIMATE':null,revenue,netRevenue,netRevenueSource,profit,margin:profit!=null&&netRevenue?Math.round(profit/netRevenue*1000)/10:null,balance,underpaid:balance!=null&&balance>.01?balance:0,overpaid:balance!=null&&balance<-.01?round(-balance):0,acceptedUnpaid:accepted==null?0:round(Math.max(0,accepted-paid)),disputed:claimed!=null&&accepted!=null?round(Math.max(0,claimed-accepted)):0,financing}
 }
 
 const nameKey=value=>text(value).toLocaleLowerCase('pl').replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
@@ -182,3 +193,4 @@ const EXPORT_BOM='\ufeff'
 function csv(headers,rows){const cell=v=>{let s=typeof v==='number'?String(round(v)).replace('.',','):String(v??'').replace(/\r?\n/g,' ');if(typeof v!=='number'&&/^[=+\-@\t]/.test(s))s=`'${s}`;return /[;"]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};return EXPORT_BOM+[headers,...rows].map(r=>r.map(cell).join(';')).join('\r\n')+'\r\n'}
 
 module.exports={CLAIM_STATUSES,STATUS_LABEL,STATUS_TONE,NEXT_STATUSES,CLOSED,SETTLEMENTS,VAT_STATUS,DEADLINE_BASIS,FILE_STAGES,LABOR_CATEGORIES,OTHER_CATEGORIES,CATEGORIES,PART_QUALITY,DAMAGE_TYPES,ZONES,BODY_TYPES,bodyType,SEED_INSURERS,SEED_UPDATED_AT,DEFAULT_SETTINGS,round,text,sum,same,parseAmount,amount,day,isDay,localDay,addDays,dayDiff,isDayOff,nextWorkday,payoutDeadline,isLabor,itemTotal,itemCost,estimateTotals,vatSplit,latestEstimate,itemsOf,payableFactor,payableItems,claimMoney,compareEstimates,nameKey,partKey,normalizeSettings,workshopVatRate,rateFor,sniffFile,MAX_FILE,csv}
+
