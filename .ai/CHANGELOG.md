@@ -180,3 +180,5 @@ PR #98: use net sum of invoices covering total order, exact estimate if matching
 Final head eb5b94d local full regression: 318 CJS pass + 565 MJS pass = 883, 1 optional skip, 0 failures; exact 70/70 targeted; audit 523 buttons / 235 API / 273 IPC / 24 screens and Vite/PWA build pass. GitHub CI runs 51155448599 and 51155448589 queued at last check. Production untouched. All four bug implementations REVIEW; not independent sign-off. Test Supabase branch authorization/cost pending; missing physical device checks and OS2 local branch (404).
 
 RV-CLM-01 · Codex/ChatGPT · BLOCKED pending isolated Supabase and independent review · All four fix tasks now REVIEW at eb5b94d; independent review on exact final head, full CI, isolated real Supabase (permission/cost pending), actual mobile smoke and check OS2 schema. No merge/release before positive review.
+
+2026-12-22T20:11:13.826Z — Claude: scalanie offline i wysyłka zdjęć szkód, PR #98, REVIEW.
