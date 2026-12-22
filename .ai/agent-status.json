@@ -3389,9 +3389,38 @@
       "scope": "Na eb5b94d migracja 20261222_insurance_claims.sql usuwa claim_files_owner_update i pozostawia INSERT/SELECT. Jednak electron/cloud-sync.cjs:61 i src/platform/pwa-client.js:245–248 nadal wysyłają x-upsert:true także do claim-files. Dokumentacja Supabase https://supabase.com/docs/guides/storage/uploads/standard-uploads potwierdza, że bez UPDATE Storage odrzuca nawet nową ścieżkę z upsert. Niezależny test rzeczywistego API jeszcze niewykonany. Zmienić wyłącznie claim-files na insert-only; zachować porównanie SHA przy ponowieniu PC, potwierdzić PWA i brak zmian dla order-files. Zależność od aktywnej rezerwacji Claude BUG-CLM-OFFLINE-MERGE, nie modyfikować współdzielonych plików równolegle.",
       "acceptance": "Test nagłówków rzeczywistych klientów PC/PWA, upload nowego pliku bez UPDATE, ponowienie identycznego pliku i odrzucenie innej treści, zwykłe pliki zleceń zachowują upsert. Test rzeczywistego Storage na izolowanym Supabase. Bez produkcji.",
       "successor": "RV-CLM-01"
+    },
+    "QA-CLM-SUPABASE-LOCAL": {
+      "title": "Izolowana integracja szkód z prawdziwym lokalnym Supabase w bezpłatnym publicznym CI",
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
+      "predecessor": "RV-CLM-01",
+      "priority": "P0",
+      "branch": "feature/insurance-claims",
+      "pr": "#98",
+      "depends": [],
+      "paths": [
+        ".github/workflows/claims-supabase.yml",
+        "scripts/claims-supabase-integration.mjs"
+      ],
+      "scope": "Bez płatnej gałęzi (0.01344 USD/h) zgodnie z decyzją użytkownika. Osobny standardowy GitHub-hosted runner publicznego repo; świeże lokalne kontenery, dwa fikcyjne konta, rzeczywiste Auth/REST/Storage, bez produkcyjnych sekretów. Tylko testy, żadnej publikacji.",
+      "acceptance": "Dokładna migracja dwa razy, prywatny bucket i upload bez upsert, odrzucenie podmiany, kontrola obcego konta, ochrona i przywrócenie podpisanego zdjęcia w obu kolejnościach, test zwykłego bucketu. Wynik CI i rzeczywiste ograniczenia zapisane w STATE.",
+      "lastCommit": "a9f8d6741076267e7e7b798379aa00e3ad67fcf2",
+      "successor": "RV-CLM-01"
     }
   },
-  "claims": {},
+  "claims": {
+    "QA-CLM-SUPABASE-LOCAL": {
+      "agent": "ChatGPT",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        ".github/workflows/claims-supabase.yml",
+        "scripts/claims-supabase-integration.mjs"
+      ],
+      "expires": "2026-12-22T22:39:29.534Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7220,6 +7249,20 @@
       "agent": "Claude",
       "id": "BUG-CLM-IMMUTABLE-UPLOAD",
       "detail": "PR #98 (szkic) a9f8d6741076267e7e7b798379aa00e3ad67fcf2. x-upsert=false tylko dla claim-files na PC i PWA; ponowienie porównuje SHA; order-files bez zmian. npm test 321 CJS + 567 MJS, claims-ui-smoke, claims-pwa-smoke ios i android, CI zielone. Zawiera też BUG-CLM-OFFLINE-MERGE (7d6592e). Niesprawdzone: prawdziwe Storage API i fizyczne urządzenia. Następca RV-CLM-01."
+    },
+    {
+      "at": "2026-12-22T22:09:29.534Z",
+      "action": "register",
+      "agent": "ChatGPT",
+      "id": "QA-CLM-SUPABASE-LOCAL",
+      "detail": "Bez płatnej gałęzi (0.01344 USD/h) zgodnie z decyzją użytkownika. Osobny standardowy GitHub-hosted runner publicznego repo; świeże lokalne kontenery, dwa fikcyjne konta, rzeczywiste Auth/REST/Storage, bez produkcyjnych sekretów. Tylko testy, żadnej publikacji."
+    },
+    {
+      "at": "2026-12-22T22:09:29.534Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "QA-CLM-SUPABASE-LOCAL",
+      "detail": ".github/workflows/claims-supabase.yml scripts/claims-supabase-integration.mjs"
     }
   ]
 }
