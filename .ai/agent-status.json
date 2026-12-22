@@ -3406,8 +3406,9 @@
       ],
       "scope": "Bez płatnej gałęzi (0.01344 USD/h) zgodnie z decyzją użytkownika. Osobny standardowy GitHub-hosted runner publicznego repo; świeże lokalne kontenery, dwa fikcyjne konta, rzeczywiste Auth/REST/Storage, bez produkcyjnych sekretów. Tylko testy, żadnej publikacji.",
       "acceptance": "Dokładna migracja dwa razy, prywatny bucket i upload bez upsert, odrzucenie podmiany, kontrola obcego konta, ochrona i przywrócenie podpisanego zdjęcia w obu kolejnościach, test zwykłego bucketu. Wynik CI i rzeczywiste ograniczenia zapisane w STATE.",
-      "lastCommit": "a9f8d6741076267e7e7b798379aa00e3ad67fcf2",
-      "successor": "RV-CLM-01"
+      "lastCommit": "370573ad07cf8a541bc6ce28537a63ae00c3b04e",
+      "successor": "RV-CLM-01",
+      "evidence": "Claude head a9f8d67: CI 51157768916 & 51157768921 SUCCESS. Local targeted verification 74/74 pass on a9f8d67 including offline merge, immutable uploads. Node syntax+YAML parse pass. Local full-stack CI 51183071054 currently starting fresh unlinked Supabase, no production access. User explicitly chose free local only."
     }
   },
   "claims": {
@@ -7263,6 +7264,13 @@
       "agent": "ChatGPT",
       "id": "QA-CLM-SUPABASE-LOCAL",
       "detail": ".github/workflows/claims-supabase.yml scripts/claims-supabase-integration.mjs"
+    },
+    {
+      "at": "2026-12-22T22:12:06.426Z",
+      "action": "progress",
+      "agent": "ChatGPT",
+      "id": "QA-CLM-SUPABASE-LOCAL",
+      "detail": "Claude head a9f8d67: CI 51157768916 & 51157768921 SUCCESS. Local targeted verification 74/74 pass on a9f8d67 including offline merge, immutable uploads. Node syntax+YAML parse pass. Local full-stack CI 51183071054 currently starting fresh unlinked Supabase, no production access. User explicitly chose free local only."
     }
   ]
 }
