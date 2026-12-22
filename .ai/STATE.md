@@ -305,3 +305,5 @@ RV-CLM-01 rozszerzone: 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, 
 2026-12-22T16:52:53.651Z — BUG-CLM-SIGNED-PHOTO · ChatGPT · REVIEW · claim released
 PR #98 9e95ff00847d7a6f17831fcbb0e80c995afd432e; regression R-01 failed on 328f846: signed RAPORT lost photo on S.removeFile, hash unchanged. Fixed shared service guard via snapshot, PC and PWA regressions pass; targeted tests claims-model/service/PWA 29/29. GitHub new CI 51115023851 in progress; vehicle photos CI 51115022668 success. No release, no production migration. Follow-up existing RV-CLM-01 (Codex): re-review at new head, check direct cloud storage/metadata tampering and concurrent sync, full release-gate tests. Physical phone unavailable here.
 RV-CLM-01: TODO, preferred Codex, backup ChatGPT; no merge authorization.
+
+2026-12-22T16:54:49.885Z — CI for 9e95ff0 verified complete: PR checks 51115023851 success (Windows + Ubuntu tests/build, Electron UI scenarios, layout); Vehicle photos quality checks 51115022668 success. Only one active Supabase project found, no confirmed isolated test project; no migration applied. Physical iPhone/Android not tested. No merge or release.
