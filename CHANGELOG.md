@@ -1,3 +1,10 @@
+## 1.1.27 — 2026-12-23
+
+- Moduł szkód komunikacyjnych OC/AC: sprawy, oględziny 3D i 2D, zdjęcia, kosztorysy, dokumenty z podpisami, korespondencja i rozliczenia.
+- Ochrona podpisanych dokumentów i załączników; niezależne konta warsztatów, idempotentne księgowanie wpłat i kontrola wartości netto.
+- Historia pojazdu: zwarte wizyty i naprawy, paginacja, daty i wspólny wydruk PDF bez danych kontaktowych i cen.
+- PC i PWA (iOS oraz Android): wspólny zakres zmian, migracja SQLite 18 → 19 z automatyczną kopią. Przed korzystaniem z modułu szkód wymagana migracja Supabase.
+
 ## 1.1.26 — 2026-12-20
 
 - Przywrócono poprzedni pasek kategorii Centrum zlecenia: Start, Naprawa, Części, Dokumentacja oraz Wycena i wydanie.

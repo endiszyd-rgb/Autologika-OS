@@ -11,6 +11,7 @@ import {archiveCheck} from '../order-archive-model.mjs'
 import {createPwaClaims} from './pwa-claims.mjs'
 import halaSettings from '../../shared/hala-settings.cjs'
 import newsFeed from '../../shared/news-feed.cjs'
+import historyReport from '../../shared/vehicle-history-report.cjs'
 import workshopSettings from '../../electron/workshop-settings.cjs'
 
 const NEWS_CACHE_KEY='autologika.newsFeed.v1'
@@ -149,6 +150,16 @@ export function createPwaApi(){
       profile:async id=>{
         const vehicle=await pwaCloud.get('vehicles',String(id)),orders=(await orderList()).filter(o=>sameId(o.vehicle_id,id)),belongs=row=>orders.some(o=>sameId(o.id,row.order_id)),findings=await listFor('vehicle_findings','vehicle_id',id),reminders=await listFor('service_reminders_v2','vehicle_id',id),diagnostics=(await rows('diagnostics')).filter(belongs),technical=orders.length?await api.technicalData.forOrder(orders[0].id):await rows('technical_data_entries',r=>sameId(r.vehicle_id,id)||r.scope==='GLOBAL'),enrich=row=>({...row,order_title:orders.find(o=>sameId(o.id,row.order_id))?.title,opened_at:orders.find(o=>sameId(o.id,row.order_id))?.opened_at})
         return {vehicle,orders,findings,reminders,diagnostics:diagnostics.map(enrich),health:buildVehicleHealth({vehicle,orders,findings,reminders,diagnostics}),totals:{revenue:round(orders.reduce((sum,o)=>sum+o.total,0)),contribution:round(orders.reduce((sum,o)=>sum+o.contribution,0))},tech:{total:technical.length,verified:technical.filter(r=>r.verified).length},works:(await rows('order_items')).filter(belongs).map(enrich),documents:(await rows('attachments')).filter(belongs).map(enrich),approvals:(await rows('approvals')).filter(belongs).map(enrich)}
+      },exportHistory:async id=>{
+        const target=window.open('','_blank')
+        if(!target)throw new Error('Przeglądarka zablokowała podgląd. Zezwól na otwieranie okien dla AutoLogika.')
+        try{
+          target.document.write('<!doctype html><p>Przygotowuję historię pojazdu…</p>')
+          const profile=await api.vehicles.profile(id)
+          if(!profile?.vehicle)throw new Error('Nie znaleziono pojazdu.')
+          target.document.open();target.document.write(historyReport.renderVehicleHistory(profile,{printButton:true}));target.document.close();target.document.getElementById('print-history')?.addEventListener('click',()=>target.print())
+          return{canceled:false}
+        }catch(error){target.close();throw error}
       },history:async id=>(await orderList()).filter(x=>relation(x,'vehicle_id',id)),findByVin:async vin=>(await rows('vehicles')).find(x=>text(x.vin).toUpperCase()===text(vin).toUpperCase())||null,
       create:data=>pwaCloud.upsert('vehicles',{...data,customer_cloud_id:data.customer_id||null,created_at:now()}),update:(id,data)=>patch('vehicles',id,{...data,customer_cloud_id:data.customer_id??data.customer_cloud_id}),deletePreview:async id=>({vehicle:await pwaCloud.get('vehicles',String(id)),canDelete:false,blockers:['Usuwanie z pełną kontrolą powiązań wykonaj w aplikacji Windows.']}),remove:protectedRemove('pojazdu')
     },
