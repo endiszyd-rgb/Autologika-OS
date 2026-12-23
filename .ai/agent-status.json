@@ -3529,6 +3529,80 @@
       ],
       "scope": "Zweryfikuj finalny GitHub Actions 51219155279 i APK (versionCode 70, architektura, manifest, podpis zgodny z wydaną 0.31.9); sprawdź fizyczną aktualizację bez utraty SQLite, historię 42+ pozycji, polskie znaki i PDF przez Expo Print/share, szerokość 360/390/430 i prywatność. Wady zapisuj jako BUG. Brak fizycznego testu wyraźnie oznacz.",
       "acceptance": "Niezależny przegląd PR na cc04e5c, poprawny build i artefakt, potwierdzony podpis i aktualizacja oraz rzeczywisty PDF lub udokumentowana blokada. Bez produkcji i bez automatycznego merge."
+    },
+    "BUG-CLM-STALE-DRAFT": {
+      "title": "Szkic zmieniony offline nie przejmuje wersji podpisanej na innym urządzeniu",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "RV-REL-ALL-20261223",
+      "branch": "feature/insurance-claims",
+      "pr": "#98",
+      "depends": [],
+      "paths": [
+        "electron/cloud-sync.cjs",
+        "electron/claims-sync.cjs",
+        "tests/cloud-sync.test.cjs"
+      ],
+      "scope": "Dowód w .ai/reviews/RV-REL-ALL-20261223. PC zostaje z niepodpisanym szkicem i stałym błędem kolejki.",
+      "acceptance": "Po synchronizacji PC ma podpisaną wersję, kolejka jest pusta, utracona zmiana szkicu widoczna w historii. Test czerwony na 370573a.",
+      "successor": "RV-CLM-01"
+    },
+    "BUG-CLM-UNPOSTED-PAYMENT": {
+      "title": "Wpłata w szkodzie niezaksięgowana w powiązanym zleceniu, bez ostrzeżenia",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "RV-REL-ALL-20261223",
+      "branch": "feature/insurance-claims",
+      "pr": "#98",
+      "depends": [],
+      "paths": [
+        "shared/claims/service.cjs",
+        "shared/claims/assistant.cjs",
+        "src/claims/ClaimSettlement.jsx",
+        "tests/claims-service.test.cjs"
+      ],
+      "scope": "Dowód w .ai/reviews/RV-REL-ALL-20261223. Równoczesne dodanie wpłaty i powiązanie zlecenia.",
+      "acceptance": "Ostrzeżenie i jedno kliknięcie księgujące, bez podwójnej kwoty przy ponowieniu z dwóch urządzeń.",
+      "successor": "RV-CLM-01"
+    },
+    "BUG-CLM-SAME-ROLE": {
+      "title": "Wybór wersji, gdy tę samą rolę podpisały dwie osoby",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "RV-REL-ALL-20261223",
+      "branch": "feature/insurance-claims",
+      "pr": "#98",
+      "depends": [],
+      "paths": [
+        "src/claims",
+        "electron/cloud-sync.cjs"
+      ],
+      "scope": "Obie wersje są zachowane, brak ekranu rozstrzygnięcia.",
+      "acceptance": "Użytkownik widzi obie wersje i świadomie wybiera, bez cichej utraty podpisu.",
+      "successor": "RV-CLM-01"
+    },
+    "BUG-HISTORY-UNITS": {
+      "title": "Historia pojazdu: jednostka materiałów",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P3",
+      "predecessor": "RV-REL-ALL-20261223",
+      "branch": "ui/vehicle-history-print",
+      "pr": "#99",
+      "depends": [],
+      "paths": [
+        "shared/vehicle-history-report.cjs"
+      ],
+      "scope": "itemQuantity podaje szt. dla wszystkiego poza robocizną.",
+      "acceptance": "Bez jednostki, której nie ma w danych.",
+      "successor": "RV-CLM-01"
     }
   },
   "claims": {
