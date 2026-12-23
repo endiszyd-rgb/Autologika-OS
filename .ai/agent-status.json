@@ -3439,6 +3439,32 @@
       "scope": "Bez zmiany main i produkcji na etapie kandydata. Połączyć dokładne heady PR #98 i #99, testy integracji, wersjonowanie oraz PC instalator i PWA preview bez produkcyjnych danych. Android natywny jest odrębnym repo; weryfikacja jego gotowości. Stabilne wydanie wyłącznie po spełnieniu warunków recenzji i decyzji użytkownika.",
       "acceptance": "Spójna integracja bez utraty zmian, pełne CI i artefakty PC/PWA, zweryfikowany status osobnego APK Android. Zapis dowodów, żadnej fałszywej deklaracji publikacji.",
       "lastCommit": "370573ad07cf8a541bc6ce28537a63ae00c3b04e"
+    },
+    "AND-HISTORY-20261223": {
+      "title": "Android natywny: kompaktowa historia i wydruk PDF",
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
+      "predecessor": "UI-VEHICLE-HISTORY-20261222",
+      "priority": "P1",
+      "branch": "Autologika-Android:release/candidate-0.31.10",
+      "depends": [],
+      "paths": [
+        "Autologika-Android/App.js",
+        "Autologika-Android/src/vehicle-history-native.js",
+        "Autologika-Android/src/vehicle-history-report.cjs",
+        "Autologika-Android/package.json",
+        "Autologika-Android/package-lock.json",
+        "Autologika-Android/app.json",
+        "Autologika-Android/android/app/build.gradle",
+        "Autologika-Android/tests/release-version.test.mjs",
+        "Autologika-Android/tests/vehicle-history-report.test.mjs",
+        "Autologika-Android/.github/workflows/release-candidate.yml",
+        "Autologika-Android/.github/release-notes/0.31.10.md"
+      ],
+      "scope": "Osobne repo Expo. Wdrożyć historię pojazdu z paginacją oraz pełny PDF z datami i pracami z lokalnego SQLite; wykorzystać wspólny bezpieczny renderer raportu. Bez przenoszenia nieskończonego modułu finansowego szkód do APK; pełne szkody są na PWA. Build testowy APK na CI, bez automatycznego wydania.",
+      "acceptance": "Test mapowania danych i prywatności, testy wersji, build APK bez publikacji. Natywny Android nie jest tym samym co PWA. Nie zmieniać chmury ani istniejących danych.",
+      "lastCommit": "62993154abc9400a709d26ccc940a2f082255bc0"
     }
   },
   "claims": {
@@ -3461,6 +3487,24 @@
         ".github/workflows/release-candidate.yml"
       ],
       "expires": "2026-12-23T01:52:58.943Z"
+    },
+    "AND-HISTORY-20261223": {
+      "agent": "ChatGPT",
+      "branch": "Autologika-Android:release/candidate-0.31.10",
+      "paths": [
+        "Autologika-Android/App.js",
+        "Autologika-Android/src/vehicle-history-native.js",
+        "Autologika-Android/src/vehicle-history-report.cjs",
+        "Autologika-Android/package.json",
+        "Autologika-Android/package-lock.json",
+        "Autologika-Android/app.json",
+        "Autologika-Android/android/app/build.gradle",
+        "Autologika-Android/tests/release-version.test.mjs",
+        "Autologika-Android/tests/vehicle-history-report.test.mjs",
+        "Autologika-Android/.github/workflows/release-candidate.yml",
+        "Autologika-Android/.github/release-notes/0.31.10.md"
+      ],
+      "expires": "2026-12-23T01:58:24.935Z"
     }
   },
   "history": [
@@ -7333,6 +7377,20 @@
       "agent": "ChatGPT",
       "id": "REL-ALL-20261223",
       "detail": "electron/main.cjs electron/preload.cjs scripts/ui-preview.cjs shared/vehicle-history-report.cjs src/customer-profile.css src/main.jsx src/platform/pwa-api.js src/vehicle-history-panel.jsx tests/vehicle-history-report.test.cjs package.json package-lock.json CHANGELOG.md .github/workflows/release-candidate.yml"
+    },
+    {
+      "at": "2026-12-23T01:28:24.935Z",
+      "action": "register",
+      "agent": "ChatGPT",
+      "id": "AND-HISTORY-20261223",
+      "detail": "Osobne repo Expo. Wdrożyć historię pojazdu z paginacją oraz pełny PDF z datami i pracami z lokalnego SQLite; wykorzystać wspólny bezpieczny renderer raportu. Bez przenoszenia nieskończonego modułu finansowego szkód do APK; pełne szkody są na PWA. Build testowy APK na CI, bez automatycznego wydania."
+    },
+    {
+      "at": "2026-12-23T01:28:24.935Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "AND-HISTORY-20261223",
+      "detail": "Autologika-Android/App.js Autologika-Android/src/vehicle-history-native.js Autologika-Android/src/vehicle-history-report.cjs Autologika-Android/package.json Autologika-Android/package-lock.json Autologika-Android/app.json Autologika-Android/android/app/build.gradle Autologika-Android/tests/release-version.test.mjs Autologika-Android/tests/vehicle-history-report.test.mjs Autologika-Android/.github/workflows/release-candidate.yml Autologika-Android/.github/release-notes/0.31.10.md"
     }
   ]
 }
