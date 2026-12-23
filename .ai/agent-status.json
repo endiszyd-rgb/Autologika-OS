@@ -3591,7 +3591,7 @@
       "title": "Historia pojazdu: jednostka materiałów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P3",
       "predecessor": "RV-REL-ALL-20261223",
       "branch": "ui/vehicle-history-print",
@@ -3628,6 +3628,15 @@
         "scripts/claims-ui-smoke.cjs"
       ],
       "expires": "2026-12-23T02:29:19.662Z"
+    },
+    "BUG-HISTORY-UNITS": {
+      "agent": "Claude",
+      "branch": "ui/vehicle-history-print",
+      "paths": [
+        "shared/vehicle-history-report.cjs",
+        "tests/vehicle-history-report.test.cjs"
+      ],
+      "expires": "2026-12-23T02:29:22.581Z"
     }
   },
   "history": [
@@ -7570,6 +7579,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-UNPOSTED-PAYMENT",
       "detail": "feature/insurance-claims shared/claims/service.cjs shared/claims/assistant.cjs src/claims/ClaimSettlement.jsx tests/claims-service.test.cjs tests/claims-pwa.test.mjs scripts/claims-ui-smoke.cjs"
+    },
+    {
+      "at": "2026-12-23T01:59:22.581Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-HISTORY-UNITS",
+      "detail": "ui/vehicle-history-print shared/vehicle-history-report.cjs tests/vehicle-history-report.test.cjs"
     }
   ]
 }
