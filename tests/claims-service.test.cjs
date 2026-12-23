@@ -150,3 +150,13 @@ test('podpisany raport nie drukuje podmienionego pliku ani obrazu bez potwierdzo
  db.prepare('UPDATE claim_files SET sha256=? WHERE id=?').run('b'.repeat(64),f.id)
  await assert.rejects(S.renderDocument({id:d.id,imageFor:async()=>{throw Error('not called')}}),/nie zgadza się z migawką/)
 })
+
+test('wpłata z innego urządzenia: ostrzeżenie, doksięgowanie jednym zapisem i bez drugiej kwoty',async()=>{
+ const {S,db}=setup(),c=await S.create({data:{order_id:1}}),foreign=cloud=>db.prepare("INSERT INTO claim_payments(claim_id,amount,paid_at,payer,payee,created_at,cloud_id) VALUES (?,700,'2026-12-01','INSURER','WORKSHOP','2026-12-01',?)").run(c.id,cloud),sum=()=>db.prepare('SELECT COALESCE(SUM(amount),0) n FROM payments').get().n,warned=async()=>(await S.findings({id:c.id})).some(f=>f.id==='unposted-payment')
+ foreign('p1');assert.equal(await warned(),true);assert.ok((await S.attention()).some(a=>/nie jest zaksięgowana/.test(a.text)))
+ await Promise.all([S.update({id:c.id,data:{order_id:1}}),S.update({id:c.id,data:{order_id:1}})]);assert.equal(sum(),700);assert.equal(await warned(),false);assert.ok(!(await S.attention()).some(a=>/nie jest zaksięgowana/.test(a.text)))
+ // Finanse zapisało już drugie urządzenie, brakuje tylko powiązania.
+ foreign('p2');db.prepare("INSERT INTO payments(order_id,amount,method,cloud_id) VALUES (1,700,'PRZELEW','claim-payment-p2')").run();await S.update({id:c.id,data:{order_id:1}});assert.equal(sum(),1400);assert.equal(db.prepare('SELECT count(*) n FROM claim_payments WHERE payment_id IS NULL').get().n,0)
+ // Wpłata dla poszkodowanego nie należy do finansów warsztatu.
+ db.prepare("INSERT INTO claim_payments(claim_id,amount,paid_at,payer,payee,created_at) VALUES (?,50,'2026-12-01','INSURER','INJURED','2026-12-01')").run(c.id);assert.equal(await warned(),false);await S.update({id:c.id,data:{order_id:1}});assert.equal(sum(),1400)
+})

@@ -114,17 +114,30 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
    if((await payments(id)).some(p=>p.payment_id)&&before.order_id)throw new Error('Wpłaty są już zaksięgowane w tym zleceniu. Usuń je przed zmianą powiązania.')
    if(patch.order_id){const order=await store.order(patch.order_id);if(!order)throw new Error('Wybrane zlecenie już nie istnieje.');if(before.vehicle_id&&!M.same(order.vehicle_id,before.vehicle_id))throw new Error('Zlecenie dotyczy innego pojazdu niż szkoda.');if((await store.list('insurance_claims')).some(c=>!M.same(c.id,id)&&M.same(c.order_id,patch.order_id)))throw new Error('To zlecenie ma już przypisaną szkodę.')}
   }
-  const changed=Object.entries(patch).filter(([k,v])=>(v??'')!==(before[k]??'')&&!M.same(v,before[k]));if(!changed.length)return before
+  const changed=Object.entries(patch).filter(([k,v])=>(v??'')!==(before[k]??'')&&!M.same(v,before[k]));if(!changed.length){
+   // To samo zlecenie: doksięgowanie wpłat dodanych na innym urządzeniu w chwili łączenia.
+   const ops=[];if(patch.order_id)await postPayments(ops,patch.order_id,before);if(!ops.length)return before
+   await store.commit([...ops,event(id,'PAYMENT','Zaksięgowano wpłaty w zleceniu')]);return claimOf(id)
+  }
   checkDates({...before,...patch})
   const labels={...TEXT_FIELDS,...DATE_FIELDS,...NUMBER_FIELDS,kind:'rodzaj',settlement_method:'rozliczenie',injured_vat:'VAT poszkodowanego',deadline_basis:'podstawa terminu',body_type:'typ nadwozia',insurer_id:'ubezpieczyciel',order_id:'zlecenie',vehicle_id:'pojazd',customer_id:'klient'}
   const ops=[{entity:'insurance_claims',id,data:Object.fromEntries(changed)},event(id,'UPDATED','Zmieniono dane',changed.map(([k,v])=>`${labels[k]||k}: ${shown(before[k])} → ${shown(v)}`).join('; '))]
-  if(linking&&patch.order_id)for(const p of (await payments(id)).filter(p=>p.payee==='WORKSHOP'&&!p.payment_id)){const at=ops.length;ops.push(mirror(patch.order_id,p,before),{entity:'claim_payments',id:p.id,data:{payment_id:{ref:at}}})}
+  if(own(patch,'order_id')&&patch.order_id)await postPayments(ops,patch.order_id,before)
   return one(ops)
  })
  S.setStatus=async({id,status,note=''})=>{
   const c=await claimOf(id);choice(status,M.STATUS_LABEL,'Status');if(c.status===status)return c
   const money=M.claimMoney(await S.get({id}));if(M.CLOSED.has(status)&&!M.CLOSED.has(c.status)&&money.underpaid&&!M.text(note))throw new Error(`Do rozliczenia brakuje ${formatMoney(money.underpaid)}. Podaj powód zamknięcia mimo niedopłaty.`)
   return one([{entity:'insurance_claims',id,data:{status,closed_at:M.CLOSED.has(status)?c.closed_at||now():null}},event(id,'STATUS',`${M.STATUS_LABEL[c.status]} → ${M.STATUS_LABEL[status]}`,note)])
+ }
+ // Rekord finansów mógł już powstać na innym urządzeniu: wtedy tylko go podpinamy, bez drugiej kwoty.
+ async function postPayments(ops,orderId,claim){
+  const missing=(await payments(claim.id)).filter(p=>p.payee==='WORKSHOP'&&!p.payment_id);if(!missing.length)return
+  const booked=await store.list('payments')
+  for(const p of missing){
+   const twin=booked.find(b=>b.cloud_id==='claim-payment-'+p.cloud_id);if(twin&&!M.same(twin.order_id,orderId))throw new Error('Wpłata jest już zaksięgowana w innym zleceniu. Usuń ją tam przed zmianą powiązania.')
+   const at=ops.length;if(!twin)ops.push(mirror(orderId,p,claim));ops.push({entity:'claim_payments',id:p.id,data:{payment_id:twin?twin.id:{ref:at}}})
+  }
  }
  // Płatność usunięta w zleceniu znika też ze szkody (PC: kaskada, PWA: ten filtr).
  async function payments(claimId){const rows=await store.list('claim_payments',{claim_id:claimId});if(!rows.some(r=>r.payment_id))return rows;const live=new Set((await store.list('payments')).map(p=>String(p.id)));return rows.filter(r=>!r.payment_id||live.has(String(r.payment_id)))}
@@ -153,6 +166,7 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
    const base={kind:'CLAIM',claim_id:c.id,order_id:c.order_id||null,plate:c.plate,make:c.vehicle_label,model:'',customer:c.injured_name,title:`Szkoda ${c.claim_no||'bez numeru'}${c.insurer?` · ${c.insurer}`:''}`},add=(text,at,severity)=>out.push({...base,text,severity,created_at:at})
    if(c.days_left!=null&&c.days_left<=5&&!(c.money.balance!=null&&c.money.balance<=.01))add(c.days_left<0?`Termin wypłaty minął ${M.dayDiff(c.deadline.date,today)} dni temu`:`Termin wypłaty: ${D.plDay(c.deadline.date)}`,c.deadline.date,c.days_left<0?'HIGH':'')
    if(!c.reported_at&&c.report_due_at&&c.report_due_at<=soon)add(`Zgłoś szkodę do ${D.plDay(c.report_due_at)}`,c.report_due_at,c.report_due_at<today?'HIGH':'')
+   const unposted=c.order_id?M.sum(c.payments.filter(p=>p.payee==='WORKSHOP'&&!p.payment_id),p=>p.amount):0;if(unposted)add(`Wpłata ${formatMoney(unposted)} nie jest zaksięgowana w zleceniu`,today,'HIGH')
    if(c.next_action_at&&c.next_action_at<=today)add(c.next_action||'Zaplanowany krok w szkodzie',c.next_action_at,'')
    if(c.reply_due&&c.reply_due<=today)add('Czekamy na odpowiedź ubezpieczyciela',c.reply_due,'')
    const late=c.money.underpaid>0?c.invoices.filter(i=>i.payer!=='CLIENT'&&i.due_at&&i.due_at<today):[];if(late.length)add(`Faktury po terminie: ${late.map(i=>i.number).join(', ')} · brakuje ${formatMoney(c.money.underpaid)}`,late[0].due_at,'HIGH')

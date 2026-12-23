@@ -18,6 +18,8 @@ function analyzeClaim(detail,{today=localDay()}={}){
  const missing=missingData(claim)
  if(missing.length)add('missing','info','BRAK DANYCH',`Brakuje: ${missing.map(m=>m.label).join(', ')}`,'Bez tych danych dokumenty będą miały puste pola.',missing.map(m=>ev(m.label,'puste','Karta szkody')),'overview')
  const deadline=payoutDeadline(claim),money=claimMoney(detail)
+ const unposted=claim.order_id?(detail.payments||[]).filter(p=>p.payee==='WORKSHOP'&&!p.payment_id):[]
+ if(unposted.length)add('unposted-payment','high','WPŁATA','Wpłata nie jest zaksięgowana w zleceniu','Dodano ją na innym urządzeniu w chwili łączenia szkody ze zleceniem. W zakładce Rozliczenie wybierz „Zaksięguj w zleceniu”.',unposted.map(p=>ev(p.paid_at,formatMoney(p.amount),'Wpłaty')),'settlement')
  if(!CLOSED.has(claim.status)&&deadline.date&&!(money.balance!=null&&money.balance<=.01)){const left=dayDiff(today,deadline.date);if(left<0||left<=5)add('deadline',left<0?'high':'medium','TERMIN',left<0?`Termin wypłaty minął ${-left} dni temu`:`Do terminu wypłaty zostało ${left} dni`,deadline.note,[ev('Zgłoszenie',claim.reported_at,'Karta szkody'),ev('Termin',deadline.date,deadline.legal)],'settlement')}
  const ws=latestEstimate(estimates,'WORKSHOP'),ins=latestEstimate(estimates,'INSURER'),wsItems=itemsOf(items,ws),insItems=itemsOf(items,ins)
  if(ins){
