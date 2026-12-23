@@ -3,6 +3,8 @@ const rows=value=>Array.isArray(value)?value:[]
 const str=value=>String(value??'').trim()
 const STATUS={WYDANE:'Wydane',GOTOWE:'Gotowe do wydania',NAPRAWA:'W naprawie',DIAGNOSTYKA:'Diagnostyka',DIAGNOZA:'Diagnoza',WYCENA:'Wycena',AKCEPTACJA:'Akceptacja',QC_NAPRAWY:'Kontrola naprawy',QC_WYDANIA:'Kontrola przed wydaniem',PLATNOSC:'Płatność',PRZYJETE:'Przyjęte',OCZEKUJE:'Oczekuje',ANULOWANE:'Anulowane'}
 const KIND={ROBOCIZNA:'Robocizna',CZESC:'Część',MATERIAL:'Materiał',USLUGA_ZEW:'Usługa zewnętrzna',DIAGNOSTYKA:'Diagnostyka'}
+// Baza nie zapisuje jednostki. Materiał bywa w litrach lub metrach, więc przy nim podajemy samą liczbę.
+const UNIT={ROBOCIZNA:' h',CZESC:' szt.'}
 function statusLabel(status){return STATUS[status]||str(status).replaceAll('_',' ')||'Status nieznany'}
 function dayLabel(value){
  const raw=str(value)
@@ -28,7 +30,7 @@ function visitGroups(profile){
 }
 function itemQuantity(item){
  if(item.qty==null||str(item.qty)===''||!Number.isFinite(Number(item.qty)))return '—'
- return Number(item.qty).toLocaleString('pl-PL',{maximumFractionDigits:3})+(item.kind==='ROBOCIZNA'?' h':' szt.')
+ return Number(item.qty).toLocaleString('pl-PL',{maximumFractionDigits:3})+(UNIT[item.kind]||'')
 }
 const kindLabel=kind=>KIND[kind]||str(kind).replaceAll('_',' ')||'Pozycja'
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
