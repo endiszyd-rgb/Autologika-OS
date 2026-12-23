@@ -3603,9 +3603,67 @@
       "scope": "itemQuantity podaje szt. dla wszystkiego poza robocizną.",
       "acceptance": "Bez jednostki, której nie ma w danych.",
       "successor": "RV-CLM-01"
+    },
+    "REL-PUBLISH-20261223": {
+      "title": "Publikacja po aktualizacji kandydata 1.1.27",
+      "predecessor": "REL-ALL-20261223",
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
+      "priority": "P0",
+      "branch": "release/candidate-1.1.27",
+      "pr": "#100",
+      "depends": [],
+      "paths": [
+        "electron/claims-sync.cjs",
+        "electron/cloud-sync.cjs",
+        "scripts/claims-ui-smoke.cjs",
+        "shared/claims/assistant.cjs",
+        "shared/claims/service.cjs",
+        "src/claims/ClaimSettlement.jsx",
+        "tests/claims-service.test.cjs",
+        "tests/cloud-sync.test.cjs",
+        "shared/vehicle-history-report.cjs",
+        "tests/vehicle-history-report.test.cjs",
+        ".github/workflows/release-candidate.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/pwa-pages.yml",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        "supabase/migrations/20261222_insurance_claims.sql"
+      ],
+      "scope": "Wyraźne polecenie użytkownika „Opublikuj”. Włączyć poprawki P1 i P3 z prawidłowych headów, powtórzyć testy, zweryfikować pozytywnie krytyczne poprawki, gotowość produkcji i bezpieczną kopię. Wydanie tylko sprawdzonej wersji; bez płatnych zasobów.",
+      "acceptance": "Dokładne heady #98/#99, nowe zielone CI, sprawdzona migracja, jeśli bezpieczne merge i publikacja PC/PWA; blokady opisać. Android podpis oddzielnie.",
+      "lastCommit": "7ba361ad7a3b6d4623d001ddffea7a720e517aee"
     }
   },
-  "claims": {},
+  "claims": {
+    "REL-PUBLISH-20261223": {
+      "agent": "ChatGPT",
+      "branch": "release/candidate-1.1.27",
+      "paths": [
+        "electron/claims-sync.cjs",
+        "electron/cloud-sync.cjs",
+        "scripts/claims-ui-smoke.cjs",
+        "shared/claims/assistant.cjs",
+        "shared/claims/service.cjs",
+        "src/claims/ClaimSettlement.jsx",
+        "tests/claims-service.test.cjs",
+        "tests/cloud-sync.test.cjs",
+        "shared/vehicle-history-report.cjs",
+        "tests/vehicle-history-report.test.cjs",
+        ".github/workflows/release-candidate.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/pwa-pages.yml",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        "supabase/migrations/20261222_insurance_claims.sql"
+      ],
+      "expires": "2026-12-23T12:13:08.348Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7595,6 +7653,20 @@
       "agent": "Claude",
       "id": "BUG-HISTORY-UNITS",
       "detail": "PR #99 11903b1: jednostka tylko dla robocizny i części. CI zielone. Następca RV-VEHICLE-HISTORY-20261222."
+    },
+    {
+      "at": "2026-12-23T11:43:08.348Z",
+      "action": "register",
+      "agent": "ChatGPT",
+      "id": "REL-PUBLISH-20261223",
+      "detail": "Wyraźne polecenie użytkownika „Opublikuj”. Włączyć poprawki P1 i P3 z prawidłowych headów, powtórzyć testy, zweryfikować pozytywnie krytyczne poprawki, gotowość produkcji i bezpieczną kopię. Wydanie tylko sprawdzonej wersji; bez płatnych zasobów."
+    },
+    {
+      "at": "2026-12-23T11:43:08.348Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "REL-PUBLISH-20261223",
+      "detail": "electron/claims-sync.cjs electron/cloud-sync.cjs scripts/claims-ui-smoke.cjs shared/claims/assistant.cjs shared/claims/service.cjs src/claims/ClaimSettlement.jsx tests/claims-service.test.cjs tests/cloud-sync.test.cjs shared/vehicle-history-report.cjs tests/vehicle-history-report.test.cjs .github/workflows/release-candidate.yml .github/workflows/release.yml .github/workflows/pwa-pages.yml package.json package-lock.json CHANGELOG.md supabase/migrations/20261222_insurance_claims.sql"
     }
   ]
 }
