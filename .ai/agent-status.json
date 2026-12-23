@@ -3636,6 +3636,23 @@
       "scope": "Wyraźne polecenie użytkownika „Opublikuj”. Włączyć poprawki P1 i P3 z prawidłowych headów, powtórzyć testy, zweryfikować pozytywnie krytyczne poprawki, gotowość produkcji i bezpieczną kopię. Wydanie tylko sprawdzonej wersji; bez płatnych zasobów.",
       "acceptance": "Dokładne heady #98/#99, nowe zielone CI, sprawdzona migracja, jeśli bezpieczne merge i publikacja PC/PWA; blokady opisać. Android podpis oddzielnie.",
       "lastCommit": "7ba361ad7a3b6d4623d001ddffea7a720e517aee"
+    },
+    "BUG-ANDROID-RELEASE-SIGNING-20261223": {
+      "title": "Android APK – zachować istniejący klucz podpisu i zweryfikować aktualizację",
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
+      "predecessor": "AND-HISTORY-20261223",
+      "priority": "P0",
+      "branch": "Autologika-Android:release/candidate-0.31.10",
+      "pr": "endiszyd-rgb/Autologika-Android#1",
+      "depends": [],
+      "paths": [
+        "Autologika-Android/.github/workflows/release-candidate.yml"
+      ],
+      "scope": "CI 51219155279 failure :app:validateSigningRelease, missing debug.keystore. Przywrócić istniejący secret repozytorium (jak workflow android-release.yml), nie generować nowego klucza. Porównać certyfikat podpisu z v0.31.9 przed zebraniem APK.",
+      "acceptance": "CI APK success, hash i zgodny SHA256 certyfikatu z poprzednim wydaniem. Brak ujawnienia klucza.",
+      "lastCommit": "cc04e5cee4239f05554f12477f82e4c1dd2bd662"
     }
   },
   "claims": {
@@ -3662,6 +3679,14 @@
         "supabase/migrations/20261222_insurance_claims.sql"
       ],
       "expires": "2026-12-23T12:13:08.348Z"
+    },
+    "BUG-ANDROID-RELEASE-SIGNING-20261223": {
+      "agent": "ChatGPT",
+      "branch": "Autologika-Android:release/candidate-0.31.10",
+      "paths": [
+        "Autologika-Android/.github/workflows/release-candidate.yml"
+      ],
+      "expires": "2026-12-23T12:14:05.878Z"
     }
   },
   "history": [
@@ -7667,6 +7692,20 @@
       "agent": "ChatGPT",
       "id": "REL-PUBLISH-20261223",
       "detail": "electron/claims-sync.cjs electron/cloud-sync.cjs scripts/claims-ui-smoke.cjs shared/claims/assistant.cjs shared/claims/service.cjs src/claims/ClaimSettlement.jsx tests/claims-service.test.cjs tests/cloud-sync.test.cjs shared/vehicle-history-report.cjs tests/vehicle-history-report.test.cjs .github/workflows/release-candidate.yml .github/workflows/release.yml .github/workflows/pwa-pages.yml package.json package-lock.json CHANGELOG.md supabase/migrations/20261222_insurance_claims.sql"
+    },
+    {
+      "at": "2026-12-23T11:44:05.878Z",
+      "action": "register",
+      "agent": "ChatGPT",
+      "id": "BUG-ANDROID-RELEASE-SIGNING-20261223",
+      "detail": "CI 51219155279 failure :app:validateSigningRelease, missing debug.keystore. Przywrócić istniejący secret repozytorium (jak workflow android-release.yml), nie generować nowego klucza. Porównać certyfikat podpisu z v0.31.9 przed zebraniem APK."
+    },
+    {
+      "at": "2026-12-23T11:44:05.878Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "BUG-ANDROID-RELEASE-SIGNING-20261223",
+      "detail": "Autologika-Android/.github/workflows/release-candidate.yml"
     }
   ]
 }
