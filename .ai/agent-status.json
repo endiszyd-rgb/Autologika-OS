@@ -3648,9 +3648,11 @@
       "pr": "endiszyd-rgb/Autologika-Android#1",
       "depends": [],
       "paths": [
-        "Autologika-Android/.github/workflows/release-candidate.yml"
+        "Autologika-Android/.github/workflows/release-candidate.yml",
+        "Autologika-Android/src/vehicle-history-report.js",
+        "Autologika-Android/tests/vehicle-history-report.test.mjs"
       ],
-      "scope": "CI 51219155279 failure :app:validateSigningRelease, missing debug.keystore. Przywrócić istniejący secret repozytorium (jak workflow android-release.yml), nie generować nowego klucza. Porównać certyfikat podpisu z v0.31.9 przed zebraniem APK.",
+      "scope": "CI 51219155279 failure :app:validateSigningRelease, missing debug.keystore. Przywrócić istniejący secret repozytorium (jak workflow android-release.yml), nie generować nowego klucza. Porównać certyfikat podpisu z v0.31.9 przed zebraniem APK. Przenieść naprawę jednostek z BUG-HISTORY-UNITS do natywnego renderera.",
       "acceptance": "CI APK success, hash i zgodny SHA256 certyfikatu z poprzednim wydaniem. Brak ujawnienia klucza.",
       "lastCommit": "cc04e5cee4239f05554f12477f82e4c1dd2bd662"
     }
@@ -3684,7 +3686,9 @@
       "agent": "ChatGPT",
       "branch": "Autologika-Android:release/candidate-0.31.10",
       "paths": [
-        "Autologika-Android/.github/workflows/release-candidate.yml"
+        "Autologika-Android/.github/workflows/release-candidate.yml",
+        "Autologika-Android/src/vehicle-history-report.js",
+        "Autologika-Android/tests/vehicle-history-report.test.mjs"
       ],
       "expires": "2026-12-23T12:14:05.878Z"
     }
@@ -7706,6 +7710,13 @@
       "agent": "ChatGPT",
       "id": "BUG-ANDROID-RELEASE-SIGNING-20261223",
       "detail": "Autologika-Android/.github/workflows/release-candidate.yml"
+    },
+    {
+      "at": "2026-12-23T11:44:28.953Z",
+      "action": "renew",
+      "id": "BUG-ANDROID-RELEASE-SIGNING-20261223",
+      "agent": "ChatGPT",
+      "detail": "Expanded two native renderer paths for same-unit bug."
     }
   ]
 }
