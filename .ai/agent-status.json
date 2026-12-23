@@ -3591,7 +3591,7 @@
       "title": "Historia pojazdu: jednostka materiałów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P3",
       "predecessor": "RV-REL-ALL-20261223",
       "branch": "ui/vehicle-history-print",
@@ -3605,17 +3605,7 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {
-    "BUG-HISTORY-UNITS": {
-      "agent": "Claude",
-      "branch": "ui/vehicle-history-print",
-      "paths": [
-        "shared/vehicle-history-report.cjs",
-        "tests/vehicle-history-report.test.cjs"
-      ],
-      "expires": "2026-12-23T02:30:50.117Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7598,6 +7588,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-UNPOSTED-PAYMENT",
       "detail": "PR #98 966dd91: ustalenie unposted-payment, Do uwagi, przycisk Zaksięguj w zleceniu, stały identyfikator. Test usługi i claims-ui-smoke. CI zielone. Następca RV-CLM-01."
+    },
+    {
+      "at": "2026-12-23T02:06:29.163Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-HISTORY-UNITS",
+      "detail": "PR #99 11903b1: jednostka tylko dla robocizny i części. CI zielone. Następca RV-VEHICLE-HISTORY-20261222."
     }
   ]
 }
