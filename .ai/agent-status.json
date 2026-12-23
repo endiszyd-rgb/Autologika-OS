@@ -3614,7 +3614,7 @@
         "electron/claims-sync.cjs",
         "tests/cloud-sync.test.cjs"
       ],
-      "expires": "2026-12-23T02:29:17.033Z"
+      "expires": "2026-12-23T02:30:45.857Z"
     },
     "BUG-CLM-UNPOSTED-PAYMENT": {
       "agent": "Claude",
@@ -7586,6 +7586,13 @@
       "agent": "Claude",
       "id": "BUG-HISTORY-UNITS",
       "detail": "ui/vehicle-history-print shared/vehicle-history-report.cjs tests/vehicle-history-report.test.cjs"
+    },
+    {
+      "at": "2026-12-23T02:00:45.857Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-CLM-STALE-DRAFT",
+      "detail": ""
     }
   ]
 }
