@@ -3410,9 +3410,59 @@
       "lastCommit": "370573ad07cf8a541bc6ce28537a63ae00c3b04e",
       "successor": "RV-CLM-01",
       "evidence": "370573ad07cf8a541bc6ce28537a63ae00c3b04e — GitHub Actions 51183071054 SUCCESS, job 158082336649; Supabase CLI 2.79.0 fresh real local Docker stack, baseline and exact migration 2x SUCCESS, Auth/PostgREST/Storage SUCCESS, 2 synthetic users. Logs: 2026-12-22T22:12:24.4551458Z PASS: new private files uploaded with authenticated insert-only | 2026-12-22T22:12:24.4985670Z PASS: private bucket and immutable file bytes | 2026-12-22T22:12:24.5794693Z PASS: signed evidence survives both delivery orders | 2026-12-22T22:12:24.6412147Z PASS: signed snapshot validation, and unrelated order file upsert unchanged. Stop isolated stack SUCCESS. 74/74 local targeted regressions. Hosted branch cost 0.01344 USD/h; user chose free only. No hosted resources created, no production mutations. Standard CI on a9f8d67 green, on 370573a Ubuntu/Windows green and UI/layout still running at last check. This validates local actual API, not managed production configuration. Physical devices, OS2 schema and same-role conflict UX remain outside this QA; RV-CLM-01 requires independent sign-off."
+    },
+    "REL-ALL-20261223": {
+      "title": "Wspólna aktualizacja PC/iOS/Android – przygotowanie i weryfikacja integracji",
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
+      "predecessor": "QA-CLM-SUPABASE-LOCAL",
+      "priority": "P0",
+      "branch": "release/candidate-1.1.27",
+      "pr": "#98 + #99",
+      "depends": [],
+      "paths": [
+        "electron/main.cjs",
+        "electron/preload.cjs",
+        "scripts/ui-preview.cjs",
+        "shared/vehicle-history-report.cjs",
+        "src/customer-profile.css",
+        "src/main.jsx",
+        "src/platform/pwa-api.js",
+        "src/vehicle-history-panel.jsx",
+        "tests/vehicle-history-report.test.cjs",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        ".github/workflows/release-candidate.yml"
+      ],
+      "scope": "Bez zmiany main i produkcji na etapie kandydata. Połączyć dokładne heady PR #98 i #99, testy integracji, wersjonowanie oraz PC instalator i PWA preview bez produkcyjnych danych. Android natywny jest odrębnym repo; weryfikacja jego gotowości. Stabilne wydanie wyłącznie po spełnieniu warunków recenzji i decyzji użytkownika.",
+      "acceptance": "Spójna integracja bez utraty zmian, pełne CI i artefakty PC/PWA, zweryfikowany status osobnego APK Android. Zapis dowodów, żadnej fałszywej deklaracji publikacji.",
+      "lastCommit": "370573ad07cf8a541bc6ce28537a63ae00c3b04e"
     }
   },
-  "claims": {},
+  "claims": {
+    "REL-ALL-20261223": {
+      "agent": "ChatGPT",
+      "branch": "release/candidate-1.1.27",
+      "paths": [
+        "electron/main.cjs",
+        "electron/preload.cjs",
+        "scripts/ui-preview.cjs",
+        "shared/vehicle-history-report.cjs",
+        "src/customer-profile.css",
+        "src/main.jsx",
+        "src/platform/pwa-api.js",
+        "src/vehicle-history-panel.jsx",
+        "tests/vehicle-history-report.test.cjs",
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        ".github/workflows/release-candidate.yml"
+      ],
+      "expires": "2026-12-23T01:52:58.943Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7269,6 +7319,20 @@
       "agent": "ChatGPT",
       "id": "QA-CLM-SUPABASE-LOCAL",
       "detail": "370573ad07cf8a541bc6ce28537a63ae00c3b04e — GitHub Actions 51183071054 SUCCESS, job 158082336649; Supabase CLI 2.79.0 fresh real local Docker stack, baseline and exact migration 2x SUCCESS, Auth/PostgREST/Storage SUCCESS, 2 synthetic users. Logs: 2026-12-22T22:12:24.4551458Z PASS: new private files uploaded with authenticated insert-only | 2026-12-22T22:12:24.4985670Z PASS: private bucket and immutable file bytes | 2026-12-22T22:12:24.5794693Z PASS: signed evidence survives both delivery orders | 2026-12-22T22:12:24.6412147Z PASS: signed snapshot validation, and unrelated order file upsert unchanged. Stop isolated stack SUCCESS. 74/74 local targeted regressions. Hosted branch cost 0.01344 USD/h; user chose free only. No hosted resources created, no production mutations. Standard CI on a9f8d67 green, on 370573a Ubuntu/Windows green and UI/layout still running at last check. This validates local actual API, not managed production configuration. Physical devices, OS2 schema and same-role conflict UX remain outside this QA; RV-CLM-01 requires independent sign-off."
+    },
+    {
+      "at": "2026-12-23T01:22:58.943Z",
+      "action": "register",
+      "agent": "ChatGPT",
+      "id": "REL-ALL-20261223",
+      "detail": "Bez zmiany main i produkcji na etapie kandydata. Połączyć dokładne heady PR #98 i #99, testy integracji, wersjonowanie oraz PC instalator i PWA preview bez produkcyjnych danych. Android natywny jest odrębnym repo; weryfikacja jego gotowości. Stabilne wydanie wyłącznie po spełnieniu warunków recenzji i decyzji użytkownika."
+    },
+    {
+      "at": "2026-12-23T01:22:58.943Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "REL-ALL-20261223",
+      "detail": "electron/main.cjs electron/preload.cjs scripts/ui-preview.cjs shared/vehicle-history-report.cjs src/customer-profile.css src/main.jsx src/platform/pwa-api.js src/vehicle-history-panel.jsx tests/vehicle-history-report.test.cjs package.json package-lock.json CHANGELOG.md .github/workflows/release-candidate.yml"
     }
   ]
 }
