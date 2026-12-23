@@ -553,6 +553,24 @@ function vehicleHealthData(id){
   return{vehicle,orders,findings,reminders,diagnostics,health:buildVehicleHealth({vehicle,orders,findings,reminders,diagnostics})}
 }
 ipcMain.handle('vehicleHealth:get',(_,id)=>vehicleHealthData(id)?.health||null)
+ipcMain.handle('vehicles:exportHistory',async(_,id)=>{
+  const db=getDb(),vehicle=db.prepare('SELECT * FROM vehicles WHERE id=?').get(id)
+  if(!vehicle)throw new Error('Nie znaleziono pojazdu.')
+  const {renderVehicleHistory,safeFilename}=require('../shared/vehicle-history-report.cjs')
+  const orders=db.prepare('SELECT id,title,status,opened_at,closed_at,archived_at FROM orders WHERE vehicle_id=? ORDER BY opened_at DESC').all(id)
+  const {works}=vehicleHistoryDetails(db,id)
+  const {filePath,canceled}=await dialog.showSaveDialog({defaultPath:safeFilename(vehicle),filters:[{name:'PDF',extensions:['pdf']}]})
+  if(canceled||!filePath)return{canceled:true}
+  const temp=path.join(app.getPath('temp'),`autologika-history-${process.pid}-${crypto.randomBytes(8).toString('hex')}.html`)
+  const window=new BrowserWindow({show:false,webPreferences:{sandbox:true,javascript:false}})
+  try{
+    fs.writeFileSync(temp,renderVehicleHistory({vehicle,orders,works}),'utf8')
+    await window.loadFile(temp)
+    const pdf=await window.webContents.printToPDF({printBackground:true,pageSize:'A4',preferCSSPageSize:true})
+    fs.writeFileSync(filePath,pdf)
+    return{canceled:false,filePath}
+  }finally{if(!window.isDestroyed())window.destroy();try{fs.unlinkSync(temp)}catch{}}
+})
 ipcMain.handle('vehicles:profile',(_,id)=>{
   const db=getDb()
   const vehicle=db.prepare(`SELECT v.*,c.name customer,c.phone,c.email FROM vehicles v LEFT JOIN customers c ON c.id=v.customer_id WHERE v.id=?`).get(id)
