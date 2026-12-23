@@ -1,4 +1,5 @@
 // Synchronizacja tabel szkód: klucze lokalne ↔ identyfikatory chmurowe oraz prywatny zasobnik plików.
+const crypto=require('node:crypto')
 const {CLAIM_TABLES}=require('./claims-schema.cjs')
 const {DOCUMENTS}=require('../shared/claims/documents.cjs')
 const BUCKET='claim-files'
@@ -64,10 +65,23 @@ function unionSignatures(local,incoming){
   return{signatures_json:JSON.stringify(signs),status:signers.length&&signers.every(role=>signs.some(s=>s.role===role))?'SIGNED':'PARTIAL'}
  }catch{return null}
 }
+// Dokument podpisano na innym urządzeniu, a tu został szkic. Podpisana wersja wygrywa bez względu na zegary.
+// Niewysłana zmiana szkicu nie ginie: zostaje jako osobny dokument, a historia szkody mówi, co się stało.
+function adoptSignedDocument(db,local,incoming){
+ const pending=!!db.prepare("SELECT 1 FROM sync_queue WHERE entity_type='claim_documents' AND row_id=?").get(local.id)
+ if(pending&&!local.deleted_at&&(local.body!==incoming.body||local.title!==incoming.title)){
+  const at=new Date().toISOString(),insert=(table,row)=>{const data={...row,claim_id:local.claim_id,cloud_id:crypto.randomUUID(),created_at:at,updated_at:at},keys=Object.keys(data),id=db.prepare(`INSERT INTO ${table}(${keys.join(',')}) VALUES (${keys.map(()=>'?').join(',')})`).run(...keys.map(k=>data[k])).lastInsertRowid;db.prepare('DELETE FROM sync_queue WHERE entity_type=? AND row_id=?').run(table,id);db.prepare("INSERT INTO sync_queue(entity_type,row_id,cloud_id,operation) VALUES (?,?,?,'UPSERT')").run(table,id,data.cloud_id)}
+  const title=`${String(local.title).slice(0,170)} (szkic sprzed podpisu)`
+  insert('claim_documents',{type:local.type,title,body:local.body,status:'DRAFT',signatures_json:'[]'})
+  insert('claim_events',{event_type:'DOCUMENT',title:'Dokument podpisano na innym urządzeniu',details:`Obowiązuje podpisana wersja. Zmiany z tego komputera zapisano jako „${title}”.`})
+ }
+ db.prepare("UPDATE claim_documents SET updated_at='1970-01-01T00:00:00.000Z' WHERE id=?").run(local.id)
+ db.prepare("DELETE FROM sync_queue WHERE entity_type='claim_documents' AND row_id=?").run(local.id)
+}
 function holdSignatureConflict(db,row,remoteUpdated){
  requeueSigned(db,'claim_documents',row,remoteUpdated)
  db.prepare("UPDATE sync_queue SET last_error=? WHERE entity_type='claim_documents' AND row_id=?").run(SIGNATURE_CONFLICT,row.id)
 }
 const isMissingBucket=error=>/bucket not found|"statusCode":\s*"?404"?.*bucket/i.test(String(error?.message||error||''))
-module.exports={BUCKET,LINKS,CLAIM_TABLES,isClaimTable,claimPayload,claimColumns,keptBySignature,requeueSigned,isMissingBucket,preservesSignatures,unionSignatures,holdSignatureConflict,SIGNATURE_CONFLICT}
+module.exports={BUCKET,LINKS,CLAIM_TABLES,isClaimTable,claimPayload,claimColumns,keptBySignature,requeueSigned,isMissingBucket,preservesSignatures,unionSignatures,adoptSignedDocument,holdSignatureConflict,SIGNATURE_CONFLICT}
 
