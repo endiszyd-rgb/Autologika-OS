@@ -3478,7 +3478,7 @@
       "predecessor": "REL-ALL-20261223",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "branch": "release/candidate-1.1.27",
       "pr": "#100",
@@ -3531,7 +3531,16 @@
       "acceptance": "Niezależny przegląd PR na cc04e5c, poprawny build i artefakt, potwierdzony podpis i aktualizacja oraz rzeczywisty PDF lub udokumentowana blokada. Bez produkcji i bez automatycznego merge."
     }
   },
-  "claims": {},
+  "claims": {
+    "RV-REL-ALL-20261223": {
+      "agent": "Claude",
+      "branch": "release/candidate-1.1.27",
+      "paths": [
+        ".ai/reviews/RV-REL-ALL-20261223"
+      ],
+      "expires": "2026-12-23T02:21:26.526Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7444,6 +7453,13 @@
       "agent": "ChatGPT",
       "id": "RV-AND-HISTORY-20261223",
       "detail": "Zweryfikuj finalny GitHub Actions 51219155279 i APK (versionCode 70, architektura, manifest, podpis zgodny z wydaną 0.31.9); sprawdź fizyczną aktualizację bez utraty SQLite, historię 42+ pozycji, polskie znaki i PDF przez Expo Print/share, szerokość 360/390/430 i prywatność. Wady zapisuj jako BUG. Brak fizycznego testu wyraźnie oznacz."
+    },
+    {
+      "at": "2026-12-23T01:51:26.526Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "RV-REL-ALL-20261223",
+      "detail": "release/candidate-1.1.27 .ai/reviews/RV-REL-ALL-20261223"
     }
   ]
 }
