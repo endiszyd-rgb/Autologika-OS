@@ -3627,7 +3627,7 @@
         "tests/claims-pwa.test.mjs",
         "scripts/claims-ui-smoke.cjs"
       ],
-      "expires": "2026-12-23T02:29:19.662Z"
+      "expires": "2026-12-23T02:30:48.005Z"
     },
     "BUG-HISTORY-UNITS": {
       "agent": "Claude",
@@ -7592,6 +7592,13 @@
       "action": "renew",
       "agent": "Claude",
       "id": "BUG-CLM-STALE-DRAFT",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-23T02:00:48.005Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-CLM-UNPOSTED-PAYMENT",
       "detail": ""
     }
   ]
