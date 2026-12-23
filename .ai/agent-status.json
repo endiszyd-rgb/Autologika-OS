@@ -3534,7 +3534,7 @@
       "title": "Szkic zmieniony offline nie przejmuje wersji podpisanej na innym urządzeniu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "RV-REL-ALL-20261223",
       "branch": "feature/insurance-claims",
@@ -3605,7 +3605,18 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {},
+  "claims": {
+    "BUG-CLM-STALE-DRAFT": {
+      "agent": "Claude",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "electron/cloud-sync.cjs",
+        "electron/claims-sync.cjs",
+        "tests/cloud-sync.test.cjs"
+      ],
+      "expires": "2026-12-23T02:29:17.033Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7532,6 +7543,13 @@
       "agent": "Claude",
       "id": "RV-REL-ALL-20261223",
       "detail": "Recenzja 7ba361ad zakończona: NIE WYDAWAĆ, dwie wady P1. Raport .ai/reviews/RV-REL-ALL-20261223/README.md"
+    },
+    {
+      "at": "2026-12-23T01:59:17.033Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-CLM-STALE-DRAFT",
+      "detail": "feature/insurance-claims electron/cloud-sync.cjs electron/claims-sync.cjs tests/cloud-sync.test.cjs"
     }
   ]
 }
