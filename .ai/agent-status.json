@@ -3534,7 +3534,7 @@
       "title": "Szkic zmieniony offline nie przejmuje wersji podpisanej na innym urządzeniu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "RV-REL-ALL-20261223",
       "branch": "feature/insurance-claims",
@@ -3606,16 +3606,6 @@
     }
   },
   "claims": {
-    "BUG-CLM-STALE-DRAFT": {
-      "agent": "Claude",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "electron/cloud-sync.cjs",
-        "electron/claims-sync.cjs",
-        "tests/cloud-sync.test.cjs"
-      ],
-      "expires": "2026-12-23T02:30:45.857Z"
-    },
     "BUG-CLM-UNPOSTED-PAYMENT": {
       "agent": "Claude",
       "branch": "feature/insurance-claims",
@@ -7607,6 +7597,13 @@
       "agent": "Claude",
       "id": "BUG-HISTORY-UNITS",
       "detail": ""
+    },
+    {
+      "at": "2026-12-23T02:06:23.807Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CLM-STALE-DRAFT",
+      "detail": "PR #98 966dd91: adoptSignedDocument, 4 warianty (push/pull, zegar przed i po), kopia szkicu bez duplikatów. CI zielone, w tym lokalny Supabase. Następca RV-CLM-01."
     }
   ]
 }
