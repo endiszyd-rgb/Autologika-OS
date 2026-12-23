@@ -3415,11 +3415,11 @@
       "title": "Wspólna aktualizacja PC/iOS/Android – przygotowanie i weryfikacja integracji",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "predecessor": "QA-CLM-SUPABASE-LOCAL",
       "priority": "P0",
       "branch": "release/candidate-1.1.27",
-      "pr": "#98 + #99",
+      "pr": "#100",
       "depends": [],
       "paths": [
         "electron/main.cjs",
@@ -3438,13 +3438,16 @@
       ],
       "scope": "Bez zmiany main i produkcji na etapie kandydata. Połączyć dokładne heady PR #98 i #99, testy integracji, wersjonowanie oraz PC instalator i PWA preview bez produkcyjnych danych. Android natywny jest odrębnym repo; weryfikacja jego gotowości. Stabilne wydanie wyłącznie po spełnieniu warunków recenzji i decyzji użytkownika.",
       "acceptance": "Spójna integracja bez utraty zmian, pełne CI i artefakty PC/PWA, zweryfikowany status osobnego APK Android. Zapis dowodów, żadnej fałszywej deklaracji publikacji.",
-      "lastCommit": "370573ad07cf8a541bc6ce28537a63ae00c3b04e"
+      "lastCommit": "7ba361ad7a3b6d4623d001ddffea7a720e517aee",
+      "evidence": "Integration 7ba361ad7a3b6d4623d001ddffea7a720e517aee (exact parents #98 370573ad and #99 f70cd85), draft #100. GitHub Actions 51218261351/51218261270/51218261316/51218261440 all SUCCESS. 890 regression tests pass (323 CJS + 567 MJS, 1 optional skipped), 77/77 local targeted, Windows installer Autologika-Setup-1.1.27.exe artifact 17615286074; PWA synthetic artifact 17614477851, iOS/Android claims smoke PASS, isolated Supabase migration twice PASS. Production Supabase read-only metadata preflight, no writes, no hosted branch. Preview PWA without production credentials, not deployed. Remaining: independent PR #98/#99 review, same-role offline signature conflict, OS2 schema compatibility (missing branch), real history PDF and physical phone tests. No merge or release; conditional approval not fulfilled. Do not install candidate over production SQLite without backup. Android native separate PR #1. Successor RV-REL-ALL-20261223.",
+      "successor": "RV-REL-ALL-20261223",
+      "nextAction": "Independent review of exact release candidate, resolve gates before production."
     },
     "AND-HISTORY-20261223": {
       "title": "Android natywny: kompaktowa historia i wydruk PDF",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "predecessor": "UI-VEHICLE-HISTORY-20261222",
       "priority": "P1",
       "branch": "Autologika-Android:release/candidate-0.31.10",
@@ -3464,13 +3467,25 @@
       ],
       "scope": "Osobne repo Expo. Wdrożyć historię pojazdu z paginacją oraz pełny PDF z datami i pracami z lokalnego SQLite; wykorzystać wspólny bezpieczny renderer raportu. Bez przenoszenia nieskończonego modułu finansowego szkód do APK; pełne szkody są na PWA. Build testowy APK na CI, bez automatycznego wydania.",
       "acceptance": "Test mapowania danych i prywatności, testy wersji, build APK bez publikacji. Natywny Android nie jest tym samym co PWA. Nie zmieniać chmury ani istniejących danych.",
-      "lastCommit": "62993154abc9400a709d26ccc940a2f082255bc0"
-    }
-  },
-  "claims": {
-    "REL-ALL-20261223": {
-      "agent": "ChatGPT",
+      "lastCommit": "cc04e5cee4239f05554f12477f82e4c1dd2bd662",
+      "pr": "endiszyd-rgb/Autologika-Android#1",
+      "evidence": "Native Android draft PR endiszyd-rgb/Autologika-Android#1, cc04e5cee4239f05554f12477f82e4c1dd2bd662, v0.31.10/versionCode 70. Compact vehicle history paginated visits/work, complete escaped printable report with dates and no prices/contact details, Expo Print and sharing. Local 42-work mapping test and JSX parse PASS. GitHub Actions 51219155279: source, npm test and version check succeeded; APK Gradle compilation still in progress at handoff. No publication. Native claims not ported; use PWA. Existing debug signing configuration unchanged; physical device print/upgrade compatibility unverified. Successor RV-AND-HISTORY-20261223.",
+      "successor": "RV-AND-HISTORY-20261223",
+      "nextAction": "Check final CI/artifact, independently review native changes and verify actual device upgrade/print."
+    },
+    "RV-REL-ALL-20261223": {
+      "title": "Niezależna weryfikacja wspólnego kandydata 1.1.27",
+      "predecessor": "REL-ALL-20261223",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P0",
       "branch": "release/candidate-1.1.27",
+      "pr": "#100",
+      "depends": [
+        "RV-CLM-01",
+        "RV-VEHICLE-HISTORY-20261222"
+      ],
       "paths": [
         "electron/main.cjs",
         "electron/preload.cjs",
@@ -3486,11 +3501,19 @@
         "CHANGELOG.md",
         ".github/workflows/release-candidate.yml"
       ],
-      "expires": "2026-12-23T01:52:58.943Z"
+      "scope": "Sprawdź integrację dokładnych headów PR #98/#99 w 7ba361ad, workflow i pobrany instalator, historię/druk PDF i prawdziwe dane syntetyczne, poprawność migracji i wersjonowania, rezultaty istniejących niezależnych recenzji, OS2 schema 19 i same-role signature conflict. Testy na fizycznych urządzeniach jeśli dostępne; jawnie oznacz brak. Nie publikuj bez spełnienia warunków zgody użytkownika.",
+      "acceptance": "Dowody w STATE, zgodność 4 workflow i pobranego artefaktu, rzeczywiste wydruki, brak blokujących defektów, wynik niezależnych recenzji #98/#99. W razie wady osobne BUG; bez automatycznego merge, bez produkcji."
     },
-    "AND-HISTORY-20261223": {
-      "agent": "ChatGPT",
+    "RV-AND-HISTORY-20261223": {
+      "title": "Niezależna recenzja Android native 0.31.10",
+      "predecessor": "AND-HISTORY-20261223",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "TODO",
+      "priority": "P1",
       "branch": "Autologika-Android:release/candidate-0.31.10",
+      "pr": "endiszyd-rgb/Autologika-Android#1",
+      "depends": [],
       "paths": [
         "Autologika-Android/App.js",
         "Autologika-Android/src/vehicle-history-native.js",
@@ -3504,9 +3527,11 @@
         "Autologika-Android/.github/workflows/release-candidate.yml",
         "Autologika-Android/.github/release-notes/0.31.10.md"
       ],
-      "expires": "2026-12-23T01:58:24.935Z"
+      "scope": "Zweryfikuj finalny GitHub Actions 51219155279 i APK (versionCode 70, architektura, manifest, podpis zgodny z wydaną 0.31.9); sprawdź fizyczną aktualizację bez utraty SQLite, historię 42+ pozycji, polskie znaki i PDF przez Expo Print/share, szerokość 360/390/430 i prywatność. Wady zapisuj jako BUG. Brak fizycznego testu wyraźnie oznacz.",
+      "acceptance": "Niezależny przegląd PR na cc04e5c, poprawny build i artefakt, potwierdzony podpis i aktualizacja oraz rzeczywisty PDF lub udokumentowana blokada. Bez produkcji i bez automatycznego merge."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7391,6 +7416,34 @@
       "agent": "ChatGPT",
       "id": "AND-HISTORY-20261223",
       "detail": "Autologika-Android/App.js Autologika-Android/src/vehicle-history-native.js Autologika-Android/src/vehicle-history-report.cjs Autologika-Android/package.json Autologika-Android/package-lock.json Autologika-Android/app.json Autologika-Android/android/app/build.gradle Autologika-Android/tests/release-version.test.mjs Autologika-Android/tests/vehicle-history-report.test.mjs Autologika-Android/.github/workflows/release-candidate.yml Autologika-Android/.github/release-notes/0.31.10.md"
+    },
+    {
+      "at": "2026-12-23T01:37:26.154Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "REL-ALL-20261223",
+      "detail": "Integration 7ba361ad7a3b6d4623d001ddffea7a720e517aee (exact parents #98 370573ad and #99 f70cd85), draft #100. GitHub Actions 51218261351/51218261270/51218261316/51218261440 all SUCCESS. 890 regression tests pass (323 CJS + 567 MJS, 1 optional skipped), 77/77 local targeted, Windows installer Autologika-Setup-1.1.27.exe artifact 17615286074; PWA synthetic artifact 17614477851, iOS/Android claims smoke PASS, isolated Supabase migration twice PASS. Production Supabase read-only metadata preflight, no writes, no hosted branch. Preview PWA without production credentials, not deployed. Remaining: independent PR #98/#99 review, same-role offline signature conflict, OS2 schema compatibility (missing branch), real history PDF and physical phone tests. No merge or release; conditional approval not fulfilled. Do not install candidate over production SQLite without backup. Android native separate PR #1. Successor RV-REL-ALL-20261223."
+    },
+    {
+      "at": "2026-12-23T01:37:26.154Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "AND-HISTORY-20261223",
+      "detail": "Native Android draft PR endiszyd-rgb/Autologika-Android#1, cc04e5cee4239f05554f12477f82e4c1dd2bd662, v0.31.10/versionCode 70. Compact vehicle history paginated visits/work, complete escaped printable report with dates and no prices/contact details, Expo Print and sharing. Local 42-work mapping test and JSX parse PASS. GitHub Actions 51219155279: source, npm test and version check succeeded; APK Gradle compilation still in progress at handoff. No publication. Native claims not ported; use PWA. Existing debug signing configuration unchanged; physical device print/upgrade compatibility unverified. Successor RV-AND-HISTORY-20261223."
+    },
+    {
+      "at": "2026-12-23T01:37:26.154Z",
+      "action": "register",
+      "agent": "ChatGPT",
+      "id": "RV-REL-ALL-20261223",
+      "detail": "Sprawdź integrację dokładnych headów PR #98/#99 w 7ba361ad, workflow i pobrany instalator, historię/druk PDF i prawdziwe dane syntetyczne, poprawność migracji i wersjonowania, rezultaty istniejących niezależnych recenzji, OS2 schema 19 i same-role signature conflict. Testy na fizycznych urządzeniach jeśli dostępne; jawnie oznacz brak. Nie publikuj bez spełnienia warunków zgody użytkownika."
+    },
+    {
+      "at": "2026-12-23T01:37:26.154Z",
+      "action": "register",
+      "agent": "ChatGPT",
+      "id": "RV-AND-HISTORY-20261223",
+      "detail": "Zweryfikuj finalny GitHub Actions 51219155279 i APK (versionCode 70, architektura, manifest, podpis zgodny z wydaną 0.31.9); sprawdź fizyczną aktualizację bez utraty SQLite, historię 42+ pozycji, polskie znaki i PDF przez Expo Print/share, szerokość 360/390/430 i prywatność. Wady zapisuj jako BUG. Brak fizycznego testu wyraźnie oznacz."
     }
   ]
 }
