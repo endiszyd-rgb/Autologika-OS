@@ -3452,7 +3452,7 @@
       "paths": [
         "Autologika-Android/App.js",
         "Autologika-Android/src/vehicle-history-native.js",
-        "Autologika-Android/src/vehicle-history-report.cjs",
+        "Autologika-Android/src/vehicle-history-report.js",
         "Autologika-Android/package.json",
         "Autologika-Android/package-lock.json",
         "Autologika-Android/app.json",
@@ -3494,7 +3494,7 @@
       "paths": [
         "Autologika-Android/App.js",
         "Autologika-Android/src/vehicle-history-native.js",
-        "Autologika-Android/src/vehicle-history-report.cjs",
+        "Autologika-Android/src/vehicle-history-report.js",
         "Autologika-Android/package.json",
         "Autologika-Android/package-lock.json",
         "Autologika-Android/app.json",
