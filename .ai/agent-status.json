@@ -3478,7 +3478,7 @@
       "predecessor": "REL-ALL-20261223",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "TODO",
       "priority": "P0",
       "branch": "release/candidate-1.1.27",
       "pr": "#100",
@@ -3605,16 +3605,7 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {
-    "RV-REL-ALL-20261223": {
-      "agent": "Claude",
-      "branch": "release/candidate-1.1.27",
-      "paths": [
-        ".ai/reviews/RV-REL-ALL-20261223"
-      ],
-      "expires": "2026-12-23T02:21:26.526Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7534,6 +7525,13 @@
       "agent": "Claude",
       "id": "RV-REL-ALL-20261223",
       "detail": "release/candidate-1.1.27 .ai/reviews/RV-REL-ALL-20261223"
+    },
+    {
+      "at": "2026-12-23T01:54:56.304Z",
+      "action": "release",
+      "agent": "Claude",
+      "id": "RV-REL-ALL-20261223",
+      "detail": "Recenzja 7ba361ad zakończona: NIE WYDAWAĆ, dwie wady P1. Raport .ai/reviews/RV-REL-ALL-20261223/README.md"
     }
   ]
 }
