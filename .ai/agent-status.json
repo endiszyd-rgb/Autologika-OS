@@ -3553,7 +3553,7 @@
       "title": "Wpłata w szkodzie niezaksięgowana w powiązanym zleceniu, bez ostrzeżenia",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "RV-REL-ALL-20261223",
       "branch": "feature/insurance-claims",
@@ -3606,19 +3606,6 @@
     }
   },
   "claims": {
-    "BUG-CLM-UNPOSTED-PAYMENT": {
-      "agent": "Claude",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "shared/claims/service.cjs",
-        "shared/claims/assistant.cjs",
-        "src/claims/ClaimSettlement.jsx",
-        "tests/claims-service.test.cjs",
-        "tests/claims-pwa.test.mjs",
-        "scripts/claims-ui-smoke.cjs"
-      ],
-      "expires": "2026-12-23T02:30:48.005Z"
-    },
     "BUG-HISTORY-UNITS": {
       "agent": "Claude",
       "branch": "ui/vehicle-history-print",
@@ -7604,6 +7591,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-STALE-DRAFT",
       "detail": "PR #98 966dd91: adoptSignedDocument, 4 warianty (push/pull, zegar przed i po), kopia szkicu bez duplikatów. CI zielone, w tym lokalny Supabase. Następca RV-CLM-01."
+    },
+    {
+      "at": "2026-12-23T02:06:26.800Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CLM-UNPOSTED-PAYMENT",
+      "detail": "PR #98 966dd91: ustalenie unposted-payment, Do uwagi, przycisk Zaksięguj w zleceniu, stały identyfikator. Test usługi i claims-ui-smoke. CI zielone. Następca RV-CLM-01."
     }
   ]
 }
