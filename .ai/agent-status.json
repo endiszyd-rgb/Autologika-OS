@@ -3636,7 +3636,7 @@
         "shared/vehicle-history-report.cjs",
         "tests/vehicle-history-report.test.cjs"
       ],
-      "expires": "2026-12-23T02:29:22.581Z"
+      "expires": "2026-12-23T02:30:50.117Z"
     }
   },
   "history": [
@@ -7599,6 +7599,13 @@
       "action": "renew",
       "agent": "Claude",
       "id": "BUG-CLM-UNPOSTED-PAYMENT",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-23T02:00:50.117Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-HISTORY-UNITS",
       "detail": ""
     }
   ]
