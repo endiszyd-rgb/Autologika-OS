@@ -77,3 +77,10 @@ test('PWA: zdjęcie szkody idzie bez nadpisywania, pliki zleceń jak dotąd',asy
  globalThis.fetch=async(url,{headers})=>{sent.push([String(url).includes('/claim-files/')?'claim-files':'order-files',headers['x-upsert']]);return new Response('{}')}
  try{const order=await cloud.seed(),{api}=createPwaClaims(cloud,{getOrder:async id=>({...await cloud.get('orders',id),total:0,cost:0}),shareFile:async()=>{}}),c=await api.create({data:{order_id:order.id,claim_no:'UPLOAD'}});await api.addFile({claimId:c.id,stage:'PRZED',name:'a.jpg',bytes:Uint8Array.from([255,216,255,224,1,2])});await cloud.upload('order-files','u/x.jpg',new Blob(['x']));assert.deepEqual(sent,[['claim-files','false'],['order-files','true']])}finally{globalThis.fetch=original}
 })
+
+test('PWA: nowszy zapis z komputera zastępuje kopię w telefonie mimo niższego numeru wersji',async()=>{
+ const cloud=await PwaCloudClient(),order=await cloud.seed(),row=cloud.raw('orders')[0],at=ms=>new Date(Date.parse(row.updated_at)+ms).toISOString();row.version=7
+ const answer=(title,updated_at)=>{cloud.request=async()=>[{...row,version:2,updated_at,payload:{...row.payload,title}}]}
+ answer('Z komputera',at(60000));cloud.localChanges.clear();await cloud.sync(true);assert.equal((await cloud.get('orders',order.id)).title,'Z komputera')
+ answer('Stara odpowiedź',at(1000));await cloud.sync(true);assert.equal((await cloud.get('orders',order.id)).title,'Z komputera')
+})

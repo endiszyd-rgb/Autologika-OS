@@ -110,3 +110,28 @@ test('wpłata w zleceniu nigdy nie zostaje bez wpłaty w szkodzie, w żadnej kol
   await db.query("select set_config('request.jwt.claim.sub',$1,false)",[b]);assert.equal((await db.query('select count(*)::int n from sync_records')).rows[0].n,0)
  }finally{await db.close()}
 })
+
+test('powiązanie ze zleceniem: zaksięgowana wpłata trzyma zlecenie, a usunięcie działa z obu stron',async()=>{
+ const db=new PGlite(),a='00000000-0000-4000-8000-000000000001'
+ try{
+  await db.exec(SCHEMA);const sql=await read('../supabase/migrations/20261222_insurance_claims.sql');await db.exec(sql);await db.exec(sql)
+  await db.query("select set_config('request.jwt.claim.sub',$1,false)",[a]);await db.exec('set role authenticated')
+  const put=(type,id,payload,gone=null)=>db.query('insert into sync_records(workshop_id,entity_type,cloud_id,payload,deleted_at,device_id) values($1,$2,$3,$4,$5,$6) on conflict(workshop_id,entity_type,cloud_id) do update set payload=excluded.payload,deleted_at=excluded.deleted_at,device_id=excluded.device_id,version=sync_records.version+1',[a,type,id,JSON.stringify(payload),gone,'PC'])
+  const row=async(type,id)=>(await db.query('select payload,deleted_at,device_id from sync_records where entity_type=$1 and cloud_id=$2',[type,id])).rows[0],claim=(id,order)=>put('insurance_claims',id,{kind:'OC',status:'NAPRAWA',order_cloud_id:order})
+  const pay=(id,claimId,booked)=>put('claim_payments',id,{claim_cloud_id:claimId,amount:100,payment_cloud_id:booked?'claim-payment-'+id:null}),book=(id,order)=>put('payments','claim-payment-'+id,{order_cloud_id:order,amount:100})
+  await claim('c1','o1');await claim('c1','o2');assert.equal((await row('insurance_claims','c1')).payload.order_cloud_id,'o2','bez wpłat powiązanie można zmienić')
+  await book('p1','o2');await pay('p1','c1',true)
+  for(const order of ['o1',null]){await claim('c1',order);const c=await row('insurance_claims','c1');assert.equal(c.payload.order_cloud_id,'o2');assert.equal(c.device_id,'cloud','telefon ma zauważyć cudzą zmianę')}
+  // Drugie urządzenie zaksięgowało swoją wpłatę w innym zleceniu, bez względu na kolejność zapisów.
+  await book('p2','o1');await pay('p2','c1',true);assert.equal((await row('payments','claim-payment-p2')).payload.order_cloud_id,'o2')
+  await pay('p3','c1',true);await book('p3','o1');assert.equal((await row('payments','claim-payment-p3')).payload.order_cloud_id,'o2')
+  // Odpięta szkoda wraca do zlecenia z wpłatą, chyba że zajęła je inna szkoda.
+  await claim('c2',null);await book('p4','o4');await pay('p4','c2',true);assert.equal((await row('insurance_claims','c2')).payload.order_cloud_id,'o4')
+  await claim('c3',null);await book('p5','o4');await pay('p5','c3',true);assert.equal((await row('insurance_claims','c3')).payload.order_cloud_id,null)
+  // Usunięcie w zleceniu usuwa wpłatę szkody, a potem powiązanie znów można zmienić. Zwykłe płatności bez zmian.
+  await put('payments','zwykla',{order_cloud_id:'o9',amount:5});await claim('c1','o2');assert.equal((await row('payments','zwykla')).payload.order_cloud_id,'o9')
+  for(const id of ['p1','p2','p3'])await put('payments','claim-payment-'+id,{order_cloud_id:'o2',amount:100},'2026-12-02T10:00:00Z')
+  for(const id of ['p1','p2','p3'])assert.ok((await row('claim_payments',id)).deleted_at,id)
+  await claim('c1','o1');assert.equal((await row('insurance_claims','c1')).payload.order_cloud_id,'o1')
+ }finally{await db.close()}
+})
