@@ -2965,7 +2965,7 @@
       "title": "PWA: archiwizacja GOTOWE pozostawia aktywny timer pracy",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": "REL-INTEGRATION-20261220",
       "branch": null,
@@ -3694,17 +3694,7 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {
-    "BUG-22": {
-      "agent": "Claude",
-      "branch": "fix/pwa-archive-stops-timers",
-      "paths": [
-        "src/platform/pwa-api.js",
-        "tests/pwa-order-archive.test.mjs"
-      ],
-      "expires": "2026-12-25T00:17:24.360Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7799,6 +7789,13 @@
       "agent": "Claude",
       "id": "BUG-22",
       "detail": "fix/pwa-archive-stops-timers src/platform/pwa-api.js tests/pwa-order-archive.test.mjs"
+    },
+    {
+      "at": "2026-12-24T23:48:21.064Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-22",
+      "detail": "52a6370a0d5d76a170a34677b6cd60715ac56541: archiwizacja i wydanie PWA kończą liczniki jednym zapisem; 2/3 testów czerwone na main; npm test 301+540; build. Następca RV-56"
     }
   ]
 }
