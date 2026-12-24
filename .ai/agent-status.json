@@ -3582,7 +3582,7 @@
       "title": "Wybór wersji, gdy tę samą rolę podpisały dwie osoby",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": "RV-REL-ALL-20261223",
       "branch": "feature/insurance-claims",
@@ -3694,28 +3694,7 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {
-    "BUG-CLM-SAME-ROLE": {
-      "agent": "Claude",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "src/claims",
-        "electron/cloud-sync.cjs",
-        "electron/claims.cjs",
-        "electron/claims-sync.cjs",
-        "electron/claims-schema.cjs",
-        "electron/preload.cjs",
-        "shared/claims",
-        "src/platform/pwa-claims.mjs",
-        "tests/cloud-sync.test.cjs",
-        "tests/claims-devices.test.mjs",
-        "tests/fixtures/claims-devices.mjs",
-        "tests/claims-service.test.cjs",
-        "scripts/claims-ui-smoke.cjs"
-      ],
-      "expires": "2026-12-24T23:52:29.806Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7796,6 +7775,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-SAME-ROLE",
       "detail": "feature/insurance-claims src/claims electron/cloud-sync.cjs electron/claims.cjs electron/claims-sync.cjs electron/claims-schema.cjs electron/preload.cjs shared/claims src/platform/pwa-claims.mjs tests/cloud-sync.test.cjs tests/claims-devices.test.mjs tests/fixtures/claims-devices.mjs tests/claims-service.test.cjs scripts/claims-ui-smoke.cjs"
+    },
+    {
+      "at": "2026-12-24T23:35:27.184Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CLM-SAME-ROLE",
+      "detail": "16b79b46032a1ad407c4fcff89d7f9272efa5249: ekran wyboru PC, symulacja 200 przebiegów i 99 konfliktów bez utraty podpisu, claims-ui-smoke z brakiem sieci OK, claims-pwa-smoke ios+android OK, npm test 324+578. Następca RV-CLM-01"
     }
   ]
 }
