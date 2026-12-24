@@ -3711,6 +3711,28 @@
       ],
       "scope": "Recenzja bez zgody na merge: closeOrder (jeden zapis zbiorczy), wydanie z telefonu ustawia closed_at i wait_state BRAK, ponowienie, liczniki innych zleceń, zgodność z electron/order-lifecycle.cjs po synchronizacji na PC.",
       "acceptance": "Werdykt z dowodami w STATE; wady jako osobne BUG."
+    },
+    "BUG-SYNC-LATE-ARRIVAL": {
+      "title": "PC nie widzi do 24 h zmian wysłanych z opóźnieniem przez inne urządzenie",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "BUG-CLM-ORDER-RACE",
+      "branch": "fix/sync-late-arrival",
+      "pr": null,
+      "depends": [],
+      "paths": [
+        "electron/cloud-sync.cjs",
+        "supabase/migrations/20261225_sync_received_at.sql",
+        "cloud_schema_supabase.sql",
+        "tests/cloud-sync.test.cjs",
+        "tests/fixtures/claims-devices.mjs",
+        "tests/claims-devices.test.mjs",
+        "tests/sync-received-at.test.mjs"
+      ],
+      "scope": "Pobieranie przyrostowe filtruje po updated_at, czyli dacie edycji na urządzeniu. Zmiana offline z 10:00 wysłana o 12:00 omija komputer, który synchronizował się o 11:00; pojawia się dopiero przy pełnym pobraniu raz na dobę. Symulacja: 30 z 60 przebiegów. Kolumna received_at nadawana przez chmurę i kursor po niej, z zachowaniem starego sposobu, gdy migracji jeszcze nie ma.",
+      "acceptance": "Symulacja ze zwykłą synchronizacją bez rozjazdów; test czerwony przed zmianą; baza bez kolumny działa jak dotąd; bez produkcyjnego Supabase i bez merge."
     }
   },
   "claims": {},
@@ -7836,6 +7858,13 @@
       "agent": "Claude",
       "id": "RV-RESTORE-ORDER-TABS-20261220",
       "detail": ".ai/reviews/RV-RESTORE-ORDER-TABS-20261220: poprawny, 5 szerokości, 15 sekcji, klawiatura. Bez następcy: brak wad, 2 uwagi P3 do decyzji"
+    },
+    {
+      "at": "2026-12-24T23:51:44.950Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-SYNC-LATE-ARRIVAL",
+      "detail": "Wykryte symulacją"
     }
   ]
 }
