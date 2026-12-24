@@ -3012,7 +3012,7 @@
       "title": "Niezależna weryfikacja przywróconego paska Centrum zlecenia 1.1.26",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": "UI-RESTORE-ORDER-TABS-20261220",
       "branch": "main",
@@ -3713,7 +3713,16 @@
       "acceptance": "Werdykt z dowodami w STATE; wady jako osobne BUG."
     }
   },
-  "claims": {},
+  "claims": {
+    "RV-RESTORE-ORDER-TABS-20261220": {
+      "agent": "Claude",
+      "branch": "docs/order-category-bar-review",
+      "paths": [
+        "docs/qa/order-category-bar-1.1.26.md"
+      ],
+      "expires": "2026-12-25T00:18:37.933Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7822,6 +7831,13 @@
       "agent": "Claude",
       "id": "RV-56",
       "detail": "Następca BUG-22; uzupełniono RV-CLM-01 i REL-ALL"
+    },
+    {
+      "at": "2026-12-24T23:48:37.933Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "RV-RESTORE-ORDER-TABS-20261220",
+      "detail": "docs/order-category-bar-review docs/qa/order-category-bar-1.1.26.md"
     }
   ]
 }
