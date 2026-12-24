@@ -3676,7 +3676,7 @@
       "title": "Wpłaty szkody w dwóch zleceniach po równoczesnej zmianie powiązania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "predecessor": "BUG-CLM-FINANCE-RACE",
       "branch": "feature/insurance-claims",
@@ -3694,7 +3694,20 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {},
+  "claims": {
+    "BUG-CLM-ORDER-RACE": {
+      "agent": "Claude",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "supabase/migrations/20261222_insurance_claims.sql",
+        "cloud_schema_supabase.sql",
+        "tests/claims-sql.test.mjs",
+        "tests/claims-devices.test.mjs",
+        "tests/fixtures/claims-devices.mjs"
+      ],
+      "expires": "2026-12-24T23:35:15.204Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7754,6 +7767,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-ORDER-RACE",
       "detail": "Wykryte symulacją urządzeń"
+    },
+    {
+      "at": "2026-12-24T23:05:15.204Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-CLM-ORDER-RACE",
+      "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql tests/claims-sql.test.mjs tests/claims-devices.test.mjs tests/fixtures/claims-devices.mjs"
     }
   ]
 }
