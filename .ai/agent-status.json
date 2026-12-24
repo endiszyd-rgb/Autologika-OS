@@ -3582,7 +3582,7 @@
       "title": "Wybór wersji, gdy tę samą rolę podpisały dwie osoby",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": "RV-REL-ALL-20261223",
       "branch": "feature/insurance-claims",
@@ -3694,7 +3694,28 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {},
+  "claims": {
+    "BUG-CLM-SAME-ROLE": {
+      "agent": "Claude",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "src/claims",
+        "electron/cloud-sync.cjs",
+        "electron/claims.cjs",
+        "electron/claims-sync.cjs",
+        "electron/claims-schema.cjs",
+        "electron/preload.cjs",
+        "shared/claims",
+        "src/platform/pwa-claims.mjs",
+        "tests/cloud-sync.test.cjs",
+        "tests/claims-devices.test.mjs",
+        "tests/fixtures/claims-devices.mjs",
+        "tests/claims-service.test.cjs",
+        "scripts/claims-ui-smoke.cjs"
+      ],
+      "expires": "2026-12-24T23:52:29.806Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7768,6 +7789,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-ORDER-RACE",
       "detail": "3e15759fe8d5e485de142122bbc253c9ac63fac6: 35/240 wadliwych przebiegów przed, 0/240 i 0/400 nowych po; npm test 323+576. Test współbieżności na lokalnym Supabase w CI. Następca RV-CLM-01"
+    },
+    {
+      "at": "2026-12-24T23:22:29.806Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-CLM-SAME-ROLE",
+      "detail": "feature/insurance-claims src/claims electron/cloud-sync.cjs electron/claims.cjs electron/claims-sync.cjs electron/claims-schema.cjs electron/preload.cjs shared/claims src/platform/pwa-claims.mjs tests/cloud-sync.test.cjs tests/claims-devices.test.mjs tests/fixtures/claims-devices.mjs tests/claims-service.test.cjs scripts/claims-ui-smoke.cjs"
     }
   ]
 }
