@@ -3671,6 +3671,27 @@
       "nextAction": "Independent native review and real phone test in RV-AND-HISTORY-20261223; user explicit stable-release approval or positive review required before dispatch.",
       "successor": "RV-AND-HISTORY-20261223",
       "mergedCommit": "a622616082e14205d09acaaa6db32eac67e226b9"
+    },
+    "BUG-CLM-ORDER-RACE": {
+      "title": "Wpłaty szkody w dwóch zleceniach po równoczesnej zmianie powiązania",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "BUG-CLM-FINANCE-RACE",
+      "branch": "feature/insurance-claims",
+      "pr": "#98",
+      "depends": [],
+      "paths": [
+        "supabase/migrations/20261222_insurance_claims.sql",
+        "cloud_schema_supabase.sql",
+        "tests/claims-sql.test.mjs",
+        "tests/claims-devices.test.mjs",
+        "tests/fixtures/claims-devices.mjs"
+      ],
+      "scope": "Symulacja 2×PC + PWA na prawdziwej migracji (966dd91): 35 z 240 losowych przebiegów kończy się wpłatami w innym zleceniu niż szkoda, w dwóch zleceniach albo w zleceniu odpiętej szkody. Podpisy: 0 utraconych z 443. Chmura ma wymuszać tę samą regułę co klient: zaksięgowana wpłata trzyma powiązanie, a jej zlecenie jest zleceniem szkody.",
+      "acceptance": "Symulacja 0 rozjazdów finansów, testy SQL czerwone na 966dd91, migracja powtarzalna, npm test zielone. Bez merge i produkcyjnego Supabase.",
+      "successor": "RV-CLM-01"
     }
   },
   "claims": {},
@@ -7726,6 +7747,13 @@
       "agent": "ChatGPT",
       "id": "BUG-ANDROID-RELEASE-SIGNING-20261223",
       "detail": "Android CI failure run 51219155279: validateSigningRelease missing debug.keystore. Existing main workflow android-release.yml uses ANDROID_SIGNING_KEYSTORE_BASE64. Commit e907d0822ddb54c0d58d0115ce3f218c76822c08 adds restore of original signing secret, verifies cert SHA256 against released v0.31.9 APK before artifact, corrects material unit bug (2/2 local report tests PASS). Run 51324111784 source/tests/version/key restore SUCCESS; Gradle and cert check pending. No new key generated; no secret read or printed.\nRun 51324111784 SUCCESS (job 158554485659: 149 pass/0 fail, BUILD SUCCESSFUL, APK certificate matches v0.31.9, artifact 17657494694). Android PR #1 merged to main a622616082e14205d09acaaa6db32eac67e226b9; existing release workflow dispatch form prepared via browser for main and 0.31.10, submission rejected pending explicit approval of release without independent review and physical phone test. No stable APK published; latest remains v0.31.9. Candidate available in Actions. User asked for specific approval."
+    },
+    {
+      "at": "2026-12-24T23:05:12.783Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-CLM-ORDER-RACE",
+      "detail": "Wykryte symulacją urządzeń"
     }
   ]
 }
