@@ -3676,7 +3676,7 @@
       "title": "Wpłaty szkody w dwóch zleceniach po równoczesnej zmianie powiązania",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P0",
       "predecessor": "BUG-CLM-FINANCE-RACE",
       "branch": "feature/insurance-claims",
@@ -3694,20 +3694,7 @@
       "successor": "RV-CLM-01"
     }
   },
-  "claims": {
-    "BUG-CLM-ORDER-RACE": {
-      "agent": "Claude",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "supabase/migrations/20261222_insurance_claims.sql",
-        "cloud_schema_supabase.sql",
-        "tests/claims-sql.test.mjs",
-        "tests/claims-devices.test.mjs",
-        "tests/fixtures/claims-devices.mjs"
-      ],
-      "expires": "2026-12-24T23:35:15.204Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7774,6 +7761,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-ORDER-RACE",
       "detail": "feature/insurance-claims supabase/migrations/20261222_insurance_claims.sql cloud_schema_supabase.sql tests/claims-sql.test.mjs tests/claims-devices.test.mjs tests/fixtures/claims-devices.mjs"
+    },
+    {
+      "at": "2026-12-24T23:21:38.731Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CLM-ORDER-RACE",
+      "detail": "3e15759fe8d5e485de142122bbc253c9ac63fac6: 35/240 wadliwych przebiegów przed, 0/240 i 0/400 nowych po; npm test 323+576. Test współbieżności na lokalnym Supabase w CI. Następca RV-CLM-01"
     }
   ]
 }
