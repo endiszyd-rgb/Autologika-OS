@@ -2968,8 +2968,8 @@
       "status": "REVIEW",
       "priority": "P2",
       "predecessor": "REL-INTEGRATION-20261220",
-      "branch": null,
-      "pr": null,
+      "branch": "fix/pwa-archive-stops-timers",
+      "pr": "#101",
       "paths": [
         "src/platform/pwa-api.js",
         "tests/pwa-order-archive.test.mjs"
@@ -2978,7 +2978,8 @@
         "REL-INTEGRATION-20261220"
       ],
       "scope": "Potwierdzona sonda syntetyczna na wspólnym kodzie 1.1.25: api.orders.archive(GOTOWE) -> ok:true, archived_at ustawiony, work_logs.ended_at nadal null i worklog.active() nadal 1. PC naprawione w #93, PWA bez odpowiednika. Naprawić archiwizację PWA: zakończenie powiązanych aktywnych timerów i archiwizacja w jednym atomowym zapisie, duration_minutes zgodne z worklog.stop. Zachować blokady/idempotencję, nie modyfikować danych produkcyjnych.",
-      "acceptance": "Test regresji czerwony na main; po poprawce archived order nie ma aktywnych timerów, czasy nie rosną, błąd zapisu nie zostawia częściowych skutków; istniejące timery zakończone i odmowa archiwizacji bez zmian. Testy PWA i wspólne, PR do recenzji."
+      "acceptance": "Test regresji czerwony na main; po poprawce archived order nie ma aktywnych timerów, czasy nie rosną, błąd zapisu nie zostawia częściowych skutków; istniejące timery zakończone i odmowa archiwizacji bez zmian. Testy PWA i wspólne, PR do recenzji.",
+      "successor": "RV-56"
     },
     "UI-RESTORE-ORDER-TABS-20261220": {
       "owner": "Codex",
@@ -3067,7 +3068,7 @@
         "src/platform/pwa-claims.mjs",
         "supabase/migrations/20261222_insurance_claims.sql"
       ],
-      "scope": "Recenzja bez zgody na merge. 1) Finanse: jedna płatność w zleceniu i szkodzie, usuwanie z obu stron, zmiana powiązania zlecenia. 2) VAT: warsztat zwolniony i czynny, poszkodowany 0/50/100%. 3) Terminy OC i AC, dni wolne. 4) Synchronizacja PC↔PWA w dwie strony, konflikt, brak zasobnika claim-files nie blokuje reszty kolejki. 5) Podpis: zamrożenie treści i zdjęć, kontrola sumy. 6) Kolizja schematu 19 z lokalną gałęzią OS2-01. 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet. 8) Nowa poprawka BUG-CLM-SIGNED-PHOTO: regresja ochrony pliku w podpisanym raporcie (w tym podpis częściowy); niezależnie sprawdź ochronę chmury (bezpośrednie kasowanie pliku, tombstone, aktualizacja metadanych i równoległa synchronizacja) oraz brak regresji innych modułów. 9) Pełna recenzja kodu na 9e95ff0; żadnej publikacji przed akceptacją. 8) CLM-04: commit c9fc83d, model 3D, nowe strefy, body_type, zachowanie bez WebGL i na telefonie. 9) BUG-CLM-SIGNED-CLOUD: commit d58ae7a, uruchomić migrację na testowym Supabase i sprawdzić usunięcie, podmianę oraz obie kolejności podpisu i usunięcia przez Storage API. 10) Head a9f8d67: BUG-CLM-OFFLINE-MERGE (usunięcie i księgowanie wpłaty w dowolnej kolejności, dwa podpisy offline) i BUG-CLM-IMMUTABLE-UPLOAD na prawdziwym Storage API. Otwarte: ta sama rola podpisana przez dwie osoby czeka w kolejce bez ekranu wyboru wersji. 11) Head 966dd91: BUG-CLM-STALE-DRAFT i BUG-CLM-UNPOSTED-PAYMENT.",
+      "scope": "Recenzja bez zgody na merge. 1) Finanse: jedna płatność w zleceniu i szkodzie, usuwanie z obu stron, zmiana powiązania zlecenia. 2) VAT: warsztat zwolniony i czynny, poszkodowany 0/50/100%. 3) Terminy OC i AC, dni wolne. 4) Synchronizacja PC↔PWA w dwie strony, konflikt, brak zasobnika claim-files nie blokuje reszty kolejki. 5) Podpis: zamrożenie treści i zdjęć, kontrola sumy. 6) Kolizja schematu 19 z lokalną gałęzią OS2-01. 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet. 8) Nowa poprawka BUG-CLM-SIGNED-PHOTO: regresja ochrony pliku w podpisanym raporcie (w tym podpis częściowy); niezależnie sprawdź ochronę chmury (bezpośrednie kasowanie pliku, tombstone, aktualizacja metadanych i równoległa synchronizacja) oraz brak regresji innych modułów. 9) Pełna recenzja kodu na 9e95ff0; żadnej publikacji przed akceptacją. 8) CLM-04: commit c9fc83d, model 3D, nowe strefy, body_type, zachowanie bez WebGL i na telefonie. 9) BUG-CLM-SIGNED-CLOUD: commit d58ae7a, uruchomić migrację na testowym Supabase i sprawdzić usunięcie, podmianę oraz obie kolejności podpisu i usunięcia przez Storage API. 10) Head a9f8d67: BUG-CLM-OFFLINE-MERGE (usunięcie i księgowanie wpłaty w dowolnej kolejności, dwa podpisy offline) i BUG-CLM-IMMUTABLE-UPLOAD na prawdziwym Storage API. Otwarte: ta sama rola podpisana przez dwie osoby czeka w kolejce bez ekranu wyboru wersji. 11) Head 966dd91: BUG-CLM-STALE-DRAFT i BUG-CLM-UNPOSTED-PAYMENT. 12) Head 4d2e8e5: BUG-CLM-ORDER-RACE (chmura trzyma zlecenie szkody z zaksięgowaną wpłatą, przenosi wpłaty z drugiego urządzenia, usuwa obie strony wpłaty; PWA wybiera nowszy zapis po dacie – dotyczy wszystkich modułów) i BUG-CLM-SAME-ROLE (ekran wyboru wersji, kolumna superseded_at). Symulacja: tests/claims-devices.test.mjs, trial(ziarno,{sameRole,photos}).",
       "acceptance": "Wnioski z dowodami w STATE. npm test, test:claims, claims-pwa-smoke (ios, android), test:layout i test:ui zielone. Migracja SQL uruchomiona dwa razy na testowym projekcie Supabase i odczyt pliku innego konta odrzucony. Każda wada jako osobne BUG-xx.",
       "evidence": "Niezależna recenzja PR #98, d58ae7a: CI 51144824560 (Windows/Ubuntu tests+build, Electron UI+layout) i 51144824551 zielone. Lokalnie 314 CJS pass / 1 optional skip + 561 MJS pass (Node 24 wymaga uruchomienia MJS bez usuniętej flagi experimental-default-type); 62/62 targeted, Vite build i audit 523 przycisków/235 API/273 IPC/24 ekranów OK. PGlite: dokładna migracja dwa razy, obce konto bez dostępu, prywatny bucket i istniejące sekwencyjne testy podpisu przechodzą. Nowe niezależne repro: R-SIGNATURE, R-PHOTO-OFFLINE, R-FINANCE-CONCURRENT, R-VAT-INVOICE-ONLY — cztery potwierdzone defekty, blokada produkcji. Skrypty .ai/reviews/RV-CLM-01. Brak izolowanego aktywnego projektu/gałęzi Supabase (jedna aktywna baza produkcyjna i inny nieaktywny projekt; nie zmieniono żadnego), brak prawdziwego testu Storage API. Xorg dummy nie może otworzyć gniazd, brak fizycznych urządzeń; test:claims i claims-pwa-smoke iOS/Android wyłącznie wcześniejsze dowody Claude, nie niezależne wykonanie; CI UI/layout zweryfikowane. OS2-01 ref feature/workshop-operations-2 zwraca 404, kolizja schematu 19 z lokalną gałęzią pozostaje niezweryfikowana. Użytkownik zezwolił na merge/migrację/wydanie wyłącznie po pozytywnej recenzji; warunek niespełniony. Brak merge, release i zmian produkcji.\n2026-12-22: ChatGPT implemented and pushed all four fixes to PR #98 final head eb5b94d9e52c24fbed92b666b2b620ab986cf0f0; self-verification 70/70 targeted. Implementation statuses REVIEW, previous blocking regressions locally now addressed. Required independent review + test Supabase remain.\nFinal head eb5b94d local full regression: 318 CJS pass + 565 MJS pass = 883, 1 optional skip, 0 failures; exact 70/70 targeted; audit 523 buttons / 235 API / 273 IPC / 24 screens and Vite/PWA build pass. GitHub CI runs 51155448599 and 51155448589 queued at last check. Production untouched. All four bug implementations REVIEW; not independent sign-off. Test Supabase branch authorization/cost pending; missing physical device checks and OS2 local branch (404).\nNa eb5b94d migracja 20261222_insurance_claims.sql usuwa claim_files_owner_update i pozostawia INSERT/SELECT. Jednak electron/cloud-sync.cjs:61 i src/platform/pwa-client.js:245–248 nadal wysyłają x-upsert:true także do claim-files. Dokumentacja Supabase https://supabase.com/docs/guides/storage/uploads/standard-uploads potwierdza, że bez UPDATE Storage odrzuca nawet nową ścieżkę z upsert. Niezależny test rzeczywistego API jeszcze niewykonany. Zmienić wyłącznie claim-files na insert-only; zachować porównanie SHA przy ponowieniu PC, potwierdzić PWA i brak zmian dla order-files. Zależność od aktywnej rezerwacji Claude BUG-CLM-OFFLINE-MERGE, nie modyfikować współdzielonych plików równolegle.\nGitHub CI 51155448599 na eb5b94d: wszystkie 4 jobs SUCCESS (Ubuntu/Windows tests+build, Electron UI+layout). Nie dotyczy nowych commitów Claude. Produkcja bez zmian.\n370573ad07cf8a541bc6ce28537a63ae00c3b04e — GitHub Actions 51183071054 SUCCESS, job 158082336649; Supabase CLI 2.79.0 fresh real local Docker stack, baseline and exact migration 2x SUCCESS, Auth/PostgREST/Storage SUCCESS, 2 synthetic users. Logs: 2026-12-22T22:12:24.4551458Z PASS: new private files uploaded with authenticated insert-only | 2026-12-22T22:12:24.4985670Z PASS: private bucket and immutable file bytes | 2026-12-22T22:12:24.5794693Z PASS: signed evidence survives both delivery orders | 2026-12-22T22:12:24.6412147Z PASS: signed snapshot validation, and unrelated order file upsert unchanged. Stop isolated stack SUCCESS. 74/74 local targeted regressions. Hosted branch cost 0.01344 USD/h; user chose free only. No hosted resources created, no production mutations. Standard CI on a9f8d67 green, on 370573a Ubuntu/Windows green and UI/layout still running at last check. This validates local actual API, not managed production configuration. Physical devices, OS2 schema and same-role conflict UX remain outside this QA; RV-CLM-01 requires independent sign-off.",
       "lastCommit": "eb5b94d9e52c24fbed92b666b2b620ab986cf0f0",
@@ -3445,7 +3446,8 @@
       "successors": [
         "RV-REL-ALL-20261223",
         "REL-PUBLISH-20261223"
-      ]
+      ],
+      "note": "2026-12-25 Claude: kandydat #100 (ffc88c7) nie zawiera poprawek P0 z #98 4d2e8e5. Przed wydaniem trzeba go odbudować; próbne scalenie bez konfliktów."
     },
     "AND-HISTORY-20261223": {
       "title": "Android natywny: kompaktowa historia i wydruk PDF",
@@ -3692,6 +3694,23 @@
       "scope": "Symulacja 2×PC + PWA na prawdziwej migracji (966dd91): 35 z 240 losowych przebiegów kończy się wpłatami w innym zleceniu niż szkoda, w dwóch zleceniach albo w zleceniu odpiętej szkody. Podpisy: 0 utraconych z 443. Chmura ma wymuszać tę samą regułę co klient: zaksięgowana wpłata trzyma powiązanie, a jej zlecenie jest zleceniem szkody.",
       "acceptance": "Symulacja 0 rozjazdów finansów, testy SQL czerwone na 966dd91, migracja powtarzalna, npm test zielone. Bez merge i produkcyjnego Supabase.",
       "successor": "RV-CLM-01"
+    },
+    "RV-56": {
+      "title": "Niezależna recenzja PR #101 (BUG-22)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-22",
+      "branch": "fix/pwa-archive-stops-timers",
+      "pr": "#101",
+      "depends": [],
+      "paths": [
+        "src/platform/pwa-api.js",
+        "tests/pwa-order-archive.test.mjs"
+      ],
+      "scope": "Recenzja bez zgody na merge: closeOrder (jeden zapis zbiorczy), wydanie z telefonu ustawia closed_at i wait_state BRAK, ponowienie, liczniki innych zleceń, zgodność z electron/order-lifecycle.cjs po synchronizacji na PC.",
+      "acceptance": "Werdykt z dowodami w STATE; wady jako osobne BUG."
     }
   },
   "claims": {},
@@ -7796,6 +7815,13 @@
       "agent": "Claude",
       "id": "BUG-22",
       "detail": "52a6370a0d5d76a170a34677b6cd60715ac56541: archiwizacja i wydanie PWA kończą liczniki jednym zapisem; 2/3 testów czerwone na main; npm test 301+540; build. Następca RV-56"
+    },
+    {
+      "at": "2026-12-24T23:48:35.814Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-56",
+      "detail": "Następca BUG-22; uzupełniono RV-CLM-01 i REL-ALL"
     }
   ]
 }
