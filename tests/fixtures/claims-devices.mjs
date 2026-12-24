@@ -8,7 +8,7 @@ const RealDate=Date;let clock=RealDate.parse('2026-12-10T08:00:00.000Z')
 class SimDate extends RealDate{constructor(...a){a.length?super(...a):super(clock)}static now(){return clock}}
 globalThis.Date=SimDate
 const {migrateSchemaV19}=require('../../electron/claims-schema.cjs'),{createSqliteStore}=require('../../electron/claims.cjs'),{createClaimsService}=require('../../shared/claims/service.cjs'),CS=require('../../electron/claims-sync.cjs')
-const T=require('../../electron/cloud-sync.cjs')._testing
+const cloudSync=require('../../electron/cloud-sync.cjs'),T=cloudSync._testing
 import {PwaCloudClient} from './pwa-cloud.mjs'
 import {createPwaClaims} from '../../src/platform/pwa-claims.mjs'
 const W='00000000-0000-4000-8000-000000000001'
@@ -58,7 +58,7 @@ function pc(name,server){
   try{for(const t of ORDER)for(const r of rows.filter(x=>x.entity_type===t))if(r.deleted_at)T.applyRemoteDeletion(db,t,r);else T.applyPayload(db,t,r.cloud_id,r.payload,r.updated_at)}finally{db.exec("INSERT OR REPLACE INTO sync_meta VALUES('applying_remote','0')")}
   if(rows.length)since=rows.at(-1).updated_at;return null
  }
- return{name,kind:'pc',db,S,sync,claim:()=>db.prepare("SELECT * FROM insurance_claims WHERE cloud_id='c1'").get(),docs:()=>db.prepare('SELECT * FROM claim_documents WHERE deleted_at IS NULL').all(),
+ return{name,kind:'pc',db,S,sync,resolve:(id,keep)=>cloudSync.resolveClaimSignature({id,keep},{c:conf,db}),claim:()=>db.prepare("SELECT * FROM insurance_claims WHERE cloud_id='c1'").get(),docs:()=>db.prepare('SELECT * FROM claim_documents WHERE deleted_at IS NULL').all(),
   pays:()=>db.prepare('SELECT p.*,b.cloud_id booked FROM claim_payments p LEFT JOIN payments b ON b.id=p.payment_id WHERE p.deleted_at IS NULL').all(),books:()=>db.prepare('SELECT * FROM payments WHERE deleted_at IS NULL').all(),dropBook:id=>db.prepare('DELETE FROM payments WHERE id=?').run(id),orderId:n=>n,queue:()=>db.prepare('SELECT * FROM sync_queue').all()}
 }
 async function pwa(name,server){
@@ -101,6 +101,15 @@ export async function trial(seed,{steps=26,sameRole=false,log=false}={}){
  for(const n of held){const mine=D.find(d=>d.name===n).docs().find(x=>x.cloud_id==='d1');if(mine.content_hash===cloudDoc.content_hash){const theirs=JSON.parse(cloudDoc.signatures_json);if(!JSON.parse(mine.signatures_json).some(x=>theirs.some(y=>y.role===x.role&&JSON.stringify(y)!==JSON.stringify(x))))bad.push('zbędny konflikt '+n)}}
  for(const d of D){const q=d.queue().filter(q=>q.entity_type!=='claim_documents');if(q.length)bad.push(`kolejka ${d.name}: ${q.map(x=>x.entity_type+':'+x.last_error)}`)}
  for(const d of D.slice(0,2)){const r=d.docs().find(x=>x.cloud_id==='d1');if(!held.includes(d.name)&&r&&cloudDoc&&(r.body!==cloudDoc.body||r.status!==cloudDoc.status))bad.push(`dokument ${d.name} inny niż w chmurze (${r.status}/${cloudDoc.status}, ${r.body}/${cloudDoc.body})`)}
+ // Użytkownik wybiera obowiązującą wersję: żaden podpis nie ginie, a kolejki się opróżniają.
+ for(const d of D.slice(0,2)){tick();await d.sync();for(const id of CS.signatureConflicts(d.db)){tick();try{await d.resolve(id,rnd(2)?'LOCAL':'CLOUD')}catch(e){bad.push('wybór wersji: '+e.message)}}}
+ if(held.length){
+  for(let i=0;i<3;i++)for(const d of D){tick();const e=await d.sync(i>0);if(e)bad.push(`po wyborze ${d.name}: ${e.message.slice(0,160)}`)}
+  const docs=(await server.rest('/rest/v1/sync_records?deleted_at=is.null')).filter(r=>r.entity_type==='claim_documents').map(r=>r.payload),names=new Set(docs.flatMap(x=>[...signs(x.signatures_json)]))
+  for(const m of made)if(!names.has(m.name))bad.push('po wyborze zginął podpis '+m.name)
+  for(const d of D.slice(0,2)){if(d.queue().length)bad.push('po wyborze niepusta kolejka '+d.name+' '+d.queue()[0].last_error);const mine=d.docs().map(x=>x.content_hash+x.signatures_json+(x.superseded_at?'z':'')).sort().join(),theirs=docs.map(x=>(x.content_hash??null)+x.signatures_json+(x.superseded_at?'z':'')).sort().join();if(mine!==theirs)bad.push('po wyborze inne dokumenty '+d.name)}
+  if(!docs.some(x=>x.content_hash&&!x.superseded_at))bad.push('żadna wersja nie obowiązuje')
+ }
  D[0].db.close();D[1].db.close();await server.pg.close()
  return{bad,trace,held:held.length,made:made.length}
 }

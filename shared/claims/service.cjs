@@ -268,6 +268,7 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
  })
  S.signDocument=async({id,role,name,strokes})=>withDocumentLock(id,async()=>{
   const doc=await need('claim_documents',id,'Dokument'),def=D.DOCUMENTS[doc.type];await openClaim(doc.claim_id);if(!def?.signers.includes(role))throw new Error('Ten dokument nie przewiduje takiego podpisu.')
+  if(doc.superseded_at)throw new Error('Tę wersję zastąpiono innym podpisanym dokumentem.')
   const who=M.text(name).slice(0,120);if(!who)throw new Error('Wpisz imię i nazwisko podpisującego.')
   const clean=(Array.isArray(strokes)?strokes:[]).slice(0,200).map(s=>(Array.isArray(s)?s:[]).slice(0,2000).map(p=>[M.round(p?.[0]),M.round(p?.[1])]).filter(([x,y])=>x>=0&&x<=620&&y>=0&&y<=170)).filter(s=>s.length>1);if(clean.reduce((n,s)=>n+s.length,0)<8)throw new Error('Podpis jest zbyt krótki. Podpisz się w polu.')
   const snapshot=doc.snapshot_json||D.documentSnapshot(doc,await S.get({id:doc.claim_id}),await S.settings()),hash=await sha256(D.signedPayload(doc,snapshot));if(doc.content_hash&&doc.content_hash!==hash)throw new Error('Treść dokumentu nie zgadza się z pierwszym podpisem.')

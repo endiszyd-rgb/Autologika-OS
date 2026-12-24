@@ -160,3 +160,10 @@ test('wpłata z innego urządzenia: ostrzeżenie, doksięgowanie jednym zapisem 
  // Wpłata dla poszkodowanego nie należy do finansów warsztatu.
  db.prepare("INSERT INTO claim_payments(claim_id,amount,paid_at,payer,payee,created_at) VALUES (?,50,'2026-12-01','INSURER','INJURED','2026-12-01')").run(c.id);assert.equal(await warned(),false);await S.update({id:c.id,data:{order_id:1}});assert.equal(sum(),1400)
 })
+
+test('zastąpiona wersja dokumentu: kolumna dochodzi do istniejącej bazy, a dalszy podpis jest zablokowany',async()=>{
+ const {db,S}=setup();db.exec('ALTER TABLE claim_documents DROP COLUMN superseded_at');migrateSchemaV19(db);assert.ok(db.prepare('PRAGMA table_info(claim_documents)').all().some(c=>c.name==='superseded_at'))
+ const c=await S.create({data:{order_id:1}}),doc=await S.saveDocument({claimId:c.id,data:await S.draftDocument({claimId:c.id,type:'CESJA'})}),strokes=[Array.from({length:12},(_,i)=>[10*i,20+i])]
+ await S.signDocument({id:doc.id,role:'Cedent',name:'Jan',strokes});db.prepare('UPDATE claim_documents SET superseded_at=? WHERE id=?').run('2026-12-24T10:00:00Z',doc.id)
+ await assert.rejects(S.signDocument({id:doc.id,role:'Cesjonariusz',name:'Anna',strokes}),/zastąpiono/)
+})

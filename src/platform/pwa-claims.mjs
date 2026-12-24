@@ -69,6 +69,9 @@ export function createPwaClaims(cloud,{getOrder,shareFile}){
   async exportCsv({type}){const name={INVOICES:'faktury',PAYMENTS:'wplaty'}[type]||'szkody';await shareFile(new File([await service.exportCsv({type})],`autologika-${name}-${model.localDay()}.csv`,{type:'text/csv'}));return{canceled:false}},
   recognize,
   extract:async({text})=>extractModule.extractDocument(text,{insurers:await service.insurers()}),
+  // PWA zapisuje od razu w chmurze, więc druga wersja podpisu nie powstaje. Wybór jest potrzebny tylko na PC.
+  signatureVersions:async()=>({conflict:false,sameBody:true,local:null,cloud:null}),
+  resolveSignature:async()=>{throw new Error('Wersję dokumentu wybierzesz na komputerze, na którym złożono podpis.')},
   aiStatus:async()=>({ready:false,model:''}),
   aiDraft:async()=>{throw new Error('Szkic z lokalnego AI powstaje w aplikacji Windows.')}
  }

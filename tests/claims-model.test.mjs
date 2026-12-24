@@ -75,3 +75,8 @@ test('rentowność: faktury częściowe lub niepełne dane VAT nie uzasadniają 
  const mixed=M.claimMoney({claim,invoices:[...invoices,{payer:'CLIENT',net:500,vat:0,gross:500,vat_rate:0}],order:{total:1730,cost:800},vatMode:'ACTIVE'})
  assert.equal(mixed.netRevenue,1500);assert.equal(mixed.profit,700)
 })
+
+test('data z bazy (UTC) to dzień w warsztacie, a sama data się nie przesuwa',async()=>{
+ const {claimDay}=await import('../src/claims/claim-day.mjs'),{parseDbTime}=await import('../src/db-time.mjs'),before=process.env.TZ
+ try{process.env.TZ='Europe/Warsaw';assert.equal(claimDay('2026-12-24T23:29:00.000Z',parseDbTime),'25.12.2026');assert.equal(claimDay('2026-12-24 23:29:00',parseDbTime),'25.12.2026');assert.equal(claimDay('2026-12-24',parseDbTime),'24.12.2026');assert.equal(claimDay('',parseDbTime),'')}finally{if(before===undefined)delete process.env.TZ;else process.env.TZ=before}
+})
