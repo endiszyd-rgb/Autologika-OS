@@ -3716,7 +3716,7 @@
       "title": "PC nie widzi do 24 h zmian wysłanych z opóźnieniem przez inne urządzenie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "BUG-CLM-ORDER-RACE",
       "branch": "fix/sync-late-arrival",
@@ -3751,22 +3751,7 @@
       "acceptance": "Wynik recenzji z dowodami; bez merge i bez produkcyjnego Supabase."
     }
   },
-  "claims": {
-    "BUG-SYNC-LATE-ARRIVAL": {
-      "agent": "Claude",
-      "branch": "fix/sync-late-arrival",
-      "paths": [
-        "electron/cloud-sync.cjs",
-        "supabase/migrations/20261225_sync_received_at.sql",
-        "cloud_schema_supabase.sql",
-        "tests/fixtures/claims-devices.mjs",
-        "tests/sync-received-at.test.mjs",
-        "scripts/claims-supabase-integration.mjs",
-        ".github/workflows/claims-supabase.yml"
-      ],
-      "expires": "2026-12-25T00:30:34.070Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7931,6 +7916,13 @@
       "agent": "Claude",
       "id": "RV-57",
       "detail": "Recenzja PR #102"
+    },
+    {
+      "at": "2026-12-25T00:04:13.132Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-SYNC-LATE-ARRIVAL",
+      "detail": "PR #102, CI zielone (w tym lokalny Supabase). Symulacja 32/60 -> 0/60. Następca RV-57"
     }
   ]
 }
