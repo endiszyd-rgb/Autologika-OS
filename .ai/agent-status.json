@@ -3804,7 +3804,7 @@
       "title": "Szkody: odsetki za opóźnienie wypłaty",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": "CLM-01",
       "branch": "feature/claims-interest",
@@ -3852,19 +3852,7 @@
       "acceptance": "Ręczne przeliczenie co najmniej 3 przypadków; bez merge."
     }
   },
-  "claims": {
-    "CLM-06": {
-      "agent": "Claude",
-      "branch": "feature/claims-interest",
-      "paths": [
-        "shared/claims",
-        "src/claims",
-        "tests/claims-interest.test.mjs",
-        "docs/SZKODY_KOMUNIKACYJNE.md"
-      ],
-      "expires": "2026-12-25T06:24:34.284Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8162,6 +8150,13 @@
       "agent": "Claude",
       "id": "CLM-05",
       "detail": "PR #105, CI zielone; celowo zepsuty ekran daje kod 1. Następca RV-60"
+    },
+    {
+      "at": "2026-12-25T06:06:19.503Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "CLM-06",
+      "detail": "PR #106, npm test 324+588, PC i PWA. Następca RV-61"
     }
   ]
 }
