@@ -3804,7 +3804,7 @@
       "title": "Szkody: odsetki za opóźnienie wypłaty",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": "CLM-01",
       "branch": "feature/claims-interest",
@@ -3830,6 +3830,17 @@
         "scripts/claims-ui-smoke.cjs"
       ],
       "expires": "2026-12-25T06:24:12.548Z"
+    },
+    "CLM-06": {
+      "agent": "Claude",
+      "branch": "feature/claims-interest",
+      "paths": [
+        "shared/claims",
+        "src/claims",
+        "tests/claims-interest.test.mjs",
+        "docs/SZKODY_KOMUNIKACYJNE.md"
+      ],
+      "expires": "2026-12-25T06:24:34.284Z"
     }
   },
   "history": [
@@ -8108,6 +8119,13 @@
       "agent": "Claude",
       "id": "CLM-05",
       "detail": "ci/claims-smokes .github/workflows/pr-checks.yml scripts/claims-pwa-smoke.cjs scripts/claims-ui-smoke.cjs"
+    },
+    {
+      "at": "2026-12-25T05:54:34.284Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "CLM-06",
+      "detail": "feature/claims-interest shared/claims src/claims tests/claims-interest.test.mjs docs/SZKODY_KOMUNIKACYJNE.md"
     }
   ]
 }
