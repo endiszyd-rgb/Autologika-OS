@@ -42,7 +42,7 @@ function createSqliteStore(db,{onOrderChange=()=>{},unlink=()=>{}}={}){
    return ids.map((id,i)=>get(ops[i].entity,id))
   },
   order:async id=>db.prepare(`SELECT o.id,o.title,o.status,o.vehicle_id,o.archived_at,v.plate,v.make,v.model,v.customer_id,ROUND(${ORDER_TOTAL_SQL},2) total,ROUND(${ORDER_COST_SQL},2) cost,ROUND(COALESCE((SELECT SUM(amount) FROM payments WHERE order_id=o.id),0),2) paid FROM orders o JOIN vehicles v ON v.id=o.vehicle_id WHERE o.id=?`).get(id)||null,
-  orderItems:async id=>db.prepare('SELECT id,kind,name,part_no,qty,unit_price FROM order_items WHERE order_id=?').all(id),
+  orderItems:async id=>db.prepare('SELECT id,kind,name,part_no,qty,unit_price,unit_cost FROM order_items WHERE order_id=?').all(id),
   vehicle:async id=>db.prepare('SELECT * FROM vehicles WHERE id=?').get(id)||null,
   customer:async id=>db.prepare('SELECT * FROM customers WHERE id=?').get(id)||null,
   setting:async key=>db.prepare('SELECT value FROM app_settings WHERE setting_key=? AND deleted_at IS NULL').get(key)?.value||null,

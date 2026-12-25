@@ -80,3 +80,12 @@ test('data z bazy (UTC) to dzień w warsztacie, a sama data się nie przesuwa',a
  const {claimDay}=await import('../src/claims/claim-day.mjs'),{parseDbTime}=await import('../src/db-time.mjs'),before=process.env.TZ
  try{process.env.TZ='Europe/Warsaw';assert.equal(claimDay('2026-12-24T23:29:00.000Z',parseDbTime),'25.12.2026');assert.equal(claimDay('2026-12-24 23:29:00',parseDbTime),'25.12.2026');assert.equal(claimDay('2026-12-24',parseDbTime),'24.12.2026');assert.equal(claimDay('',parseDbTime),'')}finally{if(before===undefined)delete process.env.TZ;else process.env.TZ=before}
 })
+
+test('cena bez kosztu zakupu jest oznaczona, bo zawyża zysk; robocizna nie',()=>{
+ const est=[{id:1,source:'WORKSHOP',revision:1,vat_rate:0}],item=(category,unit_price,unit_cost)=>({estimate_id:1,category,name:'x',qty:1,unit_price,unit_cost}),of=x=>M.claimMoney({claim:{injured_vat:'FULL'},estimates:est,...x})
+ assert.equal(of({items:[item('CZESC',3000,0),item('MATERIAL',50,null),item('CZESC',0,0),item('BLACHARSTWO',900,0),item('CZESC',500,400)]}).missingCost,2)
+ assert.equal(of({items:[item('BLACHARSTWO',900,0),item('CZESC',500,400)]}).missingCost,0)
+ // Gdy jest zlecenie, koszt pochodzi z niego, więc liczą się jego pozycje, a nie kosztorys.
+ assert.equal(of({items:[item('CZESC',3000,0)],order:{total:3000,cost:2000},orderItems:[{kind:'CZESC',qty:1,unit_price:3000,unit_cost:2000},{kind:'ROBOCIZNA',qty:1,unit_price:200,unit_cost:0}]}).missingCost,0)
+ assert.equal(of({order:{total:3000,cost:0},orderItems:[{kind:'CZESC',qty:1,unit_price:3000,unit_cost:0}]}).missingCost,1)
+})

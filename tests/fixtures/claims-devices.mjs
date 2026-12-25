@@ -43,7 +43,7 @@ function pc(name,server){
  const X='cloud_id TEXT,updated_at TEXT,deleted_at TEXT,version INTEGER DEFAULT 1'
  db.exec(`CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,phone TEXT,email TEXT,cloud_id TEXT);CREATE TABLE vehicles(id INTEGER PRIMARY KEY,customer_id INTEGER,plate TEXT,vin TEXT,make TEXT,model TEXT,year INTEGER,mileage INTEGER,cloud_id TEXT);
  CREATE TABLE orders(id INTEGER PRIMARY KEY,vehicle_id INTEGER,title TEXT,status TEXT,archived_at TEXT,labor_hours REAL,labor_rate REAL,parts_sale REAL,other_sale REAL,parts_cost REAL,other_cost REAL,diagnosis_fee REAL,discount REAL,final_price REAL,cloud_id TEXT);
- CREATE TABLE order_items(id INTEGER PRIMARY KEY,order_id INTEGER,kind TEXT,name TEXT,part_no TEXT,qty REAL,unit_price REAL,cloud_id TEXT);CREATE TABLE job_part_orders(id INTEGER PRIMARY KEY,cloud_id TEXT);
+ CREATE TABLE order_items(id INTEGER PRIMARY KEY,order_id INTEGER,kind TEXT,name TEXT,part_no TEXT,qty REAL,unit_price REAL,unit_cost REAL,cloud_id TEXT);CREATE TABLE job_part_orders(id INTEGER PRIMARY KEY,cloud_id TEXT);
  CREATE TABLE payments(id INTEGER PRIMARY KEY AUTOINCREMENT,order_id INTEGER,amount REAL,method TEXT,reference TEXT,note TEXT,paid_at TEXT,${X});CREATE TABLE order_events(id INTEGER PRIMARY KEY,order_id INTEGER,event_type TEXT,title TEXT,details TEXT);
  CREATE TABLE app_settings(id INTEGER PRIMARY KEY,setting_key TEXT UNIQUE,value TEXT,cloud_id TEXT,updated_at TEXT,deleted_at TEXT,version INTEGER DEFAULT 1);
  INSERT INTO customers VALUES(1,'Jan','5','','cu1');INSERT INTO vehicles VALUES(1,1,'WE 1','WVWZZZ1KZBW000001','VW','Golf',2015,1,'v1');INSERT INTO orders VALUES(1,1,'A','NAPRAWA',NULL,0,0,3000,0,0,0,0,0,NULL,'o1'),(2,1,'B','NAPRAWA',NULL,0,0,0,0,0,0,0,0,NULL,'o2');`)
