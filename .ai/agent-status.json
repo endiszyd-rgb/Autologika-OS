@@ -3052,7 +3052,7 @@
       "title": "Niezależna recenzja PR #98 (Szkody komunikacyjne OC/AC)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "predecessor": "CLM-01",
       "priority": "P1",
       "branch": "feature/insurance-claims",
@@ -3070,18 +3070,19 @@
       ],
       "scope": "Recenzja bez zgody na merge. 1) Finanse: jedna płatność w zleceniu i szkodzie, usuwanie z obu stron, zmiana powiązania zlecenia. 2) VAT: warsztat zwolniony i czynny, poszkodowany 0/50/100%. 3) Terminy OC i AC, dni wolne. 4) Synchronizacja PC↔PWA w dwie strony, konflikt, brak zasobnika claim-files nie blokuje reszty kolejki. 5) Podpis: zamrożenie treści i zdjęć, kontrola sumy. 6) Kolizja schematu 19 z lokalną gałęzią OS2-01. 7) Wygląd CLM-03: commit 328f846, pulpit, karta szkody, schemat auta, telefon i tablet. 8) Nowa poprawka BUG-CLM-SIGNED-PHOTO: regresja ochrony pliku w podpisanym raporcie (w tym podpis częściowy); niezależnie sprawdź ochronę chmury (bezpośrednie kasowanie pliku, tombstone, aktualizacja metadanych i równoległa synchronizacja) oraz brak regresji innych modułów. 9) Pełna recenzja kodu na 9e95ff0; żadnej publikacji przed akceptacją. 8) CLM-04: commit c9fc83d, model 3D, nowe strefy, body_type, zachowanie bez WebGL i na telefonie. 9) BUG-CLM-SIGNED-CLOUD: commit d58ae7a, uruchomić migrację na testowym Supabase i sprawdzić usunięcie, podmianę oraz obie kolejności podpisu i usunięcia przez Storage API. 10) Head a9f8d67: BUG-CLM-OFFLINE-MERGE (usunięcie i księgowanie wpłaty w dowolnej kolejności, dwa podpisy offline) i BUG-CLM-IMMUTABLE-UPLOAD na prawdziwym Storage API. Otwarte: ta sama rola podpisana przez dwie osoby czeka w kolejce bez ekranu wyboru wersji. 11) Head 966dd91: BUG-CLM-STALE-DRAFT i BUG-CLM-UNPOSTED-PAYMENT. 12) Head 4d2e8e5: BUG-CLM-ORDER-RACE (chmura trzyma zlecenie szkody z zaksięgowaną wpłatą, przenosi wpłaty z drugiego urządzenia, usuwa obie strony wpłaty; PWA wybiera nowszy zapis po dacie – dotyczy wszystkich modułów) i BUG-CLM-SAME-ROLE (ekran wyboru wersji, kolumna superseded_at). Symulacja: tests/claims-devices.test.mjs, trial(ziarno,{sameRole,photos}).",
       "acceptance": "Wnioski z dowodami w STATE. npm test, test:claims, claims-pwa-smoke (ios, android), test:layout i test:ui zielone. Migracja SQL uruchomiona dwa razy na testowym projekcie Supabase i odczyt pliku innego konta odrzucony. Każda wada jako osobne BUG-xx.",
-      "evidence": "Niezależna recenzja PR #98, d58ae7a: CI 51144824560 (Windows/Ubuntu tests+build, Electron UI+layout) i 51144824551 zielone. Lokalnie 314 CJS pass / 1 optional skip + 561 MJS pass (Node 24 wymaga uruchomienia MJS bez usuniętej flagi experimental-default-type); 62/62 targeted, Vite build i audit 523 przycisków/235 API/273 IPC/24 ekranów OK. PGlite: dokładna migracja dwa razy, obce konto bez dostępu, prywatny bucket i istniejące sekwencyjne testy podpisu przechodzą. Nowe niezależne repro: R-SIGNATURE, R-PHOTO-OFFLINE, R-FINANCE-CONCURRENT, R-VAT-INVOICE-ONLY — cztery potwierdzone defekty, blokada produkcji. Skrypty .ai/reviews/RV-CLM-01. Brak izolowanego aktywnego projektu/gałęzi Supabase (jedna aktywna baza produkcyjna i inny nieaktywny projekt; nie zmieniono żadnego), brak prawdziwego testu Storage API. Xorg dummy nie może otworzyć gniazd, brak fizycznych urządzeń; test:claims i claims-pwa-smoke iOS/Android wyłącznie wcześniejsze dowody Claude, nie niezależne wykonanie; CI UI/layout zweryfikowane. OS2-01 ref feature/workshop-operations-2 zwraca 404, kolizja schematu 19 z lokalną gałęzią pozostaje niezweryfikowana. Użytkownik zezwolił na merge/migrację/wydanie wyłącznie po pozytywnej recenzji; warunek niespełniony. Brak merge, release i zmian produkcji.\n2026-12-22: ChatGPT implemented and pushed all four fixes to PR #98 final head eb5b94d9e52c24fbed92b666b2b620ab986cf0f0; self-verification 70/70 targeted. Implementation statuses REVIEW, previous blocking regressions locally now addressed. Required independent review + test Supabase remain.\nFinal head eb5b94d local full regression: 318 CJS pass + 565 MJS pass = 883, 1 optional skip, 0 failures; exact 70/70 targeted; audit 523 buttons / 235 API / 273 IPC / 24 screens and Vite/PWA build pass. GitHub CI runs 51155448599 and 51155448589 queued at last check. Production untouched. All four bug implementations REVIEW; not independent sign-off. Test Supabase branch authorization/cost pending; missing physical device checks and OS2 local branch (404).\nNa eb5b94d migracja 20261222_insurance_claims.sql usuwa claim_files_owner_update i pozostawia INSERT/SELECT. Jednak electron/cloud-sync.cjs:61 i src/platform/pwa-client.js:245–248 nadal wysyłają x-upsert:true także do claim-files. Dokumentacja Supabase https://supabase.com/docs/guides/storage/uploads/standard-uploads potwierdza, że bez UPDATE Storage odrzuca nawet nową ścieżkę z upsert. Niezależny test rzeczywistego API jeszcze niewykonany. Zmienić wyłącznie claim-files na insert-only; zachować porównanie SHA przy ponowieniu PC, potwierdzić PWA i brak zmian dla order-files. Zależność od aktywnej rezerwacji Claude BUG-CLM-OFFLINE-MERGE, nie modyfikować współdzielonych plików równolegle.\nGitHub CI 51155448599 na eb5b94d: wszystkie 4 jobs SUCCESS (Ubuntu/Windows tests+build, Electron UI+layout). Nie dotyczy nowych commitów Claude. Produkcja bez zmian.\n370573ad07cf8a541bc6ce28537a63ae00c3b04e — GitHub Actions 51183071054 SUCCESS, job 158082336649; Supabase CLI 2.79.0 fresh real local Docker stack, baseline and exact migration 2x SUCCESS, Auth/PostgREST/Storage SUCCESS, 2 synthetic users. Logs: 2026-12-22T22:12:24.4551458Z PASS: new private files uploaded with authenticated insert-only | 2026-12-22T22:12:24.4985670Z PASS: private bucket and immutable file bytes | 2026-12-22T22:12:24.5794693Z PASS: signed evidence survives both delivery orders | 2026-12-22T22:12:24.6412147Z PASS: signed snapshot validation, and unrelated order file upsert unchanged. Stop isolated stack SUCCESS. 74/74 local targeted regressions. Hosted branch cost 0.01344 USD/h; user chose free only. No hosted resources created, no production mutations. Standard CI on a9f8d67 green, on 370573a Ubuntu/Windows green and UI/layout still running at last check. This validates local actual API, not managed production configuration. Physical devices, OS2 schema and same-role conflict UX remain outside this QA; RV-CLM-01 requires independent sign-off.",
+      "evidence": "Niezależna recenzja PR #98, d58ae7a: CI 51144824560 (Windows/Ubuntu tests+build, Electron UI+layout) i 51144824551 zielone. Lokalnie 314 CJS pass / 1 optional skip + 561 MJS pass (Node 24 wymaga uruchomienia MJS bez usuniętej flagi experimental-default-type); 62/62 targeted, Vite build i audit 523 przycisków/235 API/273 IPC/24 ekranów OK. PGlite: dokładna migracja dwa razy, obce konto bez dostępu, prywatny bucket i istniejące sekwencyjne testy podpisu przechodzą. Nowe niezależne repro: R-SIGNATURE, R-PHOTO-OFFLINE, R-FINANCE-CONCURRENT, R-VAT-INVOICE-ONLY — cztery potwierdzone defekty, blokada produkcji. Skrypty .ai/reviews/RV-CLM-01. Brak izolowanego aktywnego projektu/gałęzi Supabase (jedna aktywna baza produkcyjna i inny nieaktywny projekt; nie zmieniono żadnego), brak prawdziwego testu Storage API. Xorg dummy nie może otworzyć gniazd, brak fizycznych urządzeń; test:claims i claims-pwa-smoke iOS/Android wyłącznie wcześniejsze dowody Claude, nie niezależne wykonanie; CI UI/layout zweryfikowane. OS2-01 ref feature/workshop-operations-2 zwraca 404, kolizja schematu 19 z lokalną gałęzią pozostaje niezweryfikowana. Użytkownik zezwolił na merge/migrację/wydanie wyłącznie po pozytywnej recenzji; warunek niespełniony. Brak merge, release i zmian produkcji.\n2026-12-22: ChatGPT implemented and pushed all four fixes to PR #98 final head eb5b94d9e52c24fbed92b666b2b620ab986cf0f0; self-verification 70/70 targeted. Implementation statuses REVIEW, previous blocking regressions locally now addressed. Required independent review + test Supabase remain.\nFinal head eb5b94d local full regression: 318 CJS pass + 565 MJS pass = 883, 1 optional skip, 0 failures; exact 70/70 targeted; audit 523 buttons / 235 API / 273 IPC / 24 screens and Vite/PWA build pass. GitHub CI runs 51155448599 and 51155448589 queued at last check. Production untouched. All four bug implementations REVIEW; not independent sign-off. Test Supabase branch authorization/cost pending; missing physical device checks and OS2 local branch (404).\nNa eb5b94d migracja 20261222_insurance_claims.sql usuwa claim_files_owner_update i pozostawia INSERT/SELECT. Jednak electron/cloud-sync.cjs:61 i src/platform/pwa-client.js:245–248 nadal wysyłają x-upsert:true także do claim-files. Dokumentacja Supabase https://supabase.com/docs/guides/storage/uploads/standard-uploads potwierdza, że bez UPDATE Storage odrzuca nawet nową ścieżkę z upsert. Niezależny test rzeczywistego API jeszcze niewykonany. Zmienić wyłącznie claim-files na insert-only; zachować porównanie SHA przy ponowieniu PC, potwierdzić PWA i brak zmian dla order-files. Zależność od aktywnej rezerwacji Claude BUG-CLM-OFFLINE-MERGE, nie modyfikować współdzielonych plików równolegle.\nGitHub CI 51155448599 na eb5b94d: wszystkie 4 jobs SUCCESS (Ubuntu/Windows tests+build, Electron UI+layout). Nie dotyczy nowych commitów Claude. Produkcja bez zmian.\n370573ad07cf8a541bc6ce28537a63ae00c3b04e — GitHub Actions 51183071054 SUCCESS, job 158082336649; Supabase CLI 2.79.0 fresh real local Docker stack, baseline and exact migration 2x SUCCESS, Auth/PostgREST/Storage SUCCESS, 2 synthetic users. Logs: 2026-12-22T22:12:24.4551458Z PASS: new private files uploaded with authenticated insert-only | 2026-12-22T22:12:24.4985670Z PASS: private bucket and immutable file bytes | 2026-12-22T22:12:24.5794693Z PASS: signed evidence survives both delivery orders | 2026-12-22T22:12:24.6412147Z PASS: signed snapshot validation, and unrelated order file upsert unchanged. Stop isolated stack SUCCESS. 74/74 local targeted regressions. Hosted branch cost 0.01344 USD/h; user chose free only. No hosted resources created, no production mutations. Standard CI on a9f8d67 green, on 370573a Ubuntu/Windows green and UI/layout still running at last check. This validates local actual API, not managed production configuration. Physical devices, OS2 schema and same-role conflict UX remain outside this QA; RV-CLM-01 requires independent sign-off.\n2026-12-25T11:24:16.198Z — RV-CLM-01 — recenzja aktualnego 4d2e8e5. P1 BUG-CLM-V19-UPGRADE: electron/db.cjs:10,76,158-159: SCHEMA_VERSION=19 i migracja pomijana dla istniejącego user_version=19. Kandydat #100 ffc88c7 (1.1.27-testowa) ma już 19, bez kolumny. electron/claims-sync.cjs:97 wykonuje UPDATE superseded_at. Repro: SQLite na starym schemacie, aktualna funkcja migrate(db,19) → brak kolumny, `no such column: superseded_at`; jawne migrateSchemaV19 dodaje kolumnę. Potrzebna nowa wersja schematu i regresja upgrade z rzeczywistej starej 19, bez utraty danych; sprawdzić kolizję OS2. 62/62 testów claims lokalnie na kopii kandydata z aktualnymi zmienionymi plikami; CI head green, #105 na bazie head ma green PC/iPhone/Android smoke. Brak fizycznych telefonów i ref OS2; nie zatwierdzam produkcji. Bez merge/deploy. GitHub review 6506995175; .ai/reviews/2026-12-25/README.md. CI 51688823194 job 159781942315: exact baseline+claims migration 2x, real local Auth/PostgREST/Storage success.",
       "lastCommit": "4d2e8e5d7832cb2fa72520dea0d44644c7103fac",
-      "successor": "BUG-CLM-SIGNATURE-APPEND",
+      "successor": "BUG-CLM-V19-UPGRADE",
       "successors": [
         "BUG-CLM-SIGNATURE-APPEND",
         "BUG-CLM-PHOTO-HASH",
         "BUG-CLM-FINANCE-RACE",
         "BUG-CLM-VAT-INVOICE-PROFIT",
         "BUG-CLM-IMMUTABLE-UPLOAD",
-        "QA-CLM-SUPABASE-LOCAL"
+        "QA-CLM-SUPABASE-LOCAL",
+        "BUG-CLM-V19-UPGRADE"
       ],
-      "nextAction": "Review exact head, regressions and findings; no merge or production."
+      "nextAction": "Claude: BUG-CLM-V19-UPGRADE, potem ponowna recenzja na nowym HEAD; bez wydania."
     },
     "CLM-02": {
       "title": "Szkody: testy modułu w CI i odczyt prawdziwych, zanonimizowanych kosztorysów",
@@ -3699,7 +3700,7 @@
       "title": "Niezależna recenzja PR #101 (BUG-22)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": "BUG-22",
       "branch": "fix/pwa-archive-stops-timers",
@@ -3712,7 +3713,13 @@
       "scope": "Recenzja bez zgody na merge: closeOrder (jeden zapis zbiorczy), wydanie z telefonu ustawia closed_at i wait_state BRAK, ponowienie, liczniki innych zleceń, zgodność z electron/order-lifecycle.cjs po synchronizacji na PC.",
       "acceptance": "Werdykt z dowodami w STATE; wady jako osobne BUG.",
       "lastCommit": "52a6370a0d5d76a170a34677b6cd60715ac56541",
-      "nextAction": "Review exact head, regressions and findings; no merge or production."
+      "nextAction": "Wynik gotowy do uwzględnienia w przyszłym, odrębnym RV-REL-ALL-20261223 po utworzeniu aktualnego kandydata. Bez zgody na merge.",
+      "evidence": "2026-12-25T11:24:16.198Z — RV-56: pozytywny wynik w zakresie poprawki. 3/3 testów lokalnych PWA: wydanie i archiwizacja zatrzymują liczniki bieżącego zlecenia jednym zapisem, nie dotykają innego, ponowienie bez kolejnego zapisu, awaria/odmowa bez zmiany. Porównano electron/order-lifecycle.cjs (stop przed zmianą, status WYDANE, BRAK). CI 51688954970 sukces. Test z prawdziwym zegarem/telefonem po integracji pozostaje. Bez zgody na merge. GitHub review 6506995002; .ai/reviews/2026-12-25/README.md.",
+      "successor": "RV-REL-ALL-20261223",
+      "successors": [
+        "RV-REL-ALL-20261223"
+      ],
+      "completedAt": "2026-12-25T11:24:16.198Z"
     },
     "BUG-SYNC-LATE-ARRIVAL": {
       "title": "PC nie widzi do 24 h zmian wysłanych z opóźnieniem przez inne urządzenie",
@@ -3740,7 +3747,7 @@
       "title": "Niezależna recenzja PR #102 (BUG-SYNC-LATE-ARRIVAL)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "priority": "P1",
       "predecessor": "BUG-SYNC-LATE-ARRIVAL",
       "branch": "fix/sync-late-arrival",
@@ -3752,13 +3759,18 @@
       "scope": "Kursor received_at: migracja, zakładka 60 s, stronicowanie po id, praca bez migracji. PR oparty na #98.",
       "acceptance": "Wynik recenzji z dowodami; bez merge i bez produkcyjnego Supabase.",
       "lastCommit": "087dbe7333ba05b6b301392685b7471fef4228f2",
-      "nextAction": "Review exact head, regressions and findings; no merge or production."
+      "nextAction": "Claude: BUG-SYNC-RECEIVED-LONG-TX, potem ponowna recenzja na nowym HEAD; bez wydania.",
+      "evidence": "2026-12-25T11:24:16.198Z — RV-57: 9/9 lokalnych testów, migracja dwukrotna PGlite, fallback i stronicowanie po id OK. P2 BUG-SYNC-RECEIVED-LONG-TX: received_at jest clock_timestamp() PRZED COMMIT, zakładka 60 s jest ograniczona. Repro na rzeczywistej pullRows z mock REST: zapis stamped 12:00, commit po odczycie kursora 12:02, kolejne pull filtruje >=12:01, nie zwraca widocznego wiersza; full pull go zwraca. Przywrócenie nastąpi okresowo (24 h, tylko bez pending) nie w następnym cyklu. To scenariusz opóźnionej transakcji, nie zaobserwowano go na produkcji. Ustalić gwarancję widoczności i test >60 s (lub jawne bounded recovery/operacyjne odświeżenie). Bez merge/migracji produkcyjnej. GitHub review 6506995364; .ai/reviews/2026-12-25/README.md.",
+      "successor": "BUG-SYNC-RECEIVED-LONG-TX",
+      "successors": [
+        "BUG-SYNC-RECEIVED-LONG-TX"
+      ]
     },
     "RV-58": {
       "title": "Niezależna recenzja PR #103 (BUG-02 czas lokalny, BUG-03 nadpłata)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P1",
       "predecessor": "BUG-02",
       "branch": "fix/order-timeline-local-time",
@@ -3770,13 +3782,19 @@
       "scope": "Daty w src/main.jsx przez order-timeline.mjs, sortowanie osi czasu, settlementNote; TZ=Europe/Warsaw i UTC.",
       "acceptance": "Wynik recenzji z dowodami; bez merge.",
       "lastCommit": "cc000e6a2456e612aa4380e5044dade98dfab3c1",
-      "nextAction": "Review exact head, regressions and findings; no merge or production."
+      "nextAction": "Wynik gotowy do uwzględnienia w przyszłym, odrębnym RV-REL-ALL-20261223 po utworzeniu aktualnego kandydata. Bez zgody na merge.",
+      "evidence": "2026-12-25T11:24:16.198Z — RV-58: zakres pozytywny. 26/26 testów order-hub i order-timeline w TZ=Europe/Warsaw i ponownie 26/26 w UTC. Porównanie dat UTC/ISO, zachowanie date-only, kolejność i tekst nadpłaty. CI 51691994639/51691994668 SUCCESS. Brak niezależnego testu fizycznego urządzenia; bez zgody na merge. GitHub review 6506994884; .ai/reviews/2026-12-25/README.md.",
+      "successor": "RV-REL-ALL-20261223",
+      "successors": [
+        "RV-REL-ALL-20261223"
+      ],
+      "completedAt": "2026-12-25T11:24:16.198Z"
     },
     "RV-59": {
       "title": "Niezależna recenzja PR #104 (UI-47 okno usuwania)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P3",
       "predecessor": "UI-47",
       "branch": "ui/delete-impact-stock-payments",
@@ -3788,7 +3806,13 @@
       "scope": "deletionImpactLines dla zlecenia, pojazdu i klienta, także zlecenia zamknięte.",
       "acceptance": "Wynik recenzji z dowodami; bez merge.",
       "lastCommit": "86c5413abf8d3265742e22f2b50448ba4b017566",
-      "nextAction": "Review exact head, regressions and findings; no merge or production."
+      "nextAction": "Wynik gotowy do uwzględnienia w przyszłym, odrębnym RV-REL-ALL-20261223 po utworzeniu aktualnego kandydata. Bez zgody na merge.",
+      "evidence": "2026-12-25T11:24:16.198Z — RV-59: zakres pozytywny. 2/2 deletion-impact lokalnie. Sprawdzono kontrakt electron/entity-deletion.cjs: stock.returnedQty / keptQty i payments.count/total, trzy ścieżki customer/vehicle/order w src/main.jsx; części ze zleceń zamkniętych nie wracają, PWA nadal blokuje trwałe usuwanie. CI 51693897053/51693897070 SUCCESS. Bez merge. GitHub review 6506995569; .ai/reviews/2026-12-25/README.md.",
+      "successor": "RV-REL-ALL-20261223",
+      "successors": [
+        "RV-REL-ALL-20261223"
+      ],
+      "completedAt": "2026-12-25T11:24:16.198Z"
     },
     "CLM-05": {
       "title": "Szkody: ekrany PC i PWA sprawdzane w CI przy każdym PR",
@@ -3831,7 +3855,7 @@
       "title": "Niezależna recenzja PR #105 (CLM-05 CI szkód)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": "CLM-05",
       "branch": "ci/claims-smokes",
@@ -3843,13 +3867,19 @@
       "scope": "Zadanie claims w pr-checks.yml.",
       "acceptance": "Wynik recenzji z dowodami; bez merge.",
       "lastCommit": "8c59a4b564708b9d0c57413286bbc6209147f15a",
-      "nextAction": "Review exact head, regressions and findings; no merge or production."
+      "nextAction": "Wynik gotowy do uwzględnienia w przyszłym, odrębnym RV-REL-ALL-20261223 po utworzeniu aktualnego kandydata. Bez zgody na merge.",
+      "evidence": "2026-12-25T11:24:16.198Z — RV-60: zakres pozytywny. Run 51735323628, job 159933518830 (Szkody komunikacyjne PC i telefon) success: kroki Obieg szkody na PC, kompilacja PWA z adresem testowym, iPhone, Android oraz screenshoty faktycznie wykonane. Oddzielny mock/testowy adres, nie produkcja. Brak fizycznych urządzeń, bez merge. GitHub review 6506995475; .ai/reviews/2026-12-25/README.md.",
+      "successor": "RV-REL-ALL-20261223",
+      "successors": [
+        "RV-REL-ALL-20261223"
+      ],
+      "completedAt": "2026-12-25T11:24:16.198Z"
     },
     "RV-61": {
       "title": "Niezależna recenzja PR #106 (CLM-06 odsetki)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P2",
       "predecessor": "CLM-06",
       "branch": "feature/claims-interest",
@@ -3861,7 +3891,13 @@
       "scope": "interest.cjs: dni, okresy, wpłaty, stawki sprzed 11.2025 z Monitorem Polskim, pole {{interest}} w wezwaniu.",
       "acceptance": "Ręczne przeliczenie co najmniej 3 przypadków; bez merge.",
       "lastCommit": "0aeb49ccf310166009b86e2d0eedca9a0014015f",
-      "nextAction": "Review exact head, regressions and findings; no merge or production."
+      "nextAction": "Wynik gotowy do uwzględnienia w przyszłym, odrębnym RV-REL-ALL-20261223 po utworzeniu aktualnego kandydata. Bez zgody na merge.",
+      "evidence": "2026-12-25T11:24:16.198Z — RV-61: zakres pozytywny. 7/7 testów lokalnie, trzy niezależne przeliczenia: 10 000 × 9,25% × 30/365 = 76,03; po wpłatach 6000×9,25%×10/365 + 1000×9,25%×20/365 = 20,28; zmiana stawki 16 dni 9,5% + 6 dni 9,25% od 10 000 = 56,85. Wszystkie 17 stawek zgodne z https://www.zus.pl/pl/baza-wiedzy/skladki-wskazniki-odsetki/odsetki/wysokosc-odsetek-ustawowych ; wybrane bezpośrednio M.P. 2022 poz. 109,285,586,943; 2023 poz. 1061,1123; 2025 poz. 540,685,1015,1308 i 2026 poz. 367. Wezwanie z {{interest}} i brak danych testowane. Kwota pomocnicza, decyzja prawna osobno. Bez merge. GitHub review 6506995667; .ai/reviews/2026-12-25/README.md.",
+      "successor": "RV-REL-ALL-20261223",
+      "successors": [
+        "RV-REL-ALL-20261223"
+      ],
+      "completedAt": "2026-12-25T11:24:16.198Z"
     },
     "BUG-CLM-MISSING-COST": {
       "title": "Szkody: zysk zawyżony, gdy część nie ma wpisanego kosztu",
@@ -3888,7 +3924,7 @@
       "title": "Niezależna recenzja PR #107 (BUG-CLM-MISSING-COST)",
       "owner": "ChatGPT",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "priority": "P2",
       "predecessor": "BUG-CLM-MISSING-COST",
       "branch": "fix/claims-missing-cost",
@@ -3900,83 +3936,79 @@
       "scope": "missingCost w claimMoney: kosztorys, zlecenie, PWA. Do rozważenia: oznaczenie w eksporcie CSV.",
       "acceptance": "Wynik recenzji z dowodami; bez merge.",
       "lastCommit": "e012eb690735013b9d58c4f41d24ff6b423d0773",
-      "nextAction": "Review exact head, regressions and findings; no merge or production."
-    }
-  },
-  "claims": {
-    "RV-CLM-01": {
-      "agent": "ChatGPT",
+      "nextAction": "Claude: BUG-CLM-PROFIT-EXPORT, potem ponowna recenzja na nowym HEAD; bez wydania.",
+      "evidence": "2026-12-25T11:24:16.198Z — RV-62: 47/47 testów lokalnych (model/service/interest), samo ostrzeżenie w karcie działa. P2 BUG-CLM-PROFIT-EXPORT: shared/claims/service.cjs:155-161,255-259: overview nie przekazuje orderItems do claimMoney; CSV oraz statystyki nadal pokazują zwykły Zysk/Marżę. Repro SQLite: zamknięta szkoda, część 3000 zł, unit_cost=0: detail missingCost=1, overview missingCost=0, totalProfit=3000, CSV `Koszt;Zysk` → `0;3000` (bez ostrzeżenia). Dostarczyć orderItems również do overview, niewiarygodne zyski/marże oznaczyć lub nie agregować, CSV z jasnym statusem niekompletności. PC/PWA test. Nie scalać. GitHub review 6506995920; .ai/reviews/2026-12-25/README.md.",
+      "successor": "BUG-CLM-PROFIT-EXPORT",
+      "successors": [
+        "BUG-CLM-PROFIT-EXPORT"
+      ]
+    },
+    "BUG-CLM-V19-UPGRADE": {
+      "title": "Aktualizacja istniejącej SQLite v19 pomija superseded_at",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "predecessor": "RV-CLM-01",
+      "priority": "P1",
       "branch": "feature/insurance-claims",
+      "pr": "#98",
+      "depends": [],
       "paths": [
-        "shared/claims",
-        "electron/claims.cjs",
+        "electron/db.cjs",
         "electron/claims-schema.cjs",
         "electron/claims-sync.cjs",
-        "electron/cloud-sync.cjs",
-        "src/claims",
-        "src/platform/pwa-claims.mjs",
-        "supabase/migrations/20261222_insurance_claims.sql"
+        "tests/claims-service.test.cjs"
       ],
-      "expires": "2026-12-25T11:46:02.858Z"
+      "scope": "Aktualizacja istniejącej SQLite v19 pomija superseded_at",
+      "acceptance": "Nadać nową wersję schematu lub bezpieczną wersjonowaną migrację; backup, test DB z #100 ffc88c7 schema19, zachowanie danych i podpisów, nowe bazy, sprawdzenie OS2. Bez zmian produkcji.",
+      "evidence": "Repro na SQLite: migrate(db,19) z aktualnego 4d2e8e5 pomija migrację; UPDATE claim_documents SET superseded_at=? → no such column: superseded_at. #100 ma schemat 19 bez kolumny. Raport .ai/reviews/2026-12-25/README.md.",
+      "nextAction": "Zarezerwuj zadanie i napraw w istniejącym PR; dodaj niezależny test regresji i przekaż do ponownej recenzji."
     },
-    "RV-56": {
-      "agent": "ChatGPT",
-      "branch": "fix/pwa-archive-stops-timers",
-      "paths": [
-        "src/platform/pwa-api.js",
-        "tests/pwa-order-archive.test.mjs"
-      ],
-      "expires": "2026-12-25T11:46:02.858Z"
-    },
-    "RV-57": {
-      "agent": "ChatGPT",
+    "BUG-SYNC-RECEIVED-LONG-TX": {
+      "title": "Spóźniony COMMIT starszy niż 60 s nie trafia do incremental pull",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "predecessor": "RV-57",
+      "priority": "P2",
       "branch": "fix/sync-late-arrival",
+      "pr": "#102",
+      "depends": [],
       "paths": [
-        ".ai/reviews/RV-57"
+        "electron/cloud-sync.cjs",
+        "supabase/migrations/20261225_sync_received_at.sql",
+        "cloud_schema_supabase.sql",
+        "tests/sync-received-at.test.mjs"
       ],
-      "expires": "2026-12-25T11:46:02.858Z"
+      "scope": "Spóźniony COMMIT starszy niż 60 s nie trafia do incremental pull",
+      "acceptance": "Repro lokalny PostgreSQL/REST ze zmianą widoczną po >60 s; ustalić gwarancję widoczności, naprawić albo jawnie wymusić bounded recovery tak, by nie opóźniać zapisu do kolejnego dnia przy pending kolejce; test powrotu do trybu bez migracji i zwykłych zmian offline.",
+      "evidence": "Mock REST + rzeczywista pullRows: received_at=12:00, lastReceivedAt=12:02, clock=12:03 → filtr >=12:01, brak widocznego wiersza; full pull go odzyskuje. Nie zaobserwowano na produkcji. Raport .ai/reviews/2026-12-25/README.md.",
+      "nextAction": "Zarezerwuj zadanie i napraw w istniejącym PR; dodaj niezależny test regresji i przekaż do ponownej recenzji."
     },
-    "RV-58": {
-      "agent": "ChatGPT",
-      "branch": "fix/order-timeline-local-time",
-      "paths": [
-        ".ai/reviews/RV-58"
-      ],
-      "expires": "2026-12-25T11:46:02.858Z"
-    },
-    "RV-59": {
-      "agent": "ChatGPT",
-      "branch": "ui/delete-impact-stock-payments",
-      "paths": [
-        ".ai/reviews/RV-59"
-      ],
-      "expires": "2026-12-25T11:46:02.858Z"
-    },
-    "RV-60": {
-      "agent": "ChatGPT",
-      "branch": "ci/claims-smokes",
-      "paths": [
-        ".ai/reviews/RV-60"
-      ],
-      "expires": "2026-12-25T11:46:02.858Z"
-    },
-    "RV-61": {
-      "agent": "ChatGPT",
-      "branch": "feature/claims-interest",
-      "paths": [
-        ".ai/reviews/RV-61"
-      ],
-      "expires": "2026-12-25T11:46:02.858Z"
-    },
-    "RV-62": {
-      "agent": "ChatGPT",
+    "BUG-CLM-PROFIT-EXPORT": {
+      "title": "Niepełne koszty szkód w statystykach i CSV",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "predecessor": "RV-62",
+      "priority": "P2",
       "branch": "fix/claims-missing-cost",
+      "pr": "#107",
+      "depends": [],
       "paths": [
-        ".ai/reviews/RV-62"
+        "shared/claims/service.cjs",
+        "shared/claims/model.cjs",
+        "src/claims/ClaimsPage.jsx",
+        "tests/claims-service.test.cjs",
+        "tests/claims-pwa.test.mjs"
       ],
-      "expires": "2026-12-25T11:46:02.858Z"
+      "scope": "Niepełne koszty szkód w statystykach i CSV",
+      "acceptance": "Przekazać orderItems do overview, jawnie oznaczać niepełny koszt i górną granicę zysku, nie przedstawiać jej jako rzeczywistej marży ani w agregatach, ani CSV. Test PC/PWA dla kosztorysu i zlecenia, z brakującym i kompletnym kosztem.",
+      "evidence": "SQLite: część 3000/0, szkoda zamknięta, detail missingCost=1, overview missingCost=0, totalProfit=3000, CSV Koszt=0;Zysk=3000. Raport .ai/reviews/2026-12-25/README.md.",
+      "nextAction": "Zarezerwuj zadanie i napraw w istniejącym PR; dodaj niezależny test regresji i przekaż do ponownej recenzji."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8372,6 +8404,62 @@
       "agent": "ChatGPT",
       "id": "RV-62",
       "detail": ".ai/reviews/RV-62"
+    },
+    {
+      "at": "2026-12-25T11:24:16.198Z",
+      "action": "handoff",
+      "agent": "ChatGPT",
+      "id": "RV-CLM-01",
+      "detail": "BLOCKED; 4d2e8e5d7832cb2fa72520dea0d44644c7103fac; review 6506995175; BUG-CLM-V19-UPGRADE; evidence .ai/reviews/2026-12-25/README.md"
+    },
+    {
+      "at": "2026-12-25T11:24:16.198Z",
+      "action": "done",
+      "agent": "ChatGPT",
+      "id": "RV-56",
+      "detail": "DONE; 52a6370a0d5d76a170a34677b6cd60715ac56541; review 6506995002; RV-REL-ALL-20261223; evidence .ai/reviews/2026-12-25/README.md"
+    },
+    {
+      "at": "2026-12-25T11:24:16.198Z",
+      "action": "handoff",
+      "agent": "ChatGPT",
+      "id": "RV-57",
+      "detail": "BLOCKED; 087dbe7333ba05b6b301392685b7471fef4228f2; review 6506995364; BUG-SYNC-RECEIVED-LONG-TX; evidence .ai/reviews/2026-12-25/README.md"
+    },
+    {
+      "at": "2026-12-25T11:24:16.198Z",
+      "action": "done",
+      "agent": "ChatGPT",
+      "id": "RV-58",
+      "detail": "DONE; cc000e6a2456e612aa4380e5044dade98dfab3c1; review 6506994884; RV-REL-ALL-20261223; evidence .ai/reviews/2026-12-25/README.md"
+    },
+    {
+      "at": "2026-12-25T11:24:16.198Z",
+      "action": "done",
+      "agent": "ChatGPT",
+      "id": "RV-59",
+      "detail": "DONE; 86c5413abf8d3265742e22f2b50448ba4b017566; review 6506995569; RV-REL-ALL-20261223; evidence .ai/reviews/2026-12-25/README.md"
+    },
+    {
+      "at": "2026-12-25T11:24:16.198Z",
+      "action": "done",
+      "agent": "ChatGPT",
+      "id": "RV-60",
+      "detail": "DONE; 8c59a4b564708b9d0c57413286bbc6209147f15a; review 6506995475; RV-REL-ALL-20261223; evidence .ai/reviews/2026-12-25/README.md"
+    },
+    {
+      "at": "2026-12-25T11:24:16.198Z",
+      "action": "done",
+      "agent": "ChatGPT",
+      "id": "RV-61",
+      "detail": "DONE; 0aeb49ccf310166009b86e2d0eedca9a0014015f; review 6506995667; RV-REL-ALL-20261223; evidence .ai/reviews/2026-12-25/README.md"
+    },
+    {
+      "at": "2026-12-25T11:24:16.198Z",
+      "action": "handoff",
+      "agent": "ChatGPT",
+      "id": "RV-62",
+      "detail": "BLOCKED; e012eb690735013b9d58c4f41d24ff6b423d0773; review 6506995920; BUG-CLM-PROFIT-EXPORT; evidence .ai/reviews/2026-12-25/README.md"
     }
   ]
 }
