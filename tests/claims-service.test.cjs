@@ -74,6 +74,17 @@ test('Do uwagi i statystyki ubezpieczyciela liczą się z zapisów',async()=>{
  await S.createEstimate({claimId:c.id,source:'WORKSHOP',items:[line('Praca','MECHANIKA',10,200)]});await S.createEstimate({claimId:c.id,source:'INSURER',items:[line('Praca','MECHANIKA',10,120)]});await S.update({id:c.id,data:{accepted_amount:1476}});await S.addPayment({claimId:c.id,data:{amount:1476,paid_at:M.addDays(reported,20)}})
  const o=await S.overview();assert.deepEqual([o.stats[0].avgDays,o.stats[0].underpaidCount,o.stats[0].rateAvg],[20,1,120]);assert.equal(o.totals.receivable,524);assert.match(await S.exportCsv({type:'CLAIMS'}),/P1;Przyjęta;PZU/)
 })
+test('zysk bez kosztu zakupu nie trafia do sum, średniej marży ani kolumny Zysk w CSV',async()=>{
+ const {S,db}=setup(),pzu=(await S.insurers()).find(i=>i.name==='PZU').id,close=id=>db.prepare("UPDATE insurance_claims SET status='ZAMKNIETA' WHERE id=?").run(id)
+ // zlecenie: część 3000 zł bez kosztu
+ const a=await S.create({data:{order_id:1,insurer_id:pzu,claim_no:'ZLEC'}});db.exec("UPDATE orders SET parts_sale=3000,parts_cost=0 WHERE id=1;INSERT INTO order_items(id,order_id,kind,name,qty,unit_price,unit_cost) VALUES(5,1,'CZESC','Zderzak',1,3000,0)");close(a.id)
+ // kosztorys bez zlecenia: koszt kompletny
+ const b=await S.create({data:{vehicle_id:1,insurer_id:pzu,claim_no:'KOSZT'}});await S.createEstimate({claimId:b.id,source:'WORKSHOP',items:[{...line('Lampa','CZESC',1,1000),unit_cost:600}]});close(b.id)
+ const kompletny=(await S.overview()).rows.find(r=>r.claim_no==='KOSZT').money,csv=async no=>(await S.exportCsv({type:'CLAIMS'})).split(/\r?\n/).find(l=>l.includes(no)).split(';')
+ let o=await S.overview();assert.equal(o.rows.find(r=>r.claim_no==='ZLEC').money.missingCost,1);assert.deepEqual([o.totals.profit,o.totals.profitSkipped,o.stats[0].margin,o.stats[0].marginSkipped],[kompletny.profit,1,kompletny.margin,1])
+ let row=await csv('ZLEC');assert.equal(row[10],'');assert.match(row[12].replace(/[\u00a0\u202f]/g,' '),/1 poz\. bez kosztu zakupu\. Zysk najwyżej 3 ?000,00 zł/);row=await csv('KOSZT');assert.notEqual(row[10],'');assert.equal(row[12].replace(/"/g,'').trim(),'')
+ db.exec('UPDATE order_items SET unit_cost=2000 WHERE id=5;UPDATE orders SET parts_cost=2000 WHERE id=1');o=await S.overview();assert.deepEqual([o.totals.profitSkipped,o.stats[0].marginSkipped],[0,0]);assert.equal((await csv('ZLEC'))[12].replace(/"/g,'').trim(),'')
+})
 test('synchronizacja zamienia klucze lokalne na chmurowe i z powrotem',async()=>{
  const {S,db}=setup(),c=await S.create({data:{order_id:1}});await S.addPayment({claimId:c.id,data:{amount:10}});db.exec("UPDATE payments SET cloud_id='p1'");const row=db.prepare('SELECT * FROM claim_payments').get(),payload=claimsSync.claimPayload(db,'claim_payments',row)
  assert.equal(payload.payment_cloud_id,'p1');assert.ok(!('claim_id' in payload)&&!('id' in payload));assert.equal(claimsSync.claimColumns(db,'claim_payments',payload).claim_id,c.id);assert.equal(claimsSync.claimColumns(db,'claim_payments',{...payload,claim_cloud_id:'brak'}),null)
