@@ -3989,7 +3989,7 @@
       "title": "Niepełne koszty szkód w statystykach i CSV",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "predecessor": "RV-62",
       "priority": "P2",
       "branch": "fix/claims-missing-cost",
@@ -4008,19 +4008,7 @@
       "nextAction": "Zarezerwuj zadanie i napraw w istniejącym PR; dodaj niezależny test regresji i przekaż do ponownej recenzji."
     }
   },
-  "claims": {
-    "BUG-CLM-PROFIT-EXPORT": {
-      "agent": "Claude",
-      "branch": "fix/claims-missing-cost",
-      "paths": [
-        "shared/claims/service.cjs",
-        "src/claims/ClaimsPage.jsx",
-        "tests/claims-service.test.cjs",
-        "tests/claims-pwa.test.mjs"
-      ],
-      "expires": "2026-12-25T11:59:40.871Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8507,6 +8495,13 @@
       "agent": "Claude",
       "id": "BUG-SYNC-RECEIVED-LONG-TX",
       "detail": "deeb445 w #102. Postgres 19, transakcja 65 s: OK. Ponowna recenzja: RV-57"
+    },
+    {
+      "at": "2026-12-25T11:37:28.565Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CLM-PROFIT-EXPORT",
+      "detail": "351cd37 w #107. npm test 327+590, PC i PWA. Ponowna recenzja: RV-62"
     }
   ]
 }
