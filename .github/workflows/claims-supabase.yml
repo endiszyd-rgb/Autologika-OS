@@ -33,6 +33,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: Install dependencies (the check uses the app's own sync code)
+        run: npm ci
       - uses: supabase/setup-cli@v1
         with:
           version: 2.79.0
@@ -57,6 +60,9 @@ jobs:
           docker exec -i "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < "$RUNNER_TEMP/claims-baseline.sql"
           for attempt in 1 2; do
             docker exec -i "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/migrations/20261222_insurance_claims.sql
+          done
+          for attempt in 1 2; do
+            docker exec -i "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/migrations/20261225_sync_received_at.sql
           done
           docker exec "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema';"
       - name: Real Auth, PostgREST and Storage requests with synthetic users

@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createHash, randomUUID } from 'node:crypto'
+import { createRequire } from 'node:module'
 import { setTimeout as sleep } from 'node:timers/promises'
 
 const config = JSON.parse(await readFile(process.argv[2], 'utf8'))
@@ -129,3 +130,16 @@ for(let i=0;i<8;i++){
   assert.ok((await row(a,'claim_payments',`p1-${i}-${run}`)).deleted_at,'removal from the order removes the claim payment')
 }
 console.log('PASS: concurrent claim links and payments settle in one order')
+
+// Kursor chwili przyjęcia przez prawdziwy PostgREST, tak jak czyta go komputer.
+const {_testing:sync}=createRequire(import.meta.url)('../electron/cloud-sync.cjs')
+const clock=async()=>(await ok(await req('/rest/v1/rpc/sync_clock',{method:'POST',token:a.token,json:{}}),'database clock')).json()
+const missing=await req('/rest/v1/rpc/sync_clock_missing',{method:'POST',token:a.token,json:{}})
+assert.ok(sync.isMissingSyncClock(new Error(`Cloud ${missing.status}: ${await missing.text()}`)),'missing migration is recognised from the real error')
+await denied(await req('/rest/v1/rpc/sync_clock',{method:'POST',json:{}}),'anonymous database clock')
+const since=new Date(await clock()).toISOString(),late=`late-${run}`
+await ok(await req(route,{method:'POST',token:a.token,json:{workshop_id:a.id,entity_type:'customers',cloud_id:late,payload:{name:'Zmiana offline'},updated_at:'2026-01-01T00:00:00Z',version:1,device_id:'offline-pc'}}),'late write')
+const pull=who=>sync.fetchReceivedPages(who.id,since,async path=>(await ok(await req(path,{token:who.token}),'incremental pull')).json(),1)
+assert.ok((await pull(a)).some(r=>r.cloud_id===late),'late offline change is returned by the incremental pull')
+assert.deepEqual(await pull(b),[],'other account receives nothing')
+console.log('PASS: late offline changes reach the incremental pull')

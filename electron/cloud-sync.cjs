@@ -20,7 +20,7 @@ const SYNC_TABLES = ['app_settings','customers','suppliers','inventory_parts','v
 const events = new EventEmitter()
 let running = false, approvalPolling = false, timer = null
 function configPath(){ return path.join(app.getPath('userData'),'cloud-sync.json') }
-function defaultConfig(){ return { enabled:false,url:'',key:'',intervalSeconds:30,deviceName:os.hostname(),deviceId:crypto.randomUUID(),lastSync:'',syncCursorVersion:0,lastFullSyncAt:'',syncOwnerId:'',lastResult:null,workshopId:'',accessToken:'',refreshToken:'',expiresAt:0,user:null } }
+function defaultConfig(){ return { enabled:false,url:'',key:'',intervalSeconds:30,deviceName:os.hostname(),deviceId:crypto.randomUUID(),lastSync:'',syncCursorVersion:0,lastReceivedAt:'',lastFullSyncAt:'',syncOwnerId:'',lastResult:null,workshopId:'',accessToken:'',refreshToken:'',expiresAt:0,user:null } }
 function normalizeUrl(value=''){return String(value||'').trim().replace(/\/+(rest|auth|storage)\/v1\/?$/i,'').replace(/\/+$/,'')}
 function keyKind(key=''){const k=String(key||'').trim();if(k.startsWith('sb_publishable_'))return 'publishable';if(k.startsWith('eyJ'))return 'legacy-anon';if(k.startsWith('sb_secret_'))return 'secret';return k?'unknown':'empty'}
 function loadConfig(){ try{return {...defaultConfig(),...JSON.parse(fs.readFileSync(configPath(),'utf8'))}}catch{const c=defaultConfig();saveConfig(c);return c} }
@@ -204,7 +204,39 @@ async function fetchSyncPages(workshopId,since,fetchPage,pageSize=1000){
  return rows
 }
 function pullCursor(c,pending,now=Date.now()){const fullAt=Date.parse(c.lastFullSyncAt||'');const recover=!pending&&(Number(c.syncCursorVersion||0)<2||!Number.isFinite(fullAt)||now-fullAt>=24*60*60*1000);return {recover,since:recover?'1970-01-01T00:00:00.000Z':c.lastSync||'1970-01-01T00:00:00.000Z'}}
-async function pullChanges(c,db,forceFull=false){const workshopId=c.workshopId||c.user?.id;if(!workshopId)throw new Error('Brak ID warsztatu.');const {recover,since}=forceFull?{recover:true,since:'1970-01-01T00:00:00.000Z'}:pullCursor(c,db.prepare('SELECT COUNT(*) c FROM sync_queue').get()?.c||0);const rows=await fetchSyncPages(workshopId,since,route=>request(c,route,{method:'GET'}));db.prepare("INSERT INTO sync_meta(key,value) VALUES ('applying_remote','1') ON CONFLICT(key) DO UPDATE SET value='1'").run();let pulled=0;try{const order=['app_settings','customers','suppliers','inventory_parts','vehicles','orders','diagnostics','order_notes','job_part_orders','order_items','work_logs','communications','approvals','order_events','payments','sales_refs','service_reminders_v2','appointments','attachments','delivery_document_imports','signatures','work_procedure_runs','technical_data_entries','vehicle_findings','order_qc','work_templates','technical_manual_pages','technical_manual_hotspots','technical_manual_steps','order_repair_operations','repair_parts','repair_part_events','dvi_inspections','dvi_items','dvi_media','dvi_decisions','work_resources','resource_unavailability','appointment_resources','schedule_conflict_overrides',...claimsSync.CLAIM_TABLES];for(const table of order)for(const r of rows.filter(x=>x.entity_type===table)){if(r.deleted_at)applyRemoteDeletion(db,table,r);else{let payload=r.payload||{};if(table==='attachments')payload=await materializeAttachment(c,db,r.cloud_id,payload);if(table==='delivery_document_imports')payload=await materializeDeliveryDocument(c,r.cloud_id,payload);applyPayload(db,table,r.cloud_id,payload,r.updated_at)}pulled++}reconcileRepairLinks(db,rows);reconcileOrderTotals(db);reconcileCloseoutAutomation(db)}finally{db.prepare("INSERT INTO sync_meta(key,value) VALUES ('applying_remote','0') ON CONFLICT(key) DO UPDATE SET value='0'").run()}saveConfig({lastSync:rows.length?rows[rows.length-1].updated_at:c.lastSync||'',syncCursorVersion:recover?2:Number(c.syncCursorVersion||0),lastFullSyncAt:recover?new Date().toISOString():c.lastFullSyncAt||''});return pulled}
+// Zapis widoczny dopiero po zatwierdzeniu transakcji może mieć chwilę wcześniejszą niż odczyt zegara bazy.
+const RECEIVED_OVERLAP_MS=60*1000
+let receivedClockRetryAt=0
+function isMissingSyncClock(error){const message=String(error?.message||error||'');return /sync_clock/.test(message)&&/(?:PGRST202|42883|schema cache|does not exist)/i.test(message)}
+async function serverClock(c){
+ if(Date.now()<receivedClockRetryAt)return ''
+ try{const at=await request(c,'/rest/v1/rpc/sync_clock',{method:'POST',body:'{}'});if(!Number.isFinite(Date.parse(at)))throw new Error('Cloud zwrócił nieprawidłowy czas bazy.');return new Date(at).toISOString()}
+ catch(error){if(!isMissingSyncClock(error))throw error;receivedClockRetryAt=Date.now()+10*60*1000;return ''}
+}
+// Strony po stałym id: zmiana rekordu w trakcie pobierania nie przesuwa pozostałych między stronami.
+async function fetchReceivedPages(workshopId,since,fetchPage,pageSize=1000){
+ const rows=[]
+ for(let last=0;;){
+  const page=await fetchPage(`/rest/v1/sync_records?select=id,entity_type,cloud_id,payload,updated_at,deleted_at,version,device_id&workshop_id=eq.${encodeURIComponent(workshopId)}${since?`&received_at=gte.${encodeURIComponent(since)}`:''}&id=gt.${last}&order=id.asc&limit=${pageSize}`)
+  if(!Array.isArray(page))throw new Error('Cloud zwrócił nieprawidłową stronę danych synchronizacji.')
+  rows.push(...page)
+  if(page.length<pageSize)return rows
+  last=page[page.length-1].id
+ }
+}
+// Zwraca wiersze i nowy stan kursora. Stan zapisuje dopiero wywołujący, po udanym zastosowaniu wierszy.
+async function pullRows(c,db,forceFull=false){
+ const workshopId=c.workshopId||c.user?.id;if(!workshopId)throw new Error('Brak ID warsztatu.')
+ const get=route=>request(c,route,{method:'GET'}),pending=db.prepare('SELECT COUNT(*) c FROM sync_queue').get()?.c||0
+ const clock=await serverClock(c),cursor=pullCursor(c,pending)
+ // Kursor chwili przyjęcia zaczyna się od pełnego pobrania, bo starsze wiersze nie mają tej chwili.
+ const full=forceFull||cursor.recover||!!clock&&!c.lastReceivedAt&&!pending
+ const received=!!clock&&(full||!!c.lastReceivedAt)
+ const rows=received?await fetchReceivedPages(workshopId,full?'':new Date(Date.parse(c.lastReceivedAt)-RECEIVED_OVERLAP_MS).toISOString(),get):await fetchSyncPages(workshopId,full?'1970-01-01T00:00:00.000Z':cursor.since,get)
+ const newest=rows.reduce((max,row)=>timestampMs(row.updated_at)>timestampMs(max)?row.updated_at:max,received?c.lastSync||'':'')
+ return {rows,cursor:{lastSync:newest||c.lastSync||'',lastReceivedAt:received?clock:c.lastReceivedAt||'',syncCursorVersion:full?2:Number(c.syncCursorVersion||0),lastFullSyncAt:full?new Date().toISOString():c.lastFullSyncAt||''}}
+}
+async function pullChanges(c,db,forceFull=false){const {rows,cursor}=await pullRows(c,db,forceFull);db.prepare("INSERT INTO sync_meta(key,value) VALUES ('applying_remote','1') ON CONFLICT(key) DO UPDATE SET value='1'").run();let pulled=0;try{const order=['app_settings','customers','suppliers','inventory_parts','vehicles','orders','diagnostics','order_notes','job_part_orders','order_items','work_logs','communications','approvals','order_events','payments','sales_refs','service_reminders_v2','appointments','attachments','delivery_document_imports','signatures','work_procedure_runs','technical_data_entries','vehicle_findings','order_qc','work_templates','technical_manual_pages','technical_manual_hotspots','technical_manual_steps','order_repair_operations','repair_parts','repair_part_events','dvi_inspections','dvi_items','dvi_media','dvi_decisions','work_resources','resource_unavailability','appointment_resources','schedule_conflict_overrides',...claimsSync.CLAIM_TABLES];for(const table of order)for(const r of rows.filter(x=>x.entity_type===table)){if(r.deleted_at)applyRemoteDeletion(db,table,r);else{let payload=r.payload||{};if(table==='attachments')payload=await materializeAttachment(c,db,r.cloud_id,payload);if(table==='delivery_document_imports')payload=await materializeDeliveryDocument(c,r.cloud_id,payload);applyPayload(db,table,r.cloud_id,payload,r.updated_at)}pulled++}reconcileRepairLinks(db,rows);reconcileOrderTotals(db);reconcileCloseoutAutomation(db)}finally{db.prepare("INSERT INTO sync_meta(key,value) VALUES ('applying_remote','0') ON CONFLICT(key) DO UPDATE SET value='0'").run()}saveConfig(cursor);return pulled}
 function remoteApprovalFields(){return 'id,approval_local_id,approval_cloud_id,order_cloud_id,status,customer_note,decided_at,created_at,expires_at,snapshot,snapshot_hash,hash_algorithm,terms_version,terms_text,signature_storage_path,signature_hash,pdf_storage_path,pdf_hash,client_user_agent,document_no,approval_sequence,previously_approved_total,security_event'}
 function applyRemoteOnly(db,action){
   const previous=db.prepare("SELECT value FROM sync_meta WHERE key='applying_remote'").get()?.value
@@ -379,5 +411,5 @@ async function pullRemoteApproval(approvalId){
   return {ok:true,...r,status:local?.status||r.status,customer_note:local?.note||r.customer_note||'',decided_at:local?.decided_at||r.decided_at};
 }
 
-module.exports={loadConfig,saveConfig,publicConfig,status,syncNow,retryPending,startAuto,stopAuto,login,signup,logout,account,testConnection,approvalDeploymentStatus,createRemoteApproval,pullRemoteApproval,scanRemoteApprovals,archiveApprovalPdf,syncApprovalArchive,downloadApprovalSignature,ensureAttachmentLocal,ensureDeliveryDocumentLocal,ensureClaimFileLocal,claimSignatureVersions,resolveClaimSignature,on:(name,fn)=>events.on(name,fn),_testing:{pushQueue,storageUpload,prepareClaimFileForPush,buildPayload,applyPayload,applyRemoteDeletion,reconcileOrderTotals,queueState,fetchSyncPages,pullCursor,bindAccount,timestampMs,timestampIso,remoteWins,remoteHeadsRoute,sqliteBindValue,isMissingApprovalTable,syncResultSnapshot,approvalDeploymentMessage,backgroundMode,isInvalidRefreshToken,cloudConnectionError,EXPIRED_SESSION_MESSAGE}}
+module.exports={loadConfig,saveConfig,publicConfig,status,syncNow,retryPending,startAuto,stopAuto,login,signup,logout,account,testConnection,approvalDeploymentStatus,createRemoteApproval,pullRemoteApproval,scanRemoteApprovals,archiveApprovalPdf,syncApprovalArchive,downloadApprovalSignature,ensureAttachmentLocal,ensureDeliveryDocumentLocal,ensureClaimFileLocal,claimSignatureVersions,resolveClaimSignature,on:(name,fn)=>events.on(name,fn),_testing:{pushQueue,storageUpload,prepareClaimFileForPush,buildPayload,applyPayload,applyRemoteDeletion,reconcileOrderTotals,queueState,fetchSyncPages,fetchReceivedPages,pullRows,isMissingSyncClock,resetSyncClock:()=>{receivedClockRetryAt=0},pullCursor,bindAccount,timestampMs,timestampIso,remoteWins,remoteHeadsRoute,sqliteBindValue,isMissingApprovalTable,syncResultSnapshot,approvalDeploymentMessage,backgroundMode,isInvalidRefreshToken,cloudConnectionError,EXPIRED_SESSION_MESSAGE}}
 

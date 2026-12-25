@@ -14,18 +14,20 @@ import {createPwaClaims} from '../../src/platform/pwa-claims.mjs'
 const W='00000000-0000-4000-8000-000000000001'
 const testSrc=file('tests/claims-sql.test.mjs'),SCHEMA=eval(testSrc.match(/const SCHEMA=(`[\s\S]*?`)\r?\n/)[1])
 const MIG=file('supabase/migrations/20261222_insurance_claims.sql').replaceAll('clock_timestamp()','public.sim_clock()')
+const RECEIVED=file('supabase/migrations/20261225_sync_received_at.sql').replaceAll('clock_timestamp()','public.sim_clock()')
 const ORDER=['payments',...CS.CLAIM_TABLES]
 const trig=eval('('+file('electron/claims-schema.cjs').match(/function syncTriggers[\s\S]*?\n}/)[0]+')')
-async function cloud(){
- const pg=new PGlite();await pg.exec(SCHEMA+`create table public.sim_time(t timestamptz);insert into sim_time values(now());grant select on sim_time to authenticated;create function public.sim_clock() returns timestamptz language sql volatile as $$select t from public.sim_time$$;`);await pg.exec(MIG)
+async function cloud(receivedAt){
+ const pg=new PGlite();await pg.exec(SCHEMA+`create table public.sim_time(t timestamptz);insert into sim_time values(now());grant select on sim_time to authenticated;create function public.sim_clock() returns timestamptz language sql volatile as $$select t from public.sim_time$$;`);await pg.exec(MIG);if(receivedAt)await pg.exec(RECEIVED)
  await pg.query("select set_config('request.jwt.claim.sub',$1,false)",[W]);await pg.exec('set role authenticated')
  let chain=Promise.resolve()
  const run=async(path,{method='GET',body}={})=>{
   await pg.exec('reset role');await pg.query('update sim_time set t=$1',[new RealDate(clock).toISOString()]);await pg.exec('set role authenticated')
   const q=new URLSearchParams(path.split('?')[1]),where=['workshop_id=$1'],args=[W]
+  if(path.endsWith('/rpc/sync_clock')){if(!receivedAt)throw new Error('PGRST202 Could not find the function public.sync_clock without parameters in the schema cache');return(await pg.query('select public.sync_clock() t')).rows[0].t.toISOString()}
   if(path.startsWith('/storage/'))throw new Error('Pliki mają osobną drogę')
-  for(const [k,v] of q){if(['select','order','limit','offset','workshop_id','on_conflict'].includes(k))continue;if(v.startsWith('eq.')){args.push(v.slice(3));where.push(`${k}=$${args.length}`)}else if(v.startsWith('in.(')){args.push(v.slice(4,-1).split(','));where.push(`${k}=any($${args.length})`)}else if(v==='is.null')where.push(`${k} is null`);else if(v.startsWith('gte.')){args.push(v.slice(4));where.push(`${k}>=$${args.length}`)}else if(k==='deleted_at'&&v.startsWith('lt.')){args.push(v.slice(3));where.push(`deleted_at<$${args.length}`)}else if(v!=='not.is.null')throw new Error('Nieznany filtr '+k)}
-  if(method==='GET'){const r=(await pg.query(`select entity_type,cloud_id,payload,updated_at,deleted_at,version,device_id from sync_records where ${where.join(' and ')} order by updated_at,entity_type,cloud_id`,args)).rows;return r.map(x=>({...x,updated_at:x.updated_at.toISOString(),deleted_at:x.deleted_at?.toISOString()||null,version:Number(x.version)}))}
+  for(const [k,v] of q){if(['select','order','limit','offset','workshop_id','on_conflict'].includes(k))continue;if(v.startsWith('eq.')){args.push(v.slice(3));where.push(`${k}=$${args.length}`)}else if(v.startsWith('in.(')){args.push(v.slice(4,-1).split(','));where.push(`${k}=any($${args.length})`)}else if(v==='is.null')where.push(`${k} is null`);else if(v.startsWith('gte.')){args.push(v.slice(4));where.push(`${k}>=$${args.length}`)}else if(v.startsWith('gt.')){args.push(v.slice(3));where.push(`${k}>$${args.length}`)}else if(k==='deleted_at'&&v.startsWith('lt.')){args.push(v.slice(3));where.push(`deleted_at<$${args.length}`)}else if(v!=='not.is.null')throw new Error('Nieznany filtr '+k)}
+  if(method==='GET'){const r=(await pg.query(`select id,entity_type,cloud_id,payload,updated_at,deleted_at,version,device_id from sync_records where ${where.join(' and ')} order by ${q.get('order')==='id.asc'?'id':'updated_at,entity_type,cloud_id'}`,args)).rows;return r.map(x=>({...x,updated_at:x.updated_at.toISOString(),deleted_at:x.deleted_at?.toISOString()||null,version:Number(x.version)}))}
   if(method==='PATCH'){const b=JSON.parse(body),set=Object.keys(b).map(k=>{args.push(k==='payload'?JSON.stringify(b[k]):b[k]);return `${k}=$${args.length}`});await pg.query(`update sync_records set ${set.join(',')} where ${where.join(' and ')}`,args);return null}
   const rows=[].concat(JSON.parse(body)),vals=[],a=[]
   for(const r of rows){const s=a.length;a.push(r.workshop_id,r.entity_type,r.cloud_id,JSON.stringify(r.payload),r.updated_at,r.deleted_at,r.version,r.device_id);vals.push(`(${[1,2,3,4,5,6,7,8].map(i=>'$'+(s+i)).join(',')})`)}
@@ -52,15 +54,15 @@ function pc(name,server){
   // jak w aplikacji: wstawienie z cloud_id nadanym przez usługę też dostaje datę
   db.exec(`CREATE TRIGGER sim_${t}_stamp AFTER INSERT ON ${t} WHEN NEW.updated_at IS NULL AND NEW.cloud_id IS NOT NULL BEGIN UPDATE ${t} SET updated_at=simnow() WHERE id=NEW.id; END`)}
  db.exec("DELETE FROM sync_queue");db.transaction=fn=>()=>{db.exec('BEGIN');try{const r=fn();db.exec('COMMIT');return r}catch(e){db.exec('ROLLBACK');throw e}}
- const S=createClaimsService(createSqliteStore(db),{now:()=>new Date().toISOString()}),conf={url:'https://x.supabase.co',key:'k',accessToken:'t',workshopId:W,deviceId:name};let since='1970-01-01T00:00:00.000Z'
+ const S=createClaimsService(createSqliteStore(db),{now:()=>new Date().toISOString()}),conf={url:'https://x.supabase.co',key:'k',accessToken:'t',workshopId:W,deviceId:name,lastSync:'',syncCursorVersion:0,lastReceivedAt:'',lastFullSyncAt:''}
  const sync=async(full=false)=>{
   globalThis.fetch=async(url,o={})=>{try{const at=url.split('/claim-files/')[1];if(at&&o.method==='POST'){await server.putFile(decodeURIComponent(at),o.body);return new Response('{}')}if(at)return server.bytes.has(decodeURIComponent(at))?new Response(server.bytes.get(decodeURIComponent(at))):new Response('not found',{status:404});const r=await server.rest(url.replace(conf.url,''),o);return r===null?new Response(null,{status:204}):new Response(JSON.stringify(r))}catch(e){return new Response(JSON.stringify({message:e.message}),{status:400})}}
   let err=null,conf2=0;try{conf2=(await T.pushQueue(conf,db)).conflicts}catch(e){err=e}
   if(err)return err
-  const rows=await server.rest(`/rest/v1/sync_records?updated_at=gte.${full||conf2?'1970-01-01T00:00:00.000Z':since}`)
+  const {rows,cursor}=await T.pullRows(conf,db,full||conf2>0)
   db.exec("INSERT OR REPLACE INTO sync_meta VALUES('applying_remote','1')")
   try{for(const t of ORDER)for(const r of rows.filter(x=>x.entity_type===t))if(r.deleted_at)T.applyRemoteDeletion(db,t,r);else T.applyPayload(db,t,r.cloud_id,r.payload,r.updated_at)}finally{db.exec("INSERT OR REPLACE INTO sync_meta VALUES('applying_remote','0')")}
-  if(rows.length)since=rows.at(-1).updated_at;return null
+  Object.assign(conf,cursor);return null
  }
  const addFile=async(claimId,data)=>{const cloud_id=globalThis.crypto.randomUUID(),file_path=path.join(server.dir,`${name}-${cloud_id}.jpg`);fs.writeFileSync(file_path,data);return S.registerFile({claimId,file:{cloud_id,stage:'PRZED',name:'z.jpg',mime:'image/jpeg',file_path,size_bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')}})}
  return{name,kind:'pc',db,S,sync,addFile,files:()=>db.prepare('SELECT * FROM claim_files WHERE deleted_at IS NULL').all(),resolve:(id,keep)=>cloudSync.resolveClaimSignature({id,keep},{c:conf,db}),claim:()=>db.prepare("SELECT * FROM insurance_claims WHERE cloud_id='c1'").get(),docs:()=>db.prepare('SELECT * FROM claim_documents WHERE deleted_at IS NULL').all(),
@@ -72,9 +74,9 @@ async function pwa(name,server){
  return{name,kind:'pwa',S:api,addFile:(claimId,data)=>api.addFile({claimId,stage:'PRZED',name:'z.jpg',bytes:new Uint8Array(data)}),files:()=>c.list('claim_files'),sync:async()=>{await c.sync(true);return null},claim:async()=>c.get('insurance_claims','c1'),docs:async()=>c.list('claim_documents'),
   pays:async()=>{const books=await c.list('payments');return(await c.list('claim_payments')).map(p=>({...p,booked:books.find(b=>b.id===p.payment_id)?.cloud_id||null}))},books:async()=>c.list('payments'),dropBook:id=>c.remove('payments',id),orderId:async n=>(await c.list('orders')).find(o=>o.cloud_id==='o'+n)?.id,queue:()=>[]}
 }
-export async function trial(seed,{steps=26,sameRole=false,photos=false}={}){
+export async function trial(seed,{steps=26,sameRole=false,photos=false,receivedAt=true,fullAtEnd=!receivedAt}={}){
  let s=seed*2654435761>>>0;const rnd=n=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s%n}
- clock=RealDate.parse('2026-12-10T08:00:00.000Z');const server=await cloud();server.dir=fs.mkdtempSync(path.join(os.tmpdir(),'claims-sim-'));const tick=(n=1)=>{clock+=(1+rnd(90))*1000*n}
+ clock=RealDate.parse('2026-12-10T08:00:00.000Z');T.resetSyncClock();const server=await cloud(receivedAt);server.dir=fs.mkdtempSync(path.join(os.tmpdir(),'claims-sim-'));const tick=(n=1)=>{clock+=(1+rnd(90))*1000*n}
  await server.rest('/rest/v1/sync_records',{method:'POST',body:JSON.stringify([['customers','cu1',{name:'Jan'}],['vehicles','v1',{customer_cloud_id:'cu1',plate:'WE 1',make:'VW',model:'Golf'}],['orders','o1',{vehicle_cloud_id:'v1',title:'A',status:'NAPRAWA'}],['orders','o2',{vehicle_cloud_id:'v1',title:'B',status:'NAPRAWA'}],['insurance_claims','c1',{kind:'OC',status:'NAPRAWA',claim_no:'T/1',vehicle_cloud_id:'v1',customer_cloud_id:'cu1',settlement_method:'BEZGOTOWKOWA',injured_vat:'FULL',deadline_basis:'STANDARD',finding_decisions_json:'{}'}],['claim_documents','d1',{claim_cloud_id:'c1',type:'CESJA',title:'Cesja',body:'Treść 0',status:'DRAFT',signatures_json:'[]'}],...(photos?[1,2,3,4,5].map(n=>['claim_documents','r'+n,{claim_cloud_id:'c1',type:'RAPORT',title:'Raport '+n,body:'Raport',status:'DRAFT',signatures_json:'[]'}]):[])].map(([e,i,p])=>({workshop_id:W,entity_type:e,cloud_id:i,payload:p,updated_at:new Date().toISOString(),deleted_at:null,version:1,device_id:'seed'})))})
  tick();const D=[pc('A',server),pc('B',server),await pwa('P',server)],made=[],trace=[],bad=[];for(const d of D){const e=await d.sync(true);if(e)bad.push('start '+e.message)}
  const strokes=[Array.from({length:12},(_,i)=>[10*i,20+i])]
@@ -95,7 +97,7 @@ export async function trial(seed,{steps=26,sameRole=false,photos=false}={}){
   }catch(x){e=x}
   trace.push(`${d.name} ${what}${e?' ✗ '+e.message.slice(0,140):''}`)
  }
- for(let r=0;r<4;r++)for(const d of D){tick();const e=await d.sync(r>1);if(e)trace.push(`koniec ${d.name} ✗ ${e.message.slice(0,200)}`),r===3&&bad.push(`kolejka ${d.name}: ${e.message.slice(0,160)}`)}
+ for(let r=0;r<4;r++)for(const d of D){tick();const e=await d.sync(fullAtEnd&&r>1);if(e)trace.push(`koniec ${d.name} ✗ ${e.message.slice(0,200)}`),r===3&&bad.push(`kolejka ${d.name}: ${e.message.slice(0,160)}`)}
  // Niezmienniki
  const all=await server.rest('/rest/v1/sync_records?a=is.null'.replace('a=is.null','deleted_at=is.null')),live=t=>all.filter(r=>r.entity_type===t)
  const cp=live('claim_payments'),bk=live('payments'),order=live('insurance_claims')[0].payload.order_cloud_id||null
@@ -120,7 +122,7 @@ export async function trial(seed,{steps=26,sameRole=false,photos=false}={}){
  // Użytkownik wybiera obowiązującą wersję: żaden podpis nie ginie, a kolejki się opróżniają.
  for(const d of D.slice(0,2)){tick();await d.sync();for(const id of CS.signatureConflicts(d.db)){tick();try{await d.resolve(id,rnd(2)?'LOCAL':'CLOUD')}catch(e){bad.push('wybór wersji: '+e.message)}}}
  if(held.length){
-  for(let i=0;i<3;i++)for(const d of D){tick();const e=await d.sync(i>0);if(e)bad.push(`po wyborze ${d.name}: ${e.message.slice(0,160)}`)}
+  for(let i=0;i<3;i++)for(const d of D){tick();const e=await d.sync(fullAtEnd&&i>0);if(e)bad.push(`po wyborze ${d.name}: ${e.message.slice(0,160)}`)}
   const final=await server.rest('/rest/v1/sync_records?deleted_at=is.null');await evidence(final,'po wyborze ');const docs=final.filter(r=>r.entity_type==='claim_documents').map(r=>r.payload),names=new Set(docs.flatMap(x=>[...signs(x.signatures_json)]))
   for(const m of made)if(!names.has(m.name))bad.push('po wyborze zginął podpis '+m.name)
   for(const d of D.slice(0,2)){if(d.queue().length)bad.push('po wyborze niepusta kolejka '+d.name+' '+d.queue()[0].last_error);const mine=d.docs().map(x=>x.content_hash+x.signatures_json+(x.superseded_at?'z':'')).sort().join(),theirs=docs.map(x=>(x.content_hash??null)+x.signatures_json+(x.superseded_at?'z':'')).sort().join();if(mine!==theirs)bad.push('po wyborze inne dokumenty '+d.name)}
