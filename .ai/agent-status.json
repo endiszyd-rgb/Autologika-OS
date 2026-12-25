@@ -3790,7 +3790,7 @@
       "priority": "P1",
       "predecessor": "CLM-01",
       "branch": "ci/claims-smokes",
-      "pr": null,
+      "pr": 105,
       "depends": [],
       "paths": [
         ".github/workflows/pr-checks.yml",
@@ -3808,7 +3808,7 @@
       "priority": "P2",
       "predecessor": "CLM-01",
       "branch": "feature/claims-interest",
-      "pr": null,
+      "pr": 106,
       "depends": [],
       "paths": [
         "shared/claims",
@@ -3818,6 +3818,38 @@
       ],
       "scope": "Wyliczenie odsetek ustawowych za opóźnienie od niedopłaty z uwzględnieniem dat wpłat i zmian stawki. Stawki z oficjalnego źródła i edytowalne w ustawieniach. Wynik jako informacja i pole do pisma; podstawę prawną potwierdza prawnik.",
       "acceptance": "Testy kwot z ręcznym wyliczeniem, zmiana stawki w trakcie, wpłata częściowa, brak stawki dla okresu = brak wyniku, a nie zgadywanie."
+    },
+    "RV-60": {
+      "title": "Niezależna recenzja PR #105 (CLM-05 CI szkód)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "CLM-05",
+      "branch": "ci/claims-smokes",
+      "pr": 105,
+      "depends": [],
+      "paths": [
+        ".ai/reviews/RV-60"
+      ],
+      "scope": "Zadanie claims w pr-checks.yml.",
+      "acceptance": "Wynik recenzji z dowodami; bez merge."
+    },
+    "RV-61": {
+      "title": "Niezależna recenzja PR #106 (CLM-06 odsetki)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "CLM-06",
+      "branch": "feature/claims-interest",
+      "pr": 106,
+      "depends": [],
+      "paths": [
+        ".ai/reviews/RV-61"
+      ],
+      "scope": "interest.cjs: dni, okresy, wpłaty, stawki sprzed 11.2025 z Monitorem Polskim, pole {{interest}} w wezwaniu.",
+      "acceptance": "Ręczne przeliczenie co najmniej 3 przypadków; bez merge."
     }
   },
   "claims": {
@@ -8126,6 +8158,13 @@
       "agent": "Claude",
       "id": "CLM-06",
       "detail": "feature/claims-interest shared/claims src/claims tests/claims-interest.test.mjs docs/SZKODY_KOMUNIKACYJNE.md"
+    },
+    {
+      "at": "2026-12-25T06:06:15.292Z",
+      "action": "note",
+      "agent": "Claude",
+      "id": "CLM-02",
+      "detail": "Część CI wykonana w CLM-05 (#105). W CLM-02 zostaje odczyt prawdziwych kosztorysów."
     }
   ]
 }
