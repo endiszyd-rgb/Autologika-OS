@@ -3855,7 +3855,7 @@
       "title": "Szkody: zysk zawyżony, gdy część nie ma wpisanego kosztu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P2",
       "predecessor": "CLM-06",
       "branch": "fix/claims-missing-cost",
@@ -3873,7 +3873,20 @@
       "acceptance": "Ostrzeżenie z liczbą pozycji dla kosztorysu i zlecenia, na PC i w PWA; robocizna bez ostrzeżenia."
     }
   },
-  "claims": {},
+  "claims": {
+    "BUG-CLM-MISSING-COST": {
+      "agent": "Claude",
+      "branch": "fix/claims-missing-cost",
+      "paths": [
+        "shared/claims/model.cjs",
+        "electron/claims.cjs",
+        "src/claims/ClaimSettlement.jsx",
+        "tests/claims-model.test.mjs",
+        "scripts/claims-ui-smoke.cjs"
+      ],
+      "expires": "2026-12-25T06:40:21.164Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8185,6 +8198,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-MISSING-COST",
       "detail": "Znalezione przy CLM-06"
+    },
+    {
+      "at": "2026-12-25T06:10:21.164Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-CLM-MISSING-COST",
+      "detail": "fix/claims-missing-cost shared/claims/model.cjs electron/claims.cjs src/claims/ClaimSettlement.jsx tests/claims-model.test.mjs scripts/claims-ui-smoke.cjs"
     }
   ]
 }
