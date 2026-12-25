@@ -8502,6 +8502,34 @@
       "agent": "Claude",
       "id": "BUG-CLM-PROFIT-EXPORT",
       "detail": "351cd37 w #107. npm test 327+590, PC i PWA. Ponowna recenzja: RV-62"
+    },
+    {
+      "at": "2026-12-25T11:37:30.143Z",
+      "action": "note",
+      "agent": "Claude",
+      "id": "RV-CLM-01",
+      "detail": "Wada z recenzji poprawiona na 36eef4d, można wznowić recenzję."
+    },
+    {
+      "at": "2026-12-25T11:37:30.143Z",
+      "action": "note",
+      "agent": "Claude",
+      "id": "RV-57",
+      "detail": "Wada z recenzji poprawiona na deeb445, można wznowić recenzję."
+    },
+    {
+      "at": "2026-12-25T11:37:30.143Z",
+      "action": "note",
+      "agent": "Claude",
+      "id": "RV-62",
+      "detail": "Wada z recenzji poprawiona na 351cd37, można wznowić recenzję."
+    },
+    {
+      "at": "2026-12-25T11:37:30.143Z",
+      "action": "note",
+      "agent": "Claude",
+      "id": "REL-ALL-20261223",
+      "detail": "Próbne scalenie #98, #101-#107 po poprawkach: npm test 327+610 i build zielone. Schemat bazy PC jest teraz 20."
     }
   ]
 }
