@@ -3786,7 +3786,7 @@
       "title": "Szkody: ekrany PC i PWA sprawdzane w CI przy każdym PR",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "CLM-01",
       "branch": "ci/claims-smokes",
@@ -3853,16 +3853,6 @@
     }
   },
   "claims": {
-    "CLM-05": {
-      "agent": "Claude",
-      "branch": "ci/claims-smokes",
-      "paths": [
-        ".github/workflows/pr-checks.yml",
-        "scripts/claims-pwa-smoke.cjs",
-        "scripts/claims-ui-smoke.cjs"
-      ],
-      "expires": "2026-12-25T06:24:12.548Z"
-    },
     "CLM-06": {
       "agent": "Claude",
       "branch": "feature/claims-interest",
@@ -8165,6 +8155,13 @@
       "agent": "Claude",
       "id": "CLM-02",
       "detail": "Część CI wykonana w CLM-05 (#105). W CLM-02 zostaje odczyt prawdziwych kosztorysów."
+    },
+    {
+      "at": "2026-12-25T06:06:17.388Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "CLM-05",
+      "detail": "PR #105, CI zielone; celowo zepsuty ekran daje kod 1. Następca RV-60"
     }
   ]
 }
