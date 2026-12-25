@@ -4027,9 +4027,9 @@
     },
     "RV-REL-ALL-20261225": {
       "title": "Niezależna recenzja kandydata 1.1.27 na a25cc81",
-      "owner": "ChatGPT",
-      "backup": "Codex",
-      "status": "TODO",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "predecessor": "REL-ALL-20261225",
       "branch": "release/candidate-1.1.27",
@@ -4053,9 +4053,54 @@
         "src"
       ],
       "scope": "Etykieta i „razem z VAT” mają za niski kontrast na tle primary (Centrum zlecenia › Naprawa). Błąd istnieje już w 1.1.26."
+    },
+    "DB-UPDATE-SAFETY-20261225": {
+      "title": "Bezpieczna aktualizacja SQLite: spójna kopia, kontrola i atomowa migracja",
+      "owner": "Codex",
+      "backup": "Claude",
+      "status": "IN_PROGRESS",
+      "priority": "P0",
+      "predecessor": "RV-REL-ALL-20261225",
+      "branch": "fix/database-update-safety",
+      "pr": null,
+      "paths": [
+        "electron/db.cjs",
+        "electron/database-safety.cjs",
+        "electron/updater.cjs",
+        "tests/database-update-safety.test.cjs",
+        "tests/updater-safety.test.cjs",
+        "docs/qa/database-update-safety.md",
+        "CHANGELOG.md"
+      ],
+      "depends": [],
+      "scope": "User requests review and prevention of DB damage during updates. Review exact candidate a25cc81 plus stable updater. Replace unchecked raw file migration copy, verify backups and integrity, rollback complete migration/seed failure, guard duplicate install. Synthetic local tests only, no production mutation, no merge/release.",
+      "acceptance": "Regression probes demonstrate old failures; WAL-safe verified backups, migration/seed rollback, blocked corrupt/newer schemas, interrupted update tests; Windows/Linux CI green and review report; PR ready, publication gate remains."
     }
   },
-  "claims": {},
+  "claims": {
+    "DB-UPDATE-SAFETY-20261225": {
+      "agent": "Codex",
+      "branch": "fix/database-update-safety",
+      "paths": [
+        "electron/db.cjs",
+        "electron/database-safety.cjs",
+        "electron/updater.cjs",
+        "tests/database-update-safety.test.cjs",
+        "tests/updater-safety.test.cjs",
+        "docs/qa/database-update-safety.md",
+        "CHANGELOG.md"
+      ],
+      "expires": "2026-12-25T19:38:09.552Z"
+    },
+    "RV-REL-ALL-20261225": {
+      "agent": "Codex",
+      "branch": "fix/database-update-safety",
+      "paths": [
+        "docs/qa/candidate-1.1.27-review.md"
+      ],
+      "expires": "2026-12-25T19:38:09.553Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8605,6 +8650,20 @@
       "agent": "Claude",
       "id": "REL-ALL-20261225",
       "detail": "HEAD a25cc81, CI 9/9, instalator sprawdzony; raport .ai/reviews/REL-ALL-20261225. Następny krok: RV-REL-ALL-20261225, wydanie po zgodzie Andreasa."
+    },
+    {
+      "at": "2026-12-25T19:08:09.552Z",
+      "action": "claim",
+      "agent": "Codex",
+      "id": "RV-REL-ALL-20261225",
+      "detail": "Exact candidate review, previous preferred owner ChatGPT, no active claim"
+    },
+    {
+      "at": "2026-12-25T19:08:09.552Z",
+      "action": "claim",
+      "agent": "Codex",
+      "id": "DB-UPDATE-SAFETY-20261225",
+      "detail": "User-requested DB update safety; no production writes or release"
     }
   ]
 }

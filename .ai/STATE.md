@@ -437,3 +437,6 @@ Raport i odtwarzalne scenariusze: .ai/reviews/2026-12-25/README.md (commit 98220
 - #107: RV-62: 47/47 testów lokalnych (model/service/interest), samo ostrzeżenie w karcie działa. P2 BUG-CLM-PROFIT-EXPORT: shared/claims/service.cjs:155-161,255-259: overview nie przekazuje orderItems do claimMoney; CSV oraz statystyki nadal pokazują zwykły Zysk/Marżę. Repro SQLite: zamknięta szkoda, część 3000 zł, unit_cost=0: detail missingCost=1, overview missingCost=0, totalProfit=3000, CSV `Koszt;Zysk` → `0;3000` (bez ostrzeżenia). Dostarczyć orderItems również do overview, niewiarygodne zyski/marże oznaczyć lub nie agregować, CSV z jasnym statusem niekompletności. PC/PWA test. Nie scalać.
 
 #98: Actions 51688823194 job 159781942315: exact baseline i migracja szkód dwukrotnie, real Auth/PostgREST/Storage synthetic users, teardown success. #102 51690477377 job 159787397233 również success. Nie testowano zarządzanej produkcji.
+
+
+2026-12-25T19:08:09.552Z — RV-REL-ALL-20261225, DB-UPDATE-SAFETY-20261225 · Codex · IN_PROGRESS P0 · fix/database-update-safety · Recenzja kandydata a25cc81 i ochrona SQLite podczas aktualizacji. Spójny backup i rollback całej migracji, testy awarii; bez produkcji, scalania i wydania. Rezerwacja 30 min; zastępca Claude (implementacja), ChatGPT (recenzja).
