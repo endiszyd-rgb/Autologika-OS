@@ -35,14 +35,18 @@ function migrateSchemaV19(db){
  CREATE INDEX IF NOT EXISTS idx_claim_items_estimate ON claim_estimate_items(estimate_id);
  CREATE TABLE IF NOT EXISTS claim_files(id INTEGER PRIMARY KEY AUTOINCREMENT,${CLAIM_FK},damage_id INTEGER REFERENCES claim_damages(id) ON DELETE SET NULL,estimate_id INTEGER REFERENCES claim_estimates(id) ON DELETE SET NULL,estimate_item_id INTEGER REFERENCES claim_estimate_items(id) ON DELETE SET NULL,stage TEXT NOT NULL,name TEXT NOT NULL,mime TEXT,file_path TEXT NOT NULL DEFAULT '',storage_bucket TEXT NOT NULL DEFAULT 'claim-files',storage_path TEXT,size_bytes INTEGER,sha256 TEXT,note TEXT,ocr_text TEXT,ocr_vin TEXT,${SYNC_COLUMNS});
  CREATE TABLE IF NOT EXISTS claim_messages(id INTEGER PRIMARY KEY AUTOINCREMENT,${CLAIM_FK},direction TEXT NOT NULL,channel TEXT NOT NULL,subject TEXT,body TEXT NOT NULL,contact TEXT,status TEXT NOT NULL DEFAULT 'SAVED',needs_reply INTEGER NOT NULL DEFAULT 0,reply_due_at TEXT,resolved INTEGER NOT NULL DEFAULT 0,ai_model TEXT,happened_at TEXT,${SYNC_COLUMNS});
- CREATE TABLE IF NOT EXISTS claim_documents(id INTEGER PRIMARY KEY AUTOINCREMENT,${CLAIM_FK},type TEXT NOT NULL,title TEXT NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'DRAFT',signatures_json TEXT NOT NULL DEFAULT '[]',snapshot_json TEXT,content_hash TEXT,${SYNC_COLUMNS});
+ CREATE TABLE IF NOT EXISTS claim_documents(id INTEGER PRIMARY KEY AUTOINCREMENT,${CLAIM_FK},type TEXT NOT NULL,title TEXT NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'DRAFT',signatures_json TEXT NOT NULL DEFAULT '[]',snapshot_json TEXT,content_hash TEXT,superseded_at TEXT,${SYNC_COLUMNS});
  CREATE TABLE IF NOT EXISTS claim_payments(id INTEGER PRIMARY KEY AUTOINCREMENT,${CLAIM_FK},payment_id INTEGER REFERENCES payments(id) ON DELETE CASCADE,amount REAL NOT NULL CHECK(amount>0),paid_at TEXT NOT NULL,payer TEXT NOT NULL,payee TEXT NOT NULL,reference TEXT,note TEXT,${SYNC_COLUMNS});
  CREATE TABLE IF NOT EXISTS claim_invoices(id INTEGER PRIMARY KEY AUTOINCREMENT,${CLAIM_FK},number TEXT NOT NULL,issued_at TEXT NOT NULL,due_at TEXT NOT NULL,net REAL NOT NULL,vat REAL NOT NULL DEFAULT 0,gross REAL NOT NULL CHECK(gross>0),vat_rate REAL NOT NULL DEFAULT 0,payer TEXT NOT NULL,${SYNC_COLUMNS});
  CREATE TABLE IF NOT EXISTS claim_events(id INTEGER PRIMARY KEY AUTOINCREMENT,${CLAIM_FK},event_type TEXT NOT NULL,title TEXT NOT NULL,details TEXT,${SYNC_COLUMNS});
  `)
  if(!db.prepare('PRAGMA table_info(insurance_claims)').all().some(c=>c.name==='body_type'))db.exec('ALTER TABLE insurance_claims ADD COLUMN body_type TEXT')
+ if(!db.prepare('PRAGMA table_info(claim_documents)').all().some(c=>c.name==='superseded_at'))db.exec('ALTER TABLE claim_documents ADD COLUMN superseded_at TEXT')
  for(const table of CLAIM_TABLES){db.exec(syncTriggers(table));if(!['insurers','insurance_claims'].includes(table))db.exec(`CREATE INDEX IF NOT EXISTS idx_${table}_claim ON ${table}(claim_id)`)}
  const seed=db.prepare('INSERT OR IGNORE INTO insurers(name,cloud_id,created_at,updated_at) VALUES (?,?,?,?)')
  for(const insurer of SEED_INSURERS)seed.run(insurer.name,insurer.cloud_id,SEED_UPDATED_AT,SEED_UPDATED_AT)
 }
-module.exports={CLAIM_TABLES,migrateSchemaV19}
+// Schemat 20: bazy, które dostały wersję 19 z instalatora testowego sprzed superseded_at, uzupełniają brakujące kolumny.
+// Całość schematu 19 jest powtarzalna, więc zadziała też na bazie, w której numer 19 zajęła inna gałąź.
+function migrateSchemaV20(db){migrateSchemaV19(db)}
+module.exports={CLAIM_TABLES,migrateSchemaV19,migrateSchemaV20}

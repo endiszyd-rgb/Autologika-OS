@@ -1,7 +1,20 @@
-import React,{useState} from 'react'
+import React,{useEffect,useState} from 'react'
+import I from '../../shared/claims/interest.cjs'
 import {Badge,Segmented} from '../design-system/components.jsx'
 import {confirmAction} from '../confirmation-dialog.jsx'
-import {M,Empty,Field,cash,plDay} from './claims-common.jsx'
+import {M,Empty,Field,cash,cleanError,plDay} from './claims-common.jsx'
+
+// Karta pojawia się dopiero po terminie wypłaty. Rozbicie na okresy pozwala sprawdzić każdą kwotę.
+function LateInterest({api,detail}){
+ const [rates,setRates]=useState(null),[error,setError]=useState('')
+ useEffect(()=>{let alive=true;api.claims.settings().then(s=>alive&&setRates(s.interestRates)).catch(e=>alive&&setError(cleanError(e)));return()=>{alive=false}},[])
+ if(error)return <div className="clCard"><header><div><h2>Odsetki za opóźnienie</h2><p>Nie wczytano stawek: {error}</p></div></header></div>
+ if(!rates)return null
+ const r=I.lateInterest(detail,{rates});if(!r.periods.length)return null
+ return <div className="clCard" data-claim-interest><header><div><h2>Odsetki za opóźnienie</h2><p>Ustawowe, od {plDay(r.start)} do {plDay(r.until)}, od kwoty dochodzonej pomniejszonej o wypłaty.</p></div><b>{cash(r.total)}</b></header>
+  <ul className="clDocs">{r.periods.map(p=><li key={p.from}><div><b>{plDay(p.from)} – {plDay(p.to)}</b><small>{p.days===1?'1 dzień':`${p.days} dni`} · {String(p.rate).replace('.',',')}% od {cash(p.principal)}</small></div><b>{cash(p.interest)}</b></li>)}</ul>
+  <small className="muted">Ostatnia znana stawka obowiązuje od {plDay(r.latest.from)}. Jeśli od tego czasu ją zmieniono, dopisz nową w „Stawki i wzory”. Kwotę i datę początkową do pisma potwierdź z prawnikiem.</small></div>
+}
 
 export function ClaimSettlement({api,detail,money,deadline,update,run,busy,locked,openOrder}){
  const c=detail.claim,[pay,setPay]=useState({amount:'',paid_at:M.localDay(),payer:'INSURER',reference:''}),[inv,setInv]=useState({number:'',gross:'',issued_at:M.localDay()})
@@ -16,7 +29,8 @@ export function ClaimSettlement({api,detail,money,deadline,update,run,busy,locke
  </div><div className="clStack">
   <div className="clCard"><header><div><h2>Decyzja ubezpieczyciela</h2></div></header><div className="clFields">{f('accepted_amount','Kwota zaakceptowana',{suffix:'zł',inputMode:'decimal'})}{f('accepted_at','Data decyzji',{type:'date'})}</div></div>
   <div className="clCard"><header><div><h2>Termin wypłaty</h2><p>{deadline.note}</p></div></header><div className="clFacts"><div><small>Całość</small><b>{plDay(deadline.date)||'brak daty'}</b></div><div><small>Część bezsporna</small><b>{plDay(deadline.undisputed)||'brak daty'}</b></div></div><div className="clFields">{f('deadline_basis','Podstawa',{options:Object.entries(M.DEADLINE_BASIS),wide:true})}{c.deadline_basis!=='STANDARD'&&f('clarified_at','Okoliczności wyjaśniono',{type:'date'})}{c.kind==='AC'&&f('owu_days','Krótszy termin z OWU',{suffix:'dni',inputMode:'numeric'})}</div>{deadline.legal&&<small className="muted">Wyliczenie na podstawie: {deadline.legal}. Dni wolne przesuwają termin na najbliższy dzień roboczy. Datę do pisma potwierdź z prawnikiem.</small>}</div>
-  <div className="clCard"><header><div><h2>Rentowność</h2><p>{money.costSource==='ORDER'?'Koszty ze zlecenia':money.costSource==='ESTIMATE'?'Koszty z kosztorysu, bo sprawa nie ma zlecenia':'Brak danych o kosztach'}. Własna robocizna nie jest odjęta.{money.revenue!=null&&money.netRevenue==null?' Brak danych netto dla pełnego zakresu — zysk nie jest szacowany.':''}</p></div>{detail.order&&<button type="button" className="ui-btn ui-btn--sm" onClick={()=>openOrder(detail.order.id)}>Zlecenie</button>}</header><div className="clFacts"><div><small>Przychód netto</small><b>{money.netRevenue==null?'brak danych':cash(money.netRevenue)}</b></div><div><small>Koszt</small><b>{money.cost==null?'brak':cash(money.cost)}</b></div><div className={money.profit<0?'bad':''}><small>Zysk{money.margin!=null?` (${String(money.margin).replace('.',',')}%)`:''}</small><b>{money.profit==null?'brak':cash(money.profit)}</b></div></div><div className="clFields">{f('financing_cost','Koszt finansowania naprawy',{suffix:'zł',inputMode:'decimal'})}</div></div>
+  <LateInterest api={api} detail={detail}/>
+  <div className="clCard"><header><div><h2>Rentowność</h2><p>{money.costSource==='ORDER'?'Koszty ze zlecenia':money.costSource==='ESTIMATE'?'Koszty z kosztorysu, bo sprawa nie ma zlecenia':'Brak danych o kosztach'}. Własna robocizna nie jest odjęta.{money.revenue!=null&&money.netRevenue==null?' Brak danych netto dla pełnego zakresu — zysk nie jest szacowany.':''}</p></div>{detail.order&&<button type="button" className="ui-btn ui-btn--sm" onClick={()=>openOrder(detail.order.id)}>Zlecenie</button>}</header><div className="clFacts"><div><small>Przychód netto</small><b>{money.netRevenue==null?'brak danych':cash(money.netRevenue)}</b></div><div><small>Koszt</small><b>{money.cost==null?'brak':cash(money.cost)}</b></div><div className={money.profit<0?'bad':''}><small>{money.missingCost&&money.profit!=null?'Zysk najwyżej':'Zysk'}{money.margin!=null&&!money.missingCost?` (${String(money.margin).replace('.',',')}%)`:''}</small><b>{money.profit==null?'brak':cash(money.profit)}</b></div></div>{money.missingCost>0&&money.profit!=null&&<div className="clNote warning" data-missing-cost><span>Pozycje bez kosztu zakupu: <b>{money.missingCost}</b>. Uzupełnij koszt w {money.costSource==='ORDER'?'zleceniu':'kosztorysie'}, bo teraz zysk jest zawyżony.</span></div>}<div className="clFields">{f('financing_cost','Koszt finansowania naprawy',{suffix:'zł',inputMode:'decimal'})}</div></div>
  </div></div>
 }
 

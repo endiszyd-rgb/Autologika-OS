@@ -208,20 +208,60 @@ end $$;
 drop trigger if exists restore_signed_claim_trigger on public.sync_records;
 create trigger restore_signed_claim_trigger after insert or update on public.sync_records for each row when (new.entity_type='claim_documents' and new.deleted_at is null and coalesce(new.payload->>'content_hash','')<>'') execute function public.restore_signed_claim();
 
--- WPLATY: rekord finansow claim-payment-<wplata> istnieje tylko razem ze swoja wplata w szkodzie.
+-- WPLATY: rekord finansow claim-payment-<wplata> istnieje tylko razem ze swoja wplata w szkodzie i lezy w jej zleceniu.
 -- Sprawdzenie na koncu transakcji daje ten sam wynik dla zapisu zbiorczego z PWA i osobnych zapisow z PC.
-create or replace function public.settle_claim_payment() returns trigger language plpgsql set search_path='' as $$
-declare v_payment text:=case when new.entity_type='payments' then substr(new.cloud_id,length('claim-payment-')+1) else new.cloud_id end;
+create or replace function public.claim_bookings(p_workshop uuid,p_claim text) returns table(record_id bigint,order_cloud_id text) language sql stable set search_path='' as $$
+  select b.id,b.payload->>'order_cloud_id' from public.sync_records p join public.sync_records b
+    on b.workshop_id=p.workshop_id and b.entity_type='payments' and b.deleted_at is null and b.cloud_id in (p.payload->>'payment_cloud_id','claim-payment-'||p.cloud_id)
+   where p.workshop_id=p_workshop and p.entity_type='claim_payments' and p.deleted_at is null and p.payload->>'claim_cloud_id'=p_claim
+$$;
+
+-- Ta sama zasada co w aplikacji: zaksiegowana wplata trzyma powiazanie szkody ze zleceniem. Urzadzenie offline moglo
+-- o niej nie wiedziec, wiec zapis nie konczy sie bledem (stanelaby kolejka), tylko zachowuje zlecenie.
+create or replace function public.keep_claim_order() returns trigger language plpgsql set search_path='' as $$
 begin
-  if exists(select 1 from public.sync_records p where p.workshop_id=new.workshop_id and p.entity_type='claim_payments' and p.cloud_id=v_payment and p.deleted_at is not null) then
-    update public.sync_records set deleted_at=clock_timestamp(),version=version+1,updated_at=greatest(clock_timestamp(),updated_at)+interval '1 millisecond'
-     where workshop_id=new.workshop_id and entity_type='payments' and cloud_id='claim-payment-'||v_payment and deleted_at is null;
+  if exists(select 1 from public.claim_bookings(old.workshop_id,old.cloud_id) b where b.order_cloud_id=old.payload->>'order_cloud_id') then
+    new.payload:=jsonb_set(new.payload,'{order_cloud_id}',old.payload->'order_cloud_id');
+    new.updated_at:=greatest(clock_timestamp(),new.updated_at,old.updated_at)+interval '1 millisecond'; new.version:=greatest(new.version,old.version)+1; new.device_id:='cloud';
   end if;
+  return new;
+end $$;
+drop trigger if exists keep_claim_order_trigger on public.sync_records;
+create trigger keep_claim_order_trigger before update on public.sync_records for each row
+  when (old.entity_type='insurance_claims' and new.deleted_at is null and coalesce(old.payload->>'order_cloud_id','')<>'' and new.payload->>'order_cloud_id' is distinct from old.payload->>'order_cloud_id') execute function public.keep_claim_order();
+
+create or replace function public.settle_claim_payment() returns trigger language plpgsql set search_path='' as $$
+declare v_payment text; v_claim text; v_order text;
+begin
+  if new.entity_type='insurance_claims' then v_claim:=new.cloud_id;
+  else
+    v_payment:=case when new.entity_type='payments' then substr(new.cloud_id,length('claim-payment-')+1) else new.cloud_id end;
+    if exists(select 1 from public.sync_records p where p.workshop_id=new.workshop_id and p.deleted_at is not null and ((p.entity_type='claim_payments' and p.cloud_id=v_payment) or (p.entity_type='payments' and p.cloud_id='claim-payment-'||v_payment))) then
+      -- Usuniecie z dowolnej strony usuwa obie: inaczej drugie urzadzenie pokazuje wplate, ktorej juz nie ma.
+      update public.sync_records set deleted_at=clock_timestamp(),version=version+1,updated_at=greatest(clock_timestamp(),updated_at)+interval '1 millisecond',device_id='cloud'
+       where workshop_id=new.workshop_id and deleted_at is null and ((entity_type='claim_payments' and cloud_id=v_payment) or (entity_type='payments' and cloud_id='claim-payment-'||v_payment));
+      return null;
+    end if;
+    select p.payload->>'claim_cloud_id' into v_claim from public.sync_records p where p.workshop_id=new.workshop_id and p.entity_type='claim_payments' and p.cloud_id=v_payment;
+  end if;
+  -- Blokada szkody ustawia w kolejce dwa urzadzenia zapisujace w tej samej chwili.
+  select c.payload->>'order_cloud_id' into v_order from public.sync_records c where c.workshop_id=new.workshop_id and c.entity_type='insurance_claims' and c.cloud_id=v_claim and c.deleted_at is null for update;
+  if not found then return null; end if;
+  if coalesce(v_order,'')='' then
+    -- Szkode odpieto na urzadzeniu, ktore nie znalo wplaty. Wracamy do zlecenia, w ktorym wplata jest zaksiegowana.
+    select b.order_cloud_id into v_order from public.claim_bookings(new.workshop_id,v_claim) b where coalesce(b.order_cloud_id,'')<>''
+      and not exists(select 1 from public.sync_records o where o.workshop_id=new.workshop_id and o.entity_type='insurance_claims' and o.deleted_at is null and o.cloud_id<>v_claim and o.payload->>'order_cloud_id'=b.order_cloud_id) order by b.record_id limit 1;
+    if v_order is null then return null; end if;
+    update public.sync_records set payload=jsonb_set(payload,'{order_cloud_id}',to_jsonb(v_order)),version=version+1,updated_at=greatest(clock_timestamp(),updated_at)+interval '1 millisecond',device_id='cloud'
+     where workshop_id=new.workshop_id and entity_type='insurance_claims' and cloud_id=v_claim;
+  end if;
+  update public.sync_records set payload=jsonb_set(payload,'{order_cloud_id}',to_jsonb(v_order)),version=version+1,updated_at=greatest(clock_timestamp(),updated_at)+interval '1 millisecond',device_id='cloud'
+   where id in (select b.record_id from public.claim_bookings(new.workshop_id,v_claim) b where b.order_cloud_id is distinct from v_order);
   return null;
 end $$;
 drop trigger if exists settle_claim_payment_trigger on public.sync_records;
 create constraint trigger settle_claim_payment_trigger after insert or update on public.sync_records deferrable initially deferred for each row
-  when ((new.entity_type='claim_payments' and new.deleted_at is not null) or (new.entity_type='payments' and new.deleted_at is null and starts_with(new.cloud_id,'claim-payment-'))) execute function public.settle_claim_payment();
+  when (new.entity_type='claim_payments' or (new.entity_type='insurance_claims' and new.deleted_at is null) or (new.entity_type='payments' and starts_with(new.cloud_id,'claim-payment-'))) execute function public.settle_claim_payment();
 
 -- Sciezka: konto/szkoda/idpliku-nazwa. Sprawdzamy ja tez bez rekordu, gdyby byl niekompletny.
 create or replace function public.claim_object_signed(p_name text) returns boolean language sql stable set search_path='' as $$

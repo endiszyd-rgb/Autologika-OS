@@ -321,6 +321,22 @@ async function syncNow(){
  }catch(e){const db=getDb(),result={ok:false,error:String(e.message||e),at:new Date().toISOString(),pending:db.prepare('SELECT COUNT(*) c FROM sync_queue').get().c};return rememberResult(result)}
  finally{running=false}
 }
+// Dokument podpisany w dwóch wersjach. Wersję z chmury pobieramy na żądanie, żeby pokazać obie przed wyborem.
+async function claimSignatureVersions(id,{c=loadConfig(),db=getDb()}={}){
+ const local=db.prepare('SELECT * FROM claim_documents WHERE id=? AND deleted_at IS NULL').get(Number(id));if(!local)throw new Error('Dokument już nie istnieje. Odśwież widok.')
+ const workshopId=c.workshopId||c.user?.id,remote=(await request(c,`/rest/v1/sync_records?select=payload,updated_at,deleted_at&workshop_id=eq.${encodeURIComponent(workshopId)}&entity_type=eq.claim_documents&cloud_id=eq.${encodeURIComponent(local.cloud_id)}&limit=1`,{method:'GET'}))?.[0]
+ const incoming=remote&&!remote.deleted_at?claimsSync.claimColumns(db,'claim_documents',remote.payload||{}):null
+ return{local,remote,incoming,conflict:!!(local.content_hash&&incoming?.content_hash&&!claimsSync.unionSignatures(local,incoming))}
+}
+async function resolveClaimSignature({id,keep},{c=loadConfig(),db=getDb()}={}){
+ if(!['LOCAL','CLOUD'].includes(keep))throw new Error('Wybierz wersję dokumentu.')
+ if(running)throw new Error('Trwa synchronizacja. Spróbuj ponownie za chwilę.')
+ const {remote,conflict,local:seen}=await claimSignatureVersions(id,{c,db});if(!conflict)throw new Error('Wersje są już zgodne. Uruchom synchronizację.')
+ return applyRemoteOnly(db,()=>db.transaction(()=>{
+  const local=db.prepare('SELECT * FROM claim_documents WHERE id=?').get(Number(id));if(!local||local.signatures_json!==seen.signatures_json)throw new Error('Dokument właśnie się zmienił. Porównaj wersje ponownie.')
+  return claimsSync.splitSignedVersions(db,local,remote,keep,()=>applyPayload(db,'claim_documents',local.cloud_id,remote.payload,remote.updated_at))
+ })())
+}
 function status(){const c=loadConfig(),db=getDb();return {configured:isConfigured(c),loggedIn:!!c.accessToken,email:c.user?.email||'',workshopId:c.workshopId||c.user?.id||'',enabled:c.enabled,running,lastSync:c.lastSync||'',lastResult:c.lastResult||null,deviceName:c.deviceName,deviceId:c.deviceId,intervalSeconds:c.intervalSeconds,url:c.url,...queueState(db)}}
 async function retryPending(id){const db=getDb(),row=db.prepare('SELECT id FROM sync_queue WHERE id=?').get(Number(id));if(!row)return {ok:false,error:'Ta zmiana nie oczekuje już na wysłanie.'};db.prepare('UPDATE sync_queue SET attempts=0,last_error=NULL WHERE id=?').run(row.id);return syncNow()}
 function startAuto(){
@@ -363,5 +379,5 @@ async function pullRemoteApproval(approvalId){
   return {ok:true,...r,status:local?.status||r.status,customer_note:local?.note||r.customer_note||'',decided_at:local?.decided_at||r.decided_at};
 }
 
-module.exports={loadConfig,saveConfig,publicConfig,status,syncNow,retryPending,startAuto,stopAuto,login,signup,logout,account,testConnection,approvalDeploymentStatus,createRemoteApproval,pullRemoteApproval,scanRemoteApprovals,archiveApprovalPdf,syncApprovalArchive,downloadApprovalSignature,ensureAttachmentLocal,ensureDeliveryDocumentLocal,ensureClaimFileLocal,on:(name,fn)=>events.on(name,fn),_testing:{pushQueue,storageUpload,prepareClaimFileForPush,buildPayload,applyPayload,applyRemoteDeletion,reconcileOrderTotals,queueState,fetchSyncPages,pullCursor,bindAccount,timestampMs,timestampIso,remoteWins,remoteHeadsRoute,sqliteBindValue,isMissingApprovalTable,syncResultSnapshot,approvalDeploymentMessage,backgroundMode,isInvalidRefreshToken,cloudConnectionError,EXPIRED_SESSION_MESSAGE}}
+module.exports={loadConfig,saveConfig,publicConfig,status,syncNow,retryPending,startAuto,stopAuto,login,signup,logout,account,testConnection,approvalDeploymentStatus,createRemoteApproval,pullRemoteApproval,scanRemoteApprovals,archiveApprovalPdf,syncApprovalArchive,downloadApprovalSignature,ensureAttachmentLocal,ensureDeliveryDocumentLocal,ensureClaimFileLocal,claimSignatureVersions,resolveClaimSignature,on:(name,fn)=>events.on(name,fn),_testing:{pushQueue,storageUpload,prepareClaimFileForPush,buildPayload,applyPayload,applyRemoteDeletion,reconcileOrderTotals,queueState,fetchSyncPages,pullCursor,bindAccount,timestampMs,timestampIso,remoteWins,remoteHeadsRoute,sqliteBindValue,isMissingApprovalTable,syncResultSnapshot,approvalDeploymentMessage,backgroundMode,isInvalidRefreshToken,cloudConnectionError,EXPIRED_SESSION_MESSAGE}}
 

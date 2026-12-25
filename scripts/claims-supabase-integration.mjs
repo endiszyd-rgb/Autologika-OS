@@ -111,3 +111,21 @@ await ok(await upload(a,'order-files',ordinaryPath,bytes,true),'normal order fil
 await ok(await upload(a,'order-files',ordinaryPath,replacement,true),'normal order file overwrite')
 await verifyBytes(ordinaryPath,replacement,'order-files')
 console.log('PASS: signed snapshot validation, and unrelated order file upsert unchanged')
+
+// Prawdziwa współbieżność: dwa połączenia naraz księgują i łączą szkodę z różnymi zleceniami.
+for(let i=0;i<8;i++){
+  const c=`race-${i}-${run}`,order=n=>`o${n}-${i}-${run}`,links=n=>({kind:'OC',status:'NAPRAWA',order_cloud_id:order(n)})
+  await save(a,'insurance_claims',c,{kind:'OC',status:'NAPRAWA',order_cloud_id:null})
+  const device=async n=>{const p=`p${n}-${i}-${run}`
+    await save(a,'insurance_claims',c,links(n))
+    await save(a,'payments','claim-payment-'+p,{order_cloud_id:order(n),amount:100})
+    await save(a,'claim_payments',p,{claim_cloud_id:c,amount:100,payment_cloud_id:'claim-payment-'+p})}
+  await Promise.all([device(1),device(2)])
+  const linked=(await row(a,'insurance_claims',c)).payload.order_cloud_id
+  for(const n of [1,2])assert.equal((await row(a,'payments',`claim-payment-p${n}-${i}-${run}`)).payload.order_cloud_id,linked,'concurrent payment stays in the claim order')
+  await save(a,'insurance_claims',c,{kind:'OC',status:'NAPRAWA',order_cloud_id:null})
+  assert.equal((await row(a,'insurance_claims',c)).payload.order_cloud_id,linked,'booked payment keeps the link')
+  await save(a,'payments',`claim-payment-p1-${i}-${run}`,{order_cloud_id:linked,amount:100},new Date().toISOString())
+  assert.ok((await row(a,'claim_payments',`p1-${i}-${run}`)).deleted_at,'removal from the order removes the claim payment')
+}
+console.log('PASS: concurrent claim links and payments settle in one order')

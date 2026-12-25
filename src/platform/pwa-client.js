@@ -141,7 +141,7 @@ export class PwaCloudClient{
         const path=`/rest/v1/sync_records?select=entity_type,cloud_id,payload,updated_at,deleted_at,version,device_id&workshop_id=eq.${encodeURIComponent(workshopId)}&deleted_at=is.null&order=entity_type.asc,cloud_id.asc&limit=${MAX_PAGE}&offset=${offset}`
         const page=await this.request(path,{method:'GET'})||[]
         this.assertSession(epoch)
-        for(const row of page){const key=this.key(row.entity_type,row.cloud_id),local=this.records.get(key);next.set(key,local&&Number(local.version)>Number(row.version)?local:row)}
+        for(const row of page){const key=this.key(row.entity_type,row.cloud_id),local=this.records.get(key);next.set(key,local&&Date.parse(local.updated_at)>Date.parse(row.updated_at)?local:row)}
         if(page.length<MAX_PAGE)break
       }
       this.assertSession(epoch)

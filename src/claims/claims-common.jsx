@@ -2,11 +2,14 @@ import React,{useEffect,useRef,useState} from 'react'
 import M from '../../shared/claims/model.cjs'
 import {Badge} from '../design-system/components.jsx'
 import {moneyExact} from '../format.mjs'
+import {parseDbTime} from '../db-time.mjs'
+import {claimDay} from './claim-day.mjs'
 import {notifyFeedback} from '../feedback.js'
 
 export {M,moneyExact as cash}
 export const cleanError=reason=>String(reason?.message||reason||'Nieznany błąd').replace(/^Error invoking remote method '[^']+': (Error: )?/,'')
-export const plDay=value=>value?String(value).slice(0,10).split('-').reverse().join('.'):''
+// Sama data zostaje bez zmian; znacznik czasu z bazy (UTC) pokazujemy jako dzień warsztatu.
+export const plDay=value=>claimDay(value,parseDbTime)
 export const StatusTag=({status})=><Badge dot tone={M.STATUS_TONE[status]==='active'?'accent':M.STATUS_TONE[status]}>{M.STATUS_LABEL[status]||status}</Badge>
 
 // Wspólny przebieg zapisu: blokada podwójnego kliknięcia, komunikat błędu, odświeżenie sprawy.

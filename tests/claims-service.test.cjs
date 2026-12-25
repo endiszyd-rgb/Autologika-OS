@@ -10,7 +10,7 @@ function setup(){
  const db=new DatabaseSync(':memory:');db.exec('PRAGMA foreign_keys=ON')
  db.exec(`CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT,phone TEXT,email TEXT,cloud_id TEXT);CREATE TABLE vehicles(id INTEGER PRIMARY KEY,customer_id INTEGER,plate TEXT,vin TEXT,make TEXT,model TEXT,year INTEGER,mileage INTEGER,cloud_id TEXT);
  CREATE TABLE orders(id INTEGER PRIMARY KEY,vehicle_id INTEGER,title TEXT,status TEXT,archived_at TEXT,labor_hours REAL,labor_rate REAL,parts_sale REAL,other_sale REAL,parts_cost REAL,other_cost REAL,diagnosis_fee REAL,discount REAL,final_price REAL,cloud_id TEXT);
- CREATE TABLE order_items(id INTEGER PRIMARY KEY,order_id INTEGER,kind TEXT,name TEXT,part_no TEXT,qty REAL,unit_price REAL,cloud_id TEXT);CREATE TABLE job_part_orders(id INTEGER PRIMARY KEY,cloud_id TEXT);
+ CREATE TABLE order_items(id INTEGER PRIMARY KEY,order_id INTEGER,kind TEXT,name TEXT,part_no TEXT,qty REAL,unit_price REAL,unit_cost REAL,cloud_id TEXT);CREATE TABLE job_part_orders(id INTEGER PRIMARY KEY,cloud_id TEXT);
  CREATE TABLE payments(id INTEGER PRIMARY KEY AUTOINCREMENT,order_id INTEGER,amount REAL,method TEXT,reference TEXT,note TEXT,paid_at TEXT,cloud_id TEXT);CREATE TABLE order_events(id INTEGER PRIMARY KEY,order_id INTEGER,event_type TEXT,title TEXT,details TEXT);
  CREATE TABLE app_settings(id INTEGER PRIMARY KEY,setting_key TEXT UNIQUE,value TEXT,cloud_id TEXT,updated_at TEXT,deleted_at TEXT,version INTEGER DEFAULT 1);
  INSERT INTO customers VALUES(1,'Jan Testowy','500','j@example.com','cu1');INSERT INTO vehicles VALUES(1,1,'WE 1','WVWZZZ1KZBW000001','VW','Golf',2015,100000,'v1'),(2,1,'WE 2','','Fiat','Panda',2010,1,'v2');
@@ -73,6 +73,17 @@ test('Do uwagi i statystyki ubezpieczyciela liczą się z zapisów',async()=>{
  const {S}=setup(),pzu=(await S.insurers()).find(i=>i.name==='PZU'),reported=M.addDays(M.localDay(),-60),c=await S.create({data:{order_id:1,insurer_id:pzu.id,reported_at:reported,claim_no:'P1'}});assert.match((await S.attention())[0].text,/minął/)
  await S.createEstimate({claimId:c.id,source:'WORKSHOP',items:[line('Praca','MECHANIKA',10,200)]});await S.createEstimate({claimId:c.id,source:'INSURER',items:[line('Praca','MECHANIKA',10,120)]});await S.update({id:c.id,data:{accepted_amount:1476}});await S.addPayment({claimId:c.id,data:{amount:1476,paid_at:M.addDays(reported,20)}})
  const o=await S.overview();assert.deepEqual([o.stats[0].avgDays,o.stats[0].underpaidCount,o.stats[0].rateAvg],[20,1,120]);assert.equal(o.totals.receivable,524);assert.match(await S.exportCsv({type:'CLAIMS'}),/P1;Przyjęta;PZU/)
+})
+test('zysk bez kosztu zakupu nie trafia do sum, średniej marży ani kolumny Zysk w CSV',async()=>{
+ const {S,db}=setup(),pzu=(await S.insurers()).find(i=>i.name==='PZU').id,close=id=>db.prepare("UPDATE insurance_claims SET status='ZAMKNIETA' WHERE id=?").run(id)
+ // zlecenie: część 3000 zł bez kosztu
+ const a=await S.create({data:{order_id:1,insurer_id:pzu,claim_no:'ZLEC'}});db.exec("UPDATE orders SET parts_sale=3000,parts_cost=0 WHERE id=1;INSERT INTO order_items(id,order_id,kind,name,qty,unit_price,unit_cost) VALUES(5,1,'CZESC','Zderzak',1,3000,0)");close(a.id)
+ // kosztorys bez zlecenia: koszt kompletny
+ const b=await S.create({data:{vehicle_id:1,insurer_id:pzu,claim_no:'KOSZT'}});await S.createEstimate({claimId:b.id,source:'WORKSHOP',items:[{...line('Lampa','CZESC',1,1000),unit_cost:600}]});close(b.id)
+ const kompletny=(await S.overview()).rows.find(r=>r.claim_no==='KOSZT').money,csv=async no=>(await S.exportCsv({type:'CLAIMS'})).split(/\r?\n/).find(l=>l.includes(no)).split(';')
+ let o=await S.overview();assert.equal(o.rows.find(r=>r.claim_no==='ZLEC').money.missingCost,1);assert.deepEqual([o.totals.profit,o.totals.profitSkipped,o.stats[0].margin,o.stats[0].marginSkipped],[kompletny.profit,1,kompletny.margin,1])
+ let row=await csv('ZLEC');assert.equal(row[10],'');assert.match(row[12].replace(/[\u00a0\u202f]/g,' '),/1 poz\. bez kosztu zakupu\. Zysk najwyżej 3 ?000,00 zł/);row=await csv('KOSZT');assert.notEqual(row[10],'');assert.equal(row[12].replace(/"/g,'').trim(),'')
+ db.exec('UPDATE order_items SET unit_cost=2000 WHERE id=5;UPDATE orders SET parts_cost=2000 WHERE id=1');o=await S.overview();assert.deepEqual([o.totals.profitSkipped,o.stats[0].marginSkipped],[0,0]);assert.equal((await csv('ZLEC'))[12].replace(/"/g,'').trim(),'')
 })
 test('synchronizacja zamienia klucze lokalne na chmurowe i z powrotem',async()=>{
  const {S,db}=setup(),c=await S.create({data:{order_id:1}});await S.addPayment({claimId:c.id,data:{amount:10}});db.exec("UPDATE payments SET cloud_id='p1'");const row=db.prepare('SELECT * FROM claim_payments').get(),payload=claimsSync.claimPayload(db,'claim_payments',row)
@@ -159,4 +170,11 @@ test('wpłata z innego urządzenia: ostrzeżenie, doksięgowanie jednym zapisem 
  foreign('p2');db.prepare("INSERT INTO payments(order_id,amount,method,cloud_id) VALUES (1,700,'PRZELEW','claim-payment-p2')").run();await S.update({id:c.id,data:{order_id:1}});assert.equal(sum(),1400);assert.equal(db.prepare('SELECT count(*) n FROM claim_payments WHERE payment_id IS NULL').get().n,0)
  // Wpłata dla poszkodowanego nie należy do finansów warsztatu.
  db.prepare("INSERT INTO claim_payments(claim_id,amount,paid_at,payer,payee,created_at) VALUES (?,50,'2026-12-01','INSURER','INJURED','2026-12-01')").run(c.id);assert.equal(await warned(),false);await S.update({id:c.id,data:{order_id:1}});assert.equal(sum(),1400)
+})
+
+test('zastąpiona wersja dokumentu: kolumna dochodzi do istniejącej bazy, a dalszy podpis jest zablokowany',async()=>{
+ const {db,S}=setup();db.exec('ALTER TABLE claim_documents DROP COLUMN superseded_at');migrateSchemaV19(db);assert.ok(db.prepare('PRAGMA table_info(claim_documents)').all().some(c=>c.name==='superseded_at'))
+ const c=await S.create({data:{order_id:1}}),doc=await S.saveDocument({claimId:c.id,data:await S.draftDocument({claimId:c.id,type:'CESJA'})}),strokes=[Array.from({length:12},(_,i)=>[10*i,20+i])]
+ await S.signDocument({id:doc.id,role:'Cedent',name:'Jan',strokes});db.prepare('UPDATE claim_documents SET superseded_at=? WHERE id=?').run('2026-12-24T10:00:00Z',doc.id)
+ await assert.rejects(S.signDocument({id:doc.id,role:'Cesjonariusz',name:'Anna',strokes}),/zastąpiono/)
 })

@@ -82,6 +82,24 @@ function holdSignatureConflict(db,row,remoteUpdated){
  requeueSigned(db,'claim_documents',row,remoteUpdated)
  db.prepare("UPDATE sync_queue SET last_error=? WHERE entity_type='claim_documents' AND row_id=?").run(SIGNATURE_CONFLICT,row.id)
 }
+const signatureConflicts=db=>new Set(db.prepare("SELECT row_id FROM sync_queue WHERE entity_type='claim_documents' AND last_error=?").all(SIGNATURE_CONFLICT).map(q=>q.row_id))
+// Dwie podpisane wersje tego samego dokumentu: żadnej nie wolno zmienić ani skasować, więc zostają osobno,
+// każda z własnymi podpisami i sumą. Użytkownik wskazuje, która obowiązuje; druga dostaje oznaczenie „zastąpiony”.
+function splitSignedVersions(db,local,remote,keep,adopt){
+ const now=Date.now(),at=new Date(now).toISOString(),replaced=mine=>(keep==='LOCAL')===mine?null:at
+ const insert=(table,row)=>{const data={...row,claim_id:local.claim_id,cloud_id:crypto.randomUUID(),updated_at:at},keys=Object.keys(data),id=db.prepare(`INSERT INTO ${table}(${keys.join(',')}) VALUES (${keys.map(()=>'?').join(',')})`).run(...keys.map(k=>data[k])).lastInsertRowid;db.prepare("INSERT INTO sync_queue(entity_type,row_id,cloud_id,operation) VALUES (?,?,?,'UPSERT')").run(table,id,data.cloud_id);return Number(id)}
+ const pick=row=>Object.fromEntries(['type','title','body','status','signatures_json','snapshot_json','content_hash','created_at'].map(k=>[k,row[k]]))
+ const copyId=insert('claim_documents',{...pick(local),superseded_at:replaced(true)})
+ db.prepare("DELETE FROM sync_queue WHERE entity_type='claim_documents' AND row_id=?").run(local.id)
+ db.prepare("UPDATE claim_documents SET content_hash=NULL,signatures_json='[]',status='DRAFT',updated_at='1970-01-01T00:00:00.000Z' WHERE id=?").run(local.id)
+ adopt()
+ const later=new Date(Math.max(now,(Date.parse(remote.updated_at)||0)+1)).toISOString()
+ db.prepare('UPDATE claim_documents SET superseded_at=?,updated_at=?,version=COALESCE(version,1)+1 WHERE id=?').run(replaced(false),later,local.id)
+ db.prepare("INSERT INTO sync_queue(entity_type,row_id,cloud_id,operation) VALUES ('claim_documents',?,?,'UPSERT')").run(local.id,local.cloud_id)
+ const names=json=>JSON.parse(json||'[]').map(s=>`${s.name} (${s.role})`).join(', '),cloud=db.prepare('SELECT signatures_json FROM claim_documents WHERE id=?').get(local.id),[valid,other]=keep==='LOCAL'?[local,cloud]:[cloud,local]
+ insert('claim_events',{event_type:'SIGNATURE',title:`Wybrano obowiązującą wersję: ${local.title}`,details:`Obowiązuje: ${names(valid.signatures_json)}. Zastąpiona, zachowana w aktach: ${names(other.signatures_json)}.`,created_at:at})
+ return keep==='LOCAL'?copyId:local.id
+}
 const isMissingBucket=error=>/bucket not found|"statusCode":\s*"?404"?.*bucket/i.test(String(error?.message||error||''))
-module.exports={BUCKET,LINKS,CLAIM_TABLES,isClaimTable,claimPayload,claimColumns,keptBySignature,requeueSigned,isMissingBucket,preservesSignatures,unionSignatures,adoptSignedDocument,holdSignatureConflict,SIGNATURE_CONFLICT}
+module.exports={BUCKET,LINKS,CLAIM_TABLES,isClaimTable,claimPayload,claimColumns,keptBySignature,requeueSigned,isMissingBucket,preservesSignatures,unionSignatures,adoptSignedDocument,holdSignatureConflict,SIGNATURE_CONFLICT,signatureConflicts,splitSignedVersions}
 

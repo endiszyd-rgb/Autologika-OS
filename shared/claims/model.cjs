@@ -134,7 +134,7 @@ const payableItems=(items,estimate,vatStatus)=>{const factor=payableFactor(estim
 const latestEstimate=(estimates,source)=>estimates.filter(e=>e.source===source).sort((a,b)=>Number(b.revision)-Number(a.revision))[0]||null
 const itemsOf=(items,estimate)=>estimate?items.filter(i=>same(i.estimate_id,estimate.id)):[]
 
-function claimMoney({claim,estimates=[],items=[],payments=[],invoices=[],order=null,vatMode=null}){
+function claimMoney({claim,estimates=[],items=[],payments=[],invoices=[],order=null,orderItems=[],vatMode=null}){
  const ws=latestEstimate(estimates,'WORKSHOP'),ins=latestEstimate(estimates,'INSURER')
  const workshop=ws?estimateTotals(ws,itemsOf(items,ws)):null,insurer=ins?estimateTotals(ins,itemsOf(items,ins)):null
  const split=workshop?vatSplit(workshop,claim.injured_vat):null,insurerInvoices=invoices.filter(i=>i.payer!=='CLIENT')
@@ -156,8 +156,10 @@ function claimMoney({claim,estimates=[],items=[],payments=[],invoices=[],order=n
   else if(workshop&&matches(revenue,workshop.gross)){netRevenue=workshop.net;netRevenueSource='ESTIMATE'}
   else if(vatMode==='EXEMPT'&&!invoiceVat&&!estimateVat){netRevenue=revenue;netRevenueSource='EXEMPT'}
  }
+ // Cena bez kosztu zakupu zawyża zysk. Własnej robocizny to nie dotyczy, bo jej kosztu nie odejmujemy.
+ const costRows=order?orderItems.filter(i=>i.kind!=='ROBOCIZNA'):workshop?itemsOf(items,ws).filter(i=>!isLabor(i)):[],missingCost=costRows.filter(i=>itemTotal(i)>0&&!(Number(i.unit_cost)>0)).length
  const profit=netRevenue==null||cost==null?null:round(netRevenue-cost),balance=claimed==null?null:round(claimed-paid)
- return{workshop,insurer,clientVat:split?.client||0,claimed,claimedSource:insurerInvoices.length?'INVOICES':split?'ESTIMATE':null,accepted,paid,paidClient,cost,costSource:order?'ORDER':workshop?'ESTIMATE':null,revenue,netRevenue,netRevenueSource,profit,margin:profit!=null&&netRevenue?Math.round(profit/netRevenue*1000)/10:null,balance,underpaid:balance!=null&&balance>.01?balance:0,overpaid:balance!=null&&balance<-.01?round(-balance):0,acceptedUnpaid:accepted==null?0:round(Math.max(0,accepted-paid)),disputed:claimed!=null&&accepted!=null?round(Math.max(0,claimed-accepted)):0,financing}
+ return{workshop,insurer,clientVat:split?.client||0,claimed,claimedSource:insurerInvoices.length?'INVOICES':split?'ESTIMATE':null,accepted,paid,paidClient,cost,missingCost,costSource:order?'ORDER':workshop?'ESTIMATE':null,revenue,netRevenue,netRevenueSource,profit,margin:profit!=null&&netRevenue?Math.round(profit/netRevenue*1000)/10:null,balance,underpaid:balance!=null&&balance>.01?balance:0,overpaid:balance!=null&&balance<-.01?round(-balance):0,acceptedUnpaid:accepted==null?0:round(Math.max(0,accepted-paid)),disputed:claimed!=null&&accepted!=null?round(Math.max(0,claimed-accepted)):0,financing}
 }
 
 const nameKey=value=>text(value).toLocaleLowerCase('pl').replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
@@ -173,13 +175,14 @@ function compareEstimates(baseItems=[],otherItems=[]){
  return{rows,diff:sum(rows,r=>r.diff),changed:rows.filter(r=>Math.abs(r.diff)>.01||r.kind!=='BOTH')}
 }
 
-const DEFAULT_SETTINGS={vatMode:'EXEMPT',vatRate:23,markup:0,rates:{},paymentDays:14,company:{name:'AutoLogika',address:'',nip:'',phone:'',email:'',account:'',place:''},templates:{},reviewed:{}}
+const DEFAULT_SETTINGS={vatMode:'EXEMPT',vatRate:23,markup:0,rates:{},paymentDays:14,interestRates:[],company:{name:'AutoLogika',address:'',nip:'',phone:'',email:'',account:'',place:''},templates:{},reviewed:{}}
 function normalizeSettings(value){
  let raw=value;if(typeof raw==='string')try{raw=JSON.parse(raw)}catch{raw={}}
  raw=raw&&typeof raw==='object'?raw:{}
  const rates={};for(const key of Object.keys(LABOR_CATEGORIES)){const n=parseAmount(raw.rates?.[key]);if(n>0&&n<=10000)rates[key]=round(n)}
  const vatRate=parseAmount(raw.vatRate),markup=parseAmount(raw.markup),days=parseAmount(raw.paymentDays),company={};for(const key of Object.keys(DEFAULT_SETTINGS.company))company[key]=text(raw.company?.[key]??DEFAULT_SETTINGS.company[key]).slice(0,300)
- return{vatMode:raw.vatMode==='ACTIVE'?'ACTIVE':'EXEMPT',vatRate:vatRate!==null&&vatRate>=0&&vatRate<=100?vatRate:23,markup:markup!==null&&markup>=0&&markup<=500?markup:0,rates,paymentDays:Number.isInteger(days)&&days>=0&&days<=365?days:14,company,templates:raw.templates&&typeof raw.templates==='object'?raw.templates:{},reviewed:raw.reviewed&&typeof raw.reviewed==='object'?raw.reviewed:{}}
+ const interestRates=[...new Map((Array.isArray(raw.interestRates)?raw.interestRates:[]).map(r=>[r?.from,{from:r?.from,rate:parseAmount(r?.rate)}]).filter(([from,r])=>isDay(from)&&r.rate>=0&&r.rate<=100&&r.rate!==null)).values()].sort((a,b)=>a.from<b.from?-1:1)
+ return{interestRates,vatMode:raw.vatMode==='ACTIVE'?'ACTIVE':'EXEMPT',vatRate:vatRate!==null&&vatRate>=0&&vatRate<=100?vatRate:23,markup:markup!==null&&markup>=0&&markup<=500?markup:0,rates,paymentDays:Number.isInteger(days)&&days>=0&&days<=365?days:14,company,templates:raw.templates&&typeof raw.templates==='object'?raw.templates:{},reviewed:raw.reviewed&&typeof raw.reviewed==='object'?raw.reviewed:{}}
 }
 const workshopVatRate=settings=>settings.vatMode==='ACTIVE'?settings.vatRate:0
 // Stawka RBG: kategoria → ogólna stawka z Cennika. Bez stawki zwraca null, nigdy wartości „typowej”.

@@ -2,6 +2,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto')
 const {createClaimsService}=require('../shared/claims/service.cjs')
 const {CLAIM_TABLES}=require('./claims-schema.cjs')
+const {signatureConflicts}=require('./claims-sync.cjs')
 const {ORDER_TOTAL_SQL,ORDER_COST_SQL}=require('./order-financials.cjs')
 const {unverifiedClaims}=require('../shared/claims/assistant.cjs')
 const {extractDocument}=require('../shared/claims/extract.cjs')
@@ -41,7 +42,7 @@ function createSqliteStore(db,{onOrderChange=()=>{},unlink=()=>{}}={}){
    return ids.map((id,i)=>get(ops[i].entity,id))
   },
   order:async id=>db.prepare(`SELECT o.id,o.title,o.status,o.vehicle_id,o.archived_at,v.plate,v.make,v.model,v.customer_id,ROUND(${ORDER_TOTAL_SQL},2) total,ROUND(${ORDER_COST_SQL},2) cost,ROUND(COALESCE((SELECT SUM(amount) FROM payments WHERE order_id=o.id),0),2) paid FROM orders o JOIN vehicles v ON v.id=o.vehicle_id WHERE o.id=?`).get(id)||null,
-  orderItems:async id=>db.prepare('SELECT id,kind,name,part_no,qty,unit_price FROM order_items WHERE order_id=?').all(id),
+  orderItems:async id=>db.prepare('SELECT id,kind,name,part_no,qty,unit_price,unit_cost FROM order_items WHERE order_id=?').all(id),
   vehicle:async id=>db.prepare('SELECT * FROM vehicles WHERE id=?').get(id)||null,
   customer:async id=>db.prepare('SELECT * FROM customers WHERE id=?').get(id)||null,
   setting:async key=>db.prepare('SELECT value FROM app_settings WHERE setting_key=? AND deleted_at IS NULL').get(key)?.value||null,
@@ -57,7 +58,11 @@ function registerClaims({app,BrowserWindow,dialog,shell,nativeImage,getDb,cloudS
  const S=()=>{const db=getDb();if(!service||db!==serviceDb){serviceDb=db;service=createClaimsService(createSqliteStore(db,{onOrderChange:id=>syncCloseout(id),unlink:file=>{try{if(path.resolve(file).startsWith(root()+path.sep))fs.unlinkSync(file)}catch{}}}))}return service}
  const localFile=id=>cloudSync.ensureClaimFileLocal(id)
  const imageData=async(id,width,expectedSha)=>{const file=await localFile(id),bytes=expectedSha?fs.readFileSync(file):null;if(expectedSha&&crypto.createHash('sha256').update(bytes).digest('hex')!==expectedSha)throw new Error('Suma kontrolna zdjęcia jest niezgodna.');const image=bytes?nativeImage.createFromBuffer(bytes):nativeImage.createFromPath(file);if(image.isEmpty())return null;const {width:w}=image.getSize();return `data:image/jpeg;base64,${(w>width?image.resize({width,quality:'good'}):image).toJPEG(82).toString('base64')}`}
+ const conflictIds=()=>signatureConflicts(getDb())
  const native={
+  async get(payload){const detail=await S().get(payload),held=conflictIds();return held.size?{...detail,documents:detail.documents.map(d=>held.has(d.id)?{...d,conflict:true}:d)}:detail},
+  async signatureVersions({id}){const {local,incoming,conflict}=await cloudSync.claimSignatureVersions(id),show=row=>({body:row.body,title:row.title,signatures:JSON.parse(row.signatures_json||'[]')});return{conflict,sameBody:!!incoming&&local.body===incoming.body,local:show(local),cloud:incoming?show(incoming):null}},
+  async resolveSignature({id,keep}){const chosen=await cloudSync.resolveClaimSignature({id,keep});cloudSync.syncNow().catch(()=>{});return chosen},
   async addFile({claimId,stage,damageId=null,name,bytes}){
    const buffer=Buffer.from(bytes||[]);if(!buffer.length)throw new Error('Plik jest pusty.');if(buffer.length>MAX_FILE)throw new Error('Plik jest większy niż 25 MB.')
    const mime=sniff(buffer);if(!mime)throw new Error('Dodaj zdjęcie (JPG, PNG, WEBP, HEIC) albo PDF.')
@@ -93,7 +98,9 @@ function registerClaims({app,BrowserWindow,dialog,shell,nativeImage,getDb,cloudS
   async extract({text}){return extractDocument(text,{insurers:await S().insurers()})}
  }
  const call=async({method,payload}={})=>{const target=Object.hasOwn(native,method)?native:S();if(typeof method!=='string'||!Object.hasOwn(target,method)||method==='renderDocument'||method==='registerFile')throw new Error('Nieznana operacja szkód.');return target[method](payload||{})}
- return{call,attention:()=>S().attention()}
+ // Konflikt podpisów widać w „Do uwagi”, a nie tylko w stanie synchronizacji.
+ const attention=async()=>{const out=await S().attention(),db=getDb();for(const id of conflictIds()){const d=db.prepare('SELECT d.title,d.updated_at,c.id claim_id,c.order_id,c.plate,c.vehicle_label,c.injured_name,c.claim_no FROM claim_documents d JOIN insurance_claims c ON c.id=d.claim_id WHERE d.id=? AND d.deleted_at IS NULL').get(id);if(d)out.push({kind:'CLAIM',claim_id:d.claim_id,order_id:d.order_id||null,plate:d.plate,make:d.vehicle_label,model:'',customer:d.injured_name,title:`Szkoda ${d.claim_no||'bez numeru'}`,text:`Dwie podpisane wersje dokumentu „${d.title}”. Wybierz obowiązującą`,severity:'HIGH',created_at:d.updated_at})}return out}
+ return{call,attention}
 }
 module.exports={createSqliteStore,registerClaims}
 
