@@ -3716,7 +3716,7 @@
       "title": "PC nie widzi do 24 h zmian wysłanych z opóźnieniem przez inne urządzenie",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "TODO",
       "priority": "P1",
       "predecessor": "BUG-CLM-ORDER-RACE",
       "branch": "fix/sync-late-arrival",
@@ -3735,22 +3735,7 @@
       "acceptance": "Symulacja ze zwykłą synchronizacją bez rozjazdów; test czerwony przed zmianą; baza bez kolumny działa jak dotąd; bez produkcyjnego Supabase i bez merge."
     }
   },
-  "claims": {
-    "BUG-SYNC-LATE-ARRIVAL": {
-      "agent": "Claude",
-      "branch": "fix/sync-late-arrival",
-      "paths": [
-        "electron/cloud-sync.cjs",
-        "supabase/migrations/20261225_sync_received_at.sql",
-        "cloud_schema_supabase.sql",
-        "tests/cloud-sync.test.cjs",
-        "tests/fixtures/claims-devices.mjs",
-        "tests/claims-devices.test.mjs",
-        "tests/sync-received-at.test.mjs"
-      ],
-      "expires": "2026-12-25T00:30:17.651Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7894,6 +7879,13 @@
       "agent": "Claude",
       "id": "BUG-SYNC-LATE-ARRIVAL",
       "detail": ""
+    },
+    {
+      "at": "2026-12-25T00:00:32.402Z",
+      "action": "release",
+      "agent": "Claude",
+      "id": "BUG-SYNC-LATE-ARRIVAL",
+      "detail": "Poszerzenie zakresu plików"
     }
   ]
 }
