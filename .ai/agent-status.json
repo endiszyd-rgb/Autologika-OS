@@ -3947,7 +3947,7 @@
       "title": "Aktualizacja istniejącej SQLite v19 pomija superseded_at",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": "RV-CLM-01",
       "priority": "P1",
       "branch": "feature/insurance-claims",
@@ -4033,6 +4033,18 @@
         "tests/claims-pwa.test.mjs"
       ],
       "expires": "2026-12-25T11:59:40.871Z"
+    },
+    "BUG-CLM-V19-UPGRADE": {
+      "agent": "Claude",
+      "branch": "feature/insurance-claims",
+      "paths": [
+        "electron/db.cjs",
+        "electron/claims-schema.cjs",
+        "tests/claims-upgrade.test.cjs",
+        "scripts/ui-preview.cjs",
+        "scripts/claims-upgrade-smoke.cjs"
+      ],
+      "expires": "2026-12-25T12:01:53.909Z"
     }
   },
   "history": [
@@ -8500,6 +8512,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-PROFIT-EXPORT",
       "detail": "fix/claims-missing-cost shared/claims/service.cjs src/claims/ClaimsPage.jsx tests/claims-service.test.cjs tests/claims-pwa.test.mjs"
+    },
+    {
+      "at": "2026-12-25T11:31:53.909Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-CLM-V19-UPGRADE",
+      "detail": "feature/insurance-claims electron/db.cjs electron/claims-schema.cjs tests/claims-upgrade.test.cjs scripts/ui-preview.cjs scripts/claims-upgrade-smoke.cjs"
     }
   ]
 }
