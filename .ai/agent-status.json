@@ -3781,6 +3781,43 @@
       ],
       "scope": "deletionImpactLines dla zlecenia, pojazdu i klienta, także zlecenia zamknięte.",
       "acceptance": "Wynik recenzji z dowodami; bez merge."
+    },
+    "CLM-05": {
+      "title": "Szkody: ekrany PC i PWA sprawdzane w CI przy każdym PR",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "CLM-01",
+      "branch": "ci/claims-smokes",
+      "pr": null,
+      "depends": [],
+      "paths": [
+        ".github/workflows/pr-checks.yml",
+        "scripts/claims-pwa-smoke.cjs",
+        "scripts/claims-ui-smoke.cjs"
+      ],
+      "scope": "Część CI wydzielona z CLM-02, niezależna od próbek kosztorysów. claims-ui-smoke oraz claims-pwa-smoke (iOS i Android) jako osobne zadanie w pr-checks.yml.",
+      "acceptance": "Zadanie zielone w CI i czerwone po celowym zepsuciu ekranu; zrzuty zapisane jako artefakt."
+    },
+    "CLM-06": {
+      "title": "Szkody: odsetki za opóźnienie wypłaty",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "CLM-01",
+      "branch": "feature/claims-interest",
+      "pr": null,
+      "depends": [],
+      "paths": [
+        "shared/claims",
+        "src/claims",
+        "tests/claims-interest.test.mjs",
+        "docs/SZKODY_KOMUNIKACYJNE.md"
+      ],
+      "scope": "Wyliczenie odsetek ustawowych za opóźnienie od niedopłaty z uwzględnieniem dat wpłat i zmian stawki. Stawki z oficjalnego źródła i edytowalne w ustawieniach. Wynik jako informacja i pole do pisma; podstawę prawną potwierdza prawnik.",
+      "acceptance": "Testy kwot z ręcznym wyliczeniem, zmiana stawki w trakcie, wpłata częściowa, brak stawki dla okresu = brak wyniku, a nie zgadywanie."
     }
   },
   "claims": {},
@@ -8039,6 +8076,20 @@
       "agent": "Claude",
       "id": "UI-47",
       "detail": "PR #104, następca RV-59"
+    },
+    {
+      "at": "2026-12-25T05:54:09.995Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "CLM-05",
+      "detail": "Wydzielone z CLM-02"
+    },
+    {
+      "at": "2026-12-25T05:54:09.995Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "CLM-06",
+      "detail": "Rozwinięcie modułu"
     }
   ]
 }
