@@ -2822,7 +2822,7 @@
       "title": "Okno usuwania zlecenia/pojazdu/klienta: pokazać zwrot części na stan i płatności z podglądu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P3",
       "predecessor": "BUG-19",
       "branch": null,
@@ -3783,18 +3783,7 @@
       "acceptance": "Wynik recenzji z dowodami; bez merge."
     }
   },
-  "claims": {
-    "UI-47": {
-      "agent": "Claude",
-      "branch": "ui/delete-impact-stock-payments",
-      "paths": [
-        "src/main.jsx",
-        "src/deletion-impact.mjs",
-        "tests/deletion-impact.test.mjs"
-      ],
-      "expires": "2026-12-25T00:54:12.109Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8043,6 +8032,13 @@
       "agent": "Claude",
       "id": "REL-ALL-20261223",
       "detail": "Próbne scalenie #98+#101+#102+#103: jeden konflikt w main.jsx (opis w #103), npm test 324+597, szkody i scenariusze UI zielone. Kandydat #100 trzeba przebudować. Migracje przed wydaniem, po kopii bazy: 20261222, potem 20261225."
+    },
+    {
+      "at": "2026-12-25T00:26:55.693Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "UI-47",
+      "detail": "PR #104, następca RV-59"
     }
   ]
 }
