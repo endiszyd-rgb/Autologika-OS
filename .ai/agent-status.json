@@ -4041,7 +4041,7 @@
         ".github",
         "docs"
       ],
-      "expires": "2026-12-25T17:37:26.548Z"
+      "expires": "2026-12-25T17:39:51.306Z"
     }
   },
   "history": [
@@ -8572,6 +8572,13 @@
       "agent": "Claude",
       "id": "REL-ALL-20261225",
       "detail": "release/candidate-1.1.27 package.json CHANGELOG.md electron src shared supabase tests scripts .github docs"
+    },
+    {
+      "at": "2026-12-25T17:09:51.306Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "REL-ALL-20261225",
+      "detail": ""
     }
   ]
 }
