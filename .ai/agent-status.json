@@ -2820,9 +2820,9 @@
     },
     "UI-47": {
       "title": "Okno usuwania zlecenia/pojazdu/klienta: pokazać zwrot części na stan i płatności z podglądu",
-      "owner": "Codex",
-      "backup": "Claude",
-      "status": "TODO",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "IN_PROGRESS",
       "priority": "P3",
       "predecessor": "BUG-19",
       "branch": null,
@@ -3767,7 +3767,18 @@
       "acceptance": "Wynik recenzji z dowodami; bez merge."
     }
   },
-  "claims": {},
+  "claims": {
+    "UI-47": {
+      "agent": "Claude",
+      "branch": "ui/delete-impact-stock-payments",
+      "paths": [
+        "src/main.jsx",
+        "src/deletion-impact.mjs",
+        "tests/deletion-impact.test.mjs"
+      ],
+      "expires": "2026-12-25T00:54:12.109Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7988,6 +7999,20 @@
       "agent": "Claude",
       "id": "BUG-03",
       "detail": "PR #103, następca RV-58"
+    },
+    {
+      "at": "2026-12-25T00:24:12.109Z",
+      "action": "reassign",
+      "agent": "Claude",
+      "id": "UI-47",
+      "detail": "Previous owner: Codex"
+    },
+    {
+      "at": "2026-12-25T00:24:12.109Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "UI-47",
+      "detail": "ui/delete-impact-stock-payments src/main.jsx src/deletion-impact.mjs tests/deletion-impact.test.mjs"
     }
   ]
 }
