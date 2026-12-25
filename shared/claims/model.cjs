@@ -134,7 +134,7 @@ const payableItems=(items,estimate,vatStatus)=>{const factor=payableFactor(estim
 const latestEstimate=(estimates,source)=>estimates.filter(e=>e.source===source).sort((a,b)=>Number(b.revision)-Number(a.revision))[0]||null
 const itemsOf=(items,estimate)=>estimate?items.filter(i=>same(i.estimate_id,estimate.id)):[]
 
-function claimMoney({claim,estimates=[],items=[],payments=[],invoices=[],order=null,vatMode=null}){
+function claimMoney({claim,estimates=[],items=[],payments=[],invoices=[],order=null,orderItems=[],vatMode=null}){
  const ws=latestEstimate(estimates,'WORKSHOP'),ins=latestEstimate(estimates,'INSURER')
  const workshop=ws?estimateTotals(ws,itemsOf(items,ws)):null,insurer=ins?estimateTotals(ins,itemsOf(items,ins)):null
  const split=workshop?vatSplit(workshop,claim.injured_vat):null,insurerInvoices=invoices.filter(i=>i.payer!=='CLIENT')
@@ -156,8 +156,10 @@ function claimMoney({claim,estimates=[],items=[],payments=[],invoices=[],order=n
   else if(workshop&&matches(revenue,workshop.gross)){netRevenue=workshop.net;netRevenueSource='ESTIMATE'}
   else if(vatMode==='EXEMPT'&&!invoiceVat&&!estimateVat){netRevenue=revenue;netRevenueSource='EXEMPT'}
  }
+ // Cena bez kosztu zakupu zawyża zysk. Własnej robocizny to nie dotyczy, bo jej kosztu nie odejmujemy.
+ const costRows=order?orderItems.filter(i=>i.kind!=='ROBOCIZNA'):workshop?itemsOf(items,ws).filter(i=>!isLabor(i)):[],missingCost=costRows.filter(i=>itemTotal(i)>0&&!(Number(i.unit_cost)>0)).length
  const profit=netRevenue==null||cost==null?null:round(netRevenue-cost),balance=claimed==null?null:round(claimed-paid)
- return{workshop,insurer,clientVat:split?.client||0,claimed,claimedSource:insurerInvoices.length?'INVOICES':split?'ESTIMATE':null,accepted,paid,paidClient,cost,costSource:order?'ORDER':workshop?'ESTIMATE':null,revenue,netRevenue,netRevenueSource,profit,margin:profit!=null&&netRevenue?Math.round(profit/netRevenue*1000)/10:null,balance,underpaid:balance!=null&&balance>.01?balance:0,overpaid:balance!=null&&balance<-.01?round(-balance):0,acceptedUnpaid:accepted==null?0:round(Math.max(0,accepted-paid)),disputed:claimed!=null&&accepted!=null?round(Math.max(0,claimed-accepted)):0,financing}
+ return{workshop,insurer,clientVat:split?.client||0,claimed,claimedSource:insurerInvoices.length?'INVOICES':split?'ESTIMATE':null,accepted,paid,paidClient,cost,missingCost,costSource:order?'ORDER':workshop?'ESTIMATE':null,revenue,netRevenue,netRevenueSource,profit,margin:profit!=null&&netRevenue?Math.round(profit/netRevenue*1000)/10:null,balance,underpaid:balance!=null&&balance>.01?balance:0,overpaid:balance!=null&&balance<-.01?round(-balance):0,acceptedUnpaid:accepted==null?0:round(Math.max(0,accepted-paid)),disputed:claimed!=null&&accepted!=null?round(Math.max(0,claimed-accepted)):0,financing}
 }
 
 const nameKey=value=>text(value).toLocaleLowerCase('pl').replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()

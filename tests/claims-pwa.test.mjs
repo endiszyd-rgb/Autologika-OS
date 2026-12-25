@@ -84,3 +84,11 @@ test('PWA: nowszy zapis z komputera zastępuje kopię w telefonie mimo niższego
  answer('Z komputera',at(60000));cloud.localChanges.clear();await cloud.sync(true);assert.equal((await cloud.get('orders',order.id)).title,'Z komputera')
  answer('Stara odpowiedź',at(1000));await cloud.sync(true);assert.equal((await cloud.get('orders',order.id)).title,'Z komputera')
 })
+
+test('PWA: eksport oznacza zysk bez kosztu zakupu, dla kosztorysu i zlecenia',async()=>{
+ const cloud=await PwaCloudClient(),order=await cloud.seed(),shared=[],{api}=createPwaClaims(cloud,{getOrder:async id=>({...await cloud.get('orders',id),total:3000,cost:0}),shareFile:async f=>shared.push(f)})
+ const a=await api.create({data:{order_id:order.id,claim_no:'ZLEC-PWA'}});await cloud.upsert('order_items',{order_id:order.id,kind:'CZESC',name:'Zderzak',qty:1,unit_price:3000,unit_cost:0})
+ const b=await api.create({data:{vehicle_id:order.vehicle_id,claim_no:'KOSZT-PWA'}});await api.createEstimate({claimId:b.id,source:'WORKSHOP',items:[{name:'Lampa',category:'CZESC',qty:1,unit_price:500}]})
+ const {rows}=await api.overview();for(const id of [a.id,b.id])assert.equal(rows.find(r=>r.id===id).money.missingCost,1)
+ await api.exportCsv({type:'CLAIMS'});const lines=(await shared[0].text()).split(/\r?\n/);for(const no of ['ZLEC-PWA','KOSZT-PWA']){const row=lines.find(l=>l.includes(no)).split(';');assert.equal(row[10],'');assert.match(row[12],/bez kosztu zakupu/)}
+})
