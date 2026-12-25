@@ -289,7 +289,7 @@
     },
     "BUG-02": {
       "title": "Oś czasu zlecenia (main.jsx): czas z bazy przez src/db-time.mjs + niezależna weryfikacja #40",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "owner": "Claude",
       "backup": "Codex",
       "priority": "P1",
@@ -3767,20 +3767,7 @@
       "acceptance": "Wynik recenzji z dowodami; bez merge."
     }
   },
-  "claims": {
-    "BUG-02": {
-      "agent": "Claude",
-      "branch": "fix/order-timeline-local-time",
-      "paths": [
-        "src/main.jsx",
-        "electron/main.cjs",
-        "src/platform/pwa-api.js",
-        "src/order-timeline.mjs",
-        "tests/order-timeline.test.mjs"
-      ],
-      "expires": "2026-12-25T00:38:34.154Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7973,6 +7960,13 @@
       "agent": "Claude",
       "id": "RV-58",
       "detail": "Recenzja PR #103"
+    },
+    {
+      "at": "2026-12-25T00:12:14.182Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-02",
+      "detail": "PR #103, następca RV-58"
     }
   ]
 }
