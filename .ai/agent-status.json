@@ -4090,7 +4090,7 @@
         "docs/qa/database-update-safety.md",
         "CHANGELOG.md"
       ],
-      "expires": "2026-12-25T19:38:09.552Z"
+      "expires": "2026-12-25T19:46:33.800Z"
     },
     "RV-REL-ALL-20261225": {
       "agent": "Codex",
@@ -4098,7 +4098,7 @@
       "paths": [
         "docs/qa/candidate-1.1.27-review.md"
       ],
-      "expires": "2026-12-25T19:38:09.553Z"
+      "expires": "2026-12-25T19:46:33.800Z"
     }
   },
   "history": [
@@ -8664,6 +8664,20 @@
       "agent": "Codex",
       "id": "DB-UPDATE-SAFETY-20261225",
       "detail": "User-requested DB update safety; no production writes or release"
+    },
+    {
+      "at": "2026-12-25T19:16:33.800Z",
+      "action": "renew",
+      "agent": "Codex",
+      "id": "DB-UPDATE-SAFETY-20261225",
+      "detail": "Native SQLite repro confirmed WAL lost committed row in old backup and partial schema commit on failure; 17 targeted tests passed. Candidate dependencies refreshed before full suite."
+    },
+    {
+      "at": "2026-12-25T19:16:33.800Z",
+      "action": "renew",
+      "agent": "Codex",
+      "id": "RV-REL-ALL-20261225",
+      "detail": "Native SQLite repro confirmed WAL lost committed row in old backup and partial schema commit on failure; 17 targeted tests passed. Candidate dependencies refreshed before full suite."
     }
   ]
 }
