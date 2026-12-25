@@ -448,7 +448,7 @@
       "title": "Nagłówek Centrum zlecenia (main.jsx): nadpłata pokazywana jako \"rozliczone\"",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": "UI-15",
       "scope": "src/main.jsx order header money block: balanceTotal>0.01?do zapłaty:rozliczone - overpayment (payments > total) shown as rozliczone. Use balanceSummary() from order-hub-model.mjs (PR #43) to show Nadpłata X zł. Evidence: UI-15 Electron check, order 600 zł + payment 5000 zł -> header 600 zł rozliczone.",
@@ -3767,18 +3767,7 @@
       "acceptance": "Wynik recenzji z dowodami; bez merge."
     }
   },
-  "claims": {
-    "BUG-03": {
-      "agent": "Claude",
-      "branch": "fix/order-timeline-local-time",
-      "paths": [
-        "src/main.jsx",
-        "src/order-hub-model.mjs",
-        "tests/order-hub-model.test.mjs"
-      ],
-      "expires": "2026-12-25T00:42:16.363Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -7992,6 +7981,13 @@
       "agent": "Claude",
       "id": "BUG-03",
       "detail": "fix/order-timeline-local-time src/main.jsx src/order-hub-model.mjs tests/order-hub-model.test.mjs"
+    },
+    {
+      "at": "2026-12-25T00:12:18.655Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-03",
+      "detail": "PR #103, następca RV-58"
     }
   ]
 }
