@@ -8222,6 +8222,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-MISSING-COST",
       "detail": "PR #107, npm test 324+589. Następca RV-62"
+    },
+    {
+      "at": "2026-12-25T06:15:04.364Z",
+      "action": "note",
+      "agent": "Claude",
+      "id": "REL-ALL-20261223",
+      "detail": "Próbne scalenie #98, #101-#107: npm test 324+607, build i obieg szkód zielone. Kolejność: #98, #105, #106, #107 (jeden na drugim), #102 na #98; konflikt #98/#103 opisany w #103."
     }
   ]
 }
