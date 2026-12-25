@@ -14,7 +14,7 @@ import {createPwaClaims} from '../../src/platform/pwa-claims.mjs'
 const W='00000000-0000-4000-8000-000000000001'
 const testSrc=file('tests/claims-sql.test.mjs'),SCHEMA=eval(testSrc.match(/const SCHEMA=(`[\s\S]*?`)\r?\n/)[1])
 const MIG=file('supabase/migrations/20261222_insurance_claims.sql').replaceAll('clock_timestamp()','public.sim_clock()')
-const RECEIVED=file('supabase/migrations/20261225_sync_received_at.sql').replaceAll('clock_timestamp()','public.sim_clock()')
+const RECEIVED=file('supabase/migrations/20261225_sync_received_at.sql')
 const ORDER=['payments',...CS.CLAIM_TABLES]
 const trig=eval('('+file('electron/claims-schema.cjs').match(/function syncTriggers[\s\S]*?\n}/)[0]+')')
 async function cloud(receivedAt){
@@ -24,7 +24,7 @@ async function cloud(receivedAt){
  const run=async(path,{method='GET',body}={})=>{
   await pg.exec('reset role');await pg.query('update sim_time set t=$1',[new RealDate(clock).toISOString()]);await pg.exec('set role authenticated')
   const q=new URLSearchParams(path.split('?')[1]),where=['workshop_id=$1'],args=[W]
-  if(path.endsWith('/rpc/sync_clock')){if(!receivedAt)throw new Error('PGRST202 Could not find the function public.sync_clock without parameters in the schema cache');return(await pg.query('select public.sync_clock() t')).rows[0].t.toISOString()}
+  if(path.endsWith('/rpc/sync_cursor')){if(!receivedAt)throw new Error('PGRST202 Could not find the function public.sync_cursor without parameters in the schema cache');return Number((await pg.query('select public.sync_cursor() t')).rows[0].t)}
   if(path.startsWith('/storage/'))throw new Error('Pliki mają osobną drogę')
   for(const [k,v] of q){if(['select','order','limit','offset','workshop_id','on_conflict'].includes(k))continue;if(v.startsWith('eq.')){args.push(v.slice(3));where.push(`${k}=$${args.length}`)}else if(v.startsWith('in.(')){args.push(v.slice(4,-1).split(','));where.push(`${k}=any($${args.length})`)}else if(v==='is.null')where.push(`${k} is null`);else if(v.startsWith('gte.')){args.push(v.slice(4));where.push(`${k}>=$${args.length}`)}else if(v.startsWith('gt.')){args.push(v.slice(3));where.push(`${k}>$${args.length}`)}else if(k==='deleted_at'&&v.startsWith('lt.')){args.push(v.slice(3));where.push(`deleted_at<$${args.length}`)}else if(v!=='not.is.null')throw new Error('Nieznany filtr '+k)}
   if(method==='GET'){const r=(await pg.query(`select id,entity_type,cloud_id,payload,updated_at,deleted_at,version,device_id from sync_records where ${where.join(' and ')} order by ${q.get('order')==='id.asc'?'id':'updated_at,entity_type,cloud_id'}`,args)).rows;return r.map(x=>({...x,updated_at:x.updated_at.toISOString(),deleted_at:x.deleted_at?.toISOString()||null,version:Number(x.version)}))}
@@ -54,7 +54,7 @@ function pc(name,server){
   // jak w aplikacji: wstawienie z cloud_id nadanym przez usługę też dostaje datę
   db.exec(`CREATE TRIGGER sim_${t}_stamp AFTER INSERT ON ${t} WHEN NEW.updated_at IS NULL AND NEW.cloud_id IS NOT NULL BEGIN UPDATE ${t} SET updated_at=simnow() WHERE id=NEW.id; END`)}
  db.exec("DELETE FROM sync_queue");db.transaction=fn=>()=>{db.exec('BEGIN');try{const r=fn();db.exec('COMMIT');return r}catch(e){db.exec('ROLLBACK');throw e}}
- const S=createClaimsService(createSqliteStore(db),{now:()=>new Date().toISOString()}),conf={url:'https://x.supabase.co',key:'k',accessToken:'t',workshopId:W,deviceId:name,lastSync:'',syncCursorVersion:0,lastReceivedAt:'',lastFullSyncAt:''}
+ const S=createClaimsService(createSqliteStore(db),{now:()=>new Date().toISOString()}),conf={url:'https://x.supabase.co',key:'k',accessToken:'t',workshopId:W,deviceId:name,lastSync:'',syncCursorVersion:0,receiveCursor:0,lastFullSyncAt:''}
  const sync=async(full=false)=>{
   globalThis.fetch=async(url,o={})=>{try{const at=url.split('/claim-files/')[1];if(at&&o.method==='POST'){await server.putFile(decodeURIComponent(at),o.body);return new Response('{}')}if(at)return server.bytes.has(decodeURIComponent(at))?new Response(server.bytes.get(decodeURIComponent(at))):new Response('not found',{status:404});const r=await server.rest(url.replace(conf.url,''),o);return r===null?new Response(null,{status:204}):new Response(JSON.stringify(r))}catch(e){return new Response(JSON.stringify({message:e.message}),{status:400})}}
   let err=null,conf2=0;try{conf2=(await T.pushQueue(conf,db)).conflicts}catch(e){err=e}
@@ -76,7 +76,7 @@ async function pwa(name,server){
 }
 export async function trial(seed,{steps=26,sameRole=false,photos=false,receivedAt=true,fullAtEnd=!receivedAt}={}){
  let s=seed*2654435761>>>0;const rnd=n=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s%n}
- clock=RealDate.parse('2026-12-10T08:00:00.000Z');T.resetSyncClock();const server=await cloud(receivedAt);server.dir=fs.mkdtempSync(path.join(os.tmpdir(),'claims-sim-'));const tick=(n=1)=>{clock+=(1+rnd(90))*1000*n}
+ clock=RealDate.parse('2026-12-10T08:00:00.000Z');T.resetReceiveCursor();const server=await cloud(receivedAt);server.dir=fs.mkdtempSync(path.join(os.tmpdir(),'claims-sim-'));const tick=(n=1)=>{clock+=(1+rnd(90))*1000*n}
  await server.rest('/rest/v1/sync_records',{method:'POST',body:JSON.stringify([['customers','cu1',{name:'Jan'}],['vehicles','v1',{customer_cloud_id:'cu1',plate:'WE 1',make:'VW',model:'Golf'}],['orders','o1',{vehicle_cloud_id:'v1',title:'A',status:'NAPRAWA'}],['orders','o2',{vehicle_cloud_id:'v1',title:'B',status:'NAPRAWA'}],['insurance_claims','c1',{kind:'OC',status:'NAPRAWA',claim_no:'T/1',vehicle_cloud_id:'v1',customer_cloud_id:'cu1',settlement_method:'BEZGOTOWKOWA',injured_vat:'FULL',deadline_basis:'STANDARD',finding_decisions_json:'{}'}],['claim_documents','d1',{claim_cloud_id:'c1',type:'CESJA',title:'Cesja',body:'Treść 0',status:'DRAFT',signatures_json:'[]'}],...(photos?[1,2,3,4,5].map(n=>['claim_documents','r'+n,{claim_cloud_id:'c1',type:'RAPORT',title:'Raport '+n,body:'Raport',status:'DRAFT',signatures_json:'[]'}]):[])].map(([e,i,p])=>({workshop_id:W,entity_type:e,cloud_id:i,payload:p,updated_at:new Date().toISOString(),deleted_at:null,version:1,device_id:'seed'})))})
  tick();const D=[pc('A',server),pc('B',server),await pwa('P',server)],made=[],trace=[],bad=[];for(const d of D){const e=await d.sync(true);if(e)bad.push('start '+e.message)}
  const strokes=[Array.from({length:12},(_,i)=>[10*i,20+i])]

@@ -131,15 +131,31 @@ for(let i=0;i<8;i++){
 }
 console.log('PASS: concurrent claim links and payments settle in one order')
 
-// Kursor chwili przyjęcia przez prawdziwy PostgREST, tak jak czyta go komputer.
+// Kursor numeru transakcji przez prawdziwy PostgREST, tak jak czyta go komputer.
 const {_testing:sync}=createRequire(import.meta.url)('../electron/cloud-sync.cjs')
-const clock=async()=>(await ok(await req('/rest/v1/rpc/sync_clock',{method:'POST',token:a.token,json:{}}),'database clock')).json()
-const missing=await req('/rest/v1/rpc/sync_clock_missing',{method:'POST',token:a.token,json:{}})
-assert.ok(sync.isMissingSyncClock(new Error(`Cloud ${missing.status}: ${await missing.text()}`)),'missing migration is recognised from the real error')
-await denied(await req('/rest/v1/rpc/sync_clock',{method:'POST',json:{}}),'anonymous database clock')
-const since=new Date(await clock()).toISOString(),late=`late-${run}`
+const cursor=async()=>(await ok(await req('/rest/v1/rpc/sync_cursor',{method:'POST',token:a.token,json:{}}),'database cursor')).json()
+const missing=await req('/rest/v1/rpc/sync_cursor_missing',{method:'POST',token:a.token,json:{}})
+assert.ok(sync.isMissingReceiveCursor(new Error(`Cloud ${missing.status}: ${await missing.text()}`)),'missing migration is recognised from the real error')
+await denied(await req('/rest/v1/rpc/sync_cursor',{method:'POST',json:{}}),'anonymous database cursor')
+const since=await cursor(),late=`late-${run}`
 await ok(await req(route,{method:'POST',token:a.token,json:{workshop_id:a.id,entity_type:'customers',cloud_id:late,payload:{name:'Zmiana offline'},updated_at:'2026-01-01T00:00:00Z',version:1,device_id:'offline-pc'}}),'late write')
-const pull=who=>sync.fetchReceivedPages(who.id,since,async path=>(await ok(await req(path,{token:who.token}),'incremental pull')).json(),1)
+const pull=(who,from=since)=>sync.fetchReceivedPages(who.id,from,async path=>(await ok(await req(path,{token:who.token}),'incremental pull')).json(),1)
 assert.ok((await pull(a)).some(r=>r.cloud_id===late),'late offline change is returned by the incremental pull')
 assert.deepEqual(await pull(b),[],'other account receives nothing')
 console.log('PASS: late offline changes reach the incremental pull')
+
+// Transakcja otwarta ponad 60 s: kursor odczytany w jej trakcie nie może jej pominąć, choć w międzyczasie zapisują inni.
+if(process.env.CLAIMS_DB_CONTAINER){
+ const {spawn}=await import('node:child_process'),slow=`slow-${run}`,quick=`quick-${run}`
+ const psql=spawn('docker',['exec','-i',process.env.CLAIMS_DB_CONTAINER,'psql','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1'],{stdio:['pipe','pipe','inherit']}),done=new Promise((resolve,reject)=>psql.on('error',reject).on('close',code=>code?reject(new Error(`psql ${code}`)):resolve()))
+ const written=new Promise(resolve=>psql.stdout.on('data',data=>{if(String(data).includes('INSERT 0 1'))resolve()}))
+ psql.stdin.write(`begin;\ninsert into public.sync_records(workshop_id,entity_type,cloud_id,payload,updated_at,version,device_id) values('${a.id}','customers','${slow}','{}','2026-01-01',1,'slow-pc');\n`)
+ await Promise.race([written,done.then(()=>{throw new Error('psql ended early')})])
+ await ok(await req(route,{method:'POST',token:a.token,json:{workshop_id:a.id,entity_type:'customers',cloud_id:quick,payload:{},updated_at:'2026-01-01T00:00:00Z',version:1,device_id:'other-pc'}}),'write during the open transaction')
+ const during=await cursor(),before=await pull(a);assert.ok(before.some(r=>r.cloud_id===quick)&&!before.some(r=>r.cloud_id===slow),'open transaction is not visible yet')
+ await sleep(65000);const later=await cursor();assert.equal(later,during,'cursor waits for the open transaction')
+ psql.stdin.end('commit;\n');await done
+ assert.ok((await pull(a,later)).some(r=>r.cloud_id===slow),'row committed after more than 60 s is returned by the next pull')
+ assert.ok(await cursor()>later,'cursor moves on after the commit')
+ console.log('PASS: a transaction open for over 60 s is not skipped')
+}

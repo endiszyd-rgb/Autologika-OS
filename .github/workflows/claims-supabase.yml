@@ -66,6 +66,8 @@ jobs:
           done
           docker exec "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "NOTIFY pgrst, 'reload schema';"
       - name: Real Auth, PostgREST and Storage requests with synthetic users
+        env:
+          CLAIMS_DB_CONTAINER: supabase_db_autologika-claims-ci
         run: node scripts/claims-supabase-integration.mjs "$RUNNER_TEMP/claims-supabase-status.json"
       - name: Stop isolated stack
         if: always()
