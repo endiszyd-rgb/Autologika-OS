@@ -3850,6 +3850,27 @@
       ],
       "scope": "interest.cjs: dni, okresy, wpłaty, stawki sprzed 11.2025 z Monitorem Polskim, pole {{interest}} w wezwaniu.",
       "acceptance": "Ręczne przeliczenie co najmniej 3 przypadków; bez merge."
+    },
+    "BUG-CLM-MISSING-COST": {
+      "title": "Szkody: zysk zawyżony, gdy część nie ma wpisanego kosztu",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "CLM-06",
+      "branch": "fix/claims-missing-cost",
+      "pr": null,
+      "depends": [],
+      "paths": [
+        "shared/claims/model.cjs",
+        "electron/claims.cjs",
+        "src/claims/ClaimSettlement.jsx",
+        "tests/claims-interest.test.mjs",
+        "tests/claims-model.test.mjs",
+        "scripts/claims-ui-smoke.cjs"
+      ],
+      "scope": "Pozycja inna niż robocizna z ceną i kosztem 0 liczyła się jako darmowa. Część 3000 zł bez kosztu: zysk 100%.",
+      "acceptance": "Ostrzeżenie z liczbą pozycji dla kosztorysu i zlecenia, na PC i w PWA; robocizna bez ostrzeżenia."
     }
   },
   "claims": {},
@@ -8157,6 +8178,13 @@
       "agent": "Claude",
       "id": "CLM-06",
       "detail": "PR #106, npm test 324+588, PC i PWA. Następca RV-61"
+    },
+    {
+      "at": "2026-12-25T06:10:18.995Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "BUG-CLM-MISSING-COST",
+      "detail": "Znalezione przy CLM-06"
     }
   ]
 }
