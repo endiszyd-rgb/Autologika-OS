@@ -3968,7 +3968,7 @@
       "title": "Spóźniony COMMIT starszy niż 60 s nie trafia do incremental pull",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "predecessor": "RV-57",
       "priority": "P2",
       "branch": "fix/sync-late-arrival",
@@ -4009,20 +4009,6 @@
     }
   },
   "claims": {
-    "BUG-SYNC-RECEIVED-LONG-TX": {
-      "agent": "Claude",
-      "branch": "fix/sync-late-arrival",
-      "paths": [
-        "supabase/migrations/20261225_sync_received_at.sql",
-        "cloud_schema_supabase.sql",
-        "electron/cloud-sync.cjs",
-        "tests/sync-received-at.test.mjs",
-        "tests/fixtures/claims-devices.mjs",
-        "scripts/claims-supabase-integration.mjs",
-        ".github/workflows/claims-supabase.yml"
-      ],
-      "expires": "2026-12-25T11:59:39.155Z"
-    },
     "BUG-CLM-PROFIT-EXPORT": {
       "agent": "Claude",
       "branch": "fix/claims-missing-cost",
@@ -8514,6 +8500,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-V19-UPGRADE",
       "detail": "36eef4d w #98. npm test 326+581, scripts/claims-upgrade-smoke.cjs na schemacie z #100: OK, bez poprawki czerwony. Ponowna recenzja: RV-CLM-01"
+    },
+    {
+      "at": "2026-12-25T11:37:26.990Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-SYNC-RECEIVED-LONG-TX",
+      "detail": "deeb445 w #102. Postgres 19, transakcja 65 s: OK. Ponowna recenzja: RV-57"
     }
   ]
 }
