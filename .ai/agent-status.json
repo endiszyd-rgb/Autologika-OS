@@ -3859,7 +3859,7 @@
       "priority": "P2",
       "predecessor": "CLM-06",
       "branch": "fix/claims-missing-cost",
-      "pr": null,
+      "pr": 107,
       "depends": [],
       "paths": [
         "shared/claims/model.cjs",
@@ -3871,6 +3871,22 @@
       ],
       "scope": "Pozycja inna niż robocizna z ceną i kosztem 0 liczyła się jako darmowa. Część 3000 zł bez kosztu: zysk 100%.",
       "acceptance": "Ostrzeżenie z liczbą pozycji dla kosztorysu i zlecenia, na PC i w PWA; robocizna bez ostrzeżenia."
+    },
+    "RV-62": {
+      "title": "Niezależna recenzja PR #107 (BUG-CLM-MISSING-COST)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "BUG-CLM-MISSING-COST",
+      "branch": "fix/claims-missing-cost",
+      "pr": 107,
+      "depends": [],
+      "paths": [
+        ".ai/reviews/RV-62"
+      ],
+      "scope": "missingCost w claimMoney: kosztorys, zlecenie, PWA. Do rozważenia: oznaczenie w eksporcie CSV.",
+      "acceptance": "Wynik recenzji z dowodami; bez merge."
     }
   },
   "claims": {
@@ -8205,6 +8221,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-MISSING-COST",
       "detail": "fix/claims-missing-cost shared/claims/model.cjs electron/claims.cjs src/claims/ClaimSettlement.jsx tests/claims-model.test.mjs scripts/claims-ui-smoke.cjs"
+    },
+    {
+      "at": "2026-12-25T06:12:49.844Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-62",
+      "detail": "Recenzja PR #107"
     }
   ]
 }
