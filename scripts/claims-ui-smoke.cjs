@@ -96,6 +96,13 @@ app.on('browser-window-created',(_,win)=>{if(started)return;started=true
    win.setMinimumSize(320,480);win.setSize(834,1112);await delay(700);await tab('photos');await js('window.scrollTo(0,0)');await shot('t-photos');await audit('tablet zdjęcia');await tab('overview');await js('window.scrollTo(0,0)');await shot('t-overview');await audit('tablet szczegóły');win.setSize(390,844);await delay(700)
    for(const key of ['overview','photos','estimate','documents','messages','settlement']){await tab(key);await js('window.scrollTo(0,0)');await shot('m-'+key);await audit('telefon '+key)}
    await click('← Szkody');await delay(400);await shot('m-lista');await audit('telefon lista')
+   // odsetki: sprawa po terminie z częściową wypłatą, na telefonie i na PC; własna stawka z ustawień
+   const late=db.prepare("SELECT id FROM insurance_claims WHERE plate='ZGR 1207'").get().id,I=require('../shared/claims/interest.cjs'),expected=I.lateInterest(await call('get',{id:late})).total;assert.ok(expected>0)
+   const open=async()=>{await js(`[...document.querySelectorAll('.clCase')].find(n=>n.textContent.includes('ZGR 1207')).click()`);await until(`document.querySelector('.clHead')?.textContent.includes('BMW')`,'sprawa po terminie');await tab('settlement');await until(`document.querySelector('[data-claim-interest]')`,'odsetki');await js(`document.querySelector('[data-claim-interest]').scrollIntoView({block:'center'})`)}
+   await open();assert.equal(await js(`document.querySelector('[data-claim-interest] header>b').textContent.replace(/[^0-9,]/g,'')`),expected.toFixed(2).replace('.',','));await shot('m-odsetki');await audit('telefon odsetki')
+   win.setSize(1500,950);await delay(700);await js(`document.querySelector('[data-claim-interest]').scrollIntoView({block:'center'})`);await shot('15-odsetki');await audit('odsetki')
+   await click('← Szkody');await delay(400);await click('Stawki i wzory','.clBar');await fill('Obowiązuje od',day(-10));await fill('Stawka roczna','20');await click('Dopisz stawkę');await until(`document.querySelector('[data-interest-rates] .clDocs li')`,'dopisana stawka');await js(`document.querySelector('[data-interest-rates]').scrollIntoView({block:'center'})`);await shot('16-stawki-odsetek');await audit('stawki odsetek')
+   assert.ok(I.lateInterest(await call('get',{id:late}),{rates:(await call('settings')).interestRates}).total>expected,'nowa stawka zmienia wynik')
    const bad=errors.filter(e=>!/net::ERR|Failed to load resource/i.test(e));assert.deepEqual(bad,[]);console.log('CLAIMS UI SMOKE OK');app.exit(0)
   }catch(error){await shot('error').catch(()=>{});console.error('CLAIMS UI SMOKE FAILED',error,errors.slice(0,5));app.exit(1)}
  })

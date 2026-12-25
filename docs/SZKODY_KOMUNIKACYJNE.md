@@ -15,6 +15,7 @@ Moduł prowadzi szkodę od przyjęcia do wypłaty na PC i w PWA. Wejście: Obsł
 | --- | --- |
 | Reguły, terminy, kwoty, VAT | `shared/claims/model.cjs` |
 | Operacje i walidacja, wspólne dla PC i PWA | `shared/claims/service.cjs` |
+| Odsetki za opóźnienie i tabela stawek | `shared/claims/interest.cjs` |
 | Ustalenia asystenta i kontrola tekstu z AI | `shared/claims/assistant.cjs` |
 | Odczyt pól i pozycji z tekstu | `shared/claims/extract.cjs` |
 | Wzory, wydruk, migawka podpisu | `shared/claims/documents.cjs` |
@@ -31,6 +32,7 @@ Nową operację dodaj w `service.cjs` i na liście `CLAIM_METHODS` w `electron/p
 - **Zysk**: przychód bez VAT minus części, usługi i koszt finansowania. Własna robocizna nie jest odjęta.
 - **Termin OC**: 30 dni od zgłoszenia; przy dłuższym wyjaśnianiu 14 dni od wyjaśnienia, najwyżej 90 (art. 14 ustawy o ubezpieczeniach obowiązkowych). Wyjątek: postępowanie karne lub cywilne.
 - **Termin AC**: 30 dni albo krócej według OWU; 14 dni od wyjaśnienia, bez limitu 90 dni (art. 817 k.c.).
+- **Odsetki za opóźnienie**: stawka ustawowa (art. 481 § 2 k.c.) od kwoty dochodzonej pomniejszonej o wypłaty, od dnia po terminie do dziś, z dniem zapłaty włącznie, rok = 365 dni. Wpłaty zmniejszają kwotę główną, a nie odsetki. Stawki są w `shared/claims/interest.cjs`; nowszą dopisuje się w „Stawki i wzory”.
 - **Wpłaty** na konto warsztatu zapisują się raz, razem z płatnością w zleceniu. Wypłata poszkodowanemu nie trafia do finansów warsztatu.
 - **Czasy pracy** z katalogu są oznaczone jako szacunek AutoLogiki. Ceny części i normy producentów nie są generowane. Źródło ceny lub czasu zapisuje pole `source_note`.
 
