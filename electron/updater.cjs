@@ -12,6 +12,7 @@ const logFile = () => path.join(app.getPath('userData'),'logs','updater.log')
 let autoUpdater=null
 let initialized=false
 let prepareInstall=null
+let installing=false
 let status={state:'IDLE',currentVersion:'',availableVersion:'',channel:'STABLE',percent:0,lastChecked:'',releaseNotes:'',message:'',configured,canCheck:false,canDownload:false,canInstall:false}
 const currentVersion = () => app.isPackaged?app.getVersion():packageInfo.version
 
@@ -56,6 +57,7 @@ function init(options={}){
 }
 
 async function check({silent=false}={}){
+  if(installing)return status
   if(!initialized)init()
   if(!autoUpdater)return status
   try{status.lastChecked=new Date().toISOString();persist();await autoUpdater.checkForUpdates();return status}catch(error){log('ERROR',error);if(!silent)notify({state:'ERROR',message:'Nie udało się sprawdzić aktualizacji. Sprawdź internet i spróbuj ponownie.',canCheck:true});return status}
@@ -66,20 +68,25 @@ async function download(){
   try{await autoUpdater.downloadUpdate();return status}catch(error){log('ERROR',error);return notify({state:'ERROR',message:'Pobieranie aktualizacji nie powiodło się. Możesz spróbować ponownie.',canCheck:true,canDownload:false})}
 }
 async function install(){
+  if(installing)return{ok:false,error:'Przygotowanie aktualizacji już trwa.'}
   if(!autoUpdater||status.state!=='DOWNLOADED')return{ok:false,error:'Aktualizacja nie jest jeszcze pobrana.'}
+  installing=true
+  const targetVersion=status.availableVersion
+  notify({message:'Tworzenie i sprawdzanie kopii bazy przed aktualizacją…',canCheck:false,canInstall:false})
   try{
-    log('BACKUP START',`${currentVersion()} -> ${status.availableVersion}`)
-    const backup=await prepareInstall?.({currentVersion:currentVersion(),targetVersion:status.availableVersion})
-    if(!backup?.file)throw new Error('Nie otrzymano potwierdzenia utworzenia backupu.')
+    log('BACKUP START',`${currentVersion()} -> ${targetVersion}`)
+    const backup=await prepareInstall?.({currentVersion:currentVersion(),targetVersion})
+    if(!backup?.file||backup.manifest?.verification?.quickCheck!=='ok'||!backup.manifest.verification.sha256)throw new Error('Nie otrzymano potwierdzenia sprawdzonej kopii bazy.')
     log('BACKUP OK',backup.file)
     log('INSTALL',status.availableVersion)
     notify({message:'Backup gotowy. Instalowanie aktualizacji…',canInstall:false})
-    setImmediate(()=>autoUpdater.quitAndInstall(false,true))
+    setImmediate(()=>{try{autoUpdater.quitAndInstall(false,true)}catch(error){installing=false;log('ERROR',error);notify({state:'DOWNLOADED',message:`Instalator nie wystartował: ${sanitize(error)}`,canCheck:true,canInstall:true})}})
     return{ok:true,backup}
-  }catch(error){log('ERROR',error);notify({state:'ERROR',message:`Aktualizacja nie została zainstalowana: ${sanitize(error)}`,canCheck:true,canInstall:true});return{ok:false,error:sanitize(error)}}
+  }catch(error){installing=false;log('ERROR',error);notify({state:'DOWNLOADED',message:`Aktualizacja nie została zainstalowana: ${sanitize(error)}`,canCheck:true,canInstall:true});return{ok:false,error:sanitize(error)}}
 }
 
 function setChannel(channel){
+  if(installing)return status
   const next=String(channel).toUpperCase()==='BETA'?'BETA':'STABLE'
   status.channel=next;persist()
   if(autoUpdater){autoUpdater.allowPrerelease=next==='BETA';autoUpdater.channel=next==='BETA'?'beta':'latest'}
