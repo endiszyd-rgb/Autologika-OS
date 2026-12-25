@@ -4011,7 +4011,7 @@
       "title": "Odbudowa wspólnego kandydata 1.1.27 z PR #98, #99, #101–#107",
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P0",
       "predecessor": "REL-ALL-20261223",
       "branch": "release/candidate-1.1.27",
@@ -4055,25 +4055,7 @@
       "scope": "Etykieta i „razem z VAT” mają za niski kontrast na tle primary (Centrum zlecenia › Naprawa). Błąd istnieje już w 1.1.26."
     }
   },
-  "claims": {
-    "REL-ALL-20261225": {
-      "agent": "Claude",
-      "branch": "release/candidate-1.1.27",
-      "paths": [
-        "package.json",
-        "CHANGELOG.md",
-        "electron",
-        "src",
-        "shared",
-        "supabase",
-        "tests",
-        "scripts",
-        ".github",
-        "docs"
-      ],
-      "expires": "2026-12-25T17:47:11.369Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8616,6 +8598,13 @@
       "agent": "Claude",
       "id": "REL-ALL-20261225",
       "detail": ""
+    },
+    {
+      "at": "2026-12-25T17:21:51.563Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "REL-ALL-20261225",
+      "detail": "HEAD a25cc81, CI 9/9, instalator sprawdzony; raport .ai/reviews/REL-ALL-20261225. Następny krok: RV-REL-ALL-20261225, wydanie po zgodzie Andreasa."
     }
   ]
 }
