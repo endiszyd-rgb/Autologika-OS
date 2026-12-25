@@ -1,9 +1,14 @@
-## 1.1.27 — 2026-12-23
+## 1.1.27 — 2026-12-25
 
 - Moduł szkód komunikacyjnych OC/AC: sprawy, oględziny 3D i 2D, zdjęcia, kosztorysy, dokumenty z podpisami, korespondencja i rozliczenia.
 - Ochrona podpisanych dokumentów i załączników; niezależne konta warsztatów, idempotentne księgowanie wpłat i kontrola wartości netto.
 - Historia pojazdu: zwarte wizyty i naprawy, paginacja, daty i wspólny wydruk PDF bez danych kontaktowych i cen.
-- PC i PWA (iOS oraz Android): wspólny zakres zmian, migracja SQLite 18 → 19 z automatyczną kopią. Przed korzystaniem z modułu szkód wymagana migracja Supabase.
+- Szkody: odsetki za opóźnienie wypłaty, wybór obowiązującej wersji dokumentu podpisanego na dwóch urządzeniach oraz ostrzeżenie o zysku zawyżonym przez brak kosztu części (także w statystykach i CSV).
+- Synchronizacja: zmiany zrobione offline i wysłane z opóźnieniem docierają na inne komputery przy najbliższym pobraniu.
+- Telefon: archiwizacja i wydanie zlecenia zatrzymują licznik czasu pracy.
+- Zlecenia: daty i godziny w czasie lokalnym, poprawna kolejność osi czasu, nadpłata widoczna w nagłówku.
+- Okno usuwania pokazuje, co wróci na magazyn i jakie płatności znikną.
+- PC i PWA (iOS oraz Android): wspólny zakres zmian, migracja SQLite 18 → 20 z automatyczną kopią. Przed wydaniem wymagane dwie migracje Supabase: 20261222_insurance_claims.sql i 20261225_sync_received_at.sql.
 
 ## 1.1.26 — 2026-12-20
 

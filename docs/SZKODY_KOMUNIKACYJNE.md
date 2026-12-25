@@ -4,7 +4,7 @@ Moduł prowadzi szkodę od przyjęcia do wypłaty na PC i w PWA. Wejście: Obsł
 
 ## Uruchomienie
 
-1. Migracja lokalna 18 → 19 wykonuje się przy starcie, po automatycznej kopii bazy. Dodaje tylko nowe tabele. Starsza wersja programu nie otworzy bazy ze schematem 19.
+1. Migracja lokalna 18 → 20 wykonuje się przy starcie, po automatycznej kopii bazy. Dodaje tylko nowe tabele. Starsza wersja programu nie otworzy bazy ze schematem 20.
 2. W Supabase uruchom `supabase/migrations/20261222_insurance_claims.sql` (ta sama treść jest na końcu `cloud_schema_supabase.sql`, który kopiują Ustawienia). Bez niej dane szkód się synchronizują, ale zdjęcia i pliki czekają na PC, a PWA nie może ich dodać.
 3. W „Stawki i wzory” ustaw status VAT, stawki RBG i dane warsztatu.
 4. Wzory prawne przekaż prawnikowi. Do oznaczenia ich jako zweryfikowane każdy wydruk ma adnotację „PROJEKT”.
