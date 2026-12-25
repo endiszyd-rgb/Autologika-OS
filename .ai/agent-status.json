@@ -3748,7 +3748,7 @@
         "tests/claims-devices.test.mjs",
         "tests/sync-received-at.test.mjs"
       ],
-      "expires": "2026-12-25T00:21:47.114Z"
+      "expires": "2026-12-25T00:30:17.651Z"
     }
   },
   "history": [
@@ -7887,6 +7887,13 @@
       "agent": "Claude",
       "id": "BUG-SYNC-LATE-ARRIVAL",
       "detail": "fix/sync-late-arrival electron/cloud-sync.cjs supabase/migrations/20261225_sync_received_at.sql cloud_schema_supabase.sql tests/cloud-sync.test.cjs tests/fixtures/claims-devices.mjs tests/claims-devices.test.mjs tests/sync-received-at.test.mjs"
+    },
+    {
+      "at": "2026-12-25T00:00:17.651Z",
+      "action": "renew",
+      "agent": "Claude",
+      "id": "BUG-SYNC-LATE-ARRIVAL",
+      "detail": ""
     }
   ]
 }
