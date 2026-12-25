@@ -3749,6 +3749,22 @@
       ],
       "scope": "Kursor received_at: migracja, zakładka 60 s, stronicowanie po id, praca bez migracji. PR oparty na #98.",
       "acceptance": "Wynik recenzji z dowodami; bez merge i bez produkcyjnego Supabase."
+    },
+    "RV-58": {
+      "title": "Niezależna recenzja PR #103 (BUG-02 czas lokalny, BUG-03 nadpłata)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "BUG-02",
+      "branch": "fix/order-timeline-local-time",
+      "pr": 103,
+      "depends": [],
+      "paths": [
+        ".ai/reviews/RV-58"
+      ],
+      "scope": "Daty w src/main.jsx przez order-timeline.mjs, sortowanie osi czasu, settlementNote; TZ=Europe/Warsaw i UTC.",
+      "acceptance": "Wynik recenzji z dowodami; bez merge."
     }
   },
   "claims": {
@@ -7950,6 +7966,13 @@
       "agent": "Claude",
       "id": "BUG-02",
       "detail": "fix/order-timeline-local-time src/main.jsx electron/main.cjs src/platform/pwa-api.js src/order-timeline.mjs tests/order-timeline.test.mjs"
+    },
+    {
+      "at": "2026-12-25T00:12:11.776Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-58",
+      "detail": "Recenzja PR #103"
     }
   ]
 }
