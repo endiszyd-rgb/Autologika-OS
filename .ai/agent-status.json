@@ -3855,7 +3855,7 @@
       "title": "Szkody: zysk zawyżony, gdy część nie ma wpisanego kosztu",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": "CLM-06",
       "branch": "fix/claims-missing-cost",
@@ -3889,20 +3889,7 @@
       "acceptance": "Wynik recenzji z dowodami; bez merge."
     }
   },
-  "claims": {
-    "BUG-CLM-MISSING-COST": {
-      "agent": "Claude",
-      "branch": "fix/claims-missing-cost",
-      "paths": [
-        "shared/claims/model.cjs",
-        "electron/claims.cjs",
-        "src/claims/ClaimSettlement.jsx",
-        "tests/claims-model.test.mjs",
-        "scripts/claims-ui-smoke.cjs"
-      ],
-      "expires": "2026-12-25T06:40:21.164Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8228,6 +8215,13 @@
       "agent": "Claude",
       "id": "RV-62",
       "detail": "Recenzja PR #107"
+    },
+    {
+      "at": "2026-12-25T06:12:51.822Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CLM-MISSING-COST",
+      "detail": "PR #107, npm test 324+589. Następca RV-62"
     }
   ]
 }
