@@ -2,6 +2,8 @@ const Database = require('better-sqlite3')
 const path = require('path')
 const fs = require('fs')
 const { app } = require('electron')
+const {randomUUID}=require('node:crypto')
+const {assertDatabaseHealthy,finalizeBackup,writeBackupManifest}=require('./database-safety.cjs')
 const { seedTechnicalReference } = require('./technical-seed.cjs')
 const { migrateLegacyServiceReminders } = require('./service-reminders.cjs')
 const { migrateSchemaV19,migrateSchemaV20 } = require('./claims-schema.cjs')
@@ -12,64 +14,78 @@ const databasePath = () => path.join(app.getPath('userData'), 'autologika.db')
 const backupDirectory = () => path.join(app.getPath('userData'), 'backups')
 const safeTimestamp = () => new Date().toISOString().replace(/[:.]/g,'-')
 
-function checkpointDatabase(database){
-  try{ database.pragma('wal_checkpoint(FULL)') }catch{}
-}
-
 function createMigrationBackup(database,dbPath,fromVersion,toVersion){
   const dir=backupDirectory();fs.mkdirSync(dir,{recursive:true})
-  checkpointDatabase(database)
-  const stamp=safeTimestamp(),file=path.join(dir,`autologika-before-schema-${fromVersion}-to-${toVersion}-${stamp}.db`)
-  fs.copyFileSync(dbPath,file)
-  const manifest={kind:'BEFORE_MIGRATION',createdAt:new Date().toISOString(),applicationVersion:app.getVersion(),schemaFrom:fromVersion,schemaTo:toVersion,databasePath:dbPath,backupPath:file}
-  const manifestPath=file.replace(/\.db$/,'.json');fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2),'utf8')
-  return{file,manifestPath,manifest}
+  const stamp=safeTimestamp(),file=path.join(dir,`autologika-before-schema-${fromVersion}-to-${toVersion}-${stamp}-${randomUUID()}.db`),partial=file+'.partial'
+  // The writer holds BEGIN IMMEDIATE without changes. A separate read connection
+  // captures the committed database including WAL; no ignored checkpoint/cp race.
+  const reader=new Database(dbPath,{readonly:true,fileMustExist:true})
+  try{
+    reader.prepare('VACUUM INTO ?').run(partial)
+    reader.close()
+    const verification=finalizeBackup(partial,file,{Database,expectedSchemaVersion:fromVersion})
+    const manifest={kind:'BEFORE_MIGRATION',createdAt:new Date().toISOString(),applicationVersion:app.getVersion(),schemaFrom:fromVersion,schemaTo:toVersion,databasePath:dbPath,backupPath:file,verification}
+    const manifestPath=writeBackupManifest(file,manifest)
+    return{file,manifestPath,manifest}
+  }finally{if(reader.open)reader.close();try{fs.unlinkSync(partial)}catch{}}
 }
 
 async function createVersionBackup({currentVersion=app.getVersion(),targetVersion='',kind='BEFORE_UPDATE'}={}){
   const database=getDb(),dbPath=databasePath(),dir=backupDirectory();fs.mkdirSync(dir,{recursive:true})
-  checkpointDatabase(database)
-  const stamp=safeTimestamp(),file=path.join(dir,`autologika-${String(kind).toLowerCase().replace(/_/g,'-')}-${currentVersion}-to-${targetVersion||'unknown'}-${stamp}.db`)
-  await database.backup(file)
-  if(!fs.existsSync(file)||fs.statSync(file).size===0)throw new Error('Kopia bazy nie została utworzona poprawnie.')
-  const manifest={kind,createdAt:new Date().toISOString(),currentVersion,targetVersion,databasePath:dbPath,backupPath:file,schemaVersion:database.pragma('user_version',{simple:true})}
-  const manifestPath=file.replace(/\.db$/,'.json');fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2),'utf8')
-  return{file,manifestPath,manifest}
+  const checked=assertDatabaseHealthy(database)
+  const safe=value=>String(value).replace(/[^a-zA-Z0-9._-]/g,'-').slice(0,100)
+  const file=path.join(dir,`autologika-${safe(kind).toLowerCase().replace(/_/g,'-')}-${safe(currentVersion)}-to-${safe(targetVersion||'unknown')}-${safeTimestamp()}-${randomUUID()}.db`),partial=file+'.partial'
+  try{
+    await database.backup(partial)
+    const verification=finalizeBackup(partial,file,{Database,expectedSchemaVersion:checked.schemaVersion})
+    const manifest={kind,createdAt:new Date().toISOString(),currentVersion,targetVersion,databasePath:dbPath,backupPath:file,schemaVersion:checked.schemaVersion,verification}
+    const manifestPath=writeBackupManifest(file,manifest)
+    return{file,manifestPath,manifest}
+  }finally{try{fs.unlinkSync(partial)}catch{}}
 }
 
 function getDb() {
-  if (db) return db
-  const dbPath = databasePath(), existed=fs.existsSync(dbPath)&&fs.statSync(dbPath).size>0
+  if(db)return db
+  const dbPath=databasePath(),existed=fs.existsSync(dbPath)
+  if(existed&&fs.statSync(dbPath).size===0)throw new Error('Istniejący plik bazy jest pusty. Nie utworzono nowej bazy w jego miejscu; sprawdź kopie zapasowe.')
   fs.mkdirSync(path.dirname(dbPath),{recursive:true})
-  db = new Database(dbPath)
-  const currentVersion=Number(db.pragma('user_version',{simple:true})||0)
-  let safetyBackup=null
+  let database,safetyBackup=null
   try{
+    database=new Database(dbPath)
+    const currentVersion=Number(database.pragma('user_version',{simple:true})||0)
     if(currentVersion>SCHEMA_VERSION)throw new Error(`Baza danych ma nowszy schemat (${currentVersion}) niż ta wersja programu (${SCHEMA_VERSION}). Automatyczny downgrade jest zablokowany.`)
-    if(existed&&currentVersion<SCHEMA_VERSION)safetyBackup=createMigrationBackup(db,dbPath,currentVersion,SCHEMA_VERSION)
-    db.pragma('journal_mode = WAL')
-    db.pragma('foreign_keys = ON')
-    migrate(db,currentVersion)
+    assertDatabaseHealthy(database)
+    database.pragma('journal_mode = WAL')
+    database.pragma('synchronous = FULL')
+    // v2 rebuilds vehicles. SQLite foreign_keys cannot be toggled inside a transaction.
+    database.pragma(currentVersion<2?'foreign_keys = OFF':'foreign_keys = ON')
+    database.transaction(()=>{
+      if(Number(database.pragma('user_version',{simple:true}))!==currentVersion)throw new Error('Schemat bazy zmienił się w innym procesie. Zamknij inne okno programu i spróbuj ponownie.')
+      if(existed&&currentVersion<SCHEMA_VERSION)safetyBackup=createMigrationBackup(database,dbPath,currentVersion,SCHEMA_VERSION)
+      migrate(database,currentVersion)
+      seed(database)
+      const templateCount=database.prepare("SELECT COUNT(*) c FROM message_templates").get().c
+      if(!templateCount){
+        const ins=database.prepare("INSERT INTO message_templates(name,body,kind) VALUES (?,?,?)")
+        const defaults=[
+          ['Diagnoza gotowa','Dzień dobry, mamy już wynik diagnostyki {auto} ({rej}). Proszę o kontakt w sprawie dalszych działań. AUTOLOGIKA','DIAGNOZA'],
+          ['Wycena do akceptacji','Dzień dobry, wycena naprawy {auto} ({rej}) wynosi {kwota}. Proszę o potwierdzenie, czy realizujemy naprawę. AUTOLOGIKA','WYCENA'],
+          ['Czekamy na część','Dzień dobry, do {auto} ({rej}) czekamy na zamówioną część. Damy znać od razu po jej dostawie. AUTOLOGIKA','CZESCI'],
+          ['Auto gotowe','Dzień dobry, {auto} ({rej}) jest gotowe do odbioru. Kwota do zapłaty: {kwota}. AUTOLOGIKA','GOTOWE'],
+          ['Przypomnienie o decyzji','Dzień dobry, wracam do wyceny dotyczącej {auto} ({rej}). Czekamy na decyzję, czy mamy kontynuować naprawę. AUTOLOGIKA','PRZYPOMNIENIE']
+        ]
+        const tx=database.transaction(()=>defaults.forEach(x=>ins.run(...x))); tx()
+      }
+      assertDatabaseHealthy(database,{expectedSchemaVersion:SCHEMA_VERSION})
+    }).immediate()
+    database.pragma('foreign_keys = ON')
+    db=database
+    return db
   }catch(error){
-    try{db.close()}catch{};db=undefined
-    error.backupPath=safetyBackup?.file||''
+    try{database?.close()}catch{}
+    error.backupPath=error.backupPath||safetyBackup?.file||''
     throw error
   }
-  seed(db)
-  const templateCount=db.prepare("SELECT COUNT(*) c FROM message_templates").get().c
-  if(!templateCount){
-    const ins=db.prepare("INSERT INTO message_templates(name,body,kind) VALUES (?,?,?)")
-    const defaults=[
-      ['Diagnoza gotowa','Dzień dobry, mamy już wynik diagnostyki {auto} ({rej}). Proszę o kontakt w sprawie dalszych działań. AUTOLOGIKA','DIAGNOZA'],
-      ['Wycena do akceptacji','Dzień dobry, wycena naprawy {auto} ({rej}) wynosi {kwota}. Proszę o potwierdzenie, czy realizujemy naprawę. AUTOLOGIKA','WYCENA'],
-      ['Czekamy na część','Dzień dobry, do {auto} ({rej}) czekamy na zamówioną część. Damy znać od razu po jej dostawie. AUTOLOGIKA','CZESCI'],
-      ['Auto gotowe','Dzień dobry, {auto} ({rej}) jest gotowe do odbioru. Kwota do zapłaty: {kwota}. AUTOLOGIKA','GOTOWE'],
-      ['Przypomnienie o decyzji','Dzień dobry, wracam do wyceny dotyczącej {auto} ({rej}). Czekamy na decyzję, czy mamy kontynuować naprawę. AUTOLOGIKA','PRZYPOMNIENIE']
-    ]
-    const tx=db.transaction(()=>defaults.forEach(x=>ins.run(...x))); tx()
-  }
-
-  return db
 }
 
 function migrate(db,currentVersion=0) {
