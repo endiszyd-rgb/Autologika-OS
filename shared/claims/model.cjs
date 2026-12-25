@@ -173,13 +173,14 @@ function compareEstimates(baseItems=[],otherItems=[]){
  return{rows,diff:sum(rows,r=>r.diff),changed:rows.filter(r=>Math.abs(r.diff)>.01||r.kind!=='BOTH')}
 }
 
-const DEFAULT_SETTINGS={vatMode:'EXEMPT',vatRate:23,markup:0,rates:{},paymentDays:14,company:{name:'AutoLogika',address:'',nip:'',phone:'',email:'',account:'',place:''},templates:{},reviewed:{}}
+const DEFAULT_SETTINGS={vatMode:'EXEMPT',vatRate:23,markup:0,rates:{},paymentDays:14,interestRates:[],company:{name:'AutoLogika',address:'',nip:'',phone:'',email:'',account:'',place:''},templates:{},reviewed:{}}
 function normalizeSettings(value){
  let raw=value;if(typeof raw==='string')try{raw=JSON.parse(raw)}catch{raw={}}
  raw=raw&&typeof raw==='object'?raw:{}
  const rates={};for(const key of Object.keys(LABOR_CATEGORIES)){const n=parseAmount(raw.rates?.[key]);if(n>0&&n<=10000)rates[key]=round(n)}
  const vatRate=parseAmount(raw.vatRate),markup=parseAmount(raw.markup),days=parseAmount(raw.paymentDays),company={};for(const key of Object.keys(DEFAULT_SETTINGS.company))company[key]=text(raw.company?.[key]??DEFAULT_SETTINGS.company[key]).slice(0,300)
- return{vatMode:raw.vatMode==='ACTIVE'?'ACTIVE':'EXEMPT',vatRate:vatRate!==null&&vatRate>=0&&vatRate<=100?vatRate:23,markup:markup!==null&&markup>=0&&markup<=500?markup:0,rates,paymentDays:Number.isInteger(days)&&days>=0&&days<=365?days:14,company,templates:raw.templates&&typeof raw.templates==='object'?raw.templates:{},reviewed:raw.reviewed&&typeof raw.reviewed==='object'?raw.reviewed:{}}
+ const interestRates=[...new Map((Array.isArray(raw.interestRates)?raw.interestRates:[]).map(r=>[r?.from,{from:r?.from,rate:parseAmount(r?.rate)}]).filter(([from,r])=>isDay(from)&&r.rate>=0&&r.rate<=100&&r.rate!==null)).values()].sort((a,b)=>a.from<b.from?-1:1)
+ return{interestRates,vatMode:raw.vatMode==='ACTIVE'?'ACTIVE':'EXEMPT',vatRate:vatRate!==null&&vatRate>=0&&vatRate<=100?vatRate:23,markup:markup!==null&&markup>=0&&markup<=500?markup:0,rates,paymentDays:Number.isInteger(days)&&days>=0&&days<=365?days:14,company,templates:raw.templates&&typeof raw.templates==='object'?raw.templates:{},reviewed:raw.reviewed&&typeof raw.reviewed==='object'?raw.reviewed:{}}
 }
 const workshopVatRate=settings=>settings.vatMode==='ACTIVE'?settings.vatRate:0
 // Stawka RBG: kategoria → ogólna stawka z Cennika. Bez stawki zwraca null, nigdy wartości „typowej”.

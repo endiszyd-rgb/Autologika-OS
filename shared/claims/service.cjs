@@ -74,6 +74,7 @@ function createClaimsService(store,{now=()=>new Date().toISOString()}={}){
  S.settings=async()=>({...M.normalizeSettings(await store.setting(SETTINGS_KEY)),hourlyRate:Number(await store.hourlyRate())||null})
  S.saveSettings=async({value})=>{
   for(const [k,v] of Object.entries(value?.rates||{}))M.amount(v,`Stawka ${M.LABOR_CATEGORIES[k]||k}`,{max:10000});M.amount(value?.vatRate,'Stawka VAT',{max:100});M.amount(value?.markup,'Narzut',{max:500});M.amount(value?.paymentDays,'Termin płatności',{max:365})
+  for(const r of value?.interestRates||[]){if(!M.day(r?.from,'Stawka odsetek'))throw new Error('Stawka odsetek: podaj datę.');M.amount(r.rate,'Stawka odsetek',{max:100,required:true})}
   await store.setSetting(SETTINGS_KEY,JSON.stringify(M.normalizeSettings(value)));return S.settings()
  }
  S.insurers=async()=>{
