@@ -4,10 +4,10 @@ const fs = require('fs')
 const { app } = require('electron')
 const { seedTechnicalReference } = require('./technical-seed.cjs')
 const { migrateLegacyServiceReminders } = require('./service-reminders.cjs')
-const { migrateSchemaV19 } = require('./claims-schema.cjs')
+const { migrateSchemaV19,migrateSchemaV20 } = require('./claims-schema.cjs')
 
 let db
-const SCHEMA_VERSION = 19
+const SCHEMA_VERSION = 20
 const databasePath = () => path.join(app.getPath('userData'), 'autologika.db')
 const backupDirectory = () => path.join(app.getPath('userData'), 'backups')
 const safeTimestamp = () => new Date().toISOString().replace(/[:.]/g,'-')
@@ -157,6 +157,10 @@ function migrate(db,currentVersion=0) {
   }
   if(currentVersion<19){
     db.transaction(()=>{migrateSchemaV19(db);db.pragma('user_version = 19')})()
+    currentVersion=19
+  }
+  if(currentVersion<20){
+    db.transaction(()=>{migrateSchemaV20(db);db.pragma('user_version = 20')})()
   }
 }
 
