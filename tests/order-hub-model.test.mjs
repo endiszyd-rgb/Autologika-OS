@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {ORDER_FLOW,ORDER_MILESTONES,PL_FORMS,balanceSummary,countLabel,financeBadge,documentationLabel,pluralForm,docCategory,documentationStats,isImageFile,itemCategory,newestFirst,orderFinance,orderProgress,orderSections,partStats,percentShares,vehicleSpecs,vehicleTitle} from '../src/order-hub-model.mjs'
+import {settlementNote,ORDER_FLOW,ORDER_MILESTONES,PL_FORMS,balanceSummary,countLabel,financeBadge,documentationLabel,pluralForm,docCategory,documentationStats,isImageFile,itemCategory,newestFirst,orderFinance,orderProgress,orderSections,partStats,percentShares,vehicleSpecs,vehicleTitle} from '../src/order-hub-model.mjs'
 
 test('progress maps every workflow status to a milestone and marks earlier ones done',()=>{
   for(const status of ORDER_FLOW)assert.ok(ORDER_MILESTONES.some(step=>step.statuses.includes(status)),`status ${status} bez etapu`)
@@ -244,4 +244,10 @@ test('finance surfaces agree at the one-cent outstanding balance boundary',()=>{
     assert.equal(costs.tone,due?'info':'success')
     assert.equal(costs.detail,due?'Wpłacono 100%':'Rozliczone')
   }
+})
+
+test('nadpłata w nagłówku i podglądzie zlecenia nie jest pokazana jako rozliczona',()=>{
+ const money=value=>`${value} zł`,note=(total,...paid)=>settlementNote(orderFinance({order:{total},payments:paid.map(amount=>({amount}))}),money)
+ assert.equal(note(600,5000),'nadpłata 4400 zł');assert.equal(note(600,200),'do zapłaty 400 zł')
+ assert.equal(note(600,600),'rozliczone');assert.equal(note(0),'rozliczone');assert.equal(note(0.3,0.1,0.2),'rozliczone')
 })
