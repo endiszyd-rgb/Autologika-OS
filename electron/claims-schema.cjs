@@ -46,4 +46,7 @@ function migrateSchemaV19(db){
  const seed=db.prepare('INSERT OR IGNORE INTO insurers(name,cloud_id,created_at,updated_at) VALUES (?,?,?,?)')
  for(const insurer of SEED_INSURERS)seed.run(insurer.name,insurer.cloud_id,SEED_UPDATED_AT,SEED_UPDATED_AT)
 }
-module.exports={CLAIM_TABLES,migrateSchemaV19}
+// Schemat 20: bazy, które dostały wersję 19 z instalatora testowego sprzed superseded_at, uzupełniają brakujące kolumny.
+// Całość schematu 19 jest powtarzalna, więc zadziała też na bazie, w której numer 19 zajęła inna gałąź.
+function migrateSchemaV20(db){migrateSchemaV19(db)}
+module.exports={CLAIM_TABLES,migrateSchemaV19,migrateSchemaV20}
