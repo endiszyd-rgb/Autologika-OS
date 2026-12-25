@@ -3720,7 +3720,7 @@
       "priority": "P1",
       "predecessor": "BUG-CLM-ORDER-RACE",
       "branch": "fix/sync-late-arrival",
-      "pr": null,
+      "pr": 102,
       "depends": [],
       "paths": [
         "electron/cloud-sync.cjs",
@@ -3733,6 +3733,22 @@
       ],
       "scope": "Pobieranie przyrostowe filtruje po updated_at, czyli dacie edycji na urządzeniu. Zmiana offline z 10:00 wysłana o 12:00 omija komputer, który synchronizował się o 11:00; pojawia się dopiero przy pełnym pobraniu raz na dobę. Symulacja: 30 z 60 przebiegów. Kolumna received_at nadawana przez chmurę i kursor po niej, z zachowaniem starego sposobu, gdy migracji jeszcze nie ma.",
       "acceptance": "Symulacja ze zwykłą synchronizacją bez rozjazdów; test czerwony przed zmianą; baza bez kolumny działa jak dotąd; bez produkcyjnego Supabase i bez merge."
+    },
+    "RV-57": {
+      "title": "Niezależna recenzja PR #102 (BUG-SYNC-LATE-ARRIVAL)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P1",
+      "predecessor": "BUG-SYNC-LATE-ARRIVAL",
+      "branch": "fix/sync-late-arrival",
+      "pr": 102,
+      "depends": [],
+      "paths": [
+        ".ai/reviews/RV-57"
+      ],
+      "scope": "Kursor received_at: migracja, zakładka 60 s, stronicowanie po id, praca bez migracji. PR oparty na #98.",
+      "acceptance": "Wynik recenzji z dowodami; bez merge i bez produkcyjnego Supabase."
     }
   },
   "claims": {
@@ -7908,6 +7924,13 @@
       "agent": "Claude",
       "id": "BUG-SYNC-LATE-ARRIVAL",
       "detail": "fix/sync-late-arrival electron/cloud-sync.cjs supabase/migrations/20261225_sync_received_at.sql cloud_schema_supabase.sql tests/fixtures/claims-devices.mjs tests/sync-received-at.test.mjs scripts/claims-supabase-integration.mjs .github/workflows/claims-supabase.yml"
+    },
+    {
+      "at": "2026-12-25T00:04:11.154Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-57",
+      "detail": "Recenzja PR #102"
     }
   ]
 }
