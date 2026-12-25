@@ -241,3 +241,93 @@ test('sync queue status groups pending changes and exposes failed records',()=>{
  assert.deepEqual(state.groups.map(row=>[row.entity_type,row.total,row.failed]),[['orders',2,0],['job_part_orders',1,1]])
  assert.equal(state.queue[0].id,2)
 })
+
+test('claim records keep their local file and drop stale or orphaned remote data',()=>{
+ const {migrateSchemaV19}=require('../electron/claims-schema.cjs'),db=new DatabaseSync(':memory:')
+ db.exec('CREATE TABLE orders(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE vehicles(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE customers(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE order_items(id INTEGER PRIMARY KEY);CREATE TABLE job_part_orders(id INTEGER PRIMARY KEY);CREATE TABLE payments(id INTEGER PRIMARY KEY,cloud_id TEXT);INSERT INTO orders VALUES(7,\'o7\')')
+ migrateSchemaV19(db)
+ applyPayload(db,'insurance_claims','c1',{kind:'OC',status:'ZGLOSZONA',order_cloud_id:'o7',claim_no:'A/1'},'2026-12-01T10:00:00.000Z')
+ const claim=db.prepare('SELECT * FROM insurance_claims').get();assert.equal(claim.order_id,7)
+ applyPayload(db,'claim_files','f1',{claim_cloud_id:'c1',stage:'PRZED',name:'a.jpg',storage_path:'w/c1/a.jpg'},'2026-12-01T10:00:00.000Z')
+ db.exec("UPDATE sync_meta SET value='1';INSERT OR IGNORE INTO sync_meta VALUES('applying_remote','1');UPDATE claim_files SET file_path='/local/a.jpg'")
+ applyPayload(db,'claim_files','f1',{claim_cloud_id:'c1',stage:'PO',name:'a.jpg',storage_path:'w/c1/a.jpg'},'2026-12-01T11:00:00.000Z')
+ const file=db.prepare('SELECT * FROM claim_files').get();assert.equal(file.stage,'PO');assert.equal(file.file_path,'/local/a.jpg')
+ assert.ok(!('file_path' in buildPayload(db,'claim_files',file)));assert.equal(buildPayload(db,'claim_files',file).claim_cloud_id,'c1')
+ applyPayload(db,'claim_files','f2',{claim_cloud_id:'missing',stage:'PO',name:'b.jpg'},'2026-12-01T11:00:00.000Z');assert.equal(db.prepare('SELECT COUNT(*) n FROM claim_files').get().n,1)
+ applyPayload(db,'insurance_claims','c1',{kind:'OC',status:'PRZYJETA',order_cloud_id:'o7'},'2026-11-01T10:00:00.000Z');assert.equal(db.prepare('SELECT status FROM insurance_claims').get().status,'ZGLOSZONA')
+ db.close()
+})
+
+test('signed claim photos survive a deletion from another device and return to the cloud',()=>{
+ const {migrateSchemaV19}=require('../electron/claims-schema.cjs'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),db=new DatabaseSync(':memory:'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'claim-signed-'))
+ try{
+ db.exec("CREATE TABLE orders(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE vehicles(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE customers(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE order_items(id INTEGER PRIMARY KEY);CREATE TABLE job_part_orders(id INTEGER PRIMARY KEY);CREATE TABLE payments(id INTEGER PRIMARY KEY,cloud_id TEXT)")
+ migrateSchemaV19(db);db.exec("DELETE FROM sync_queue;INSERT OR REPLACE INTO sync_meta VALUES('applying_remote','1')")
+ const at='2026-12-01T10:00:00.000Z',gone='2026-12-02T10:00:00.000Z';applyPayload(db,'insurance_claims','c1',{kind:'OC',status:'NAPRAWA'},at)
+ for(const id of ['f1','f2']){applyPayload(db,'claim_files',id,{claim_cloud_id:'c1',stage:'PRZED',name:id+'.jpg',storage_path:`w/c1/${id}-a.jpg`},at);fs.writeFileSync(path.join(dir,id),id);db.prepare('UPDATE claim_files SET file_path=? WHERE cloud_id=?').run(path.join(dir,id),id)}
+ applyPayload(db,'claim_documents','d1',{claim_cloud_id:'c1',type:'RAPORT',title:'R',body:'B',content_hash:'h',snapshot_json:JSON.stringify({files:[{cloud_id:'f1'}]})},at)
+ for(const [table,id] of [['insurance_claims','c1'],['claim_files','f1'],['claim_documents','d1']])assert.equal(applyRemoteDeletion(db,table,{cloud_id:id,updated_at:gone,deleted_at:gone}),false,id)
+ assert.equal(applyRemoteDeletion(db,'claim_files',{cloud_id:'f2',updated_at:gone,deleted_at:gone}),true)
+ assert.ok(fs.existsSync(path.join(dir,'f1')));assert.ok(!fs.existsSync(path.join(dir,'f2')))
+ assert.deepEqual(db.prepare('SELECT cloud_id,operation FROM sync_queue ORDER BY id').all().map(r=>[r.cloud_id,r.operation]),[['c1','UPSERT'],['f1','UPSERT'],['d1','UPSERT']]);assert.ok(remoteWins({updated_at:db.prepare("SELECT updated_at FROM claim_files WHERE cloud_id='f1'").get().updated_at},gone))
+ // Urządzenie, które samo usunęło zdjęcie, dostaje je z chmury z powrotem; plik pobierze się przy otwarciu.
+ db.exec(`UPDATE claim_files SET deleted_at='${gone}',file_path='',updated_at='${gone}' WHERE cloud_id='f1'`);applyPayload(db,'claim_files','f1',{claim_cloud_id:'c1',stage:'PRZED',name:'f1.jpg',storage_path:'w/c1/f1-a.jpg'},'2026-12-03T10:00:00.000Z');assert.equal(db.prepare("SELECT deleted_at FROM claim_files WHERE cloud_id='f1'").get().deleted_at,null)
+ }finally{db.close();fs.rmSync(dir,{recursive:true,force:true})}
+})
+
+test('two roles signed offline on two computers end up as one complete document everywhere',async()=>{
+ const {migrateSchemaV19}=require('../electron/claims-schema.cjs'),{pushQueue}=require('../electron/cloud-sync.cjs')._testing,original=globalThis.fetch
+ const sign=(role,name=role)=>({role,name,at:'2026-12-01T10:00:00Z',strokes:[[[1,1],[2,2]]]}),doc=signs=>({claim_cloud_id:'c1',type:'CESJA',title:'C',body:'B',content_hash:'h',snapshot_json:'{"files":[]}',status:'PARTIAL',signatures_json:JSON.stringify(signs)})
+ const computer=(signs,at)=>{const db=new DatabaseSync(':memory:');db.exec("CREATE TABLE orders(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE vehicles(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE customers(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE order_items(id INTEGER PRIMARY KEY);CREATE TABLE job_part_orders(id INTEGER PRIMARY KEY);CREATE TABLE payments(id INTEGER PRIMARY KEY,cloud_id TEXT)");migrateSchemaV19(db);db.exec("INSERT OR REPLACE INTO sync_meta VALUES('applying_remote','1')");applyPayload(db,'insurance_claims','c1',{kind:'OC',status:'NAPRAWA'},'2026-12-01T09:00:00Z');applyPayload(db,'claim_documents','d1',doc(signs),at);db.exec("DELETE FROM sync_queue;INSERT INTO sync_queue(entity_type,row_id,cloud_id,operation) SELECT 'claim_documents',id,cloud_id,'UPSERT' FROM claim_documents;UPDATE sync_meta SET value='0'");return db}
+ const roles=row=>JSON.parse(row.signatures_json).map(s=>s.role).sort(),local=db=>db.prepare('SELECT * FROM claim_documents').get(),queue=db=>db.prepare("SELECT last_error FROM sync_queue WHERE entity_type='claim_documents'").all()
+ const config={url:'https://x.supabase.co',key:'k',accessToken:'t',workshopId:'w',deviceId:'d'};let server=null
+ globalThis.fetch=async(url,{method='GET',body}={})=>{
+  if(method==='GET')return new Response(JSON.stringify(server?[{...server,entity_type:'claim_documents',cloud_id:'d1'}]:[]))
+  const next=JSON.parse(body),had=server?JSON.parse(server.payload.signatures_json):[],now=JSON.parse(next.payload.signatures_json);if(had.some(o=>!now.some(n=>JSON.stringify(n)===JSON.stringify(o))))return new Response('Nie mozna usunac ani zmienic istniejacego podpisu',{status:400})
+  server=next;return new Response(null,{status:204})
+ }
+ try{
+  for(const [first,second] of [['2026-12-01T10:00:00.000Z','2026-12-01T10:05:00.000Z'],['2026-12-01T10:05:00.000Z','2026-12-01T10:00:00.000Z']]){
+   server=null;const A=computer([sign('Cedent')],first),B=computer([sign('Cesjonariusz')],second)
+   await pushQueue(config,A);await pushQueue(config,B);assert.deepEqual(roles(server.payload),['Cedent','Cesjonariusz']);assert.equal(server.payload.status,'SIGNED');assert.deepEqual(roles(local(B)),['Cedent','Cesjonariusz']);assert.equal(queue(B).length,0)
+   A.exec("UPDATE sync_meta SET value='1'");applyPayload(A,'claim_documents','d1',server.payload,server.updated_at);assert.equal(local(A).status,'SIGNED');assert.deepEqual(roles(local(A)),['Cedent','Cesjonariusz']);A.close();B.close()
+  }
+  // Ta sama rola podpisana przez dwie osoby to prawdziwy konflikt: nic nie ginie, reszta kolejki idzie dalej.
+  server=null;const A=computer([sign('Cedent','Jan')],'2026-12-01T10:00:00.000Z'),B=computer([sign('Cedent','Anna')],'2026-12-01T10:05:00.000Z');await pushQueue(config,A);const result=await pushQueue(config,B)
+  assert.equal(JSON.parse(server.payload.signatures_json)[0].name,'Jan');assert.equal(JSON.parse(local(B).signatures_json)[0].name,'Anna');assert.match(queue(B)[0].last_error,/Konflikt podpisów/);assert.equal(result.conflicts,0,'bez pełnego pobierania bazy co synchronizację');A.close();B.close()
+ }finally{globalThis.fetch=original}
+})
+
+test('claim photos are uploaded without overwrite; a retry accepts only the identical file',async()=>{
+ const {storageUpload,prepareClaimFileForPush}=require('../electron/cloud-sync.cjs')._testing,fs=require('node:fs'),os=require('node:os'),path=require('node:path'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'claim-upload-')),original=globalThis.fetch,config={url:'https://x.supabase.co',key:'k',accessToken:'t',workshopId:'w'},file=path.join(dir,'a.jpg'),store=new Map(),headers=[];fs.writeFileSync(file,'zdjęcie')
+ const db=new DatabaseSync(':memory:');db.exec("CREATE TABLE sync_meta(key TEXT PRIMARY KEY,value TEXT);CREATE TABLE insurance_claims(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE claim_files(id INTEGER PRIMARY KEY,claim_id INTEGER,cloud_id TEXT,name TEXT,mime TEXT,file_path TEXT,storage_path TEXT);INSERT INTO insurance_claims VALUES(1,'c1')");db.prepare("INSERT INTO claim_files VALUES(1,1,'f1','a.jpg','image/jpeg',?,NULL)").run(file)
+ // Zachowanie Storage API bez polityki UPDATE: upsert odrzucony zawsze, drugi zapis tej samej ścieżki to konflikt.
+ globalThis.fetch=async(url,{method='GET',headers:h={},body}={})=>{const name=decodeURIComponent(String(url).split('/claim-files/')[1]||'')
+  if(method==='GET')return store.has(name)?new Response(store.get(name)):new Response('not found',{status:404})
+  headers.push([String(url).includes('/claim-files/')?'claim-files':'order-files',h['x-upsert']]);if(!name)return new Response('{}');if(h['x-upsert']==='true')return new Response('new row violates row-level security policy',{status:403});if(store.has(name))return new Response('Duplicate',{status:409});store.set(name,Buffer.from(body));return new Response('{}')}
+ const row=()=>db.prepare('SELECT * FROM claim_files').get()
+ try{
+  assert.equal((await prepareClaimFileForPush(config,db,row())).storage_path,'w/c1/f1-a.jpg')
+  db.exec('UPDATE claim_files SET storage_path=NULL');assert.equal((await prepareClaimFileForPush(config,db,row())).storage_path,'w/c1/f1-a.jpg','ponowienie po zerwanym połączeniu')
+  db.exec('UPDATE claim_files SET storage_path=NULL');fs.writeFileSync(file,'inna treść');await assert.rejects(prepareClaimFileForPush(config,db,row()),/409/);assert.equal(row().storage_path,null);assert.equal(store.get('w/c1/f1-a.jpg').toString(),'zdjęcie')
+  await storageUpload(config,'w/orders/x.jpg',file,'image/jpeg');assert.deepEqual(headers.at(-1),['order-files','true'],'pliki zleceń bez zmian');assert.ok(headers.filter(([b])=>b==='claim-files').every(([,u])=>u==='false'))
+ }finally{globalThis.fetch=original;db.close();fs.rmSync(dir,{recursive:true,force:true})}
+})
+
+test('a draft edited offline adopts the version signed on another device and keeps the edit as a separate draft',async()=>{
+ const {migrateSchemaV19}=require('../electron/claims-schema.cjs'),{pushQueue}=require('../electron/cloud-sync.cjs')._testing,original=globalThis.fetch,config={url:'https://x.supabase.co',key:'k',accessToken:'t',workshopId:'w',deviceId:'d'}
+ const draft={claim_cloud_id:'c1',type:'CESJA',title:'Cesja',body:'B',content_hash:null,snapshot_json:null,status:'DRAFT',signatures_json:'[]'},signed={...draft,content_hash:'h',snapshot_json:'{"files":[]}',status:'PARTIAL',signatures_json:JSON.stringify([{role:'Cedent',name:'Jan',at:'2026-12-01T10:00:00Z',strokes:[[[1,1]]]}])}
+ const make=()=>{const db=new DatabaseSync(':memory:');db.exec("CREATE TABLE orders(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE vehicles(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE customers(id INTEGER PRIMARY KEY,cloud_id TEXT);CREATE TABLE order_items(id INTEGER PRIMARY KEY);CREATE TABLE job_part_orders(id INTEGER PRIMARY KEY);CREATE TABLE payments(id INTEGER PRIMARY KEY,cloud_id TEXT)");migrateSchemaV19(db);db.exec("INSERT OR REPLACE INTO sync_meta VALUES('applying_remote','1')");applyPayload(db,'insurance_claims','c1',{kind:'OC',status:'NAPRAWA'},'2026-12-01T09:00:00Z');applyPayload(db,'claim_documents','d1',draft,'2026-12-01T09:30:00Z');db.exec("DELETE FROM sync_queue;UPDATE sync_meta SET value='0'");return db}
+ const edit=(db,at)=>db.exec(`UPDATE sync_meta SET value='1';UPDATE claim_documents SET body='poprawka',updated_at='${at}';INSERT INTO sync_queue(entity_type,row_id,cloud_id,operation) SELECT 'claim_documents',id,cloud_id,'UPSERT' FROM claim_documents;UPDATE sync_meta SET value='0'`),docs=db=>db.prepare('SELECT title,body,content_hash,status FROM claim_documents ORDER BY id').all().map(d=>({...d})),remoteAt='2026-12-01T10:00:00Z',sent=[]
+ globalThis.fetch=async(url,{method='GET',body}={})=>{if(method==='GET')return new Response(JSON.stringify([{entity_type:'claim_documents',cloud_id:'d1',payload:signed,updated_at:remoteAt,deleted_at:null}]));sent.push(JSON.parse(body));return new Response(null,{status:204})}
+ try{
+  for(const at of ['2026-12-01T10:05:00.000Z','2026-12-01T09:45:00.000Z'])for(const way of ['push','pull']){
+   const db=make();edit(db,at);sent.length=0
+   if(way==='push')await pushQueue(config,db);else{db.exec("UPDATE sync_meta SET value='1'");applyPayload(db,'claim_documents','d1',signed,remoteAt);db.exec("UPDATE sync_meta SET value='0'")}
+   const [main,copy,...more]=docs(db);assert.equal(main.content_hash,'h',way+at);assert.equal(main.body,'B');assert.equal(copy.body,'poprawka');assert.equal(copy.status,'DRAFT');assert.match(copy.title,/szkic sprzed podpisu/);assert.equal(more.length,0);assert.ok(!sent.some(r=>r.cloud_id==='d1'))
+   assert.equal(db.prepare("SELECT count(*) n FROM sync_queue WHERE cloud_id='d1'").get().n,0);assert.deepEqual(db.prepare('SELECT entity_type FROM sync_queue ORDER BY id').all().map(r=>r.entity_type),['claim_documents','claim_events'])
+   db.exec("UPDATE sync_meta SET value='1'");applyPayload(db,'claim_documents','d1',signed,remoteAt);assert.equal(docs(db).length,2,'ponowne pobranie nie tworzy kolejnych kopii');db.close()
+  }
+  const plain=make();plain.exec("UPDATE sync_meta SET value='1'");applyPayload(plain,'claim_documents','d1',{...signed,body:'treść z podpisem'},remoteAt);assert.deepEqual(docs(plain).map(d=>d.body),['treść z podpisem'],'bez lokalnych zmian nie ma kopii');plain.close()
+ }finally{globalThis.fetch=original}
+})

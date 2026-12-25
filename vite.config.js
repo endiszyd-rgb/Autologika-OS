@@ -49,7 +49,7 @@ export default defineConfig({
         skipWaiting: false,
         navigateFallback: 'index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm}'],
-        globIgnores:['ocr/**'],
+        globIgnores:['ocr/**','assets/pdf*'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//,

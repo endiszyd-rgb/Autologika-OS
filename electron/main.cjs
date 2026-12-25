@@ -41,6 +41,7 @@ const { recognizeDeliveryDocument, importDeliveryDocument, documentHash } = requ
 const { wholePartQuantity } = require('./part-quantity.cjs')
 const { approvalDecision, approvalEntry, assertApprovalPending, paymentEntry } = require('./financial-entry.cjs')
 const localAI = require('./local-ai.cjs')
+const { registerClaims } = require('./claims.cjs')
 
 // Grafika: domyślnie akceleracja GPU (płynne animacje i przejścia). Tryb zgodności (renderowanie programowe)
 // wyłącza GPU na sterownikach, które dawały czarne klatki — ręcznie w Ustawieniach albo automatycznie po awariach GPU.
@@ -1139,7 +1140,10 @@ ipcMain.handle('timeline:list',(_,orderId)=>{
   return [...events,...parts,...logs,...approvals,...payments,...docs].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)))
 })
 
-ipcMain.handle('notifications:list',()=>{
+const claims=registerClaims({app,BrowserWindow,dialog,shell,nativeImage,getDb,cloudSync,syncCloseout:orderId=>syncCloseoutAutomation(orderId),localAI,localAiConfig:readLocalAiConfig,logo:protocolLogoDataUri})
+ipcMain.handle('claims:call',(_event,request)=>claims.call(request))
+const claimAttention=async()=>{try{return await claims.attention()}catch(error){console.error('[claims attention]',error);return[]}}
+ipcMain.handle('notifications:list',async()=>{
   const db=getDb()
   const waits=db.prepare(`${orderSelect} WHERE o.status!='WYDANE' AND COALESCE(o.wait_state,'BRAK')!='BRAK' ORDER BY o.opened_at`).all()
     .map(x=>({kind:'WAIT',order_id:x.id,plate:x.plate,make:x.make,model:x.model,customer:x.customer,title:x.title,text:x.wait_state,created_at:x.opened_at}))
@@ -1151,7 +1155,7 @@ ipcMain.handle('notifications:list',()=>{
     .map(x=>({kind:'APPROVAL',order_id:x.order_id,plate:x.plate,make:x.make,model:x.model,customer:x.customer,title:x.title,text:x.status,amount:x.amount,note:x.note||'',created_at:x.decided_at||x.created_at}))
   const findings=db.prepare(`SELECT f.*,v.plate,v.make,v.model,c.name customer,(SELECT id FROM orders o WHERE o.vehicle_id=f.vehicle_id ORDER BY o.opened_at DESC LIMIT 1) order_id FROM vehicle_findings f JOIN vehicles v ON v.id=f.vehicle_id LEFT JOIN customers c ON c.id=v.customer_id WHERE f.deleted_at IS NULL AND f.status!='RESOLVED' AND (f.severity IN ('CRITICAL','HIGH') OR (f.due_date IS NOT NULL AND date(f.due_date)<=date('now','+14 days')) OR (f.due_mileage IS NOT NULL AND v.mileage>=f.due_mileage)) ORDER BY CASE f.severity WHEN 'CRITICAL' THEN 0 WHEN 'HIGH' THEN 1 ELSE 2 END,f.created_at`).all()
     .map(x=>({kind:'VEHICLE_FINDING',order_id:x.order_id,plate:x.plate,make:x.make,model:x.model,customer:x.customer,title:`${x.make} ${x.model}`,text:x.title,note:x.details||'',severity:x.severity,created_at:x.created_at}))
-  return [...waits,...replies,...late,...decisions,...findings].sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at)))
+  return [...waits,...replies,...late,...decisions,...findings,...await claimAttention()].sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at)))
 })
 
 function normTokens(s){return [...new Set(String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').split(/\s+/).filter(x=>x.length>2))]}

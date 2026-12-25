@@ -1,6 +1,10 @@
 const { contextBridge, ipcRenderer } = require('electron')
 const operationKey = () => `op-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`
+// Moduł szkód: jeden kanał, jawna lista operacji (ta sama w PWA; pilnuje jej tests/claims-api.test.mjs).
+const CLAIM_METHODS=['settings', 'saveSettings', 'insurers', 'saveInsurer', 'removeInsurer', 'create', 'update', 'setStatus', 'get', 'overview', 'forOrder', 'remove', 'saveDamage', 'removeDamage', 'addFile', 'updateFile', 'fileText', 'removeFile', 'fileUrl', 'fileBytes', 'openFile', 'createEstimate', 'updateEstimate', 'removeEstimate', 'saveItem', 'addItems', 'removeItem', 'pendingTransfer', 'markTransferred', 'saveMessage', 'resolveMessage', 'removeMessage', 'addPayment', 'removePayment', 'addInvoice', 'removeInvoice', 'exportCsv', 'findings', 'decideFinding', 'draftDocument', 'saveDocument', 'signDocument', 'removeDocument', 'signatureVersions', 'resolveSignature', 'exportDocument', 'recognize', 'extract', 'aiStatus', 'aiDraft']
+const claimsApi=Object.fromEntries(CLAIM_METHODS.map(method=>[method,payload=>ipcRenderer.invoke('claims:call',{method,payload})]))
 contextBridge.exposeInMainWorld('autologika', {
+  claims: claimsApi,
   diagnosticsLog: { write:payload=>ipcRenderer.invoke('renderer:log',payload), path:()=>ipcRenderer.invoke('renderer:logPath') },
   dashboard: () => ipcRenderer.invoke('dashboard:get'),
   customers: { list:(q='')=>ipcRenderer.invoke('customers:list',q), profile:id=>ipcRenderer.invoke('customers:profile',id), create:data=>ipcRenderer.invoke('customers:create',data), update:(id,data)=>ipcRenderer.invoke('customers:update',{id,data}), deletePreview:id=>ipcRenderer.invoke('customers:deletePreview',id), remove:id=>ipcRenderer.invoke('customers:remove',id) },
