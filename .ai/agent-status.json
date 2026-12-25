@@ -3786,7 +3786,7 @@
       "title": "Szkody: ekrany PC i PWA sprawdzane w CI przy każdym PR",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "CLM-01",
       "branch": "ci/claims-smokes",
@@ -3820,7 +3820,18 @@
       "acceptance": "Testy kwot z ręcznym wyliczeniem, zmiana stawki w trakcie, wpłata częściowa, brak stawki dla okresu = brak wyniku, a nie zgadywanie."
     }
   },
-  "claims": {},
+  "claims": {
+    "CLM-05": {
+      "agent": "Claude",
+      "branch": "ci/claims-smokes",
+      "paths": [
+        ".github/workflows/pr-checks.yml",
+        "scripts/claims-pwa-smoke.cjs",
+        "scripts/claims-ui-smoke.cjs"
+      ],
+      "expires": "2026-12-25T06:24:12.548Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8090,6 +8101,13 @@
       "agent": "Claude",
       "id": "CLM-06",
       "detail": "Rozwinięcie modułu"
+    },
+    {
+      "at": "2026-12-25T05:54:12.548Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "CLM-05",
+      "detail": "ci/claims-smokes .github/workflows/pr-checks.yml scripts/claims-pwa-smoke.cjs scripts/claims-ui-smoke.cjs"
     }
   ]
 }
