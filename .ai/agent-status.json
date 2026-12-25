@@ -4022,7 +4022,37 @@
       ],
       "scope": "Andreas 2026-12-25 18:06: zrób, żeby wszystko działało, i kontynuuj. Scalenie gałęzi kandydata bez force push. Bez merge do main, bez wydania, bez produkcyjnego Supabase.",
       "acceptance": "npm test, UI szkód PC, PWA iOS/Android, układ, bramka Pages, lokalny Supabase, instalator z CI sprawdzony; aktualizacja bazy 18 i testowej 19.",
-      "successor": "RV-REL-ALL-20261223"
+      "successor": "RV-REL-ALL-20261223",
+      "nextAction": "HEAD a25cc81, CI 9/9, instalator sprawdzony. Raport: .ai/reviews/REL-ALL-20261225. Wydanie tylko po zgodzie Andreasa."
+    },
+    "RV-REL-ALL-20261225": {
+      "title": "Niezależna recenzja kandydata 1.1.27 na a25cc81",
+      "owner": "ChatGPT",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "REL-ALL-20261225",
+      "branch": "release/candidate-1.1.27",
+      "pr": "#100",
+      "depends": [
+        "REL-ALL-20261225"
+      ],
+      "paths": [],
+      "scope": "Ponowna ocena BUG-CLM-V19-UPGRADE, BUG-SYNC-RECEIVED-LONG-TX, BUG-CLM-PROFIT-EXPORT na wspólnym HEAD oraz dwóch konfliktów w src/main.jsx. Bez merge i wydania.",
+      "successor": "REL-PUBLISH-20261223"
+    },
+    "UI-48": {
+      "title": "Zakres napraw: nieczytelny podpis na różowym kafelku „Wartość brutto zakresu”",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P3",
+      "branch": "ui/repair-scope-tile-contrast",
+      "depends": [],
+      "paths": [
+        "src"
+      ],
+      "scope": "Etykieta i „razem z VAT” mają za niski kontrast na tle primary (Centrum zlecenia › Naprawa). Błąd istnieje już w 1.1.26."
     }
   },
   "claims": {
