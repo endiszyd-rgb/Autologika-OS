@@ -4006,6 +4006,23 @@
       "acceptance": "Przekazać orderItems do overview, jawnie oznaczać niepełny koszt i górną granicę zysku, nie przedstawiać jej jako rzeczywistej marży ani w agregatach, ani CSV. Test PC/PWA dla kosztorysu i zlecenia, z brakującym i kompletnym kosztem.",
       "evidence": "SQLite: część 3000/0, szkoda zamknięta, detail missingCost=1, overview missingCost=0, totalProfit=3000, CSV Koszt=0;Zysk=3000. Raport .ai/reviews/2026-12-25/README.md.",
       "nextAction": "Zarezerwuj zadanie i napraw w istniejącym PR; dodaj niezależny test regresji i przekaż do ponownej recenzji."
+    },
+    "REL-ALL-20261225": {
+      "title": "Odbudowa wspólnego kandydata 1.1.27 z PR #98, #99, #101–#107",
+      "owner": "Claude",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "REL-ALL-20261223",
+      "branch": "release/candidate-1.1.27",
+      "pr": "#100",
+      "depends": [],
+      "paths": [
+        "."
+      ],
+      "scope": "Andreas 2026-12-25 18:06: zrób, żeby wszystko działało, i kontynuuj. Scalenie gałęzi kandydata bez force push. Bez merge do main, bez wydania, bez produkcyjnego Supabase.",
+      "acceptance": "npm test, UI szkód PC, PWA iOS/Android, układ, bramka Pages, lokalny Supabase, instalator z CI sprawdzony; aktualizacja bazy 18 i testowej 19.",
+      "successor": "RV-REL-ALL-20261223"
     }
   },
   "claims": {},
