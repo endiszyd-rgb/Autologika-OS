@@ -3765,6 +3765,22 @@
       ],
       "scope": "Daty w src/main.jsx przez order-timeline.mjs, sortowanie osi czasu, settlementNote; TZ=Europe/Warsaw i UTC.",
       "acceptance": "Wynik recenzji z dowodami; bez merge."
+    },
+    "RV-59": {
+      "title": "Niezależna recenzja PR #104 (UI-47 okno usuwania)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P3",
+      "predecessor": "UI-47",
+      "branch": "ui/delete-impact-stock-payments",
+      "pr": 104,
+      "depends": [],
+      "paths": [
+        ".ai/reviews/RV-59"
+      ],
+      "scope": "deletionImpactLines dla zlecenia, pojazdu i klienta, także zlecenia zamknięte.",
+      "acceptance": "Wynik recenzji z dowodami; bez merge."
     }
   },
   "claims": {
@@ -8013,6 +8029,20 @@
       "agent": "Claude",
       "id": "UI-47",
       "detail": "ui/delete-impact-stock-payments src/main.jsx src/deletion-impact.mjs tests/deletion-impact.test.mjs"
+    },
+    {
+      "at": "2026-12-25T00:26:53.922Z",
+      "action": "register",
+      "agent": "Claude",
+      "id": "RV-59",
+      "detail": "Recenzja PR #104"
+    },
+    {
+      "at": "2026-12-25T00:26:53.922Z",
+      "action": "note",
+      "agent": "Claude",
+      "id": "REL-ALL-20261223",
+      "detail": "Próbne scalenie #98+#101+#102+#103: jeden konflikt w main.jsx (opis w #103), npm test 324+597, szkody i scenariusze UI zielone. Kandydat #100 trzeba przebudować. Migracje przed wydaniem, po kopii bazy: 20261222, potem 20261225."
     }
   ]
 }
