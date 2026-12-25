@@ -3648,8 +3648,8 @@
       "scope": "Wyraźne polecenie użytkownika „Opublikuj”. Włączyć poprawki P1 i P3 z prawidłowych headów, powtórzyć testy, zweryfikować pozytywnie krytyczne poprawki, gotowość produkcji i bezpieczną kopię. Wydanie tylko sprawdzonej wersji; bez płatnych zasobów.",
       "acceptance": "Dokładne heady #98/#99, nowe zielone CI, sprawdzona migracja, jeśli bezpieczne merge i publikacja PC/PWA; blokady opisać. Android podpis oddzielnie.",
       "lastCommit": "ffc88c73443cc8b5583cef6d651e50c99170b031",
-      "evidence": "New candidate ffc88c73443cc8b5583cef6d651e50c99170b031 contains exact head updates #98 966dd91 and #99 11903b1; 10 files byte-identical to new PR blobs, candidate previous versions same as prior parents. Independent targeted review of Claude delta, 49/49 local CJS tests PASS. All four Actions 51323851041, 51323851010, 51323851007, 51323851006 SUCCESS; Windows 325 CJS +567 MJS, one optional skip; fresh installer artifact 17657353713, PWA 17659285822. Real local Supabase test SUCCESS on exact candidate. Read-only production preflight: sync_records RLS true, order-files private, claim-files and audit absent, existing claim records count=0. Production advisors had pre-existing WARN for unrelated remote approval functions. No production mutation. Backup status cannot be queried by connector; dashboard auth required; user asked to confirm backup or acknowledge absence. User explicitly asked publish; wait for backup decision before production migration and main merge.\nAwaiting backup decision (dashboard sign-in required, GitHub sign-in attempt rejected until specific account/method authorized); no production mutation, main and Windows stable unchanged. New candidate is safe to review, not released. Independent P1 delta review recorded in PR #100 review 6478608121; RV-CLM-01 and physical device checks still incomplete.",
-      "nextAction": "Await user decision on production backup and explicit release gate (independent review & physical tests if waived); then verify CI and production preflight, apply migration before main merge; release PC and verify Pages. Reuse RV-CLM-01/RV-VEHICLE-HISTORY-20261222/RV-REL-ALL-20261223 for independent checks.",
+      "evidence": "New candidate ffc88c73443cc8b5583cef6d651e50c99170b031 contains exact head updates #98 966dd91 and #99 11903b1; 10 files byte-identical to new PR blobs, candidate previous versions same as prior parents. Independent targeted review of Claude delta, 49/49 local CJS tests PASS. All four Actions 51323851041, 51323851010, 51323851007, 51323851006 SUCCESS; Windows 325 CJS +567 MJS, one optional skip; fresh installer artifact 17657353713, PWA 17659285822. Real local Supabase test SUCCESS on exact candidate. Read-only production preflight: sync_records RLS true, order-files private, claim-files and audit absent, existing claim records count=0. Production advisors had pre-existing WARN for unrelated remote approval functions. No production mutation. Backup status cannot be queried by connector; dashboard auth required; user asked to confirm backup or acknowledge absence. User explicitly asked publish; wait for backup decision before production migration and main merge.\nAwaiting backup decision (dashboard sign-in required, GitHub sign-in attempt rejected until specific account/method authorized); no production mutation, main and Windows stable unchanged. New candidate is safe to review, not released. Independent P1 delta review recorded in PR #100 review 6478608121; RV-CLM-01 and physical device checks still incomplete.\n2026-12-25 DB safety review: candidate a25cc81 has confirmed P1 backup/migration risks; fix #108 on 57bfee5 passes CI 51835687641 but is not in candidate. Review 6509900223 is changes-required COMMENT (GitHub own-PR restriction).",
+      "nextAction": "Before release: independently review and include PR #108, recheck exact candidate, then confirm production Supabase and Storage backup/recovery. Prior release/production gates remain; no main merge or production migration yet.",
       "successor": "RV-REL-ALL-20261223"
     },
     "BUG-ANDROID-RELEASE-SIGNING-20261223": {
@@ -4029,7 +4029,7 @@
       "title": "Niezależna recenzja kandydata 1.1.27 na a25cc81",
       "owner": "Codex",
       "backup": "ChatGPT",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "priority": "P0",
       "predecessor": "REL-ALL-20261225",
       "branch": "release/candidate-1.1.27",
@@ -4039,7 +4039,10 @@
       ],
       "paths": [],
       "scope": "Ponowna ocena BUG-CLM-V19-UPGRADE, BUG-SYNC-RECEIVED-LONG-TX, BUG-CLM-PROFIT-EXPORT na wspólnym HEAD oraz dwóch konfliktów w src/main.jsx. Bez merge i wydania.",
-      "successor": "REL-PUBLISH-20261223"
+      "successor": "DB-UPDATE-SAFETY-20261225",
+      "lastCommit": "a25cc819889853a5a64d80653cb092c6646aab14",
+      "evidence": "Reviewed exact candidate a25cc819889853a5a64d80653cb092c6646aab14. Prior three blockers (v19 upgrade, long-transaction sync, missing-cost export) pass recheck and full regression; main.jsx conflict resolutions retain grouped nav and all deletion previews. New P1 SQLite backup/migration/seed findings reproduced; changes required before production update. Fix #108 prepared but not part of candidate yet. GitHub formal REQUEST_CHANGES rejected because connected account authors #100; review COMMENT 6509900223 records changes-required verdict, NOT approval. Report docs/qa/candidate-1.1.27-review.md in #108. Remaining: independently review/include #108, recheck new candidate, confirm restorable production Supabase+Storage backup; no production mutation.",
+      "nextAction": "Include independently reviewed #108, then recheck exact candidate; production backup gate remains"
     },
     "UI-48": {
       "title": "Zakres napraw: nieczytelny podpis na różowym kafelku „Wartość brutto zakresu”",
@@ -4058,11 +4061,11 @@
       "title": "Bezpieczna aktualizacja SQLite: spójna kopia, kontrola i atomowa migracja",
       "owner": "Codex",
       "backup": "Claude",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P0",
       "predecessor": "RV-REL-ALL-20261225",
       "branch": "fix/database-update-safety",
-      "pr": null,
+      "pr": "#108",
       "paths": [
         "electron/db.cjs",
         "electron/database-safety.cjs",
@@ -4074,33 +4077,30 @@
       ],
       "depends": [],
       "scope": "User requests review and prevention of DB damage during updates. Review exact candidate a25cc81 plus stable updater. Replace unchecked raw file migration copy, verify backups and integrity, rollback complete migration/seed failure, guard duplicate install. Synthetic local tests only, no production mutation, no merge/release.",
-      "acceptance": "Regression probes demonstrate old failures; WAL-safe verified backups, migration/seed rollback, blocked corrupt/newer schemas, interrupted update tests; Windows/Linux CI green and review report; PR ready, publication gate remains."
-    }
-  },
-  "claims": {
-    "DB-UPDATE-SAFETY-20261225": {
-      "agent": "Codex",
-      "branch": "fix/database-update-safety",
-      "paths": [
-        "electron/db.cjs",
-        "electron/database-safety.cjs",
-        "electron/updater.cjs",
-        "tests/database-update-safety.test.cjs",
-        "tests/updater-safety.test.cjs",
-        "docs/qa/database-update-safety.md",
-        "CHANGELOG.md"
-      ],
-      "expires": "2026-12-25T19:46:33.800Z"
+      "acceptance": "Regression probes demonstrate old failures; WAL-safe verified backups, migration/seed rollback, blocked corrupt/newer schemas, interrupted update tests; Windows/Linux CI green and review report; PR ready, publication gate remains.",
+      "lastCommit": "57bfee5633fd17734d397ee137dd053b24bf8915",
+      "evidence": "PR #108 (base release/candidate-1.1.27), HEAD 57bfee5633fd17734d397ee137dd053b24bf8915, tree 0bcdbf157bdac19daae815f6d6d30e8d4fb29593. Native old-code repro: WAL checkpoint busy=1/log=1/checkpointed=0 -> source 2 rows, old raw backup 1; injected late migration leaves schema 19 from 0; seed failure leaves schema 20 and cached handle. Fix: WAL-safe verified snapshot with writer lock, durable partial->final/manifest, one transaction for migration+seed, close failed connection, only publish after COMMIT; updater verification/concurrent-install/retry protection. 17 new fault regression tests. Clean local npm ci + full tests: 346 CJS+610 MJS PASS, 1 optional Playwright skip; Vite/PWA/UI connections OK. PR CI 51835687641 all 5 jobs SUCCESS, including Windows+Ubuntu test/build, UI renderer errors [], layout 47 views/15 dialogs, claims PC+iPhone/Android. No main merge, release, production DB reads/writes or paid resources. Physical power cut and user's installed database not tested. Successor RV-DB-UPDATE-SAFETY-20261225 (Claude).",
+      "successor": "RV-DB-UPDATE-SAFETY-20261225",
+      "nextAction": "Claude independent review #108; include in candidate only after review, then re-evaluate exact new candidate and production backup gates"
     },
-    "RV-REL-ALL-20261225": {
-      "agent": "Codex",
+    "RV-DB-UPDATE-SAFETY-20261225": {
+      "title": "Niezależna recenzja ochrony bazy w PR #108",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "DB-UPDATE-SAFETY-20261225",
       "branch": "fix/database-update-safety",
+      "pr": "#108",
       "paths": [
-        "docs/qa/candidate-1.1.27-review.md"
+        "docs/qa/database-update-safety-independent.md"
       ],
-      "expires": "2026-12-25T19:46:33.800Z"
+      "depends": [],
+      "scope": "Independent review of #108 on exact 57bfee5: snapshot while BEGIN IMMEDIATE held, FK changes outside transaction for legacy v2, rollback complete migration/seed, close/cache safety, partial/fsync/manifest handling, updater retry and double install. Confirm Windows CI; test restoring a verified copy to isolated directory with compatible schema/app, preserving customer/order/payment/claim signatures and sync queue. Read implementation files without editing them; report distinct defects as separate tasks. Synthetic local data only; no main merge, release, production DB writes or paid services.",
+      "acceptance": "Independent verdict with commands and commit SHA; recovery from backup tested on isolated copy, limitations (files/Storage/cloud recovery) explicit; candidate release remains gated until fix included and production backup verified."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8678,6 +8678,27 @@
       "agent": "Codex",
       "id": "RV-REL-ALL-20261225",
       "detail": "Native SQLite repro confirmed WAL lost committed row in old backup and partial schema commit on failure; 17 targeted tests passed. Candidate dependencies refreshed before full suite."
+    },
+    {
+      "at": "2026-12-25T19:25:27.799Z",
+      "action": "review",
+      "agent": "Codex",
+      "id": "DB-UPDATE-SAFETY-20261225",
+      "detail": "PR #108 (base release/candidate-1.1.27), HEAD 57bfee5633fd17734d397ee137dd053b24bf8915, tree 0bcdbf157bdac19daae815f6d6d30e8d4fb29593. Native old-code repro: WAL checkpoint busy=1/log=1/checkpointed=0 -> source 2 rows, old raw backup 1; injected late migration leaves schema 19 from 0; seed failure leaves schema 20 and cached handle. Fix: WAL-safe verified snapshot with writer lock, durable partial->final/manifest, one transaction for migration+seed, close failed connection, only publish after COMMIT; updater verification/concurrent-install/retry protection. 17 new fault regression tests. Clean local npm ci + full tests: 346 CJS+610 MJS PASS, 1 optional Playwright skip; Vite/PWA/UI connections OK. PR CI 51835687641 all 5 jobs SUCCESS, including Windows+Ubuntu test/build, UI renderer errors [], layout 47 views/15 dialogs, claims PC+iPhone/Android. No main merge, release, production DB reads/writes or paid resources. Physical power cut and user's installed database not tested. Successor RV-DB-UPDATE-SAFETY-20261225 (Claude)."
+    },
+    {
+      "at": "2026-12-25T19:25:27.799Z",
+      "action": "handoff",
+      "agent": "Codex",
+      "id": "RV-REL-ALL-20261225",
+      "detail": "Reviewed exact candidate a25cc819889853a5a64d80653cb092c6646aab14. Prior three blockers (v19 upgrade, long-transaction sync, missing-cost export) pass recheck and full regression; main.jsx conflict resolutions retain grouped nav and all deletion previews. New P1 SQLite backup/migration/seed findings reproduced; changes required before production update. Fix #108 prepared but not part of candidate yet. GitHub formal REQUEST_CHANGES rejected because connected account authors #100; review COMMENT 6509900223 records changes-required verdict, NOT approval. Report docs/qa/candidate-1.1.27-review.md in #108. Remaining: independently review/include #108, recheck new candidate, confirm restorable production Supabase+Storage backup; no production mutation."
+    },
+    {
+      "at": "2026-12-25T19:25:27.799Z",
+      "action": "register",
+      "agent": "Codex",
+      "id": "RV-DB-UPDATE-SAFETY-20261225",
+      "detail": "Independent DB recovery/code review successor; no external agent launched"
     }
   ]
 }
