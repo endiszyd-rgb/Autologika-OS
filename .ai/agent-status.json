@@ -3947,7 +3947,7 @@
       "title": "Aktualizacja istniejącej SQLite v19 pomija superseded_at",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "predecessor": "RV-CLM-01",
       "priority": "P1",
       "branch": "feature/insurance-claims",
@@ -4033,18 +4033,6 @@
         "tests/claims-pwa.test.mjs"
       ],
       "expires": "2026-12-25T11:59:40.871Z"
-    },
-    "BUG-CLM-V19-UPGRADE": {
-      "agent": "Claude",
-      "branch": "feature/insurance-claims",
-      "paths": [
-        "electron/db.cjs",
-        "electron/claims-schema.cjs",
-        "tests/claims-upgrade.test.cjs",
-        "scripts/ui-preview.cjs",
-        "scripts/claims-upgrade-smoke.cjs"
-      ],
-      "expires": "2026-12-25T12:01:53.909Z"
     }
   },
   "history": [
@@ -8519,6 +8507,13 @@
       "agent": "Claude",
       "id": "BUG-CLM-V19-UPGRADE",
       "detail": "feature/insurance-claims electron/db.cjs electron/claims-schema.cjs tests/claims-upgrade.test.cjs scripts/ui-preview.cjs scripts/claims-upgrade-smoke.cjs"
+    },
+    {
+      "at": "2026-12-25T11:37:25.329Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "BUG-CLM-V19-UPGRADE",
+      "detail": "36eef4d w #98. npm test 326+581, scripts/claims-upgrade-smoke.cjs na schemacie z #100: OK, bez poprawki czerwony. Ponowna recenzja: RV-CLM-01"
     }
   ]
 }
