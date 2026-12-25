@@ -3968,7 +3968,7 @@
       "title": "Spóźniony COMMIT starszy niż 60 s nie trafia do incremental pull",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": "RV-57",
       "priority": "P2",
       "branch": "fix/sync-late-arrival",
@@ -4008,7 +4008,22 @@
       "nextAction": "Zarezerwuj zadanie i napraw w istniejącym PR; dodaj niezależny test regresji i przekaż do ponownej recenzji."
     }
   },
-  "claims": {},
+  "claims": {
+    "BUG-SYNC-RECEIVED-LONG-TX": {
+      "agent": "Claude",
+      "branch": "fix/sync-late-arrival",
+      "paths": [
+        "supabase/migrations/20261225_sync_received_at.sql",
+        "cloud_schema_supabase.sql",
+        "electron/cloud-sync.cjs",
+        "tests/sync-received-at.test.mjs",
+        "tests/fixtures/claims-devices.mjs",
+        "scripts/claims-supabase-integration.mjs",
+        ".github/workflows/claims-supabase.yml"
+      ],
+      "expires": "2026-12-25T11:59:39.155Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8460,6 +8475,13 @@
       "agent": "ChatGPT",
       "id": "RV-62",
       "detail": "BLOCKED; e012eb690735013b9d58c4f41d24ff6b423d0773; review 6506995920; BUG-CLM-PROFIT-EXPORT; evidence .ai/reviews/2026-12-25/README.md"
+    },
+    {
+      "at": "2026-12-25T11:29:39.155Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-SYNC-RECEIVED-LONG-TX",
+      "detail": "fix/sync-late-arrival supabase/migrations/20261225_sync_received_at.sql cloud_schema_supabase.sql electron/cloud-sync.cjs tests/sync-received-at.test.mjs tests/fixtures/claims-devices.mjs scripts/claims-supabase-integration.mjs .github/workflows/claims-supabase.yml"
     }
   ]
 }
