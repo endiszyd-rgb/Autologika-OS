@@ -3989,7 +3989,7 @@
       "title": "Niepełne koszty szkód w statystykach i CSV",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": "RV-62",
       "priority": "P2",
       "branch": "fix/claims-missing-cost",
@@ -4022,6 +4022,17 @@
         ".github/workflows/claims-supabase.yml"
       ],
       "expires": "2026-12-25T11:59:39.155Z"
+    },
+    "BUG-CLM-PROFIT-EXPORT": {
+      "agent": "Claude",
+      "branch": "fix/claims-missing-cost",
+      "paths": [
+        "shared/claims/service.cjs",
+        "src/claims/ClaimsPage.jsx",
+        "tests/claims-service.test.cjs",
+        "tests/claims-pwa.test.mjs"
+      ],
+      "expires": "2026-12-25T11:59:40.871Z"
     }
   },
   "history": [
@@ -8482,6 +8493,13 @@
       "agent": "Claude",
       "id": "BUG-SYNC-RECEIVED-LONG-TX",
       "detail": "fix/sync-late-arrival supabase/migrations/20261225_sync_received_at.sql cloud_schema_supabase.sql electron/cloud-sync.cjs tests/sync-received-at.test.mjs tests/fixtures/claims-devices.mjs scripts/claims-supabase-integration.mjs .github/workflows/claims-supabase.yml"
+    },
+    {
+      "at": "2026-12-25T11:29:40.871Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "BUG-CLM-PROFIT-EXPORT",
+      "detail": "fix/claims-missing-cost shared/claims/service.cjs src/claims/ClaimsPage.jsx tests/claims-service.test.cjs tests/claims-pwa.test.mjs"
     }
   ]
 }
