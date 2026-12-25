@@ -8,8 +8,10 @@ import {createPwaSchedule} from './pwa-schedule.mjs'
 import {buildVehicleHealth} from './vehicle-health.mjs'
 import {workLogMinutes} from '../workshop-metrics.mjs'
 import {archiveCheck} from '../order-archive-model.mjs'
+import {createPwaClaims} from './pwa-claims.mjs'
 import halaSettings from '../../shared/hala-settings.cjs'
 import newsFeed from '../../shared/news-feed.cjs'
+import historyReport from '../../shared/vehicle-history-report.cjs'
 import workshopSettings from '../../electron/workshop-settings.cjs'
 
 const NEWS_CACHE_KEY='autologika.newsFeed.v1'
@@ -84,15 +86,30 @@ async function orderList(status=''){
 }
 async function orderGet(id){return linkedOrder(await pwaCloud.get('orders',String(id)))}
 async function createEvent(orderId,title,details='',eventType='PWA'){return pwaCloud.upsert('order_events',{order_cloud_id:String(orderId),event_type:eventType,title,details,created_at:now()})}
+// Zamknięcie zlecenia (wydanie albo archiwum) kończy jego włączone liczniki czasu, tak samo jak na PC (order-lifecycle.cjs).
+// Jeden zapis zbiorczy: albo zmienia się wszystko, albo nic.
+async function closeOrder(id,data,{type,title,details}){
+ const at=now(),timers=(await listFor('work_logs','order_id',id)).filter(log=>!log.ended_at),minutes=log=>Math.max(1,Math.round(workLogMinutes(log,Date.parse(at))))
+ const note=timers.length?` · zakończono aktywne timery: ${timers.length} (${timers.reduce((sum,log)=>sum+minutes(log),0)} min)`:''
+ const [order]=await pwaCloud.upsertMany([
+  {entity:'orders',cloudId:String(id),payload:data},
+  ...timers.map(log=>({entity:'work_logs',cloudId:String(log.id),payload:{ended_at:at,duration_minutes:minutes(log)}})),
+  {entity:'order_events',payload:{order_cloud_id:String(id),event_type:type,title,details:details+note,created_at:at}}
+ ])
+ return{order,stopped:timers.length}
+}
 async function listFor(entity,foreignKey,id){return rows(entity,row=>relation(row,foreignKey,id))}
 async function chooseFile({accept='image/*,application/pdf',capture=false,multiple=false}={}){
   return new Promise(resolve=>{const input=document.createElement('input');input.type='file';input.accept=accept;input.multiple=multiple;if(capture)input.setAttribute('capture','environment');input.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0';document.body.appendChild(input);input.onchange=()=>{const files=[...(input.files||[])];input.remove();resolve(files)};input.oncancel=()=>{input.remove();resolve([])};input.click()})
 }
 async function openStoredFile(record){
   if(!record?.storage_path)throw new Error('Plik nie został jeszcze zsynchronizowany z chmurą.')
-  const blob=await pwaCloud.download(record.storage_bucket||'order-files',record.storage_path),file=new File([blob],record.original_name||record.file_name||'dokument',{type:record.mime_type||blob.type})
+  const blob=await pwaCloud.download(record.storage_bucket||'order-files',record.storage_path)
+  return shareFile(new File([blob],record.original_name||record.file_name||record.name||'dokument',{type:record.mime_type||record.mime||blob.type}))
+}
+async function shareFile(file){
   if(navigator.share&&navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file],title:file.name});return true}catch(error){if(error.name==='AbortError')return false}
-  const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=file.name;anchor.target='_blank';document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);return true
+  const url=URL.createObjectURL(file),anchor=document.createElement('a');anchor.href=url;anchor.download=file.name;anchor.target='_blank';document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);return true
 }
 async function addAttachment(orderId,category='PRZYJECIE'){
   const files=await chooseFile({multiple:true});const saved=[]
@@ -122,11 +139,13 @@ export function createPwaApi(){
   pwaCloud.subscribe(event=>{if(event.type==='write-activity')return;if(typeof window!=='undefined'&&window.autologikaPwaDirty&&(event.type==='sync'||event.type==='change'))return;for(const cb of syncListeners)try{cb(event)}catch{}})
   const jobParts=entityApi('job_part_orders'),communications=entityApi('communications'),payments=entityApi('payments'),salesRefs=entityApi('sales_refs'),findings=entityApi('vehicle_findings',{foreignKey:'vehicle_id'}),technical=entityApi('technical_data_entries',{foreignKey:'order_id'})
   const repairs=createPwaRepairs(pwaCloud),schedule=createPwaSchedule(pwaCloud)
+  const claims=createPwaClaims(pwaCloud,{getOrder:orderGet,shareFile})
   const items=createPricedItems(pwaCloud,{normalize:normalizeItem,repairs})
   const catalogSetting=async key=>{const row=(await rows('app_settings')).find(row=>row.setting_key===key);try{const value=JSON.parse(row?.value||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch{return {}}}
   const changeCatalogSetting=async(key,cloudId,change)=>{const row=(await rows('app_settings')).find(row=>row.setting_key===key),map=await catalogSetting(key);change(map);await pwaCloud.upsert('app_settings',{setting_key:key,value:JSON.stringify(map)},row?.cloud_id||cloudId);return map}
 
   const api={
+    claims:claims.api,
     platform:{kind:'pwa',isPwa:true,isElectron:false},
     diagnosticsLog:{write:async()=>true,path:async()=>null},
     dashboard:async()=>{
@@ -143,6 +162,16 @@ export function createPwaApi(){
       profile:async id=>{
         const vehicle=await pwaCloud.get('vehicles',String(id)),orders=(await orderList()).filter(o=>sameId(o.vehicle_id,id)),belongs=row=>orders.some(o=>sameId(o.id,row.order_id)),findings=await listFor('vehicle_findings','vehicle_id',id),reminders=await listFor('service_reminders_v2','vehicle_id',id),diagnostics=(await rows('diagnostics')).filter(belongs),technical=orders.length?await api.technicalData.forOrder(orders[0].id):await rows('technical_data_entries',r=>sameId(r.vehicle_id,id)||r.scope==='GLOBAL'),enrich=row=>({...row,order_title:orders.find(o=>sameId(o.id,row.order_id))?.title,opened_at:orders.find(o=>sameId(o.id,row.order_id))?.opened_at})
         return {vehicle,orders,findings,reminders,diagnostics:diagnostics.map(enrich),health:buildVehicleHealth({vehicle,orders,findings,reminders,diagnostics}),totals:{revenue:round(orders.reduce((sum,o)=>sum+o.total,0)),contribution:round(orders.reduce((sum,o)=>sum+o.contribution,0))},tech:{total:technical.length,verified:technical.filter(r=>r.verified).length},works:(await rows('order_items')).filter(belongs).map(enrich),documents:(await rows('attachments')).filter(belongs).map(enrich),approvals:(await rows('approvals')).filter(belongs).map(enrich)}
+      },exportHistory:async id=>{
+        const target=window.open('','_blank')
+        if(!target)throw new Error('Przeglądarka zablokowała podgląd. Zezwól na otwieranie okien dla AutoLogika.')
+        try{
+          target.document.write('<!doctype html><p>Przygotowuję historię pojazdu…</p>')
+          const profile=await api.vehicles.profile(id)
+          if(!profile?.vehicle)throw new Error('Nie znaleziono pojazdu.')
+          target.document.open();target.document.write(historyReport.renderVehicleHistory(profile,{printButton:true}));target.document.close();target.document.getElementById('print-history')?.addEventListener('click',()=>target.print())
+          return{canceled:false}
+        }catch(error){target.close();throw error}
       },history:async id=>(await orderList()).filter(x=>relation(x,'vehicle_id',id)),findByVin:async vin=>(await rows('vehicles')).find(x=>text(x.vin).toUpperCase()===text(vin).toUpperCase())||null,
       create:data=>pwaCloud.upsert('vehicles',{...data,customer_cloud_id:data.customer_id||null,created_at:now()}),update:(id,data)=>patch('vehicles',id,{...data,customer_cloud_id:data.customer_id??data.customer_cloud_id}),deletePreview:async id=>({vehicle:await pwaCloud.get('vehicles',String(id)),canDelete:false,blockers:['Usuwanie z pełną kontrolą powiązań wykonaj w aplikacji Windows.']}),remove:protectedRemove('pojazdu')
     },
@@ -162,7 +191,7 @@ export function createPwaApi(){
         await pwaCloud.upsertMany(entries)
         const order=await pwaCloud.get('orders',orderId);return {order_id:order.id,vehicle_id:order.vehicle_id,customer_id:customerId?pwaCloud.indexLocalId('customers',pwaCloud.resolveCloudId('customers',customerId)):null}
       },
-      updateDetails:(id,data)=>patch('orders',id,data),updateStatus:async(id,status)=>{if(!allowedOrderStatuses.has(status))throw new Error('Nieprawidłowy status zlecenia.');const result=await patch('orders',id,{status});await createEvent(id,'Zmieniono status',status,'STATUS');return result},updateWait:(id,wait_state)=>patch('orders',id,{wait_state}),updateFinancials:(id,data)=>patch('orders',id,data),updateFinalPrice:(id,final_price,note)=>{const value=final_price==null||String(final_price).trim()===''?null:Number(final_price);if(value!==null&&(!Number.isFinite(value)||value<0||value>100000000))throw new Error('Nieprawidłowa cena końcowa.');if(value!==null&&!text(note))throw new Error('Podaj powód zmiany ceny końcowej.');return patch('orders',id,{final_price:value,final_price_note:note})},archive:async id=>{const check=archiveCheck(await orderGet(id));if(!check.ok||check.already)return{ok:check.ok,error:check.error};await patch('orders',id,{archived_at:now()});return{ok:true}},restore:id=>patch('orders',id,{archived_at:null}),deletePreview:async id=>({order:await orderGet(id),canDelete:false,blockers:['Usuwanie z pełną kontrolą powiązań wykonaj w aplikacji Windows.']}),remove:protectedRemove('zlecenia'),exportPdf:printOrderDocument,notesGet:async id=>(await listFor('order_notes','order_id',id))[0]||{intake_notes:'',release_notes:'',qc_notes:''},notesSave:async(id,data)=>{const current=(await listFor('order_notes','order_id',id))[0];return pwaCloud.upsert('order_notes',{...data,order_cloud_id:String(id)},current?.id)}
+      updateDetails:(id,data)=>patch('orders',id,data),updateStatus:async(id,status)=>{if(!allowedOrderStatuses.has(status))throw new Error('Nieprawidłowy status zlecenia.');if(status==='WYDANE'){const current=await orderGet(id);if(!current)throw new Error('Zlecenie nie istnieje.');if(current.status==='WYDANE')return current;return(await closeOrder(id,{status,wait_state:'BRAK',closed_at:current.closed_at||now()},{type:'ORDER_RELEASED',title:'Pojazd wydany',details:'Zlecenie zamknięte ręcznie'})).order}const result=await patch('orders',id,{status});await createEvent(id,'Zmieniono status',status,'STATUS');return result},updateWait:(id,wait_state)=>patch('orders',id,{wait_state}),updateFinancials:(id,data)=>patch('orders',id,data),updateFinalPrice:(id,final_price,note)=>{const value=final_price==null||String(final_price).trim()===''?null:Number(final_price);if(value!==null&&(!Number.isFinite(value)||value<0||value>100000000))throw new Error('Nieprawidłowa cena końcowa.');if(value!==null&&!text(note))throw new Error('Podaj powód zmiany ceny końcowej.');return patch('orders',id,{final_price:value,final_price_note:note})},archive:async id=>{const order=await orderGet(id),check=archiveCheck(order);if(!check.ok||check.already)return{ok:check.ok,error:check.error};const {stopped}=await closeOrder(id,{archived_at:now()},{type:'ORDER_ARCHIVED',title:'Zlecenie przeniesiono do archiwum',details:`Status: ${order.status}`});return{ok:true,stopped_timers:stopped}},restore:id=>patch('orders',id,{archived_at:null}),deletePreview:async id=>({order:await orderGet(id),canDelete:false,blockers:['Usuwanie z pełną kontrolą powiązań wykonaj w aplikacji Windows.']}),remove:protectedRemove('zlecenia'),exportPdf:printOrderDocument,notesGet:async id=>(await listFor('order_notes','order_id',id))[0]||{intake_notes:'',release_notes:'',qc_notes:''},notesSave:async(id,data)=>{const current=(await listFor('order_notes','order_id',id))[0];return pwaCloud.upsert('order_notes',{...data,order_cloud_id:String(id)},current?.id)}
     },
     intake:{create:async data=>{
       if(data.idempotency_key){const previous=await pwaCloud.get('orders',`pwa-intake:${data.idempotency_key}:order`);if(previous)return {order_id:previous.id,vehicle_id:previous.vehicle_id,customer_id:data.customer_id||null}}
@@ -198,6 +227,7 @@ export function createPwaApi(){
       for(const row of await rows('job_part_orders'))if(row.expected_at&&new Date(row.expected_at)<new Date()&&!['ODEBRANE','ZAMONTOWANE','ZWROT_ZAKONCZONY','ANULOWANE'].includes(row.status))add('PART_LATE',lookup(row.order_id),{text:row.name,created_at:row.expected_at})
       for(const row of await rows('approvals'))if(['APPROVED','DECLINED'].includes(row.status)&&lookup(row.order_id)?.status==='AKCEPTACJA')add('APPROVAL',lookup(row.order_id),{text:row.status,amount:row.amount,note:row.note,created_at:row.decided_at||row.created_at})
       for(const row of await rows('vehicle_findings'))if(row.status!=='RESOLVED'&&(['CRITICAL','HIGH'].includes(row.severity)||row.due_date&&new Date(row.due_date)<=new Date(Date.now()+14*86400000)))add('VEHICLE_FINDING',orders.find(o=>sameId(o.vehicle_id,row.vehicle_id)),{text:row.title,note:row.details,severity:row.severity,created_at:row.created_at})
+      list.push(...await claims.attention().catch(()=>[]))
       return list.sort((a,b)=>String(a.created_at||'').localeCompare(String(b.created_at||'')))
     }},debtors:{list:async()=>(await orderList()).filter(o=>['GOTOWE','WYDANE'].includes(o.status)&&o.balance>.01)},templates:{list:async()=>[]},
     attachments:{list:id=>listFor('attachments','order_id',id),thumbnail:async(id,{maxSize=320}={})=>{const record=await pwaCloud.get('attachments',String(id));if(!record||!String(record.mime_type||record.mime||'').toLowerCase().startsWith('image/')||!record.storage_path)return null;const size=Math.max(64,Math.min(800,Math.round(Number(maxSize)||320)));try{const src=await pwaCloud.createSignedUrl(record.storage_bucket||'order-files',record.storage_path,600,{width:size,height:size,resize:'contain'});return{id:record.id,src,width:size,height:size,expiresAt:new Date(Date.now()+600000).toISOString()}}catch(error){if(/transform|image resizing|image transformation/i.test(String(error?.message||'')))return null;throw error}},pick:addAttachment,remove:id=>pwaCloud.remove('attachments',String(id)),open:async id=>openStoredFile(await pwaCloud.get('attachments',String(id)))},
