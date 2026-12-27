@@ -4103,7 +4103,7 @@
       "title": "Kandydat 1.1.27: włączenie PR #108 i BUG-UPDATER-GUARD",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P0",
       "predecessor": "RV-DB-UPDATE-SAFETY-20261225",
       "branch": "release/candidate-1.1.27",
@@ -4138,19 +4138,7 @@
       "successor": "REL-PUBLISH-20261223"
     }
   },
-  "claims": {
-    "REL-ALL-20261227": {
-      "agent": "Claude",
-      "branch": "release/candidate-1.1.27",
-      "paths": [
-        "electron",
-        "tests",
-        "docs",
-        "CHANGELOG.md"
-      ],
-      "expires": "2026-12-27T01:33:27.838Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8770,6 +8758,13 @@
       "agent": "Claude",
       "id": "REL-ALL-20261227",
       "detail": "release/candidate-1.1.27 electron tests docs CHANGELOG.md"
+    },
+    {
+      "at": "2026-12-27T01:09:54.779Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "REL-ALL-20261227",
+      "detail": "292d027, CI 9/9, instalator sprawdzony; raport .ai/reviews/REL-ALL-20261227. Następny krok: RV-REL-ALL-20261227."
     }
   ]
 }
