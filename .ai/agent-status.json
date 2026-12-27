@@ -4228,6 +4228,23 @@
       "paths": [],
       "scope": "Import CSV w iFirmie nie obejmuje faktur. Potrzebna decyzja Andreasa i konto z włączonym API. Klucz tylko w magazynie systemowym PC, nigdy w repo ani czacie.",
       "nextAction": "Czeka na decyzję Andreasa."
+    },
+    "REL-PUBLISH-20261228": {
+      "title": "Wydanie 1.1.27: merge #100 do main, PWA i instalator PC",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "REL-ALL-20261227",
+      "branch": "release/candidate-1.1.27",
+      "pr": "#100",
+      "depends": [],
+      "paths": [
+        "."
+      ],
+      "scope": "Zgoda Andreasa 2026-12-28 00:36 na merge #100 do main i publikację PC 1.1.27 (HEAD 292d027). Zrezygnował z ręcznych kopii.",
+      "acceptance": "Pages wdrożone, release v1.1.27 z instalatorem, SHA-512 zgodne z latest.yml.",
+      "successor": "BRAK"
     }
   },
   "claims": {},
