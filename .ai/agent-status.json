@@ -4098,6 +4098,28 @@
       "depends": [],
       "scope": "Independent review of #108 on exact 57bfee5: snapshot while BEGIN IMMEDIATE held, FK changes outside transaction for legacy v2, rollback complete migration/seed, close/cache safety, partial/fsync/manifest handling, updater retry and double install. Confirm Windows CI; test restoring a verified copy to isolated directory with compatible schema/app, preserving customer/order/payment/claim signatures and sync queue. Read implementation files without editing them; report distinct defects as separate tasks. Synthetic local data only; no main merge, release, production DB writes or paid services.",
       "acceptance": "Independent verdict with commands and commit SHA; recovery from backup tested on isolated copy, limitations (files/Storage/cloud recovery) explicit; candidate release remains gated until fix included and production backup verified."
+    },
+    "REL-ALL-20261227": {
+      "title": "Kandydat 1.1.27: włączenie PR #108 i BUG-UPDATER-GUARD",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "RV-DB-UPDATE-SAFETY-20261225",
+      "branch": "release/candidate-1.1.27",
+      "pr": "#100",
+      "depends": [
+        "RV-DB-UPDATE-SAFETY-20261225"
+      ],
+      "paths": [
+        "electron",
+        "tests",
+        "docs",
+        "CHANGELOG.md"
+      ],
+      "scope": "Merge #108 do gałęzi kandydata. BUG-UPDATER-GUARD: electron-updater zgłasza błąd instalatora zdarzeniem error, więc installing zostaje true do restartu. Bez merge do main, wydania i produkcji.",
+      "acceptance": "Test regresji, npm test, aktualizacja baz, CI i instalator.",
+      "successor": "RV-REL-ALL-20261225"
     }
   },
   "claims": {},
