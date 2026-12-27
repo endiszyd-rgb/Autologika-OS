@@ -4087,7 +4087,7 @@
       "title": "Niezależna recenzja ochrony bazy w PR #108",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P0",
       "predecessor": "DB-UPDATE-SAFETY-20261225",
       "branch": "fix/database-update-safety",
@@ -4100,16 +4100,7 @@
       "acceptance": "Independent verdict with commands and commit SHA; recovery from backup tested on isolated copy, limitations (files/Storage/cloud recovery) explicit; candidate release remains gated until fix included and production backup verified."
     }
   },
-  "claims": {
-    "RV-DB-UPDATE-SAFETY-20261225": {
-      "agent": "Claude",
-      "branch": "fix/database-update-safety",
-      "paths": [
-        "docs/qa/database-update-safety-independent.md"
-      ],
-      "expires": "2026-12-27T01:32:09.195Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8715,6 +8706,13 @@
       "agent": "Claude",
       "id": "RV-DB-UPDATE-SAFETY-20261225",
       "detail": "fix/database-update-safety docs/qa/database-update-safety-independent.md"
+    },
+    {
+      "at": "2026-12-27T01:03:23.757Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "RV-DB-UPDATE-SAFETY-20261225",
+      "detail": "57bfee5: pozytywna. Odtworzenie kopii 18 i 20 (podpisana szkoda, kolejka) 0 różnic; 287 MB w 1,1 s. Osobno BUG-UPDATER-GUARD P2 (naprawa w REL-ALL-20261227)."
     }
   ]
 }
