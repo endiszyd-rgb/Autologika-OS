@@ -4179,7 +4179,7 @@
       "title": "Szkody: pismo prosto do programu pocztowego i umówione oględziny w karcie szkody",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P2",
       "predecessor": "CLM-01",
       "branch": "feature/claims-finish",
@@ -4200,24 +4200,7 @@
       "successor": "RV-CLM-07"
     }
   },
-  "claims": {
-    "CLM-07": {
-      "agent": "Claude",
-      "branch": "feature/claims-finish",
-      "paths": [
-        "src/claims",
-        "src/platform/pwa-api.js",
-        "electron/main.cjs",
-        "electron/preload.cjs",
-        "shared/claims",
-        "tests",
-        "scripts/claims-ui-smoke.cjs",
-        "scripts/claims-pwa-smoke.cjs",
-        "docs/SZKODY_KOMUNIKACYJNE.md"
-      ],
-      "expires": "2026-12-27T05:49:58.182Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8872,6 +8855,13 @@
       "agent": "Claude",
       "id": "CLM-07",
       "detail": "feature/claims-finish src/claims src/platform/pwa-api.js electron/main.cjs electron/preload.cjs shared/claims tests scripts/claims-ui-smoke.cjs scripts/claims-pwa-smoke.cjs docs/SZKODY_KOMUNIKACYJNE.md"
+    },
+    {
+      "at": "2026-12-27T05:30:52.550Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "CLM-07",
+      "detail": "PR #109 38992c7, CI 5/5, npm test 348+614, PC/iOS/Android OK. Następca RV-CLM-07. Nie włączać do 1.1.27."
     }
   ]
 }
