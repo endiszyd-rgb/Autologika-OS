@@ -13,6 +13,9 @@ let autoUpdater=null
 let initialized=false
 let prepareInstall=null
 let installing=false
+let launching=false
+// electron-updater zgłasza nieudany start instalatora zdarzeniem error, bez wyjątku.
+function launchFailed(error){installing=false;launching=false;log('ERROR',error);return notify({state:'DOWNLOADED',message:`Instalator nie wystartował: ${sanitize(error)}`,canCheck:true,canInstall:true})}
 let status={state:'IDLE',currentVersion:'',availableVersion:'',channel:'STABLE',percent:0,lastChecked:'',releaseNotes:'',message:'',configured,canCheck:false,canDownload:false,canInstall:false}
 const currentVersion = () => app.isPackaged?app.getVersion():packageInfo.version
 
@@ -50,7 +53,7 @@ function init(options={}){
   autoUpdater.on('update-not-available',info=>{status.lastChecked=new Date().toISOString();persist();log('NO UPDATE',info?.version||'');notify({state:'NO_UPDATE',availableVersion:'',releaseNotes:'',message:'Masz najnowszą wersję programu.',canCheck:true,canDownload:false,canInstall:false})})
   autoUpdater.on('download-progress',progress=>{const percent=Math.max(0,Math.min(100,Number(progress.percent||0)));log('DOWNLOAD PROGRESS',percent.toFixed(1));notify({state:'DOWNLOADING',percent,message:`Pobieranie aktualizacji: ${Math.round(percent)}%`,canCheck:false,canDownload:false,canInstall:false})})
   autoUpdater.on('update-downloaded',info=>{status.lastChecked=new Date().toISOString();persist();log('DOWNLOADED',info.version);notify({state:'DOWNLOADED',availableVersion:info.version,releaseNotes:notesText(info.releaseNotes)||status.releaseNotes,percent:100,message:`Aktualizacja ${info.version} jest gotowa.`,canCheck:true,canDownload:false,canInstall:true})})
-  autoUpdater.on('error',error=>{status.lastChecked=new Date().toISOString();persist();log('ERROR',error);notify({state:'ERROR',message:'Nie udało się połączyć z serwerem aktualizacji. Program nadal działa offline.',canCheck:true,canDownload:false,canInstall:false})})
+  autoUpdater.on('error',error=>{if(launching)return launchFailed(error);status.lastChecked=new Date().toISOString();persist();log('ERROR',error);notify({state:'ERROR',message:'Nie udało się połączyć z serwerem aktualizacji. Program nadal działa offline.',canCheck:true,canDownload:false,canInstall:false})})
   notify({canCheck:true,message:'Aktualizacje są gotowe do sprawdzania.'})
   setTimeout(()=>check({silent:true}),15000).unref?.()
   return status
@@ -80,7 +83,7 @@ async function install(){
     log('BACKUP OK',backup.file)
     log('INSTALL',status.availableVersion)
     notify({message:'Backup gotowy. Instalowanie aktualizacji…',canInstall:false})
-    setImmediate(()=>{try{autoUpdater.quitAndInstall(false,true)}catch(error){installing=false;log('ERROR',error);notify({state:'DOWNLOADED',message:`Instalator nie wystartował: ${sanitize(error)}`,canCheck:true,canInstall:true})}})
+    setImmediate(()=>{launching=true;try{autoUpdater.quitAndInstall(false,true)}catch(error){launchFailed(error)}})
     return{ok:true,backup}
   }catch(error){installing=false;log('ERROR',error);notify({state:'DOWNLOADED',message:`Aktualizacja nie została zainstalowana: ${sanitize(error)}`,canCheck:true,canInstall:true});return{ok:false,error:sanitize(error)}}
 }

@@ -16,7 +16,7 @@ function fixture(prepareInstall){
  },setTimeout:()=>({unref(){}}),setImmediate:fn=>scheduled.push(fn),console}
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../electron/updater.cjs'),'utf8'),sandbox)
  const api=module.exports;api.init({prepareInstall});events['update-downloaded']({version:'1.1.27'})
- return{api,scheduled,quits:()=>quits,checks:()=>checks,failQuit:()=>{throwOnQuit=true},cleanup:()=>fs.rmSync(dir,{recursive:true,force:true})}
+ return{api,events,scheduled,quits:()=>quits,checks:()=>checks,failQuit:()=>{throwOnQuit=true},cleanup:()=>fs.rmSync(dir,{recursive:true,force:true})}
 }
 
 test('double install cannot run two backups or launch two installers; checks and channel changes wait',async()=>{
@@ -47,4 +47,16 @@ test('a filename alone is not confirmation of a verified backup',async()=>{
 test('installer launch failure releases the install guard and retains the downloaded update',async()=>{
  const f=fixture(async()=>verified())
  try{await f.api.install();f.failQuit();f.scheduled[0]();assert.equal(f.quits(),0);assert.equal(f.api.getStatus().state,'DOWNLOADED');assert.equal(f.api.getStatus().canInstall,true);assert.equal((await f.api.install()).ok,true)}finally{f.cleanup()}
+})
+
+test('installer error reported as an event releases the guard; an unrelated error during backup does not',async()=>{
+ let finish
+ const f=fixture(()=>new Promise(resolve=>{finish=resolve}))
+ try{
+  const first=f.api.install();f.events.error(new Error('late check failed'));assert.equal((await f.api.install()).ok,false)
+  finish(verified());await first;f.scheduled[0]();f.events.error(new Error('installer blocked'))
+  assert.equal(f.api.getStatus().state,'DOWNLOADED');assert.equal(f.api.getStatus().canInstall,true)
+  await f.api.check();assert.equal(f.checks(),1)
+  const again=f.api.install();finish(verified());assert.equal((await again).ok,true);assert.equal(f.scheduled.length,2)
+ }finally{f.cleanup()}
 })
