@@ -4087,7 +4087,7 @@
       "title": "Niezależna recenzja ochrony bazy w PR #108",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "predecessor": "DB-UPDATE-SAFETY-20261225",
       "branch": "fix/database-update-safety",
@@ -4100,7 +4100,16 @@
       "acceptance": "Independent verdict with commands and commit SHA; recovery from backup tested on isolated copy, limitations (files/Storage/cloud recovery) explicit; candidate release remains gated until fix included and production backup verified."
     }
   },
-  "claims": {},
+  "claims": {
+    "RV-DB-UPDATE-SAFETY-20261225": {
+      "agent": "Claude",
+      "branch": "fix/database-update-safety",
+      "paths": [
+        "docs/qa/database-update-safety-independent.md"
+      ],
+      "expires": "2026-12-27T01:32:09.195Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8699,6 +8708,13 @@
       "agent": "Codex",
       "id": "RV-DB-UPDATE-SAFETY-20261225",
       "detail": "Independent DB recovery/code review successor; no external agent launched"
+    },
+    {
+      "at": "2026-12-27T01:02:09.195Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "RV-DB-UPDATE-SAFETY-20261225",
+      "detail": "fix/database-update-safety docs/qa/database-update-safety-independent.md"
     }
   ]
 }
