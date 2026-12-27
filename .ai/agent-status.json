@@ -4233,7 +4233,7 @@
       "title": "Wydanie 1.1.27: merge #100 do main, PWA i instalator PC",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P0",
       "predecessor": "REL-ALL-20261227",
       "branch": "release/candidate-1.1.27",
@@ -4247,22 +4247,7 @@
       "successor": "BRAK"
     }
   },
-  "claims": {
-    "REL-PUBLISH-20261228": {
-      "agent": "Claude",
-      "branch": "release/candidate-1.1.27",
-      "paths": [
-        "package.json",
-        "CHANGELOG.md",
-        "electron",
-        "src",
-        "shared",
-        "supabase",
-        ".github"
-      ],
-      "expires": "2026-12-28T00:07:17.963Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8931,6 +8916,13 @@
       "agent": "Claude",
       "id": "REL-PUBLISH-20261228",
       "detail": "release/candidate-1.1.27 package.json CHANGELOG.md electron src shared supabase .github"
+    },
+    {
+      "at": "2026-12-27T23:43:38.469Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "REL-PUBLISH-20261228",
+      "detail": "main 250f9e7, Pages 52189269158 OK, release v1.1.27 (52189511432), SHA-256 instalatora 9faef6fe3c4a2f6c8f573156c5a3607bf1bec415d54474aca16557923a587422"
     }
   ]
 }
