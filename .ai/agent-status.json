@@ -4120,6 +4120,22 @@
       "scope": "Merge #108 do gałęzi kandydata. BUG-UPDATER-GUARD: electron-updater zgłasza błąd instalatora zdarzeniem error, więc installing zostaje true do restartu. Bez merge do main, wydania i produkcji.",
       "acceptance": "Test regresji, npm test, aktualizacja baz, CI i instalator.",
       "successor": "RV-REL-ALL-20261225"
+    },
+    "RV-REL-ALL-20261227": {
+      "title": "Niezależna kontrola delty kandydata a25cc81..292d027",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "REL-ALL-20261227",
+      "branch": "release/candidate-1.1.27",
+      "pr": "#100",
+      "depends": [
+        "REL-ALL-20261227"
+      ],
+      "paths": [],
+      "scope": "Włączenie #108 i poprawka electron/updater.cjs (BUG-UPDATER-GUARD) z testem. Bez merge i wydania.",
+      "successor": "REL-PUBLISH-20261223"
     }
   },
   "claims": {
