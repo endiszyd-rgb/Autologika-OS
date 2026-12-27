@@ -4029,7 +4029,7 @@
       "title": "Niezależna recenzja kandydata 1.1.27 na a25cc81",
       "owner": "Codex",
       "backup": "ChatGPT",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "priority": "P0",
       "predecessor": "REL-ALL-20261225",
       "branch": "release/candidate-1.1.27",
@@ -4042,7 +4042,7 @@
       "successor": "DB-UPDATE-SAFETY-20261225",
       "lastCommit": "292d027d35afeebd4aeb31dc589b0c1ea769e921",
       "evidence": "Reviewed exact candidate a25cc819889853a5a64d80653cb092c6646aab14. Prior three blockers (v19 upgrade, long-transaction sync, missing-cost export) pass recheck and full regression; main.jsx conflict resolutions retain grouped nav and all deletion previews. New P1 SQLite backup/migration/seed findings reproduced; changes required before production update. Fix #108 prepared but not part of candidate yet. GitHub formal REQUEST_CHANGES rejected because connected account authors #100; review COMMENT 6509900223 records changes-required verdict, NOT approval. Report docs/qa/candidate-1.1.27-review.md in #108. Remaining: independently review/include #108, recheck new candidate, confirm restorable production Supabase+Storage backup; no production mutation.",
-      "nextAction": "Verify merged #108 and updater event failure fix on exact 292d027; refresh review evidence; retain verified production backup gate"
+      "nextAction": "Latest delta review continues in existing RV-REL-ALL-20261227; production backup gate remains."
     },
     "UI-48": {
       "title": "Zakres napraw: nieczytelny podpis na różowym kafelku „Wartość brutto zakresu”",
@@ -4125,7 +4125,7 @@
       "title": "Niezależna kontrola delty kandydata a25cc81..292d027",
       "owner": "Codex",
       "backup": "ChatGPT",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "predecessor": "REL-ALL-20261227",
       "branch": "release/candidate-1.1.27",
@@ -4135,17 +4135,19 @@
       ],
       "paths": [],
       "scope": "Włączenie #108 i poprawka electron/updater.cjs (BUG-UPDATER-GUARD) z testem. Bez merge i wydania.",
-      "successor": "REL-PUBLISH-20261223"
+      "successor": "REL-PUBLISH-20261223",
+      "lastCommit": "292d027d35afeebd4aeb31dc589b0c1ea769e921",
+      "nextAction": "Confirm exact latest head full regression, CI and updater guard; record qualified release-readiness evidence."
     }
   },
   "claims": {
-    "RV-REL-ALL-20261225": {
+    "RV-REL-ALL-20261227": {
       "agent": "Codex",
       "branch": "release/candidate-1.1.27",
       "paths": [
         "docs/qa/candidate-1.1.27-review.md"
       ],
-      "expires": "2026-12-27T01:48:22.172Z"
+      "expires": "2026-12-27T01:49:05.692Z"
     }
   },
   "history": [
@@ -8781,6 +8783,13 @@
       "agent": "Codex",
       "id": "RV-REL-ALL-20261225",
       "detail": "Recheck latest candidate after independently reviewed #108 was merged; no production writes."
+    },
+    {
+      "at": "2026-12-27T01:19:05.692Z",
+      "action": "claim",
+      "agent": "Codex",
+      "id": "RV-REL-ALL-20261227",
+      "detail": "Reuse existing Claude handoff rather than duplicate older review; release old reservation."
     }
   ]
 }
