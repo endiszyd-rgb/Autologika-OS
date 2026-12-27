@@ -4197,7 +4197,37 @@
       ],
       "scope": "Andreas 2026-12-27 06:18: dokończyć moduł. Braki względem specyfikacji. Baza: release/candidate-1.1.27, bez zmian kandydata, main i produkcji.",
       "acceptance": "Adres, temat i treść trafiają do poczty na PC i PWA; długa treść nie jest ucinana; oględziny z terminarza widoczne bez podwójnego wpisu; testy PC, iOS, Android.",
-      "successor": "RV-CLM-07"
+      "successor": "RV-CLM-07",
+      "pr": "#109"
+    },
+    "RV-CLM-07": {
+      "title": "Niezależna recenzja PR #109 (poczta i oględziny w szkodzie)",
+      "owner": "Codex",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "CLM-07",
+      "branch": "feature/claims-finish",
+      "pr": "#109",
+      "depends": [
+        "CLM-07"
+      ],
+      "paths": [],
+      "scope": "mail.cjs: walidacja adresu, limit 2081 znaków, schowek. claim-visits.mjs: dopasowanie wizyty przy dwóch szkodach jednego auta. Sprawdzić otwarcie prawdziwego programu pocztowego na Windows.",
+      "acceptance": "Wynik na 38992c7. Bez merge; po wydaniu 1.1.27 PR przepiąć na main."
+    },
+    "CLM-08": {
+      "title": "Szkody: wystawianie faktur przez API iFirma",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "BLOCKED",
+      "priority": "P3",
+      "predecessor": "CLM-07",
+      "branch": "feature/claims-ifirma-api",
+      "depends": [],
+      "paths": [],
+      "scope": "Import CSV w iFirmie nie obejmuje faktur. Potrzebna decyzja Andreasa i konto z włączonym API. Klucz tylko w magazynie systemowym PC, nigdy w repo ani czacie.",
+      "nextAction": "Czeka na decyzję Andreasa."
     }
   },
   "claims": {},
