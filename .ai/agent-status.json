@@ -4103,7 +4103,7 @@
       "title": "Kandydat 1.1.27: włączenie PR #108 i BUG-UPDATER-GUARD",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "predecessor": "RV-DB-UPDATE-SAFETY-20261225",
       "branch": "release/candidate-1.1.27",
@@ -4122,7 +4122,19 @@
       "successor": "RV-REL-ALL-20261225"
     }
   },
-  "claims": {},
+  "claims": {
+    "REL-ALL-20261227": {
+      "agent": "Claude",
+      "branch": "release/candidate-1.1.27",
+      "paths": [
+        "electron",
+        "tests",
+        "docs",
+        "CHANGELOG.md"
+      ],
+      "expires": "2026-12-27T01:33:27.838Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8735,6 +8747,13 @@
       "agent": "Claude",
       "id": "RV-DB-UPDATE-SAFETY-20261225",
       "detail": "57bfee5: pozytywna. Odtworzenie kopii 18 i 20 (podpisana szkoda, kolejka) 0 różnic; 287 MB w 1,1 s. Osobno BUG-UPDATER-GUARD P2 (naprawa w REL-ALL-20261227)."
+    },
+    {
+      "at": "2026-12-27T01:03:27.838Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "REL-ALL-20261227",
+      "detail": "release/candidate-1.1.27 electron tests docs CHANGELOG.md"
     }
   ]
 }
