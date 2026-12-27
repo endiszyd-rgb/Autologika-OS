@@ -4233,7 +4233,7 @@
       "title": "Wydanie 1.1.27: merge #100 do main, PWA i instalator PC",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "predecessor": "REL-ALL-20261227",
       "branch": "release/candidate-1.1.27",
@@ -4247,7 +4247,22 @@
       "successor": "BRAK"
     }
   },
-  "claims": {},
+  "claims": {
+    "REL-PUBLISH-20261228": {
+      "agent": "Claude",
+      "branch": "release/candidate-1.1.27",
+      "paths": [
+        "package.json",
+        "CHANGELOG.md",
+        "electron",
+        "src",
+        "shared",
+        "supabase",
+        ".github"
+      ],
+      "expires": "2026-12-28T00:07:17.963Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8909,6 +8924,13 @@
       "agent": "Claude",
       "id": "CLM-07",
       "detail": "PR #109 38992c7, CI 5/5, npm test 348+614, PC/iOS/Android OK. Następca RV-CLM-07. Nie włączać do 1.1.27."
+    },
+    {
+      "at": "2026-12-27T23:37:17.963Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "REL-PUBLISH-20261228",
+      "detail": "release/candidate-1.1.27 package.json CHANGELOG.md electron src shared supabase .github"
     }
   ]
 }
