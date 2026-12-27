@@ -4174,6 +4174,30 @@
       "evidence": "Kopia logiczna 1361 wierszy (sync_records, linki i zdarzenia akceptacji) zweryfikowana sumami, odtworzona lokalnie, przekazana Andreasowi; SHA-256 3ee0498ef4d3bc740e34740b93504a985895d4429d16d85005f17bcf8d637352. Nie jest w repo (dane klientów). Po migracji: 1336 rekordów o tym samym odcisku, funkcje zgodne z repo, próbny zapis w wycofanej transakcji OK. Nie uruchamiać migracji ponownie bez potrzeby. Kopia nie obejmuje 13 plików Storage ani kont.",
       "successor": "REL-PUBLISH-20261223",
       "nextAction": "Andreas: pliki Storage i kopia folderu danych PC. Merge #100 i wydanie wymagają osobnej zgody."
+    },
+    "CLM-07": {
+      "title": "Szkody: pismo prosto do programu pocztowego i umówione oględziny w karcie szkody",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P2",
+      "predecessor": "CLM-01",
+      "branch": "feature/claims-finish",
+      "depends": [],
+      "paths": [
+        "src/claims",
+        "src/platform/pwa-api.js",
+        "electron/main.cjs",
+        "electron/preload.cjs",
+        "shared/claims",
+        "tests",
+        "scripts/claims-ui-smoke.cjs",
+        "scripts/claims-pwa-smoke.cjs",
+        "docs/SZKODY_KOMUNIKACYJNE.md"
+      ],
+      "scope": "Andreas 2026-12-27 06:18: dokończyć moduł. Braki względem specyfikacji. Baza: release/candidate-1.1.27, bez zmian kandydata, main i produkcji.",
+      "acceptance": "Adres, temat i treść trafiają do poczty na PC i PWA; długa treść nie jest ucinana; oględziny z terminarza widoczne bez podwójnego wpisu; testy PC, iOS, Android.",
+      "successor": "RV-CLM-07"
     }
   },
   "claims": {},
