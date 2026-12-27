@@ -4029,7 +4029,7 @@
       "title": "Niezależna recenzja kandydata 1.1.27 na a25cc81",
       "owner": "Codex",
       "backup": "ChatGPT",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "predecessor": "REL-ALL-20261225",
       "branch": "release/candidate-1.1.27",
@@ -4040,9 +4040,9 @@
       "paths": [],
       "scope": "Ponowna ocena BUG-CLM-V19-UPGRADE, BUG-SYNC-RECEIVED-LONG-TX, BUG-CLM-PROFIT-EXPORT na wspólnym HEAD oraz dwóch konfliktów w src/main.jsx. Bez merge i wydania.",
       "successor": "DB-UPDATE-SAFETY-20261225",
-      "lastCommit": "a25cc819889853a5a64d80653cb092c6646aab14",
+      "lastCommit": "292d027d35afeebd4aeb31dc589b0c1ea769e921",
       "evidence": "Reviewed exact candidate a25cc819889853a5a64d80653cb092c6646aab14. Prior three blockers (v19 upgrade, long-transaction sync, missing-cost export) pass recheck and full regression; main.jsx conflict resolutions retain grouped nav and all deletion previews. New P1 SQLite backup/migration/seed findings reproduced; changes required before production update. Fix #108 prepared but not part of candidate yet. GitHub formal REQUEST_CHANGES rejected because connected account authors #100; review COMMENT 6509900223 records changes-required verdict, NOT approval. Report docs/qa/candidate-1.1.27-review.md in #108. Remaining: independently review/include #108, recheck new candidate, confirm restorable production Supabase+Storage backup; no production mutation.",
-      "nextAction": "Include independently reviewed #108, then recheck exact candidate; production backup gate remains"
+      "nextAction": "Verify merged #108 and updater event failure fix on exact 292d027; refresh review evidence; retain verified production backup gate"
     },
     "UI-48": {
       "title": "Zakres napraw: nieczytelny podpis na różowym kafelku „Wartość brutto zakresu”",
@@ -4138,7 +4138,16 @@
       "successor": "REL-PUBLISH-20261223"
     }
   },
-  "claims": {},
+  "claims": {
+    "RV-REL-ALL-20261225": {
+      "agent": "Codex",
+      "branch": "release/candidate-1.1.27",
+      "paths": [
+        "docs/qa/candidate-1.1.27-review.md"
+      ],
+      "expires": "2026-12-27T01:48:22.172Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8765,6 +8774,13 @@
       "agent": "Claude",
       "id": "REL-ALL-20261227",
       "detail": "292d027, CI 9/9, instalator sprawdzony; raport .ai/reviews/REL-ALL-20261227. Następny krok: RV-REL-ALL-20261227."
+    },
+    {
+      "at": "2026-12-27T01:18:22.172Z",
+      "action": "claim",
+      "agent": "Codex",
+      "id": "RV-REL-ALL-20261225",
+      "detail": "Recheck latest candidate after independently reviewed #108 was merged; no production writes."
     }
   ]
 }
