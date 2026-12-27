@@ -3649,7 +3649,7 @@
       "acceptance": "Dokładne heady #98/#99, nowe zielone CI, sprawdzona migracja, jeśli bezpieczne merge i publikacja PC/PWA; blokady opisać. Android podpis oddzielnie.",
       "lastCommit": "ffc88c73443cc8b5583cef6d651e50c99170b031",
       "evidence": "New candidate ffc88c73443cc8b5583cef6d651e50c99170b031 contains exact head updates #98 966dd91 and #99 11903b1; 10 files byte-identical to new PR blobs, candidate previous versions same as prior parents. Independent targeted review of Claude delta, 49/49 local CJS tests PASS. All four Actions 51323851041, 51323851010, 51323851007, 51323851006 SUCCESS; Windows 325 CJS +567 MJS, one optional skip; fresh installer artifact 17657353713, PWA 17659285822. Real local Supabase test SUCCESS on exact candidate. Read-only production preflight: sync_records RLS true, order-files private, claim-files and audit absent, existing claim records count=0. Production advisors had pre-existing WARN for unrelated remote approval functions. No production mutation. Backup status cannot be queried by connector; dashboard auth required; user asked to confirm backup or acknowledge absence. User explicitly asked publish; wait for backup decision before production migration and main merge.\nAwaiting backup decision (dashboard sign-in required, GitHub sign-in attempt rejected until specific account/method authorized); no production mutation, main and Windows stable unchanged. New candidate is safe to review, not released. Independent P1 delta review recorded in PR #100 review 6478608121; RV-CLM-01 and physical device checks still incomplete.\n2026-12-25 DB safety review: candidate a25cc81 has confirmed P1 backup/migration risks; fix #108 on 57bfee5 passes CI 51835687641 but is not in candidate. Review 6509900223 is changes-required COMMENT (GitHub own-PR restriction).",
-      "nextAction": "Before release: independently review and include PR #108, recheck exact candidate, then confirm production Supabase and Storage backup/recovery. Prior release/production gates remain; no main merge or production migration yet.",
+      "nextAction": "Code-delta review on 292d027 PASS (RV-REL-ALL-20261227; PR review 6518416232); #108 included and all 9 CI jobs green. Still require verified production Supabase+Storage backup/restore, then required SQL migrations/preflight before main/PWA/Windows release.",
       "successor": "RV-REL-ALL-20261223"
     },
     "BUG-ANDROID-RELEASE-SIGNING-20261223": {
@@ -4125,7 +4125,7 @@
       "title": "Niezależna kontrola delty kandydata a25cc81..292d027",
       "owner": "Codex",
       "backup": "ChatGPT",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P0",
       "predecessor": "REL-ALL-20261227",
       "branch": "release/candidate-1.1.27",
@@ -4135,21 +4135,32 @@
       ],
       "paths": [],
       "scope": "Włączenie #108 i poprawka electron/updater.cjs (BUG-UPDATER-GUARD) z testem. Bez merge i wydania.",
-      "successor": "REL-PUBLISH-20261223",
+      "successor": "RV-SUPABASE-BACKUP-20261227",
       "lastCommit": "292d027d35afeebd4aeb31dc589b0c1ea769e921",
-      "nextAction": "Confirm exact latest head full regression, CI and updater guard; record qualified release-readiness evidence."
-    }
-  },
-  "claims": {
-    "RV-REL-ALL-20261227": {
-      "agent": "Codex",
+      "nextAction": "Release blocked until production backup and Storage restore verified, then production migrations and release preflight.",
+      "evidence": "Exact candidate 292d027d35afeebd4aeb31dc589b0c1ea769e921 verified after merged #108 and updater error-event fix. Local npm test: 347 CJS +610 MJS PASS, 1 optional skip, no failures; UI connection audit and Vite/PWA build PASS. Exact-head CI 52035690475/52035690537/52035690445: 9/9 jobs success. PC candidate artifact 17946268214 generated; no actual user-PC installation. PR #100 review COMMENT 6518416232 gives positive code-delta verdict and retains production backup/restore and SQL rollout gates. Main, stable release and production data unchanged. Successor RV-SUPABASE-BACKUP-20261227."
+    },
+    "RV-SUPABASE-BACKUP-20261227": {
+      "title": "Potwierdzenie kopii Supabase i Storage przed wdrożeniem 1.1.27",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "RV-REL-ALL-20261227",
       "branch": "release/candidate-1.1.27",
-      "paths": [
-        "docs/qa/candidate-1.1.27-review.md"
+      "pr": "#100",
+      "depends": [
+        "RV-REL-ALL-20261227"
       ],
-      "expires": "2026-12-27T01:49:05.692Z"
+      "paths": [
+        "docs/qa/production-backup-verification.md"
+      ],
+      "scope": "Verify user-supplied private SQL dumps and Storage copy using isolated restoration, record counts, checksums and missing recovery components without publishing data or secrets. No production modification or paid services.",
+      "acceptance": "Actual backup files available; successful isolated restore, required tables and Storage objects reconciled, private checksum manifest; otherwise record exact missing inputs and keep release blocked.",
+      "nextAction": "Await private backup files/access from user; no backup completion has been confirmed. Do not equate release authorization with backup evidence."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8790,6 +8801,13 @@
       "agent": "Codex",
       "id": "RV-REL-ALL-20261227",
       "detail": "Reuse existing Claude handoff rather than duplicate older review; release old reservation."
+    },
+    {
+      "at": "2026-12-27T01:20:16.255Z",
+      "action": "done",
+      "agent": "Codex",
+      "id": "RV-REL-ALL-20261227",
+      "detail": "Exact candidate 292d027d35afeebd4aeb31dc589b0c1ea769e921 verified after merged #108 and updater error-event fix. Local npm test: 347 CJS +610 MJS PASS, 1 optional skip, no failures; UI connection audit and Vite/PWA build PASS. Exact-head CI 52035690475/52035690537/52035690445: 9/9 jobs success. PC candidate artifact 17946268214 generated; no actual user-PC installation. PR #100 review COMMENT 6518416232 gives positive code-delta verdict and retains production backup/restore and SQL rollout gates. Main, stable release and production data unchanged. Successor RV-SUPABASE-BACKUP-20261227."
     }
   ]
 }
