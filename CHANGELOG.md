@@ -1,5 +1,6 @@
 ## 1.1.27 — 2026-12-25
 
+- PC: spójne i sprawdzane kopie SQLite, atomowa migracja wraz z inicjalizacją danych oraz ochrona przed równoczesną instalacją aktualizacji.
 - Moduł szkód komunikacyjnych OC/AC: sprawy, oględziny 3D i 2D, zdjęcia, kosztorysy, dokumenty z podpisami, korespondencja i rozliczenia.
 - Ochrona podpisanych dokumentów i załączników; niezależne konta warsztatów, idempotentne księgowanie wpłat i kontrola wartości netto.
 - Historia pojazdu: zwarte wizyty i naprawy, paginacja, daty i wspólny wydruk PDF bez danych kontaktowych i cen.
