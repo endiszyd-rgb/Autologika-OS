@@ -85,3 +85,37 @@ jobs:
           path: artifacts/ui
           if-no-files-found: warn
           retention-days: 14
+
+  claims:
+    name: Szkody komunikacyjne (PC i telefon)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run rebuild
+      - name: Obieg szkody na PC
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" npm run test:claims
+      - name: Kompilacja PWA z adresem testowym (bez ruchu do Supabase)
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://test.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_test_000000000000
+      - name: Szkody w PWA, wymiary iPhone
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" node scripts/run-electron-smoke.cjs claims-pwa-smoke.cjs
+      - name: Szkody w PWA, wymiary Android
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" node scripts/run-electron-smoke.cjs claims-pwa-smoke.cjs android
+      - name: Zapisz zrzuty ekranu
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: claims-screenshots
+          path: |
+            artifacts/claims
+            artifacts/claims-pwa
+          if-no-files-found: warn
+          retention-days: 14

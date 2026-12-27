@@ -58,6 +58,12 @@ export function balanceSummary(finance={}){
  return{label:overpaid?'Nadpłata':'Do zapłaty',amount:overpaid?round2(finance.overpaid):round2(finance.balance),due:number(finance.balance)>0.01,overpaid}
 }
 
+// Krótka informacja pod kwotą zlecenia. Nadpłata nie może wyglądać jak „rozliczone”.
+export function settlementNote(finance,money,dueWord='do zapłaty'){
+ const saldo=balanceSummary(finance)
+ return saldo.overpaid?`nadpłata ${money(saldo.amount)}`:saldo.due?`${dueWord} ${money(saldo.amount)}`:'rozliczone'
+}
+
 // Plakietka „Podsumowanie finansowe”: nadpłata ma pierwszeństwo przed „Rozliczone”
 // (settled=true także przy wpłacie większej niż kwota zlecenia), żeby obok „Nadpłata X zł”
 // nie stała zielona „Rozliczone” (BUG-07).

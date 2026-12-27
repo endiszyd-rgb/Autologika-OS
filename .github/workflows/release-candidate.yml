@@ -1,0 +1,80 @@
+name: All-platform release candidate
+# Build downloadable preview artifacts; never publish releases or deploy Pages.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-candidate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows-candidate:
+    if: github.head_ref == 'release/candidate-1.1.27' || github.ref == 'refs/heads/release/candidate-1.1.27'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run rebuild
+      - run: npm test
+      - run: npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoLogika-PC-candidate
+          path: |
+            release/Autologika-Setup-*.exe
+            release/latest*.yml
+            release/*.blockmap
+          if-no-files-found: error
+          retention-days: 7
+
+  mobile-candidate:
+    if: github.head_ref == 'release/candidate-1.1.27' || github.ref == 'refs/heads/release/candidate-1.1.27'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ELECTRON_DISABLE_SANDBOX: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run rebuild
+      - name: PC claims and SQLite upgrade
+        run: xvfb-run -a npm run test:claims
+      - name: PWA iOS and Android smoke tests, synthetic cloud only
+        env:
+          VITE_SUPABASE_URL: https://test.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_test_000000000000
+        run: |
+          npm run build
+          node scripts/check-pwa-build.mjs
+          xvfb-run -a node scripts/run-electron-smoke.cjs claims-pwa-smoke.cjs
+          xvfb-run -a node scripts/run-electron-smoke.cjs claims-pwa-smoke.cjs android
+      - name: Build unconfigured preview PWA (no production keys)
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoLogika-PWA-candidate
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AutoLogika-claims-preview-screenshots
+          path: artifacts/claims*
+          if-no-files-found: warn
+          retention-days: 7
