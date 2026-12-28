@@ -27,6 +27,7 @@ function server(){
   if(u.pathname.endsWith('/rpc/sync_cursor'))return json(s.xid+1)
   if(!u.pathname.endsWith('/sync_records'))return json([])
   if(method==='POST'){const r=JSON.parse(body);s.rows.set(r.cloud_id,{...r,id:s.rows.get(r.cloud_id)?.id||s.rows.size+1,received_xid:++s.xid});return new Response(null,{status:204})}
+  if(method==='PATCH'){const id=q.get('cloud_id').slice(3),r=s.rows.get(id);if(r)s.rows.set(id,{...r,...JSON.parse(body),received_xid:++s.xid});return new Response(null,{status:204})}
   const ids=q.get('cloud_id');if(ids)return json([...s.rows.values()].filter(r=>ids.includes(r.cloud_id)&&q.get('entity_type')==='eq.'+r.entity_type))
   if(s.offline)throw new Error('brak sieci')
   const since=Number(q.get('received_xid')?.slice(4)||0),after=Number(q.get('id')?.slice(3)||0);s.pulls.push(since||'wszystko')
@@ -65,11 +66,11 @@ test('kolejka z kopii nie nadpisuje nowszych danych, a niewysłana praca dociera
  assert.equal(s.rows.get('tylko-pc').payload.name,'Tylko na PC');assert.equal(names().nowy,'Dodany po kopii')
  assert.equal(db.prepare('SELECT COUNT(*) n FROM sync_queue').get().n,0)
 })
-test('usunięcia: nowsze z telefonu zostaje, a czekające w kopii nie kasuje późniejszej zmiany',async t=>{
- const s=await restored(t,s=>{s.put('usuwany','Do usunięcia','08:00:00');db.prepare("INSERT INTO sync_queue(entity_type,cloud_id,operation,queued_at) VALUES('customers','usuwany','DELETE','2026-12-01 08:30:00')").run()})
+test('usunięcia: nowsze z telefonu zostaje, czekające dociera, ale nie kasuje późniejszej zmiany',async t=>{
+ const s=await restored(t,s=>{s.put('usuwany','Do usunięcia','08:00:00');s.put('zbedny','Skasowany na PC','08:00:00');db.prepare("INSERT INTO sync_queue(entity_type,cloud_id,operation,queued_at) VALUES('customers','zbedny','DELETE','2026-12-01 08:30:00')").run();db.prepare("INSERT INTO sync_queue(entity_type,cloud_id,operation,queued_at) VALUES('customers','usuwany','DELETE','2026-12-01 08:30:00')").run()})
  s.put('usuwany','Poprawiony później','11:00:00');s.put('stary','Stary klient','11:00:00',DAY+'11:00:00Z')
  await run()
- assert.equal(s.rows.get('usuwany').deleted_at,null);assert.equal(names().usuwany,'Poprawiony później');assert.equal(names().stary,undefined)
+ assert.ok(s.rows.get('zbedny').deleted_at);assert.equal(names().zbedny,undefined);assert.equal(s.rows.get('usuwany').deleted_at,null);assert.equal(names().usuwany,'Poprawiony później');assert.equal(names().stary,undefined)
 })
 test('przerwane pobieranie zostawia rozpoznanie na następny raz',async t=>{
  const s=await restored(t);s.offline=true
@@ -79,4 +80,19 @@ test('przerwane pobieranie zostawia rozpoznanie na następny raz',async t=>{
 test('baza bez znacznika, czyli po aktualizacji programu, pobiera wszystko raz',async t=>{
  const s=await restored(t);await run();db.prepare("DELETE FROM sync_meta WHERE key='pull_cursor'").run();s.pulls=[]
  await run();await run();assert.equal(s.pulls[0],'wszystko');assert.equal(typeof s.pulls[1],'number')
+})
+// Uwaga z recenzji: jedna synchronizacja wysyła 250 wpisów, a pełne pobranie obejmuje też resztę kolejki.
+test('pełne pobranie nie cofa zmian i usunięć, które nie zmieściły się w pierwszej paczce',async t=>{
+ const s=await restored(t);s.put('ta-sama-sekunda','Wersja z chmury','12:00:00');s.put('kasowany','Wersja z chmury','12:00:00')
+ for(let i=0;i<250;i++)edit('paczka-'+i,'Klient '+i,'11:00:00')
+ edit('ta-sama-sekunda','Niewysłana zmiana','12:00:00')
+ db.prepare("INSERT INTO sync_queue(entity_type,cloud_id,operation,queued_at) VALUES('customers','kasowany','DELETE','2026-12-01 12:00:01')").run()
+ await run();assert.deepEqual(s.pulls,['wszystko']);assert.equal(names()['ta-sama-sekunda'],'Niewysłana zmiana');assert.equal(names().kasowany,undefined)
+ await run();assert.equal(s.rows.get('ta-sama-sekunda').payload.name,'Niewysłana zmiana');assert.ok(s.rows.get('kasowany').deleted_at)
+ assert.equal(names()['ta-sama-sekunda'],'Niewysłana zmiana');assert.equal(names().nowy,'Dodany po kopii')
+})
+test('nowsza zmiana z chmury nadal wygrywa z czekającą',async t=>{
+ const s=await restored(t);for(let i=0;i<250;i++)edit('paczka-'+i,'Klient '+i,'11:00:00')
+ s.put('spozniony','Nowsza z telefonu','13:00:00');edit('spozniony','Starsza z PC','12:00:00')
+ await run();assert.equal(names().spozniony,'Nowsza z telefonu');await run();assert.equal(s.rows.get('spozniony').payload.name,'Nowsza z telefonu')
 })
