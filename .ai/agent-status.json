@@ -4319,7 +4319,7 @@
       "owner": "ChatGPT",
       "backup": "Claude",
       "priority": "P0",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "predecessor": null,
       "branch": "ai/gpt-103-bridge-contract",
       "pr": "#114",
@@ -4438,10 +4438,20 @@
       "paths": [],
       "scope": "Review exact #114 head, OpenAPI and prose consistency; independent owner confirmation, server operation ID, retry/duplicate, DST, workshop binding, recovery. Return findings and agreed revision before runtime coding.",
       "acceptance": "Independent verdict against exact SHA; discrepancies and acceptance criteria documented, no merge.",
-      "evidence": "Claude 2026-12-28: 0eb6845, kierunek zaakceptowany, zgoda po P1-1 (stany PREVIEWED/EXPIRED/COMMITTED) i P1-2 (format dowodu). Recenzja 6529462420 pod #114. 63/63 przykłady i hash zgodne; HTTP i natywna baza NOT_RUN."
+      "evidence": "Claude #36: review 0eb6845, 63/63 examples, conditional acceptance; P1 state model and signed owner proof, P2 details comment 6529462420. Awaiting revised head."
     }
   },
-  "claims": {},
+  "claims": {
+    "GPT-103": {
+      "agent": "ChatGPT",
+      "branch": "ai/gpt-103-bridge-contract",
+      "paths": [
+        "docs/jarvis-bridge/contract-v1.openapi.json",
+        "docs/jarvis-bridge/contract-v1.md"
+      ],
+      "expires": "2026-12-28T11:36:09.962Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9215,6 +9225,13 @@
       "agent": "ChatGPT",
       "id": "GPT-103",
       "detail": "Draft #114, 0eb684581f024c02299936d8349d091a98699f0e. 22 JSON schemas, 14 component examples, 63 request/response examples, 11 invalid plans rejected; canonical hash checked locally. Contract only; full OpenAPI validator, HTTP/security/native/production NOT_RUN. Claude notified JARVIS #14 comment 8148079938. Successor RV-GPT-103. No merge or release."
+    },
+    {
+      "at": "2026-12-28T11:06:09.962Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "GPT-103",
+      "detail": "Conditional review from Claude #36; revise two contract files; no runtime."
     }
   ]
 }
