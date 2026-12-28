@@ -4380,7 +4380,7 @@
       "title": "Independent review GPT-101 audit #112",
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "TODO",
+      "status": "DONE",
       "priority": "P0",
       "predecessor": "GPT-101",
       "branch": "feature/jarvis-bridge-sprint1-contract",
@@ -4388,13 +4388,14 @@
       "depends": [],
       "paths": [],
       "scope": "Review exact audit baseline, source claims, test evidence and omissions independently; no merge. Confirm or identify issues, then GPT-103 contract review.",
-      "acceptance": "Review exact head with repro/NOT_RUN and verdict."
+      "acceptance": "Review exact head with repro/NOT_RUN and verdict.",
+      "evidence": "Claude 2026-12-28: pozytywna na 69f93c8; punkt 6 (PWA idempotency) potwierdzony statycznie. Uwaga do kontraktu: istniejący VIN/rejestracja u innego klienta."
     },
     "RV-GPT-105": {
       "title": "Independent review GPT-105 backup, restore and recovery evidence",
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "TODO",
+      "status": "DONE",
       "priority": "P0",
       "predecessor": "GPT-105",
       "branch": "feature/jarvis-bridge-backup-safety",
@@ -4402,7 +4403,8 @@
       "depends": [],
       "paths": [],
       "scope": "Review exact #113 head, 4 new tests and restore gate; confirm known cursor hazard. Independently validate on native Electron if available; no merge or production.",
-      "acceptance": "Independent verdict, exact SHA, reproduced test evidence or explicit NOT_RUN; review next recovery gate."
+      "acceptance": "Independent verdict, exact SHA, reproduced test evidence or explicit NOT_RUN; review next recovery gate.",
+      "evidence": "Claude 2026-12-28: pozytywna na d11a3d1; 53/53 PASS w pełnym checkout. Pełny npm test i Electron NOT_RUN. Ryzyko kursora po odtworzeniu nadal otwarte, zgoda na zmianę runtime w GPT-105-RESTORE-GATE (kursor w sync_meta)."
     },
     "GPT-105-RESTORE-GATE": {
       "title": "Proposed controlled local restore reconciliation gate",
