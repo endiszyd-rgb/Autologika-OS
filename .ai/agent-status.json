@@ -3088,7 +3088,7 @@
       "title": "Szkody: testy modułu w CI i odczyt prawdziwych, zanonimizowanych kosztorysów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": "CLM-01",
       "priority": "P2",
       "branch": "feature/claims-real-estimates",
@@ -4249,7 +4249,20 @@
       "nextAction": "Wydane za zgodą Andreasa. Zostaje: pierwszy start 1.1.27 na PC warsztatu i pierwsza synchronizacja (received_xid>0 w sync_records)."
     }
   },
-  "claims": {},
+  "claims": {
+    "CLM-02": {
+      "agent": "Claude",
+      "branch": "feature/claims-real-estimates",
+      "paths": [
+        "shared/claims/extract.cjs",
+        "src/claims/document-text.mjs",
+        "src/claims/ClaimEstimate.jsx",
+        "tests",
+        "docs/SZKODY_KOMUNIKACYJNE.md"
+      ],
+      "expires": "2026-12-28T00:49:18.767Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8925,6 +8938,13 @@
       "agent": "Claude",
       "id": "REL-PUBLISH-20261228",
       "detail": "main 250f9e7, Pages 52189269158 OK, release v1.1.27 (52189511432), SHA-256 instalatora 9faef6fe3c4a2f6c8f573156c5a3607bf1bec415d54474aca16557923a587422"
+    },
+    {
+      "at": "2026-12-28T00:19:18.767Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "CLM-02",
+      "detail": "feature/claims-real-estimates shared/claims/extract.cjs src/claims/document-text.mjs src/claims/ClaimEstimate.jsx tests docs/SZKODY_KOMUNIKACYJNE.md"
     }
   ]
 }
