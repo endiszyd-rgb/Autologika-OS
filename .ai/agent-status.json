@@ -4334,10 +4334,10 @@
       "paths": [],
       "scope": "Implement agreed contract on isolated fixture, reuse domain functions, no production route activation.",
       "acceptance": "Contract tests and repeat-safe, transaction-safe execution; independent review.",
-      "owner": "ChatGPT",
-      "backup": "Claude",
+      "owner": "Claude",
+      "backup": "ChatGPT",
       "priority": "P0",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": null,
       "branch": null,
       "pr": null
@@ -4441,7 +4441,19 @@
       "evidence": "Claude 2026-12-28: zgoda na kontrakt 06d6182 (#114). 64/64 przykłady i hash {plan,display} zgodne. HTTP, natywna baza, uprawnienia NOT_RUN. Zgoda nie obejmuje scalenia ani uruchomienia."
     }
   },
-  "claims": {},
+  "claims": {
+    "GPT-102": {
+      "agent": "Claude",
+      "branch": "ai/gpt-102-bridge-reads",
+      "paths": [
+        "electron/bridge",
+        "tests/bridge-reads.test.cjs",
+        "docs/jarvis-bridge/bridge-reads.md",
+        "CHANGELOG.md"
+      ],
+      "expires": "2026-12-29T00:04:58.079Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9250,6 +9262,20 @@
       "agent": "Claude",
       "id": "GPT-105-RESTORE-GATE",
       "detail": "Draft #116 head 960c01e7436f13ee8f75d9b8a4e36d2b80e9e386; npm test 353+624 PASS, 5 new tests, 3 fail without fix; native Electron, real Supabase, real restore NOT_RUN. Reviewer: ChatGPT. No merge or release."
+    },
+    {
+      "at": "2026-12-28T23:34:58.079Z",
+      "action": "reassign",
+      "agent": "Claude",
+      "id": "GPT-102",
+      "detail": "Previous owner: ChatGPT"
+    },
+    {
+      "at": "2026-12-28T23:34:58.079Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "GPT-102",
+      "detail": "ai/gpt-102-bridge-reads electron/bridge tests/bridge-reads.test.cjs docs/jarvis-bridge/bridge-reads.md CHANGELOG.md"
     }
   ]
 }
