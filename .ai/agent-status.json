@@ -3088,7 +3088,7 @@
       "title": "Szkody: testy modułu w CI i odczyt prawdziwych, zanonimizowanych kosztorysów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "TODO",
       "predecessor": "CLM-01",
       "priority": "P2",
       "branch": "feature/claims-real-estimates",
@@ -4249,20 +4249,7 @@
       "nextAction": "Wydane za zgodą Andreasa. Zostaje: pierwszy start 1.1.27 na PC warsztatu i pierwsza synchronizacja (received_xid>0 w sync_records)."
     }
   },
-  "claims": {
-    "CLM-02": {
-      "agent": "Claude",
-      "branch": "feature/claims-real-estimates",
-      "paths": [
-        "shared/claims/extract.cjs",
-        "src/claims/document-text.mjs",
-        "src/claims/ClaimEstimate.jsx",
-        "tests",
-        "docs/SZKODY_KOMUNIKACYJNE.md"
-      ],
-      "expires": "2026-12-28T00:49:18.767Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8945,6 +8932,13 @@
       "agent": "Claude",
       "id": "CLM-02",
       "detail": "feature/claims-real-estimates shared/claims/extract.cjs src/claims/document-text.mjs src/claims/ClaimEstimate.jsx tests docs/SZKODY_KOMUNIKACYJNE.md"
+    },
+    {
+      "at": "2026-12-28T00:23:29.263Z",
+      "action": "release",
+      "agent": "Claude",
+      "id": "CLM-02",
+      "detail": "Zmiana zakresu ścieżek, bez zmian na gałęzi"
     }
   ]
 }
