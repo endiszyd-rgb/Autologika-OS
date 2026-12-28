@@ -15,6 +15,7 @@ Moduł prowadzi szkodę od przyjęcia do wypłaty na PC i w PWA. Wejście: Obsł
 | --- | --- |
 | Reguły, terminy, kwoty, VAT | `shared/claims/model.cjs` |
 | Operacje i walidacja, wspólne dla PC i PWA | `shared/claims/service.cjs` |
+| Układy wydruków Audatex i Eurotax | `shared/claims/estimate-layouts.cjs` |
 | Odsetki za opóźnienie i tabela stawek | `shared/claims/interest.cjs` |
 | Ustalenia asystenta i kontrola tekstu z AI | `shared/claims/assistant.cjs` |
 | Odczyt pól i pozycji z tekstu | `shared/claims/extract.cjs` |
@@ -58,7 +59,7 @@ node scripts/run-electron-smoke.cjs claims-pwa-smoke.cjs [android]
 
 - Bezpośredniego połączenia z iFirmą. Jest eksport CSV faktur, wpłat i rejestru szkód; układ nie był sprawdzony z importem iFirmy.
 - Integracji z Audatexem, DAT, Eurotaxem i portalami ubezpieczycieli. Wymagają licencji i umów.
-- Sprawdzenia odczytu na prawdziwych kosztorysach ubezpieczycieli. Testy używają dokumentów syntetycznych.
+- Sprawdzonego odczytu polskiego kosztorysu DAT. Audatex i Eurotax odczytano poprawnie z publicznych, prawdziwych wydruków (po jednym na system, z 2018 i 2012 r.) oraz z objaśnionych wzorów Proamy; testy używają tekstów syntetycznych w tym samym układzie. DAT program oznacza jako niesprawdzony, a dokumentów w euro nie przepisuje.
 - Wysyłki e-mail z programu i automatycznego pobierania korespondencji.
 - Lokalnego AI w PWA. Reguły asystenta działają wszędzie.
 - Testu na fizycznym iPhonie i telefonie z Androidem oraz na produkcyjnym Supabase.
