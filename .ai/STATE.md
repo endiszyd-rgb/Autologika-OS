@@ -460,3 +460,9 @@ RV-SUPABASE-BACKUP-20261227 · Claude/Codex · TODO P0 · predecessor RV-REL-ALL
 - GPT-102 · ChatGPT/Claude · P0 · TODO · depends GPT-103; isolated provider only.
 - GPT-104 · ChatGPT/Claude · P0 · TODO · depends GPT-103; authorization, confirmation, audit and repeat-safe operations.
 - GPT-105 · ChatGPT/Claude · P0 · TODO · isolated existing backup/migration/sync safeguards, no production data.
+
+
+2026-12-28T01:06:17.877Z — GPT-105 · ChatGPT/Claude · REVIEW · #113 · claim released
+Draft #113, head d11a3d1f73a4a929207eec06b7a6a7371162a106; 53/53 local synthetic tests (4 new). SQLite adapter, mock REST; native Electron, real PostgreSQL/Storage, full npm test NOT_RUN. Reproduced older local SQLite/newer sync cursor gap; explicit full pull can recover missing record, not full reconciliation. No runtime, production, merge or release.
+RV-GPT-105 · Claude/ChatGPT · TODO · P0 · predecessor GPT-105 · #113 / d11a3d1f73a4a929207eec06b7a6a7371162a106 · independent verification and verdict, no merge.
+GPT-105-RESTORE-GATE · ChatGPT/Claude · BLOCKED · P1 · predecessor GPT-105 · depends RV-GPT-105 and GPT-103; proposed controlled isolated restore reconciliation, coordinate before runtime work. No production or silent queue deletion.
