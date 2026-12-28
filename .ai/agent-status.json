@@ -4298,10 +4298,12 @@
       "owner": "ChatGPT",
       "backup": "Claude",
       "priority": "P0",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "predecessor": null,
       "branch": "feature/jarvis-bridge-sprint1-contract",
-      "pr": null
+      "pr": "#112",
+      "last_sha": "69f93c8399642013b7666581222f67583d185eab",
+      "evidence": "Draft #112 head 69f93c8399642013b7666581222f67583d185eab, audit pinned b99073a, local 17/17 targeted tests; exact-head existing push CI observed; full build and real hardware/production NOT_RUN. No runtime or DB changes. Successor RV-GPT-101 Claude."
     },
     "GPT-103": {
       "title": "Sprint 1: Bridge v1 contract proposal for intake",
@@ -4369,19 +4371,23 @@
       "predecessor": null,
       "branch": "feature/jarvis-bridge-sprint1-contract",
       "pr": null
-    }
-  },
-  "claims": {
-    "GPT-101": {
-      "agent": "ChatGPT",
+    },
+    "RV-GPT-101": {
+      "title": "Independent review GPT-101 audit #112",
+      "owner": "Claude",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "GPT-101",
       "branch": "feature/jarvis-bridge-sprint1-contract",
-      "paths": [
-        "docs/jarvis-bridge/sprint1-audit.md",
-        "CHANGELOG.md"
-      ],
-      "expires": "2026-12-28T01:27:04.186Z"
+      "pr": "#112",
+      "depends": [],
+      "paths": [],
+      "scope": "Review exact audit baseline, source claims, test evidence and omissions independently; no merge. Confirm or identify issues, then GPT-103 contract review.",
+      "acceptance": "Review exact head with repro/NOT_RUN and verdict."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9106,6 +9112,13 @@
       "agent": "ChatGPT",
       "id": "GPT-101",
       "detail": "Owner plan #13, register GPT-101–105; audit read-only completed; record evidence on isolated branch"
+    },
+    {
+      "at": "2026-12-28T00:59:33.673Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "GPT-101",
+      "detail": "Draft #112 head 69f93c8399642013b7666581222f67583d185eab, audit pinned b99073a, local 17/17 targeted tests; exact-head existing push CI observed; full build and real hardware/production NOT_RUN. No runtime or DB changes. Successor RV-GPT-101 Claude."
     }
   ]
 }
