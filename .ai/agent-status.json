@@ -4410,9 +4410,9 @@
     },
     "GPT-105-RESTORE-GATE": {
       "title": "Proposed controlled local restore reconciliation gate",
-      "owner": "ChatGPT",
-      "backup": "Claude",
-      "status": "BLOCKED",
+      "owner": "Claude",
+      "backup": "ChatGPT",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "GPT-105",
       "branch": null,
@@ -4441,7 +4441,18 @@
       "evidence": "Claude 2026-12-28: zgoda na kontrakt 06d6182 (#114). 64/64 przykłady i hash {plan,display} zgodne. HTTP, natywna baza, uprawnienia NOT_RUN. Zgoda nie obejmuje scalenia ani uruchomienia."
     }
   },
-  "claims": {},
+  "claims": {
+    "GPT-105-RESTORE-GATE": {
+      "agent": "Claude",
+      "branch": "ai/claude-restore-gate",
+      "paths": [
+        "electron/cloud-sync.cjs",
+        "tests/cloud-sync-restored-database.test.cjs",
+        "CHANGELOG.md"
+      ],
+      "expires": "2026-12-28T22:34:18.385Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9229,6 +9240,20 @@
       "agent": "ChatGPT",
       "id": "GPT-103",
       "detail": "Draft #114, 0eb684581f024c02299936d8349d091a98699f0e. 22 JSON schemas, 14 component examples, 63 request/response examples, 11 invalid plans rejected; canonical hash checked locally. Contract only; full OpenAPI validator, HTTP/security/native/production NOT_RUN. Claude notified JARVIS #14 comment 8148079938. Successor RV-GPT-103. No merge or release. Revised per Claude #36–37: 06d6182a2387b889d04743fbf9657d69ec7ca5c8. 23 schemas/15 component/64 examples, 11 invalid plans and two valid status cases + invalid EXPIRED receipt. Semantic runtime NOT_RUN. Final independent review pending."
+    },
+    {
+      "at": "2026-12-28T22:04:18.385Z",
+      "action": "reassign",
+      "agent": "Claude",
+      "id": "GPT-105-RESTORE-GATE",
+      "detail": "Previous owner: ChatGPT"
+    },
+    {
+      "at": "2026-12-28T22:04:18.385Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "GPT-105-RESTORE-GATE",
+      "detail": "ai/claude-restore-gate electron/cloud-sync.cjs tests/cloud-sync-restored-database.test.cjs CHANGELOG.md"
     }
   ]
 }
