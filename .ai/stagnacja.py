@@ -53,8 +53,13 @@ for repo in REPOS:
                 continue
             if rv["user"]["login"].startswith("chatgpt-codex"):
                 who = "Codex"
-            else:  # wspólne konto: recenzuje ten, kto nie jest autorem
-                who = {"Claude": "ChatGPT", "ChatGPT": "Claude"}.get(author)
+            else:  # wspólne konto: Claude zostawia podpis; pusta treść to odpowiedź w wątku, nie recenzja
+                body = rv.get("body") or ""
+                if not body.strip():
+                    continue
+                who = "Claude" if "Claude Code" in body else "ChatGPT"
+                if who == author:
+                    continue
             ops.append((ts(rv["submitted_at"]), who, f"recenzja {repo}#{pr['number']} na {rv['commit_id'][:7]}"))
 
 bad = False
