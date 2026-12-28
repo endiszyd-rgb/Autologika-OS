@@ -4298,12 +4298,12 @@
       "owner": "ChatGPT",
       "backup": "Claude",
       "priority": "P0",
-      "status": "REVIEW",
+      "status": "DONE",
       "predecessor": null,
       "branch": "feature/jarvis-bridge-sprint1-contract",
       "pr": "#112",
       "last_sha": "69f93c8399642013b7666581222f67583d185eab",
-      "evidence": "Draft #112 head 69f93c8399642013b7666581222f67583d185eab, audit pinned b99073a, local 17/17 targeted tests; exact-head existing push CI observed; full build and real hardware/production NOT_RUN. No runtime or DB changes. Successor RV-GPT-101 Claude. Observed exact-head PR CI after earlier local runs: #112 52198878192 and #113 52199694846 each 5/5 jobs SUCCESS (Windows/Ubuntu dependencies, Electron native rebuild, CJS/MJS/UI connection tests, Vite, Electron UI/layout, synthetic PWA phone and claims). All-platform release candidate workflows skipped (drafts). No physical device or production test, no independent Claude review yet."
+      "evidence": "Draft #112 head 69f93c8399642013b7666581222f67583d185eab, audit pinned b99073a, local 17/17 targeted tests; exact-head existing push CI observed; full build and real hardware/production NOT_RUN. No runtime or DB changes. Successor RV-GPT-101 Claude. Observed exact-head PR CI after earlier local runs: #112 52198878192 and #113 52199694846 each 5/5 jobs SUCCESS (Windows/Ubuntu dependencies, Electron native rebuild, CJS/MJS/UI connection tests, Vite, Electron UI/layout, synthetic PWA phone and claims). All-platform release candidate workflows skipped (drafts). No physical device or production test, no independent Claude review yet. Claude independent review #21 confirmed source findings positively; RV-GPT-101 DONE."
     },
     "GPT-103": {
       "title": "Sprint 1: Bridge v1 contract proposal for intake",
@@ -4319,9 +4319,9 @@
       "owner": "ChatGPT",
       "backup": "Claude",
       "priority": "P0",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": null,
-      "branch": "feature/jarvis-bridge-sprint1-contract",
+      "branch": "ai/gpt-103-bridge-contract",
       "pr": null
     },
     "GPT-102": {
@@ -4424,7 +4424,17 @@
       "acceptance": "Detect backed-up DB paired with advanced cursor; test controlled recovery of pending UPSERT/DELETE with two synthetic devices, no auto data deletion. Blocked until review and contract agreement."
     }
   },
-  "claims": {},
+  "claims": {
+    "GPT-103": {
+      "agent": "ChatGPT",
+      "branch": "ai/gpt-103-bridge-contract",
+      "paths": [
+        "docs/jarvis-bridge/contract-v1.openapi.json",
+        "docs/jarvis-bridge/contract-v1.md"
+      ],
+      "expires": "2026-12-28T11:31:44.273Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9184,6 +9194,13 @@
       "agent": "ChatGPT",
       "id": "GPT-105",
       "detail": "Observed exact-head PR CI after earlier local runs: #112 52198878192 and #113 52199694846 each 5/5 jobs SUCCESS (Windows/Ubuntu dependencies, Electron native rebuild, CJS/MJS/UI connection tests, Vite, Electron UI/layout, synthetic PWA phone and claims). All-platform release candidate workflows skipped (drafts). No physical device or production test, no independent Claude review yet."
+    },
+    {
+      "at": "2026-12-28T11:01:44.273Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "GPT-103",
+      "detail": "Reviewed GPT-101 accepted by Claude #21. Contract docs only."
     }
   ]
 }
