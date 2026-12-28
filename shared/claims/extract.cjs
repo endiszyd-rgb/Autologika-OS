@@ -1,6 +1,7 @@
 // Odczyt pól z tekstu dokumentu (warstwa tekstowa PDF albo OCR). Każda wartość niesie fragment źródłowy,
 // a zapis następuje dopiero po zatwierdzeniu przez użytkownika.
 const {round,parseAmount,nameKey,isDay}=require('./model.cjs')
+const {readLayout,foreignCurrency,isDat}=require('./estimate-layouts.cjs')
 const MONEY='-?\\d{1,3}(?:[ .\\u00a0\\u202f]\\d{3})+,\\d{2}|-?\\d+[,.]\\d{2}'
 const clean=value=>String(value||'').replace(/[\u00a0\u202f]/g,' ').replace(/\r/g,'')
 const snippet=(line)=>line.trim().replace(/\s+/g,' ').slice(0,160)
@@ -55,8 +56,15 @@ function extractDocument(value,{insurers=[]}={}){
  for(const insurer of insurers){const key=nameKey(String(insurer.name).split(/[—(]/)[0]).replace(/ ubezpieczenia$/,'');if(key.length<3)continue;const hit=padded.find(([,l])=>l.includes(` ${key} `));if(hit){put('insurer',{value:insurer.name,id:insurer.id,source:snippet(hit[0])});break}}
  put('net',moneyIn(lines,/(?:razem|suma|og[óo][łl]em|warto[śs][ćc]|koszt\w* naprawy)[^\n]*netto|netto[^\n]*(?:razem|og[óo][łl]em)/i))
  put('gross',moneyIn(lines,/(?:razem|suma|og[óo][łl]em|warto[śs][ćc]|koszt\w* naprawy|do wyp[łl]aty)[^\n]*brutto|do wyp[łl]aty/i))
- const items=lines.map(rowFrom).filter(Boolean).slice(0,300),warnings=[],total=round(items.reduce((s,i)=>s+i.total,0))
- if(items.length&&fields.net&&Math.abs(total-fields.net.value)>1)warnings.push({code:'SUM',items:total,declared:fields.net.value})
- return{fields,items,itemsTotal:total,warnings,lines:lines.length}
+ const currency=foreignCurrency(body),layout=currency?null:readLayout(body),warnings=[]
+ // Kwoty w euro nie mogą trafić do szkody jako złotówki.
+ if(currency){delete fields.net;delete fields.gross;warnings.push({code:'CURRENCY',currency})}
+ if(layout){
+  const from=`Podsumowanie ${layout.format==='AUDATEX'?'Audatex':'Eurotax'}`;fields.net={value:layout.net,source:from};if(layout.gross!=null)fields.gross={value:layout.gross,source:from}
+  if(layout.claimNo&&!fields.claim_no)fields.claim_no={value:layout.claimNo,source:`Kalkulacja nr ${layout.claimNo}`};if(isDay(layout.date))fields.document_date={value:layout.date,source:'Nagłówek kalkulacji'}
+ }else if(!currency&&isDat(body))warnings.push({code:'LAYOUT',system:'DAT'})
+ const items=currency?[]:layout?layout.items.slice(0,300):lines.map(rowFrom).filter(Boolean).slice(0,300),total=round(items.reduce((s,i)=>s+i.total,0)),declared=layout?layout.before:fields.net?.value
+ if(items.length&&declared!=null&&Math.abs(total-declared)>(layout?.05:1))warnings.push({code:'SUM',items:total,declared})
+ return{fields,items,itemsTotal:total,warnings,lines:lines.length,format:layout?.format||null,netBefore:declared??null,vatRate:layout?.vat??null,reductions:layout?.reductions||[]}
 }
 module.exports={extractDocument,rowFrom,vinIn}
