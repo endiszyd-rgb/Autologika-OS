@@ -351,3 +351,12 @@ RV-DB-UPDATE-SAFETY-20261225 · Claude/Codex · TODO P0 · predecessor DB-UPDATE
 2026-12-27T01:20:16.255Z — RV-REL-ALL-20261227 · Codex/ChatGPT · DONE · #100 · claim released
 Exact candidate 292d027d35afeebd4aeb31dc589b0c1ea769e921 verified after merged #108 and updater error-event fix. Local npm test: 347 CJS +610 MJS PASS, 1 optional skip, no failures; UI connection audit and Vite/PWA build PASS. Exact-head CI 52035690475/52035690537/52035690445: 9/9 jobs success. PC candidate artifact 17946268214 generated; no actual user-PC installation. PR #100 review COMMENT 6518416232 gives positive code-delta verdict and retains production backup/restore and SQL rollout gates. Main, stable release and production data unchanged. Successor RV-SUPABASE-BACKUP-20261227.
 RV-SUPABASE-BACKUP-20261227 · Claude/Codex · TODO P0 · predecessor RV-REL-ALL-20261227 · deps RV-REL-ALL-20261227 · #100 · docs/qa/production-backup-verification.md. Verify private Supabase dumps AND Storage objects via isolated restore before production. Missing input: user backup has not been supplied/confirmed. No production writes or paid services.
+
+
+## Sprint 1 — MASTER PLAN #13 (owner authorization 2026-12-28)
+- GPT-101 · ChatGPT/Claude · P0 · REVIEW · #112 / 69f93c8. Draft #112 head 69f93c8399642013b7666581222f67583d185eab, audit pinned b99073a, local 17/17 targeted tests; exact-head existing push CI observed; full build and real hardware/production NOT_RUN. No runtime or DB changes. Successor RV-GPT-101 Claude.
+- RV-GPT-101 · Claude/ChatGPT · P0 · TODO · Independent audit review #112, exact head and evidence. No merge.
+- GPT-103 · ChatGPT/Claude · P0 · TODO · review prerequisite GPT-101; propose minimal Bridge intake contract and obtain Claude technical agreement prior to code.
+- GPT-102 · ChatGPT/Claude · P0 · TODO · depends GPT-103; isolated provider only.
+- GPT-104 · ChatGPT/Claude · P0 · TODO · depends GPT-103; authorization, confirmation, audit and repeat-safe operations.
+- GPT-105 · ChatGPT/Claude · P0 · TODO · isolated existing backup/migration/sync safeguards, no production data.
