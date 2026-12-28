@@ -4347,16 +4347,23 @@
       "depends": [
         "GPT-103"
       ],
-      "paths": [],
+      "paths": [
+        "shared/jarvis-bridge/owner-proof.cjs",
+        "tests/bridge-owner-proof.test.cjs",
+        "tests/fixtures/jarvis-owner-proof-vectors.json",
+        "docs/jarvis-bridge/contract-v1.openapi.json",
+        "docs/jarvis-bridge/owner-proof-verifier.md"
+      ],
       "scope": "Server-side scope checks, confirmation digest, replay/expiry and audit; no credentials or production writes.",
       "acceptance": "Unauthorized, cross-tenant, stale, replay and tampered requests rejected; independent review.",
       "owner": "ChatGPT",
       "backup": "Claude",
       "priority": "P0",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": null,
-      "branch": null,
-      "pr": null
+      "branch": "ai/gpt-104-owner-proof",
+      "pr": null,
+      "next_action": "Isolated Ed25519 verifier + pinned JARVIS vectors; then ledger and preview/commit. Contract acceptance confirmed RV-GPT-103 / 06d6182."
     },
     "GPT-105": {
       "title": "Sprint 1: backup, migration and sync safety verification",
@@ -4452,6 +4459,18 @@
         "CHANGELOG.md"
       ],
       "expires": "2026-12-29T00:04:58.079Z"
+    },
+    "GPT-104": {
+      "agent": "ChatGPT",
+      "branch": "ai/gpt-104-owner-proof",
+      "paths": [
+        "shared/jarvis-bridge/owner-proof.cjs",
+        "tests/bridge-owner-proof.test.cjs",
+        "tests/fixtures/jarvis-owner-proof-vectors.json",
+        "docs/jarvis-bridge/contract-v1.openapi.json",
+        "docs/jarvis-bridge/owner-proof-verifier.md"
+      ],
+      "expires": "2026-12-29T00:06:35.481Z"
     }
   },
   "history": [
@@ -9276,6 +9295,13 @@
       "agent": "Claude",
       "id": "GPT-102",
       "detail": "ai/gpt-102-bridge-reads electron/bridge tests/bridge-reads.test.cjs docs/jarvis-bridge/bridge-reads.md CHANGELOG.md"
+    },
+    {
+      "at": "2026-12-28T23:36:35.481Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "GPT-104",
+      "detail": "ai/gpt-104-owner-proof shared/jarvis-bridge/owner-proof.cjs tests/bridge-owner-proof.test.cjs tests/fixtures/jarvis-owner-proof-vectors.json docs/jarvis-bridge/contract-v1.openapi.json docs/jarvis-bridge/owner-proof-verifier.md; GPT-103 acceptance recorded in RV-GPT-103"
     }
   ]
 }
