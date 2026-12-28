@@ -4429,7 +4429,7 @@
       "title": "Independent review of Bridge v1 intake draft",
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "TODO",
+      "status": "REVIEW",
       "priority": "P0",
       "predecessor": "GPT-103",
       "branch": "ai/gpt-103-bridge-contract",
@@ -4437,7 +4437,8 @@
       "depends": [],
       "paths": [],
       "scope": "Review exact #114 head, OpenAPI and prose consistency; independent owner confirmation, server operation ID, retry/duplicate, DST, workshop binding, recovery. Return findings and agreed revision before runtime coding.",
-      "acceptance": "Independent verdict against exact SHA; discrepancies and acceptance criteria documented, no merge."
+      "acceptance": "Independent verdict against exact SHA; discrepancies and acceptance criteria documented, no merge.",
+      "evidence": "Claude 2026-12-28: 0eb6845, kierunek zaakceptowany, zgoda po P1-1 (stany PREVIEWED/EXPIRED/COMMITTED) i P1-2 (format dowodu). Recenzja 6529462420 pod #114. 63/63 przykłady i hash zgodne; HTTP i natywna baza NOT_RUN."
     }
   },
   "claims": {},
