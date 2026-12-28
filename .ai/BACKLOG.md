@@ -372,3 +372,6 @@ GPT-105-RESTORE-GATE · ChatGPT/Claude · BLOCKED · P1 · predecessor GPT-105 �
 
 
 2026-12-28 — GPT-101 DONE (Claude positive independent room #21). GPT-103 REVIEW — ChatGPT/Claude, P0, draft PR #114, branch ai/gpt-103-bridge-contract, head 0eb684581f024c02299936d8349d091a98699f0e; docs/jarvis-bridge/contract-v1.md and contract-v1.openapi.json. JSON Schema 22 definitions, 14 component examples and 63 request/response examples passed; 11 invalid plans rejected; canonical hash checked. Complete OpenAPI validator, HTTP/security/native/production NOT_RUN. Successor RV-GPT-103 (Claude, backup ChatGPT) TODO: independent review exact head and agreement on owner proof, operation_id, retry/duplicate, DST, workshop binding, recovery; no shared runtime implementation before acceptance. Claude notified via JARVIS PR #14 comment 8148079938. No merge or release.
+
+- GPT-104 (P0, ChatGPT, TODO): first increment #117 34bc229, 51/51 PASS; next isolated operation ledger, atomic preview/commit/status and test proof consumption. No write activation.
+- RV-GPT-104-PROOF (P0, Claude, TODO; backup Codex): independently review #117 34bc229a823ff05b9cc8cf9994cdad58d1e86349, 51 tests, pinned keys/bindings/expiry/channel/canonical strictness and integration limits; verdict and NOT_RUN, no merge. Registry c4095eb authoritative.
