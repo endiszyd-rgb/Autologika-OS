@@ -3088,7 +3088,7 @@
       "title": "Szkody: testy modułu w CI i odczyt prawdziwych, zanonimizowanych kosztorysów",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "predecessor": "CLM-01",
       "priority": "P2",
       "branch": "feature/claims-real-estimates",
@@ -4249,20 +4249,7 @@
       "nextAction": "Wydane za zgodą Andreasa. Zostaje: pierwszy start 1.1.27 na PC warsztatu i pierwsza synchronizacja (received_xid>0 w sync_records)."
     }
   },
-  "claims": {
-    "CLM-02": {
-      "agent": "Claude",
-      "branch": "feature/claims-real-estimates",
-      "paths": [
-        "shared/claims",
-        "src/claims",
-        "tests",
-        "scripts",
-        "docs/SZKODY_KOMUNIKACYJNE.md"
-      ],
-      "expires": "2026-12-28T00:53:31.463Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8959,6 +8946,13 @@
       "agent": "Claude",
       "id": "CLM-02",
       "detail": "feature/claims-real-estimates shared/claims src/claims tests scripts docs/SZKODY_KOMUNIKACYJNE.md"
+    },
+    {
+      "at": "2026-12-28T00:34:39.975Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "CLM-02",
+      "detail": "PR #110 9df0ce2, CI zielone, npm test 348+620. Prawdziwe PDF: Audatex PL 1594,62 i Eurotax PL 2449,90 zgodne co do grosza."
     }
   ]
 }
