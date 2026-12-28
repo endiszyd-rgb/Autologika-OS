@@ -4263,6 +4263,27 @@
       "paths": [],
       "scope": "estimate-layouts.cjs: rozdzielanie kwot i numerów, sekcje, potrącenia, brak pominiętych pozycji bez oznaczenia. Publiczne próbki: kubatek.com.pl/images/kosztorys-ubezpieczyciela.pdf, bezwypadkowy.net WE0504S-kosztorys_naprawy.pdf. Nie dodawać ich do repo. #109 i #110 zmieniają te same pliki dokumentacji i smoke.",
       "acceptance": "Wynik na 9df0ce2. Bez merge."
+    },
+    "REL-1128-20261228": {
+      "title": "Wydanie 1.1.28: #109 + #110",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "READY",
+      "priority": "P1",
+      "predecessor": "CLM-02",
+      "branch": "release/1.1.28",
+      "depends": [],
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        "docs/SZKODY_KOMUNIKACYJNE.md",
+        "shared/claims",
+        "src/claims",
+        "scripts"
+      ],
+      "scope": "Połączenie #109 i #110, wersja, opis zmian, scalenie do main, publikacja PC. Andreas 2026-12-28: bez czekania na recenzję Codexa.",
+      "acceptance": "CI zielone na połączonym commicie, release z latest.yml, PWA 200."
     }
   },
   "claims": {},
