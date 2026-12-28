@@ -15,6 +15,8 @@ Moduł prowadzi szkodę od przyjęcia do wypłaty na PC i w PWA. Wejście: Obsł
 | --- | --- |
 | Reguły, terminy, kwoty, VAT | `shared/claims/model.cjs` |
 | Operacje i walidacja, wspólne dla PC i PWA | `shared/claims/service.cjs` |
+| Treść dla programu pocztowego | `shared/claims/mail.cjs` |
+| Układy wydruków Audatex i Eurotax | `shared/claims/estimate-layouts.cjs` |
 | Odsetki za opóźnienie i tabela stawek | `shared/claims/interest.cjs` |
 | Ustalenia asystenta i kontrola tekstu z AI | `shared/claims/assistant.cjs` |
 | Odczyt pól i pozycji z tekstu | `shared/claims/extract.cjs` |
@@ -56,9 +58,9 @@ node scripts/run-electron-smoke.cjs claims-pwa-smoke.cjs [android]
 
 ## Czego jeszcze nie ma
 
-- Bezpośredniego połączenia z iFirmą. Jest eksport CSV faktur, wpłat i rejestru szkód; układ nie był sprawdzony z importem iFirmy.
+- Bezpośredniego połączenia z iFirmą. Import CSV w iFirmie obejmuje tylko kontrahentów, towary, wydatki i uwagi, więc plik faktur z AutoLogiki jest zestawieniem dla księgowości, nie plikiem do importu. Wystawianie faktur wymagałoby API i klucza z konta iFirma.
 - Integracji z Audatexem, DAT, Eurotaxem i portalami ubezpieczycieli. Wymagają licencji i umów.
-- Sprawdzenia odczytu na prawdziwych kosztorysach ubezpieczycieli. Testy używają dokumentów syntetycznych.
-- Wysyłki e-mail z programu i automatycznego pobierania korespondencji.
+- Wysyłki e-mail bez udziału użytkownika i automatycznego pobierania korespondencji. „Otwórz w poczcie” przekazuje adres, temat i treść do programu pocztowego; PDF trzeba załączyć ręcznie, a treść dłuższa niż limit Windows trafia do schowka.
+- Sprawdzonego odczytu polskiego kosztorysu DAT. Audatex i Eurotax odczytano poprawnie z publicznych, prawdziwych wydruków (po jednym na system, z 2018 i 2012 r.) oraz z objaśnionych wzorów Proamy; testy używają tekstów syntetycznych w tym samym układzie. DAT program oznacza jako niesprawdzony, a dokumentów w euro nie przepisuje.
 - Lokalnego AI w PWA. Reguły asystenta działają wszędzie.
-- Testu na fizycznym iPhonie i telefonie z Androidem oraz na produkcyjnym Supabase.
+- Testu na fizycznym iPhonie i telefonie z Androidem oraz synchronizacji szkód z produkcyjnym Supabase (migracje wykonano 27.12.2026).

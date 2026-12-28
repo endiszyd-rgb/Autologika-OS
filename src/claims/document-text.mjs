@@ -1,9 +1,10 @@
 // Tekst dokumentu: najpierw warstwa tekstowa PDF, a dla skanów i zdjęć OCR.
 const MIN_TEXT=80
+// Podwójna spacja oznacza odstęp między kolumnami. Bez niej „953  701.81” wygląda jak kwota 953 701,81.
 export function linesFromItems(items){
  const rows=[]
  for(const item of items){if(!item.str?.trim())continue;const x=item.transform[4],y=item.transform[5],row=rows.find(r=>Math.abs(r.y-y)<3);if(row)row.parts.push([x,item.str,item.width]);else rows.push({y,parts:[[x,item.str,item.width]]})}
- return rows.sort((a,b)=>b.y-a.y).map(row=>{let end=null;return row.parts.sort((a,b)=>a[0]-b[0]).map(([x,str,width])=>{const gap=end!=null&&x-end>1?' ':'';end=x+(width||0);return gap+str}).join('').replace(/\s+/g,' ').trim()}).join('\n')
+ return rows.sort((a,b)=>b.y-a.y).map(row=>{let end=null;return row.parts.sort((a,b)=>a[0]-b[0]).map(([x,str,width])=>{const letter=str.trim().length?(width||0)/str.length:0,gap=end==null||x-end<=1?'':x-end>Math.max(4,letter*1.6)?'  ':' ';end=x+(width||0);return gap+str}).join('').replace(/\s{2,}/g,'  ').replace(/[^\S ]/g,' ').trim()}).join('\n')
 }
 async function openPdf(bytes){
  const [pdf,worker]=await Promise.all([import('pdfjs-dist/legacy/build/pdf.min.mjs'),import('pdfjs-dist/legacy/build/pdf.worker.min.mjs')])

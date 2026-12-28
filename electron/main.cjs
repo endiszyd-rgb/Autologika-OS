@@ -42,6 +42,7 @@ const { wholePartQuantity } = require('./part-quantity.cjs')
 const { approvalDecision, approvalEntry, assertApprovalPending, paymentEntry } = require('./financial-entry.cjs')
 const localAI = require('./local-ai.cjs')
 const { registerClaims } = require('./claims.cjs')
+const { mailDraft } = require('../shared/claims/mail.cjs')
 
 // Grafika: domyślnie akceleracja GPU (płynne animacje i przejścia). Tryb zgodności (renderowanie programowe)
 // wyłącza GPU na sterownikach, które dawały czarne klatki — ręcznie w Ustawieniach albo automatycznie po awariach GPU.
@@ -992,6 +993,7 @@ ipcMain.handle('purchases:setStatus',(_,{id,status})=>{const db=getDb();const tx
 ipcMain.handle('system:copyText',(_,text)=>{clipboard.writeText(String(text||''));return true})
 ipcMain.handle('system:copyCloudSchema',()=>{const file=path.join(app.getAppPath(),'cloud_schema_supabase.sql');if(!fs.existsSync(file))throw new Error('Nie znaleziono pliku migracji Cloud w instalacji aplikacji.');const sql=fs.readFileSync(file,'utf8');clipboard.writeText(sql);return{ok:true,characters:sql.length}})
 ipcMain.handle('system:openExternal',async(_,value)=>{const url=new URL(String(value||''));if(!['https:','http:'].includes(url.protocol))throw new Error('Nieobsługiwany adres źródła.');await shell.openExternal(url.href);return true})
+ipcMain.handle('system:openMail',async(_,message)=>{const {url,paste}=mailDraft(message);if(paste)clipboard.writeText(String(message.body||''));await shell.openExternal(url);return{paste}})
 ipcMain.handle('system:openPhone',(_,phone)=>{const p=String(phone||'').replace(/[^\d+]/g,''); if(!p)return false; shell.openExternal(`tel:${p}`); return true})
 ipcMain.handle('system:openSms',(_,{phone,body})=>{
   const p=String(phone||'').replace(/[^\d+]/g,''); if(!p)return false

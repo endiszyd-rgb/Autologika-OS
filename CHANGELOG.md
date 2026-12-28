@@ -1,3 +1,12 @@
+## 1.1.28 — 2026-12-28
+
+- Szkody: poprawny odczyt kosztorysów Audatex i Eurotax. Każda pozycja i suma jest sprawdzana rachunkiem, a wątpliwe wiersze dostają oznaczenie „sprawdź”.
+- Szkody: lista „Co obniżono w tym kosztorysie” pokazuje potrącenia, ubytek wartości, współczynnik na materiał lakierniczy i rabat na części.
+- Szkody: kosztorys w euro nie jest przepisywany jako złotówki, a układ DAT jest oznaczony jako niesprawdzony.
+- Szkody: „Otwórz w poczcie” przekazuje adres, temat i treść pisma do programu pocztowego; PDF dołączasz sam.
+- Szkody: oględziny z terminarza widać w sprawie.
+- Długa lista pozycji w oknie odczytu nie nachodzi już na siebie.
+
 ## 1.1.27 — 2026-12-25
 
 - PC: spójne i sprawdzane kopie SQLite, atomowa migracja wraz z inicjalizacją danych oraz ochrona przed równoczesną instalacją aktualizacji.
