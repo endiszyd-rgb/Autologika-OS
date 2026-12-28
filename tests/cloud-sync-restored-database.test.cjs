@@ -7,7 +7,7 @@ const stub=(id,exports)=>{const m=new Module(id);m.filename=id;m.loaded=true;m.e
 stub(require.resolve('electron'),{app:{getPath:()=>profile},net:null})
 stub(path.join(root,'db.cjs'),{getDb:()=>db})
 const sync=require('../electron/cloud-sync.cjs'),originalFetch=globalThis.fetch
-test.after(()=>{globalThis.fetch=originalFetch;db?.close();fs.rmSync(profile,{recursive:true,force:true})})
+test.after(()=>{globalThis.fetch=originalFetch;fs.rmSync(profile,{recursive:true,force:true})})
 
 const file=name=>path.join(profile,name),DAY='2026-12-01T'
 function open(name){
@@ -40,6 +40,7 @@ const edit=(cloud_id,name,time)=>{db.prepare('INSERT INTO customers(cloud_id,nam
 
 // Kopia ma stary stan i kolejkę „before”, potem PC pracuje dalej i kursor idzie do przodu.
 async function restored(t,before=()=>{}){
+ t.after(()=>{db?.close();db=null}) // Windows nie usunie otwartej bazy
  for(const f of fs.readdirSync(profile))fs.rmSync(file(f),{force:true})
  const s=server();sync._testing.resetReceiveCursor();db=open('praca.db')
  sync.saveConfig({url:'https://synthetic.supabase.co',key:'sb_publishable_synthetic_key',accessToken:'t',expiresAt:0,user:{id:'w'}})
