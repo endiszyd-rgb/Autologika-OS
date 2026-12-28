@@ -4412,7 +4412,7 @@
       "title": "Proposed controlled local restore reconciliation gate",
       "owner": "Claude",
       "backup": "ChatGPT",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "GPT-105",
       "branch": null,
@@ -4441,18 +4441,7 @@
       "evidence": "Claude 2026-12-28: zgoda na kontrakt 06d6182 (#114). 64/64 przykłady i hash {plan,display} zgodne. HTTP, natywna baza, uprawnienia NOT_RUN. Zgoda nie obejmuje scalenia ani uruchomienia."
     }
   },
-  "claims": {
-    "GPT-105-RESTORE-GATE": {
-      "agent": "Claude",
-      "branch": "ai/claude-restore-gate",
-      "paths": [
-        "electron/cloud-sync.cjs",
-        "tests/cloud-sync-restored-database.test.cjs",
-        "CHANGELOG.md"
-      ],
-      "expires": "2026-12-28T22:34:18.385Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9254,6 +9243,13 @@
       "agent": "Claude",
       "id": "GPT-105-RESTORE-GATE",
       "detail": "ai/claude-restore-gate electron/cloud-sync.cjs tests/cloud-sync-restored-database.test.cjs CHANGELOG.md"
+    },
+    {
+      "at": "2026-12-28T22:04:31.907Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "GPT-105-RESTORE-GATE",
+      "detail": "Draft #116 head 960c01e7436f13ee8f75d9b8a4e36d2b80e9e386; npm test 353+624 PASS, 5 new tests, 3 fail without fix; native Electron, real Supabase, real restore NOT_RUN. Reviewer: ChatGPT. No merge or release."
     }
   ]
 }
