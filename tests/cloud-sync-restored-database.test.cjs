@@ -6,6 +6,8 @@ let db=null
 const stub=(id,exports)=>{const m=new Module(id);m.filename=id;m.loaded=true;m.exports=exports;require.cache[id]=m}
 stub(require.resolve('electron'),{app:{getPath:()=>profile},net:null})
 stub(path.join(root,'db.cjs'),{getDb:()=>db})
+// Automat zamykania zleceń wymaga całego schematu, a z synchronizacją nie ma tu związku.
+const closeout=require('../electron/closeout-automation.cjs');stub(path.join(root,'closeout-automation.cjs'),{...closeout,reconcileCloseoutAutomation(){}})
 const sync=require('../electron/cloud-sync.cjs'),originalFetch=globalThis.fetch
 test.after(()=>{globalThis.fetch=originalFetch;fs.rmSync(profile,{recursive:true,force:true})})
 
@@ -95,4 +97,18 @@ test('nowsza zmiana z chmury nadal wygrywa z czekającą',async t=>{
  const s=await restored(t);for(let i=0;i<250;i++)edit('paczka-'+i,'Klient '+i,'11:00:00')
  s.put('spozniony','Nowsza z telefonu','13:00:00');edit('spozniony','Starsza z PC','12:00:00')
  await run();assert.equal(names().spozniony,'Nowsza z telefonu');await run();assert.equal(s.rows.get('spozniony').payload.name,'Nowsza z telefonu')
+})
+test('uzgadnianie powiązań też omija czekające zmiany, a zwykłe powiązanie z chmury działa',async t=>{
+ const s=await restored(t),time=DAY+'12:00:00Z',row=(entity_type,cloud_id,payload)=>s.rows.set(cloud_id,{id:s.rows.size+1,entity_type,cloud_id,payload,updated_at:time,deleted_at:null,version:1,device_id:'telefon',received_xid:++s.xid})
+ db.exec(`CREATE TABLE order_repair_operations(id INTEGER PRIMARY KEY,cloud_id TEXT UNIQUE,order_id INTEGER,name TEXT,updated_at TEXT,deleted_at TEXT,version INTEGER DEFAULT 1);
+ CREATE TABLE order_items(id INTEGER PRIMARY KEY,cloud_id TEXT UNIQUE,order_id INTEGER,kind TEXT,name TEXT,repair_operation_id INTEGER,updated_at TEXT,deleted_at TEXT,version INTEGER DEFAULT 1);
+ INSERT INTO orders(id,cloud_id,updated_at) VALUES(1,'zlecenie','2026-12-01 08:00:00');
+ INSERT INTO order_repair_operations(id,cloud_id,order_id,name,updated_at) VALUES(1,'A',1,'A','2026-12-01 08:00:00'),(2,'B',1,'B','2026-12-01 08:00:00');
+ INSERT INTO order_items(id,cloud_id,order_id,kind,name,repair_operation_id,updated_at) VALUES(1,'czeka',1,'ROBOCIZNA','x',2,'2026-12-01 12:00:00'),(2,'zwykly',1,'ROBOCIZNA','y',2,'2026-12-01 08:00:00')`)
+ for(const id of ['czeka','zwykly'])row('order_items',id,{order_cloud_id:'zlecenie',kind:'ROBOCIZNA',name:id,repair_operation_cloud_id:'A'})
+ for(let i=0;i<250;i++)edit('paczka-'+i,'Klient '+i,'11:00:00')
+ db.prepare("INSERT INTO sync_queue(entity_type,row_id,cloud_id,operation,queued_at) VALUES('order_items',1,'czeka','UPSERT','2026-12-01 12:00:00')").run()
+ await run();const link=id=>db.prepare('SELECT o.cloud_id FROM order_items i JOIN order_repair_operations o ON o.id=i.repair_operation_id WHERE i.cloud_id=?').get(id)?.cloud_id
+ assert.equal(link('czeka'),'B');assert.equal(link('zwykly'),'A')
+ await run();assert.equal(s.rows.get('czeka').payload.repair_operation_cloud_id,'B')
 })
