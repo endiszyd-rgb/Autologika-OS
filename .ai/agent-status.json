@@ -4348,22 +4348,22 @@
         "GPT-103"
       ],
       "paths": [
-        "shared/jarvis-bridge/owner-proof.cjs",
-        "tests/bridge-owner-proof.test.cjs",
-        "tests/fixtures/jarvis-owner-proof-vectors.json",
-        "docs/jarvis-bridge/contract-v1.openapi.json",
-        "docs/jarvis-bridge/owner-proof-verifier.md"
+        "shared/jarvis-bridge/operation-ledger.cjs",
+        "tests/bridge-operation-ledger.test.cjs",
+        "docs/jarvis-bridge/operation-ledger.md"
       ],
       "scope": "Server-side scope checks, confirmation digest, replay/expiry and audit; no credentials or production writes.",
       "acceptance": "Unauthorized, cross-tenant, stale, replay and tampered requests rejected; independent review.",
       "owner": "ChatGPT",
       "backup": "Claude",
       "priority": "P0",
-      "status": "IN_PROGRESS",
+      "status": "TODO",
       "predecessor": null,
       "branch": "ai/gpt-104-owner-proof",
-      "pr": null,
-      "next_action": "Isolated Ed25519 verifier + pinned JARVIS vectors; then ledger and preview/commit. Contract acceptance confirmed RV-GPT-103 / 06d6182."
+      "pr": "#117",
+      "next_action": "Next independent operation ledger / transaction tests; do not activate write endpoint. Recheck leases and proof review before integrating.",
+      "last_sha": "34bc229a823ff05b9cc8cf9994cdad58d1e86349",
+      "evidence": "First increment draft #117 head 34bc229a823ff05b9cc8cf9994cdad58d1e86349; 51/51 Node tests including 16/16 pinned JARVIS #18 vectors 11d202a + 35 adversarial/local; schema 16/16 decoded vector claims, newline rejected; all 5 files read back. Pure verifier only, replay/ledger, HTTP, native Electron and production NOT_RUN. Next: atomic preview/commit/status and consumption; reviewer RV-GPT-104-PROOF (Claude)."
     },
     "GPT-105": {
       "title": "Sprint 1: backup, migration and sync safety verification",
@@ -4446,12 +4446,18 @@
       "scope": "Review exact #114 head, OpenAPI and prose consistency; independent owner confirmation, server operation ID, retry/duplicate, DST, workshop binding, recovery. Return findings and agreed revision before runtime coding.",
       "acceptance": "Independent verdict against exact SHA; discrepancies and acceptance criteria documented, no merge.",
       "evidence": "Claude 2026-12-28: zgoda na kontrakt 06d6182 (#114). 64/64 przykłady i hash {plan,display} zgodne. HTTP, natywna baza, uprawnienia NOT_RUN. Zgoda nie obejmuje scalenia ani uruchomienia."
-    }
-  },
-  "claims": {
-    "GPT-104": {
-      "agent": "ChatGPT",
+    },
+    "RV-GPT-104-PROOF": {
+      "title": "Independent review of GPT-104 owner proof verifier increment",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "GPT-104",
       "branch": "ai/gpt-104-owner-proof",
+      "pr": "#117",
+      "last_sha": "34bc229a823ff05b9cc8cf9994cdad58d1e86349",
+      "depends": [],
       "paths": [
         "shared/jarvis-bridge/owner-proof.cjs",
         "tests/bridge-owner-proof.test.cjs",
@@ -4459,8 +4465,11 @@
         "docs/jarvis-bridge/contract-v1.openapi.json",
         "docs/jarvis-bridge/owner-proof-verifier.md"
       ],
-      "expires": "2026-12-29T00:06:35.481Z"
-    },
+      "scope": "Review exact verifier increment, canonical bytes and Ed25519 vectors; owner/tenant/provider/principal pin, voice policy, expiry/preview bound, session/turn attestations; reject integration until transactional proof consumption. No edits to overlapping paths, no merge.",
+      "acceptance": "Independent verdict against exact SHA; run 51 Node tests if possible and additional adversarial case; report NOT_RUN and security findings."
+    }
+  },
+  "claims": {
     "GPT-102": {
       "agent": "Claude",
       "branch": "ai/gpt-102-bridge-reads",
@@ -9317,6 +9326,13 @@
       "agent": "Claude",
       "id": "GPT-102",
       "detail": "ai/gpt-102-bridge-reads electron/bridge electron/appointments.cjs tests/bridge-reads.test.cjs docs/jarvis-bridge/bridge-reads.md CHANGELOG.md"
+    },
+    {
+      "at": "2026-12-28T23:40:05.234Z",
+      "action": "release",
+      "agent": "ChatGPT",
+      "id": "GPT-104",
+      "detail": "First increment draft #117 head 34bc229a823ff05b9cc8cf9994cdad58d1e86349; 51/51 Node tests including 16/16 pinned JARVIS #18 vectors 11d202a + 35 adversarial/local; schema 16/16 decoded vector claims, newline rejected; all 5 files read back. Pure verifier only, replay/ledger, HTTP, native Electron and production NOT_RUN. Next: atomic preview/commit/status and consumption; reviewer RV-GPT-104-PROOF (Claude)."
     }
   ]
 }
