@@ -44,16 +44,24 @@ const loopback=address=>/^(?:127\.\d+\.\d+\.\d+|::1|::ffff:127\.\d+\.\d+\.\d+)$/
 function createBridge({getDb,getState,getDevices,onError=()=>{},now=Date.now,requestsPerMinute=120,failuresPerMinute=10}){
  const requests=limiter(requestsPerMinute,now),failures=limiter(failuresPerMinute,now)
 
- function authenticate(req){
-  const address=String(req.socket.remoteAddress||'')
-  if(failures.full(address))throw new BridgeError('RATE_LIMITED','Za dużo nieudanych prób. Odczekaj minutę.',{retryable:true})
+ const unknownKey=()=>new BridgeError('UNAUTHENTICATED','Nieznany albo odwołany klucz urządzenia.')
+ // Aktualny stan urządzenia jako kopia: {principal_id, scopes}. Wpis w getDevices() może się w każdej chwili zmienić.
+ function findDevice(req){
   const key=/^Bearer (\S+)$/.exec(String(req.headers.authorization||''))?.[1]||'',given=Buffer.from(keyVerifier(key),'hex')
   let device=null
   for(const item of getDevices()||[]){
    const stored=Buffer.from(/^[0-9a-f]{64}$/.test(String(item?.key_sha256))?item.key_sha256:'','hex')
    if(stored.length===given.length&&crypto.timingSafeEqual(stored,given)&&item.revoked===false)device=item
   }
-  if(!KEY.test(key)||!device||!ID.test(String(device.principal_id||''))){failures.add(address);throw new BridgeError('UNAUTHENTICATED','Nieznany albo odwołany klucz urządzenia.')}
+  if(!KEY.test(key)||!device||!ID.test(String(device.principal_id||'')))return null
+  return {principal_id:device.principal_id,scopes:SCOPES.filter(scope=>Array.isArray(device.scopes)&&device.scopes.includes(scope))}
+ }
+ const assertScope=(device,scope)=>{if(!device.scopes.includes(scope))throw new BridgeError('FORBIDDEN','To urządzenie nie ma uprawnienia do tej operacji.')}
+ function authenticate(req){
+  const address=String(req.socket.remoteAddress||'')
+  if(failures.full(address))throw new BridgeError('RATE_LIMITED','Za dużo nieudanych prób. Odczekaj minutę.',{retryable:true})
+  const device=findDevice(req)
+  if(!device){failures.add(address);throw unknownKey()}
   if(requests.full(device.principal_id))throw new BridgeError('RATE_LIMITED','Za dużo zapytań. Odczekaj chwilę.',{retryable:true})
   requests.add(device.principal_id)
   return device
@@ -74,21 +82,22 @@ function createBridge({getDb,getState,getDevices,onError=()=>{},now=Date.now,req
   if(!req.socket.encrypted&&!loopback(req.socket.remoteAddress))throw new BridgeError('FORBIDDEN','Połączenie spoza tego komputera wymaga szyfrowania.')
   if(req.headers.origin!==undefined)throw new BridgeError('FORBIDDEN','Bridge nie obsługuje stron w przeglądarce.')
   currentState()
-  const device=authenticate(req),scopes=SCOPES.filter(scope=>Array.isArray(device.scopes)&&device.scopes.includes(scope)),route=`${req.method} ${req.url.slice(BASE.length)}`
+  const device=authenticate(req),route=`${req.method} ${req.url.slice(BASE.length)}`
   if(route==='GET /capabilities'){
    const state=currentState()
-   return {contract_version:'1.0-draft',provider_id:state.provider_id,workshop_id:state.workshop_id,generation:state.generation,mode:'READ_ONLY',capabilities:scopes,timezone:'Europe/Warsaw',default_diagnostic_minutes:state.default_diagnostic_minutes}
+   return {contract_version:'1.0-draft',provider_id:state.provider_id,workshop_id:state.workshop_id,generation:state.generation,mode:'READ_ONLY',capabilities:device.scopes,timezone:'Europe/Warsaw',default_diagnostic_minutes:state.default_diagnostic_minutes}
   }
   const known=Object.hasOwn(ROUTES,route)?ROUTES[route]:null
   if(!known)throw new BridgeError('NOT_FOUND','Nie ma takiej operacji w tej wersji.')
-  if(!scopes.includes(known.scope))throw new BridgeError('FORBIDDEN','To urządzenie nie ma uprawnienia do tej operacji.')
+  assertScope(device,known.scope)
   let body
   if(known.body){body=await readBody(req);assertBody(body,known.body)}
-  // Po odebraniu treści, bo w tym czasie baza mogła zostać odtworzona, a klucz odwołany.
-  const state=currentState()
+  // Po odebraniu treści od nowa, bo w tym czasie baza mogła zostać odtworzona, a klucz lub uprawnienie odebrane.
+  const state=currentState(),current=findDevice(req)
+  if(!current||current.principal_id!==device.principal_id)throw unknownKey()
+  assertScope(current,known.scope)
   if(req.headers['x-bridge-generation']===undefined)throw new BridgeError('INVALID_INPUT','Brak nagłówka X-Bridge-Generation.')
   if(req.headers['x-bridge-generation']!==state.generation)throw new BridgeError('GENERATION_CHANGED','Baza AutoLogiki została zmieniona. Połącz się ponownie.')
-  if(!(getDevices()||[]).some(item=>item===device||item?.key_sha256===device.key_sha256&&item.revoked===false))throw new BridgeError('UNAUTHENTICATED','Klucz urządzenia został odwołany.')
   return readOnly(db=>known.run(db,body))
  }
  return async function handle(req,res){

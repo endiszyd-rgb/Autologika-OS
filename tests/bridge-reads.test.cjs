@@ -157,13 +157,16 @@ test('wyłączony, niegotowy, odtwarzany i zmieniony stan zamyka dostęp',async(
  await refused(409,'GENERATION_CHANGED','GET','/calendar/resources',undefined,{headers:{'x-bridge-generation':'gen_stara'}})
  for(const [change,code] of [[{enabled:undefined},'BRIDGE_DISABLED'],[{recovery:true},'RECOVERY_REQUIRED'],[{recovery:undefined},'RECOVERY_REQUIRED'],[{generation:''},'UNAVAILABLE'],[{default_diagnostic_minutes:0},'UNAVAILABLE']]){const saved=state;state={...state,...change};await refused(503,code,'GET','/capabilities');await refused(503,code,'GET','/calendar/resources');state=saved}
 })
-test('zmiana bazy i odwołanie klucza w trakcie odbierania treści',async()=>{
+test('zmiana bazy, odwołanie klucza i odebranie uprawnienia w trakcie odbierania treści',async()=>{
  const during=async change=>{
   const body=JSON.stringify({field:'name',query:'jan'})
   return new Promise((resolve,reject)=>{const req=http.request({port,host:'127.0.0.1',method:'POST',path:'/bridge/v1/customers/search',agent:false,headers:{authorization:'Bearer '+KEY,'x-bridge-generation':'gen_demo','content-type':'application/json','content-length':body.length}},res=>{let text='';res.on('data',x=>text+=x).on('end',()=>resolve(JSON.parse(text).code))});req.on('error',reject);req.write(body.slice(0,5));setTimeout(()=>{change();req.end(body.slice(5))},50)})
  }
  assert.equal(await during(()=>{state={...state,generation:'gen_nowa'}}),'GENERATION_CHANGED');state={...state,generation:'gen_demo'}
- assert.equal(await during(()=>{devices=devices.map(d=>({...d,revoked:true}))}),'UNAUTHENTICATED')
+ const [device]=devices
+ for(const change of [()=>{device.revoked=true},()=>{devices=[{...device,revoked:true}]},()=>{devices=[]},()=>{devices=[{...device,principal_id:'inny'}]}]){devices=[device];device.revoked=false;assert.equal(await during(change),'UNAUTHENTICATED')}
+ device.revoked=false
+ for(const change of [()=>{device.scopes=['calendar:read']},()=>{devices=[{...device,scopes:[]}]}]){devices=[device];device.scopes=ALL;assert.equal(await during(change),'FORBIDDEN')}
 })
 test('treść żądania: nieznane pola, powtórzony klucz, zły JSON, typ i rozmiar',async()=>{
  const post=(raw,headers)=>refused(400,'INVALID_INPUT','POST','/customers/search',undefined,{raw,headers})

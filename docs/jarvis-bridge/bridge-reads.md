@@ -16,7 +16,7 @@ Moduł **nie jest podłączony**: `main.cjs` go nie ładuje, nie ma trasy, ustaw
 ## Zasady
 
 - Domyślnie odmowa: bez `enabled === true`, `recovery === false` i kompletnej tożsamości każde żądanie dostaje 503.
-- W pamięci konfiguracji jest tylko SHA-256 klucza urządzenia (klucz ma co najmniej 32 losowe znaki). Stan, generacja i odwołanie klucza są sprawdzane ponownie po odebraniu treści.
+- W pamięci konfiguracji jest tylko SHA-256 klucza urządzenia (klucz ma co najmniej 32 losowe znaki). Stan, generacja, klucz i uprawnienia są sprawdzane ponownie po odebraniu treści.
 - Poza tym komputerem tylko połączenie szyfrowane. Żądania ze stron (`Origin`) są odrzucane.
 - Na czas odczytu włączone jest `PRAGMA query_only`, więc SQLite sam odmawia zapisu.
 - Limity: treść 16 KB i 5 s, 20 wyników z oznaczeniem `truncated`, 120 żądań na minutę na urządzenie, 10 nieudanych prób klucza na minutę na adres.
