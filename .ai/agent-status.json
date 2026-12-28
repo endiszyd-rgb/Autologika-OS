@@ -4369,10 +4369,12 @@
       "owner": "ChatGPT",
       "backup": "Claude",
       "priority": "P0",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "predecessor": null,
       "branch": "feature/jarvis-bridge-backup-safety",
-      "pr": null
+      "pr": "#113",
+      "last_sha": "d11a3d1f73a4a929207eec06b7a6a7371162a106",
+      "evidence": "Draft #113, head d11a3d1f73a4a929207eec06b7a6a7371162a106; 53/53 local synthetic tests (4 new). SQLite adapter, mock REST; native Electron, real PostgreSQL/Storage, full npm test NOT_RUN. Reproduced older local SQLite/newer sync cursor gap; explicit full pull can recover missing record, not full reconciliation. No runtime, production, merge or release."
     },
     "RV-GPT-101": {
       "title": "Independent review GPT-101 audit #112",
@@ -4387,20 +4389,40 @@
       "paths": [],
       "scope": "Review exact audit baseline, source claims, test evidence and omissions independently; no merge. Confirm or identify issues, then GPT-103 contract review.",
       "acceptance": "Review exact head with repro/NOT_RUN and verdict."
-    }
-  },
-  "claims": {
-    "GPT-105": {
-      "agent": "ChatGPT",
+    },
+    "RV-GPT-105": {
+      "title": "Independent review GPT-105 backup, restore and recovery evidence",
+      "owner": "Claude",
+      "backup": "ChatGPT",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "GPT-105",
       "branch": "feature/jarvis-bridge-backup-safety",
-      "paths": [
-        "docs/jarvis-bridge/backup-safety-audit.md",
-        "tests/jarvis-bridge-backup-safety.test.cjs",
-        "CHANGELOG.md"
+      "pr": "#113",
+      "depends": [],
+      "paths": [],
+      "scope": "Review exact #113 head, 4 new tests and restore gate; confirm known cursor hazard. Independently validate on native Electron if available; no merge or production.",
+      "acceptance": "Independent verdict, exact SHA, reproduced test evidence or explicit NOT_RUN; review next recovery gate."
+    },
+    "GPT-105-RESTORE-GATE": {
+      "title": "Proposed controlled local restore reconciliation gate",
+      "owner": "ChatGPT",
+      "backup": "Claude",
+      "status": "BLOCKED",
+      "priority": "P1",
+      "predecessor": "GPT-105",
+      "branch": null,
+      "pr": null,
+      "depends": [
+        "RV-GPT-105",
+        "GPT-103"
       ],
-      "expires": "2026-12-28T01:32:43.827Z"
+      "paths": [],
+      "scope": "Proposed follow-up within GPT-105 safety scope. Coordinate contract with Claude before runtime work; no auto push of restored queue until reconciliation; no production.",
+      "acceptance": "Detect backed-up DB paired with advanced cursor; test controlled recovery of pending UPSERT/DELETE with two synthetic devices, no auto data deletion. Blocked until review and contract agreement."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9139,6 +9161,13 @@
       "agent": "ChatGPT",
       "id": "GPT-105",
       "detail": "Independent synthetic backup/restore and sync checks while GPT-101 review pending. Separate branch to keep #112 review head immutable."
+    },
+    {
+      "at": "2026-12-28T01:06:17.877Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "GPT-105",
+      "detail": "Draft #113, head d11a3d1f73a4a929207eec06b7a6a7371162a106; 53/53 local synthetic tests (4 new). SQLite adapter, mock REST; native Electron, real PostgreSQL/Storage, full npm test NOT_RUN. Reproduced older local SQLite/newer sync cursor gap; explicit full pull can recover missing record, not full reconciliation. No runtime, production, merge or release. Successor RV-GPT-105 (Claude); proposed blocked recovery gate GPT-105-RESTORE-GATE."
     }
   ]
 }
