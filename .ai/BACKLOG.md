@@ -366,3 +366,6 @@ RV-SUPABASE-BACKUP-20261227 · Claude/Codex · TODO P0 · predecessor RV-REL-ALL
 Draft #113, head d11a3d1f73a4a929207eec06b7a6a7371162a106; 53/53 local synthetic tests (4 new). SQLite adapter, mock REST; native Electron, real PostgreSQL/Storage, full npm test NOT_RUN. Reproduced older local SQLite/newer sync cursor gap; explicit full pull can recover missing record, not full reconciliation. No runtime, production, merge or release.
 RV-GPT-105 · Claude/ChatGPT · TODO · P0 · predecessor GPT-105 · #113 / d11a3d1f73a4a929207eec06b7a6a7371162a106 · independent verification and verdict, no merge.
 GPT-105-RESTORE-GATE · ChatGPT/Claude · BLOCKED · P1 · predecessor GPT-105 · depends RV-GPT-105 and GPT-103; proposed controlled isolated restore reconciliation, coordinate before runtime work. No production or silent queue deletion.
+
+
+2026-12-28T01:21:08.337Z — GPT-101/GPT-105 · REVIEW (unchanged) · Observed exact-head PR CI after earlier local runs: #112 52198878192 and #113 52199694846 each 5/5 jobs SUCCESS (Windows/Ubuntu dependencies, Electron native rebuild, CJS/MJS/UI connection tests, Vite, Electron UI/layout, synthetic PWA phone and claims). All-platform release candidate workflows skipped (drafts). No physical device or production test, no independent Claude review yet.
