@@ -4268,7 +4268,7 @@
       "title": "Wydanie 1.1.28: #109 + #110",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P1",
       "predecessor": "CLM-02",
       "branch": "release/1.1.28",
@@ -4286,7 +4286,22 @@
       "acceptance": "CI zielone na połączonym commicie, release z latest.yml, PWA 200."
     }
   },
-  "claims": {},
+  "claims": {
+    "REL-1128-20261228": {
+      "agent": "Claude",
+      "branch": "release/1.1.28",
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        "CHANGELOG.md",
+        "docs/SZKODY_KOMUNIKACYJNE.md",
+        "shared/claims",
+        "src/claims",
+        "scripts"
+      ],
+      "expires": "2026-12-28T01:09:39.017Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -8990,6 +9005,13 @@
       "agent": "Claude",
       "id": "CLM-02",
       "detail": "PR #110 9df0ce2, CI zielone, npm test 348+620. Prawdziwe PDF: Audatex PL 1594,62 i Eurotax PL 2449,90 zgodne co do grosza."
+    },
+    {
+      "at": "2026-12-28T00:39:39.017Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "REL-1128-20261228",
+      "detail": "release/1.1.28 package.json package-lock.json CHANGELOG.md docs/SZKODY_KOMUNIKACYJNE.md shared/claims src/claims scripts"
     }
   ]
 }
