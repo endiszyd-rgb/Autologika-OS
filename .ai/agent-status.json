@@ -3086,24 +3086,24 @@
     },
     "CLM-02": {
       "title": "Szkody: testy modułu w CI i odczyt prawdziwych, zanonimizowanych kosztorysów",
-      "owner": "Codex",
-      "backup": "Claude",
+      "owner": "Claude",
+      "backup": "Codex",
       "status": "TODO",
       "predecessor": "CLM-01",
       "priority": "P2",
       "branch": "feature/claims-real-estimates",
       "pr": null,
       "depends": [
-        "RV-CLM-01 DONE",
-        "#98 merged"
+        "CLM-01"
       ],
       "paths": [
-        ".github/workflows/pr-checks.yml",
         "shared/claims/extract.cjs",
-        "tests/claims-extract-fixtures.test.mjs",
-        "tests/fixtures/claims"
+        "src/claims/document-text.mjs",
+        "src/claims/ClaimEstimate.jsx",
+        "tests",
+        "docs/SZKODY_KOMUNIKACYJNE.md"
       ],
-      "scope": "Dodać claims-ui-smoke i claims-pwa-smoke do pr-checks.yml. Rozszerzyć extract.cjs o układy kosztorysów, które dostarczy Andreas (Audatex, DAT, Eurotax). Do repo trafia wyłącznie tekst bez danych osobowych, VIN i numerów spraw. Nie zgadywać układów bez próbek.",
+      "scope": "Dodać claims-ui-smoke i claims-pwa-smoke do pr-checks.yml. Rozszerzyć extract.cjs o układy kosztorysów, które dostarczy Andreas (Audatex, DAT, Eurotax). Do repo trafia wyłącznie tekst bez danych osobowych, VIN i numerów spraw. Nie zgadywać układów bez próbek. Przejęte przez Claude 2026-12-28 na prośbę Andreasa: próbki publiczne (Audatex PL i DE, DAT DE, Eurotax PL). Testy w CI zrobione wcześniej w #105. Do repo tylko teksty syntetyczne w tym samym układzie.",
       "acceptance": "Oba testy blokują PR. Dla każdej próbki: suma pozycji równa kwocie netto dokumentu albo jawne ostrzeżenie, brak pominiętych pozycji bez oznaczenia, istniejące testy odczytu zielone. Bez próbek od Andreasa wykonać część CI i oznaczyć resztę BLOCKED."
     },
     "CLM-03": {
