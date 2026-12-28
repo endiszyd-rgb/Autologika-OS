@@ -866,3 +866,7 @@
 ## Historia rozwoju przed 1.0.0
 
 Wersje `0.20.x–0.40.3` były wydaniami developerskimi uruchamianymi z kodu źródłowego. Wprowadziły między innymi tryb offline, synchronizację Supabase, radar warsztatu, Workflow, katalog pojazdów, wyceny, procedury, płatności, archiwum zleceń oraz moduł dokumentacji technicznej.
+
+
+## Unreleased — Jarvis Bridge Sprint 1 (GPT-101)
+- Documented current AutoLogika intake, schedule, sync and security gaps at b99073a, plus 17 passing targeted synthetic tests and explicit NOT_RUN checks. Documentation only; no runtime, database or release change. Independent Claude review pending.
