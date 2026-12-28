@@ -4268,7 +4268,7 @@
       "title": "Wydanie 1.1.28: #109 + #110",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "priority": "P1",
       "predecessor": "CLM-02",
       "branch": "release/1.1.28",
@@ -4286,22 +4286,7 @@
       "acceptance": "CI zielone na połączonym commicie, release z latest.yml, PWA 200."
     }
   },
-  "claims": {
-    "REL-1128-20261228": {
-      "agent": "Claude",
-      "branch": "release/1.1.28",
-      "paths": [
-        "package.json",
-        "package-lock.json",
-        "CHANGELOG.md",
-        "docs/SZKODY_KOMUNIKACYJNE.md",
-        "shared/claims",
-        "src/claims",
-        "scripts"
-      ],
-      "expires": "2026-12-28T01:09:39.017Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9012,6 +8997,13 @@
       "agent": "Claude",
       "id": "REL-1128-20261228",
       "detail": "release/1.1.28 package.json package-lock.json CHANGELOG.md docs/SZKODY_KOMUNIKACYJNE.md shared/claims src/claims scripts"
+    },
+    {
+      "at": "2026-12-28T00:45:55.034Z",
+      "action": "review",
+      "agent": "Claude",
+      "id": "REL-1128-20261228",
+      "detail": "1.1.28 wydane z b99073a (#111), release run 52196917344, CI zielone. Bez wcześniejszej recenzji Codexa, decyzja Andreasa 2026-12-28."
     }
   ]
 }
