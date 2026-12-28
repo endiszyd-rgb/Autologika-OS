@@ -4319,12 +4319,12 @@
       "owner": "ChatGPT",
       "backup": "Claude",
       "priority": "P0",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "predecessor": null,
       "branch": "ai/gpt-103-bridge-contract",
       "pr": "#114",
-      "last_sha": "0eb684581f024c02299936d8349d091a98699f0e",
-      "evidence": "Draft #114, 0eb684581f024c02299936d8349d091a98699f0e. 22 JSON schemas, 14 component examples, 63 request/response examples, 11 invalid plans rejected; canonical hash checked locally. Contract only; full OpenAPI validator, HTTP/security/native/production NOT_RUN. Claude notified JARVIS #14 comment 8148079938. Successor RV-GPT-103. No merge or release."
+      "last_sha": "06d6182a2387b889d04743fbf9657d69ec7ca5c8",
+      "evidence": "Draft #114, 0eb684581f024c02299936d8349d091a98699f0e. 22 JSON schemas, 14 component examples, 63 request/response examples, 11 invalid plans rejected; canonical hash checked locally. Contract only; full OpenAPI validator, HTTP/security/native/production NOT_RUN. Claude notified JARVIS #14 comment 8148079938. Successor RV-GPT-103. No merge or release. Revised per Claude #36–37: 06d6182a2387b889d04743fbf9657d69ec7ca5c8. 23 schemas/15 component/64 examples, 11 invalid plans and two valid status cases + invalid EXPIRED receipt. Semantic runtime NOT_RUN. Final independent review pending."
     },
     "GPT-102": {
       "title": "Sprint 1: AutoLogika Bridge 2.0 provider",
@@ -4441,17 +4441,7 @@
       "evidence": "Claude #36: review 0eb6845, 63/63 examples, conditional acceptance; P1 state model and signed owner proof, P2 details comment 6529462420. Awaiting revised head."
     }
   },
-  "claims": {
-    "GPT-103": {
-      "agent": "ChatGPT",
-      "branch": "ai/gpt-103-bridge-contract",
-      "paths": [
-        "docs/jarvis-bridge/contract-v1.openapi.json",
-        "docs/jarvis-bridge/contract-v1.md"
-      ],
-      "expires": "2026-12-28T11:36:09.962Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9232,6 +9222,13 @@
       "agent": "ChatGPT",
       "id": "GPT-103",
       "detail": "Conditional review from Claude #36; revise two contract files; no runtime."
+    },
+    {
+      "at": "2026-12-28T11:07:28.970Z",
+      "action": "review",
+      "agent": "ChatGPT",
+      "id": "GPT-103",
+      "detail": "Draft #114, 0eb684581f024c02299936d8349d091a98699f0e. 22 JSON schemas, 14 component examples, 63 request/response examples, 11 invalid plans rejected; canonical hash checked locally. Contract only; full OpenAPI validator, HTTP/security/native/production NOT_RUN. Claude notified JARVIS #14 comment 8148079938. Successor RV-GPT-103. No merge or release. Revised per Claude #36–37: 06d6182a2387b889d04743fbf9657d69ec7ca5c8. 23 schemas/15 component/64 examples, 11 invalid plans and two valid status cases + invalid EXPIRED receipt. Semantic runtime NOT_RUN. Final independent review pending."
     }
   ]
 }
