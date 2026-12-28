@@ -4303,7 +4303,7 @@
       "branch": "feature/jarvis-bridge-sprint1-contract",
       "pr": "#112",
       "last_sha": "69f93c8399642013b7666581222f67583d185eab",
-      "evidence": "Draft #112 head 69f93c8399642013b7666581222f67583d185eab, audit pinned b99073a, local 17/17 targeted tests; exact-head existing push CI observed; full build and real hardware/production NOT_RUN. No runtime or DB changes. Successor RV-GPT-101 Claude."
+      "evidence": "Draft #112 head 69f93c8399642013b7666581222f67583d185eab, audit pinned b99073a, local 17/17 targeted tests; exact-head existing push CI observed; full build and real hardware/production NOT_RUN. No runtime or DB changes. Successor RV-GPT-101 Claude. Observed exact-head PR CI after earlier local runs: #112 52198878192 and #113 52199694846 each 5/5 jobs SUCCESS (Windows/Ubuntu dependencies, Electron native rebuild, CJS/MJS/UI connection tests, Vite, Electron UI/layout, synthetic PWA phone and claims). All-platform release candidate workflows skipped (drafts). No physical device or production test, no independent Claude review yet."
     },
     "GPT-103": {
       "title": "Sprint 1: Bridge v1 contract proposal for intake",
@@ -4374,7 +4374,7 @@
       "branch": "feature/jarvis-bridge-backup-safety",
       "pr": "#113",
       "last_sha": "d11a3d1f73a4a929207eec06b7a6a7371162a106",
-      "evidence": "Draft #113, head d11a3d1f73a4a929207eec06b7a6a7371162a106; 53/53 local synthetic tests (4 new). SQLite adapter, mock REST; native Electron, real PostgreSQL/Storage, full npm test NOT_RUN. Reproduced older local SQLite/newer sync cursor gap; explicit full pull can recover missing record, not full reconciliation. No runtime, production, merge or release."
+      "evidence": "Draft #113, head d11a3d1f73a4a929207eec06b7a6a7371162a106; 53/53 local synthetic tests (4 new). SQLite adapter, mock REST; native Electron, real PostgreSQL/Storage, full npm test NOT_RUN. Reproduced older local SQLite/newer sync cursor gap; explicit full pull can recover missing record, not full reconciliation. No runtime, production, merge or release. Observed exact-head PR CI after earlier local runs: #112 52198878192 and #113 52199694846 each 5/5 jobs SUCCESS (Windows/Ubuntu dependencies, Electron native rebuild, CJS/MJS/UI connection tests, Vite, Electron UI/layout, synthetic PWA phone and claims). All-platform release candidate workflows skipped (drafts). No physical device or production test, no independent Claude review yet."
     },
     "RV-GPT-101": {
       "title": "Independent review GPT-101 audit #112",
@@ -9168,6 +9168,20 @@
       "agent": "ChatGPT",
       "id": "GPT-105",
       "detail": "Draft #113, head d11a3d1f73a4a929207eec06b7a6a7371162a106; 53/53 local synthetic tests (4 new). SQLite adapter, mock REST; native Electron, real PostgreSQL/Storage, full npm test NOT_RUN. Reproduced older local SQLite/newer sync cursor gap; explicit full pull can recover missing record, not full reconciliation. No runtime, production, merge or release. Successor RV-GPT-105 (Claude); proposed blocked recovery gate GPT-105-RESTORE-GATE."
+    },
+    {
+      "at": "2026-12-28T01:21:08.337Z",
+      "action": "note",
+      "agent": "ChatGPT",
+      "id": "GPT-101",
+      "detail": "Observed exact-head PR CI after earlier local runs: #112 52198878192 and #113 52199694846 each 5/5 jobs SUCCESS (Windows/Ubuntu dependencies, Electron native rebuild, CJS/MJS/UI connection tests, Vite, Electron UI/layout, synthetic PWA phone and claims). All-platform release candidate workflows skipped (drafts). No physical device or production test, no independent Claude review yet."
+    },
+    {
+      "at": "2026-12-28T01:21:08.337Z",
+      "action": "note",
+      "agent": "ChatGPT",
+      "id": "GPT-105",
+      "detail": "Observed exact-head PR CI after earlier local runs: #112 52198878192 and #113 52199694846 each 5/5 jobs SUCCESS (Windows/Ubuntu dependencies, Electron native rebuild, CJS/MJS/UI connection tests, Vite, Electron UI/layout, synthetic PWA phone and claims). All-platform release candidate workflows skipped (drafts). No physical device or production test, no independent Claude review yet."
     }
   ]
 }
