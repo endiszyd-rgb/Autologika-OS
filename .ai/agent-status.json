@@ -4268,7 +4268,7 @@
       "title": "Wydanie 1.1.28: #109 + #110",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "READY",
+      "status": "TODO",
       "priority": "P1",
       "predecessor": "CLM-02",
       "branch": "release/1.1.28",
