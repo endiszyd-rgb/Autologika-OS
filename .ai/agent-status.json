@@ -4337,7 +4337,7 @@
       "owner": "Claude",
       "backup": "ChatGPT",
       "priority": "P0",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": null,
       "branch": null,
       "pr": null
@@ -4460,6 +4460,18 @@
         "docs/jarvis-bridge/owner-proof-verifier.md"
       ],
       "expires": "2026-12-29T00:06:35.481Z"
+    },
+    "GPT-102": {
+      "agent": "Claude",
+      "branch": "ai/gpt-102-bridge-reads",
+      "paths": [
+        "electron/bridge",
+        "electron/appointments.cjs",
+        "tests/bridge-reads.test.cjs",
+        "docs/jarvis-bridge/bridge-reads.md",
+        "CHANGELOG.md"
+      ],
+      "expires": "2026-12-29T00:06:52.213Z"
     }
   },
   "history": [
@@ -9298,6 +9310,13 @@
       "agent": "Claude",
       "id": "GPT-102",
       "detail": "Dopisuję electron/appointments.cjs: wspólna reguła kolizji bez drugiej kopii."
+    },
+    {
+      "at": "2026-12-28T23:36:52.213Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "GPT-102",
+      "detail": "ai/gpt-102-bridge-reads electron/bridge electron/appointments.cjs tests/bridge-reads.test.cjs docs/jarvis-bridge/bridge-reads.md CHANGELOG.md"
     }
   ]
 }
