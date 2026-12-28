@@ -1,3 +1,7 @@
+## W przygotowaniu — Jarvis Bridge (GPT-105)
+
+- Syntetyczne testy odtworzenia SQLite i kolejki oraz dokumentacja bramek backup/sync. Bez zmian runtime, wersji lub bazy produkcyjnej.
+
 ## 1.1.28 — 2026-12-28
 
 - Szkody: poprawny odczyt kosztorysów Audatex i Eurotax. Każda pozycja i suma jest sprawdzana rachunkiem, a wątpliwe wiersze dostają oznaczenie „sprawdź”.
