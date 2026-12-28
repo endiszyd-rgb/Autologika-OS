@@ -42,7 +42,8 @@
                     "intake:commit",
                     "operations:read"
                   ],
-                  "timezone": "Europe/Warsaw"
+                  "timezone": "Europe/Warsaw",
+                  "default_diagnostic_minutes": 60
                 }
               }
             }
@@ -774,7 +775,7 @@
                 },
                 "example": {
                   "operation_id": "33333333-3333-4333-8333-333333333333",
-                  "plan_sha256": "95a19c53265a2b6feefb768398ddce4c510d13b285f8a805a562aaef6f26c5b0",
+                  "plan_sha256": "0bbcb3c8d9a3ad5b38cf0e7252f1c275f5705adf615acaa0758cf0335bf27938",
                   "expires_at": "2027-01-04T10:05:00Z",
                   "plan": {
                     "customer": {
@@ -797,6 +798,15 @@
                       "end_at": "2027-01-05T09:00:00+01:00",
                       "bay_ref": "bay_demo_1"
                     }
+                  },
+                  "display": {
+                    "customer": "Klient testowy",
+                    "vehicle": "Demo",
+                    "plate": "TEST1",
+                    "complaint": "Syntetyczny brak mocy",
+                    "start_at": "2027-01-05T08:00:00+01:00",
+                    "end_at": "2027-01-05T09:00:00+01:00",
+                    "bay": "Stanowisko testowe"
                   },
                   "confirmation_level": "OWNER_EXPLICIT",
                   "summary": "Diagnostyka pojazdu demo, 5 stycznia godz. 08:00–09:00.",
@@ -976,7 +986,7 @@
                 "example": {
                   "operation_id": "33333333-3333-4333-8333-333333333333",
                   "replayed": true,
-                  "plan_sha256": "95a19c53265a2b6feefb768398ddce4c510d13b285f8a805a562aaef6f26c5b0",
+                  "plan_sha256": "0bbcb3c8d9a3ad5b38cf0e7252f1c275f5705adf615acaa0758cf0335bf27938",
                   "committed_at": "2027-01-04T10:02:00Z",
                   "provider_id": "provider_demo",
                   "workshop_id": "workshop_demo",
@@ -1019,7 +1029,7 @@
                 "example": {
                   "operation_id": "33333333-3333-4333-8333-333333333333",
                   "replayed": false,
-                  "plan_sha256": "95a19c53265a2b6feefb768398ddce4c510d13b285f8a805a562aaef6f26c5b0",
+                  "plan_sha256": "0bbcb3c8d9a3ad5b38cf0e7252f1c275f5705adf615acaa0758cf0335bf27938",
                   "committed_at": "2027-01-04T10:02:00Z",
                   "provider_id": "provider_demo",
                   "workshop_id": "workshop_demo",
@@ -1148,6 +1158,22 @@
               }
             }
           },
+          "500": {
+            "description": "Outcome unknown; GET status first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "INTERNAL_ERROR",
+                  "message": "Outcome unknown; GET status first",
+                  "request_id": "33333333-3333-4333-8333-333333333333",
+                  "retryable": false
+                }
+              }
+            }
+          },
           "503": {
             "description": "Disabled, recovery gate, or unavailable",
             "content": {
@@ -1197,7 +1223,7 @@
               },
               "example": {
                 "operation_id": "33333333-3333-4333-8333-333333333333",
-                "plan_sha256": "95a19c53265a2b6feefb768398ddce4c510d13b285f8a805a562aaef6f26c5b0"
+                "plan_sha256": "0bbcb3c8d9a3ad5b38cf0e7252f1c275f5705adf615acaa0758cf0335bf27938"
               }
             }
           }
@@ -1229,7 +1255,7 @@
                   "receipt": {
                     "operation_id": "33333333-3333-4333-8333-333333333333",
                     "replayed": false,
-                    "plan_sha256": "95a19c53265a2b6feefb768398ddce4c510d13b285f8a805a562aaef6f26c5b0",
+                    "plan_sha256": "0bbcb3c8d9a3ad5b38cf0e7252f1c275f5705adf615acaa0758cf0335bf27938",
                     "committed_at": "2027-01-04T10:02:00Z",
                     "provider_id": "provider_demo",
                     "workshop_id": "workshop_demo",
@@ -1749,6 +1775,11 @@
               "NORMALNY",
               "PILNY"
             ]
+          },
+          "mileage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000000
           }
         },
         "required": [
@@ -1870,6 +1901,11 @@
           },
           "timezone": {
             "const": "Europe/Warsaw"
+          },
+          "default_diagnostic_minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 480
           }
         },
         "required": [
@@ -1879,7 +1915,8 @@
           "generation",
           "mode",
           "capabilities",
-          "timezone"
+          "timezone",
+          "default_diagnostic_minutes"
         ]
       },
       "CustomerSearchResult": {
@@ -1983,6 +2020,65 @@
           "conflicts"
         ]
       },
+      "Display": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "customer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "vehicle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "plate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "vin_hint": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8
+          },
+          "complaint": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(?:Z|[+-][0-9]{2}:[0-9]{2})$"
+          },
+          "bay": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "mileage_warning": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "customer",
+          "vehicle",
+          "complaint",
+          "start_at",
+          "end_at",
+          "bay"
+        ]
+      },
       "Preview": {
         "type": "object",
         "additionalProperties": false,
@@ -2002,6 +2098,9 @@
           },
           "plan": {
             "$ref": "#/components/schemas/IntakePlan"
+          },
+          "display": {
+            "$ref": "#/components/schemas/Display"
           },
           "confirmation_level": {
             "const": "OWNER_EXPLICIT"
@@ -2029,6 +2128,7 @@
           "plan_sha256",
           "expires_at",
           "plan",
+          "display",
           "confirmation_level",
           "summary",
           "generation",
@@ -2241,19 +2341,61 @@
         ]
       },
       "Operation": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "state": {
-            "const": "COMMITTED"
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "state": {
+                "const": "COMMITTED"
+              },
+              "receipt": {
+                "$ref": "#/components/schemas/Receipt"
+              }
+            },
+            "required": [
+              "state",
+              "receipt"
+            ]
           },
-          "receipt": {
-            "$ref": "#/components/schemas/Receipt"
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "state": {
+                "const": "PREVIEWED"
+              },
+              "operation_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "preview": {
+                "$ref": "#/components/schemas/Preview"
+              }
+            },
+            "required": [
+              "state",
+              "operation_id",
+              "preview"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "state": {
+                "const": "EXPIRED"
+              },
+              "operation_id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "state",
+              "operation_id"
+            ]
           }
-        },
-        "required": [
-          "state",
-          "receipt"
         ]
       },
       "Error": {
@@ -2313,11 +2455,31 @@
             "minItems": 0,
             "maxItems": 20
           },
-          "existing_order_ref": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 128,
-            "pattern": "^[A-Za-z0-9_-]+$"
+          "existing_order": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "order_number": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              }
+            },
+            "required": [
+              "ref",
+              "order_number",
+              "label"
+            ]
           }
         },
         "required": [
