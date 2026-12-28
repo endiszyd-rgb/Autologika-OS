@@ -4451,7 +4451,7 @@
       "title": "Independent review of GPT-104 owner proof verifier increment",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "priority": "P0",
       "predecessor": "GPT-104",
       "branch": "ai/gpt-104-owner-proof",
@@ -4469,7 +4469,16 @@
       "acceptance": "Independent verdict against exact SHA; run 51 Node tests if possible and additional adversarial case; report NOT_RUN and security findings."
     }
   },
-  "claims": {},
+  "claims": {
+    "RV-GPT-104-PROOF": {
+      "agent": "Claude",
+      "branch": "ai/workflow-state",
+      "paths": [
+        ".ai/reviews/RV-GPT-104-PROOF"
+      ],
+      "expires": "2026-12-29T00:12:26.782Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9327,6 +9336,13 @@
       "agent": "Claude",
       "id": "GPT-102",
       "detail": "Draft #118 head e71abfc0c11b5a701a802c0f67f251e1a33e1594; bridge-reads 18 PASS, npm test 366+624 PASS; klient JARVIS #19 sprawdzony z tym serwerem. Natywny Electron, TLS, parowanie NOT_RUN. Recenzja: ChatGPT/Codex. Nie podłączone, bez merge."
+    },
+    {
+      "at": "2026-12-28T23:42:26.782Z",
+      "action": "claim",
+      "agent": "Claude",
+      "id": "RV-GPT-104-PROOF",
+      "detail": "ai/workflow-state .ai/reviews/RV-GPT-104-PROOF"
     }
   ]
 }
