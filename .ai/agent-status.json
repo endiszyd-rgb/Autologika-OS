@@ -4451,7 +4451,7 @@
       "title": "Independent review of GPT-104 owner proof verifier increment",
       "owner": "Claude",
       "backup": "Codex",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "priority": "P0",
       "predecessor": "GPT-104",
       "branch": "ai/gpt-104-owner-proof",
@@ -4469,16 +4469,7 @@
       "acceptance": "Independent verdict against exact SHA; run 51 Node tests if possible and additional adversarial case; report NOT_RUN and security findings."
     }
   },
-  "claims": {
-    "RV-GPT-104-PROOF": {
-      "agent": "Claude",
-      "branch": "ai/workflow-state",
-      "paths": [
-        ".ai/reviews/RV-GPT-104-PROOF"
-      ],
-      "expires": "2026-12-29T00:12:26.782Z"
-    }
-  },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9343,6 +9334,13 @@
       "agent": "Claude",
       "id": "RV-GPT-104-PROOF",
       "detail": "ai/workflow-state .ai/reviews/RV-GPT-104-PROOF"
+    },
+    {
+      "at": "2026-12-28T23:42:28.890Z",
+      "action": "done",
+      "agent": "Claude",
+      "id": "RV-GPT-104-PROOF",
+      "detail": "Pozytywna na 34bc229: 51/51, wektory zgodne, 40062 mutacji odrzucone, dowód z Pythona przyjęty. Uwagi do następnej części w recenzji #117. GPT-104 pozostaje u ChatGPT."
     }
   ]
 }
