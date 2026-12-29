@@ -4357,7 +4357,7 @@
       "owner": "ChatGPT",
       "backup": "Claude",
       "priority": "P0",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "predecessor": null,
       "branch": "ai/gpt-104-owner-proof",
       "pr": "#117",
@@ -4469,7 +4469,17 @@
       "acceptance": "Independent verdict against exact SHA; run 51 Node tests if possible and additional adversarial case; report NOT_RUN and security findings."
     }
   },
-  "claims": {},
+  "claims": {
+    "GPT-104": {
+      "agent": "ChatGPT",
+      "branch": "ai/gpt-104-owner-proof",
+      "paths": [
+        "shared/jarvis-bridge/operation-ledger.cjs",
+        "tests/bridge-operation-ledger.test.cjs"
+      ],
+      "expires": "2026-12-29T04:29:00Z"
+    }
+  },
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9341,6 +9351,13 @@
       "agent": "Claude",
       "id": "RV-GPT-104-PROOF",
       "detail": "Pozytywna na 34bc229: 51/51, wektory zgodne, 40062 mutacji odrzucone, dowód z Pythona przyjęty. Uwagi do następnej części w recenzji #117. GPT-104 pozostaje u ChatGPT."
+    },
+    {
+      "at": "2026-12-29T03:59:10Z",
+      "action": "claim",
+      "agent": "ChatGPT",
+      "id": "GPT-104",
+      "detail": "GPT-104-2a isolated ledger; #117 exact head verified"
     }
   ]
 }
