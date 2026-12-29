@@ -4357,13 +4357,13 @@
       "owner": "ChatGPT",
       "backup": "Claude",
       "priority": "P0",
-      "status": "IN_PROGRESS",
+      "status": "TODO",
       "predecessor": null,
       "branch": "ai/gpt-104-owner-proof",
       "pr": "#117",
-      "next_action": "GPT-104-2b persisted canonical plan and synchronous atomic apply on exact 39fa9b0",
-      "last_sha": "39fa9b0d04a2ee408eb201f5c549aa7bb8bfccdb",
-      "evidence": "First increment draft #117 head 34bc229a823ff05b9cc8cf9994cdad58d1e86349; 51/51 Node tests including 16/16 pinned JARVIS #18 vectors 11d202a + 35 adversarial/local; schema 16/16 decoded vector claims, newline rejected; all 5 files read back. Pure verifier only, replay/ledger, HTTP, native Electron and production NOT_RUN. Next: atomic preview/commit/status and consumption; reviewer RV-GPT-104-PROOF (Claude)."
+      "next_action": "2b implemented; wait for targeted review before integrating. Next 2c isolated domain adapter, HTTP and recovery gate after coordination; pairing proposal pending.",
+      "last_sha": "8188483e36b25c8360f1d3209b9bc83e5b398a63",
+      "evidence": "First increment draft #117 head 34bc229a823ff05b9cc8cf9994cdad58d1e86349; 51/51 Node tests including 16/16 pinned JARVIS #18 vectors 11d202a + 35 adversarial/local; schema 16/16 decoded vector claims, newline rejected; all 5 files read back. Pure verifier only, replay/ledger, HTTP, native Electron and production NOT_RUN. Next: atomic preview/commit/status and consumption; reviewer RV-GPT-104-PROOF (Claude).\n2b draft #117 8188483e36b25c8360f1d3209b9bc83e5b398a63: 73/73 PASS on Node 24.24 (51 proof +22 ledger); stored canonical plan hash matches #114 example, synchronous apply same SQLite transaction, proof/receipt/business row rollback injection, restart/replay, async/Promise rejection. All 3 files read back; synthetic only. Native Electron/domain/HTTP/recovery NOT_RUN. Next 2c after independent review RV-GPT-104-2B; release claim."
     },
     "GPT-105": {
       "title": "Sprint 1: backup, migration and sync safety verification",
@@ -4498,20 +4498,28 @@
       "paths": [],
       "scope": "Review rollback error preservation and run synthetic regression at 39fa9b0d04a2ee408eb201f5c549aa7bb8bfccdb",
       "acceptance": "Exact SHA verdict and test results; no merge"
-    }
-  },
-  "claims": {
-    "GPT-104": {
-      "agent": "ChatGPT",
+    },
+    "RV-GPT-104-2B": {
+      "title": "Independent review persisted preview and atomic apply",
+      "owner": "Claude",
+      "backup": "Codex",
+      "status": "TODO",
+      "priority": "P0",
+      "predecessor": "GPT-104",
       "branch": "ai/gpt-104-owner-proof",
+      "pr": "#117",
+      "last_sha": "8188483e36b25c8360f1d3209b9bc83e5b398a63",
+      "depends": [],
       "paths": [
         "shared/jarvis-bridge/operation-ledger.cjs",
         "tests/bridge-operation-ledger.test.cjs",
         "docs/jarvis-bridge/operation-ledger.md"
       ],
-      "expires": "2026-12-29T12:13:48.109Z"
+      "scope": "Review exact SHA 2b and run both targeted suites; test rollback at every step, async callbacks, malformed plan/receipt, restart and cross-tenant; no merge or production.",
+      "acceptance": "Independent verdict exact SHA, concrete test results/fault injection, findings, NOT_RUN. Verify no real writes activated."
     }
   },
+  "claims": {},
   "history": [
     {
       "at": "2026-12-13T07:56:55Z",
@@ -9404,6 +9412,13 @@
       "agent": "ChatGPT",
       "id": "GPT-104",
       "detail": "2b 39fa9b0d04a2ee408eb201f5c549aa7bb8bfccdb shared/jarvis-bridge/operation-ledger.cjs tests/bridge-operation-ledger.test.cjs docs/jarvis-bridge/operation-ledger.md"
+    },
+    {
+      "at": "2026-12-29T11:47:51.166Z",
+      "action": "release",
+      "agent": "ChatGPT",
+      "id": "GPT-104",
+      "detail": "2b draft #117 8188483e36b25c8360f1d3209b9bc83e5b398a63: 73/73 PASS on Node 24.24 (51 proof +22 ledger); stored canonical plan hash matches #114 example, synchronous apply same SQLite transaction, proof/receipt/business row rollback injection, restart/replay, async/Promise rejection. All 3 files read back; synthetic only. Native Electron/domain/HTTP/recovery NOT_RUN. Next 2c after independent review RV-GPT-104-2B; release claim."
     }
   ]
 }
