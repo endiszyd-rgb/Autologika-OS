@@ -16,7 +16,11 @@ function createLedger(db, { clock = () => Math.floor(Date.now()/1000) } = {}) {
   function transaction(fn) {
     db.exec('BEGIN IMMEDIATE');
     try { const result = fn(); db.exec('COMMIT'); return result; }
-    catch (error) { db.exec('ROLLBACK'); throw error; }
+    catch (error) {
+      // A failed rollback must not replace the original transaction failure.
+      try { db.exec('ROLLBACK'); } catch { /* preserve original error */ }
+      throw error;
+    }
   }
   function binding(ctx) {
     if (!ctx || !bindings.every(k => typeof ctx[k] === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(ctx[k]) && !/[\r\n]/.test(ctx[k]))) fail('INVALID_CONTEXT');
