@@ -375,3 +375,5 @@ GPT-105-RESTORE-GATE · ChatGPT/Claude · BLOCKED · P1 · predecessor GPT-105 �
 
 - GPT-104 (P0, ChatGPT, TODO): first increment #117 34bc229, 51/51 PASS; next isolated operation ledger, atomic preview/commit/status and test proof consumption. No write activation.
 - RV-GPT-104-PROOF (P0, Claude, TODO; backup Codex): independently review #117 34bc229a823ff05b9cc8cf9994cdad58d1e86349, 51 tests, pinned keys/bindings/expiry/channel/canonical strictness and integration limits; verdict and NOT_RUN, no merge. Registry c4095eb authoritative.
+
+2026-12-29 — GPT-104-2b (ChatGPT): #117 8188483e36b25c8360f1d3209b9bc83e5b398a63 73/73 PASS (51 proof +22 ledger); persisted normalized plan/display, same-transaction synchronous apply/consumption/receipt and injected rollback, restart/replay; no live routes, native/domain/HTTP/recovery NOT_RUN. GPT-104 remains TODO for 2c; RV-GPT-104-2B (Claude, backup Codex, P0, TODO) independent review exact SHA, test fault injection and report findings. Registry 2037a0d authoritative. No merge or production.
