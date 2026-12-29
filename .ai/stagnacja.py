@@ -5,7 +5,7 @@ Operacja = commit na dowolnej gałęzi poza ai/workflow-state albo recenzja PR-a
 przypięta do SHA. Rejestr zadań, komentarze i wpisy w pokoju się nie liczą.
 Uruchomienie: stagnacja.py [godziny_cyklu=1]. Kod wyjścia 1 = ktoś stoi 2 cykle.
 """
-import json, subprocess, sys
+import json, re, subprocess, sys
 from datetime import datetime, timedelta, timezone
 
 OWNER, REPOS = "endiszyd-rgb", ("autologika-os", "jarvis-os")
@@ -62,6 +62,13 @@ for repo in REPOS:
                     continue
             ops.append((ts(rv["submitted_at"]), who, f"recenzja {repo}#{pr['number']} na {rv['commit_id'][:7]}"))
 
+    # ChatGPT bywa, że zapisuje recenzję jako komentarz pod PR-em; liczy się tylko z pełnym SHA
+    for c in gh(f"{base}/issues/comments?since={since:%Y-%m-%dT%H:%M:%SZ}&per_page=100&sort=created&direction=desc"):
+        app = (c.get("performed_via_github_app") or {}).get("slug", "")
+        n = c["issue_url"].rsplit("/", 1)[-1]
+        if app.startswith("chatgpt-codex") and "/pull/" in c["html_url"] and re.search(r"\b[0-9a-f]{40}\b", c["body"]) and "recenzj" in c["body"].lower():
+            ops.append((ts(c["created_at"]), "ChatGPT", f"recenzja (komentarz) {repo}#{n}"))
+
 bad = False
 for agent in ("ChatGPT", "Claude", "Codex"):
     mine = sorted((o for o in ops if o[1] == agent), key=lambda o: o[0])
@@ -71,5 +78,7 @@ for agent in ("ChatGPT", "Claude", "Codex"):
         idle, last = (now - mine[-1][0]).total_seconds() / 3600, mine[-1][2]
     stuck = agent != "Codex" and idle >= 2 * cycle  # Codex działa tylko na wezwanie
     bad |= stuck
-    print(f"{agent:8} {'STAGNACJA' if stuck else 'OK':9} bez operacji {idle:5.1f} h | ostatnia: {last} | operacji/24h: {sum(o[0] > now - timedelta(hours=24) for o in mine)}")
+    commits = [o for o in mine if o[2].startswith("commit")]
+    kod = "" if agent == "Codex" else (f" | ostatni kod {(now - commits[-1][0]).total_seconds() / 3600:.1f} h temu" if commits else " | brak kodu w 48 h")
+    print(f"{agent:8} {'STAGNACJA' if stuck else 'OK':9} bez operacji {idle:5.1f} h | ostatnia: {last} | operacji/24h: {sum(o[0] > now - timedelta(hours=24) for o in mine)}{kod}")
 sys.exit(bad)
