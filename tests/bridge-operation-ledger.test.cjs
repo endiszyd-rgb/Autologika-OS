@@ -39,3 +39,12 @@ test('persistent receipt, binding, replay and expiry',()=>{
  assert.equal(ledger.status(ctx,a).state,'COMMITTED');
  } finally {if(db)db.close();rmSync(dir,{recursive:true,force:true});}
 });
+
+test('rollback failure preserves original transaction error',()=>{
+ const original=new Error('original write failure');
+ const calls=[];
+ const db={exec(sql){calls.push(sql);if(sql==='ROLLBACK')throw new Error('rollback failure');},prepare(){throw original;}};
+ const ledger=createLedger(db);
+ assert.throws(()=>ledger.status({},'synthetic'),error=>error===original);
+ assert.deepEqual(calls.slice(-2),['BEGIN IMMEDIATE','ROLLBACK']);
+});
