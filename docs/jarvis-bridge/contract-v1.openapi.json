@@ -2488,6 +2488,116 @@
           "request_id",
           "retryable"
         ]
+      },
+      "OwnerProofClaims": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "v",
+          "aud",
+          "kid",
+          "workshop_id",
+          "provider_id",
+          "generation",
+          "principal_id",
+          "operation_id",
+          "plan_sha256",
+          "owner_id",
+          "session_id",
+          "turn_id",
+          "proof_id",
+          "channel",
+          "iat",
+          "exp"
+        ],
+        "properties": {
+          "v": {
+            "type": "integer",
+            "const": 1
+          },
+          "aud": {
+            "type": "string",
+            "const": "autologika-bridge-v1"
+          },
+          "kid": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+          },
+          "workshop_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+          },
+          "provider_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+          },
+          "generation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+          },
+          "principal_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+          },
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "plan_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+          },
+          "owner_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_-]+(?![\\s\\S])"
+          },
+          "proof_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "panel",
+              "voice"
+            ]
+          },
+          "iat": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "exp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "description": "Decoded canonical claims only, NOT a valid proof by schema alone. Ed25519 verification on exact UTF-8 bytes, canonical base64url and JSON, pinned owner key, trusted context, time/preview bounds, operation-specific channel policy, scopes and atomic unique proof consumption are mandatory. Never expose claims or token to the model. See owner-proof-verifier.md."
       }
     }
   }
