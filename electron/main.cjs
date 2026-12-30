@@ -113,7 +113,7 @@ app.whenReady().then(async()=>{
   try{ await autoBackupDb() }catch(e){ console.error('[auto backup]',e) }
   try{ const cfg=loadRemoteConfig(); if(cfg.autoStart) await createMobileServer(cfg.port) }catch(e){ console.error('[mobile autostart]',e) }
   try{ await jarvisBridge().start() }catch(e){ console.error('[jarvis bridge autostart]',e.message) }
-  updater.init({prepareInstall:prepareUpdateInstall})
+  updater.init({prepareInstall:prepareUpdateInstall,onInstallFailed:()=>jarvisBridge().start().catch(e=>console.error('[jarvis bridge resume]',e.message))})
   app.on('activate',()=>{if(BrowserWindow.getAllWindows().length===0)createWindow()})
 })
 app.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit()})
@@ -456,6 +456,7 @@ ipcMain.handle('jarvisBridge:approve',bridgeAction((host,value)=>host.approve(va
 ipcMain.handle('jarvisBridge:reject',bridgeAction(host=>host.reject()))
 ipcMain.handle('jarvisBridge:cancel',bridgeAction(host=>host.cancel()))
 ipcMain.handle('jarvisBridge:setVoice',bridgeAction((host,value)=>host.setVoice(value)))
+ipcMain.handle('jarvisBridge:retry',bridgeAction(host=>host.start()))
 ipcMain.handle('jarvisBridge:disconnect',bridgeAction(host=>host.disconnect()))
 ipcMain.handle('jarvisBridge:recovered',bridgeAction(host=>host.recovered()))
 ipcMain.handle('mobileServer:start',(_,port)=>createMobileServer(port))

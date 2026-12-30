@@ -7,7 +7,7 @@ Domyślnie wyłączone. Bez kliknięcia właściciela nie ma pliku, tabel ani ot
 1. AutoLogika → Ustawienia → Połączenie z JARVIS-em → „Połącz JARVIS-a” → „Kopiuj kod”. Kod działa 10 minut.
 2. JARVIS → Ustawienia → AutoLogika → wklej kod.
 3. AutoLogika pokazuje urządzenie i odcisk. Ten sam odcisk ma być widoczny w JARVIS-ie. Dopiero „połącz” daje dostęp.
-4. „Odłącz JARVIS-a” działa od razu: usuwa klucze urządzenia i zamyka port.
+4. „Odłącz JARVIS-a” działa od razu: odbiera dostęp i zamyka port, a potem zapisuje to na dysku. Gdy zapis się nie uda, program ponawia go sam i pokazuje komunikat; zamknięty przed zapisem wczytałby po starcie stary stan.
 
 Zapis po samym „tak” jest osobną zgodą, domyślnie wyłączoną. Bez niej AutoLogika przyjmuje tylko potwierdzenia z kanału `panel`.
 
@@ -35,7 +35,11 @@ Ponowienie tego samego żądania jest bezpieczne. `GET /bridge/v1/pairing` (Bear
 
 - Klucz urządzenia i prywatny klucz podpisu powstają w JARVIS-ie i go nie opuszczają. AutoLogika dostaje skrót SHA-256 i klucz publiczny.
 - Odcisk do porównania: pierwsze 12 znaków szesnastkowych `sha256(owner_public_key + "." + key_sha256)`.
-- Zawsze HTTPS, port 8788, certyfikat własny. JARVIS ufa tylko certyfikatowi o odcisku z kodu.
+- Zawsze HTTPS, port 8788, certyfikat własny. JARVIS ufa tylko certyfikatowi o odcisku z kodu. Każde parowanie tworzy nowy certyfikat.
+- W kodzie są tylko adresy sieci prywatnej i Tailscale; JARVIS pomija inne.
+- Najwyżej 10 połączeń naraz z jednego adresu (50 łącznie), 5 s na uzgodnienie TLS.
+- JARVIS sam odbiera zgodę także przy zamkniętych ustawieniach. Gdy kod już wygasł, sprawdza `GET /bridge/v1/pairing` własnym kluczem.
+- Gdy połączenie nie działa (np. zajęty port), ekran ma „Spróbuj ponownie”. Po nieudanej aktualizacji wraca samo.
 
 ## Stan i kopie
 
@@ -44,5 +48,6 @@ Ponowienie tego samego żądania jest bezpieczne. `GET /bridge/v1/pairing` (Bear
 ## Ograniczenia
 
 - Jedno urządzenie naraz.
+- JARVIS trzyma klucze połączenia w swojej bazie bez szyfrowania, więc są też w jej kopiach. Kto ma taką kopię i dostęp do sieci warsztatu, może czytać klientów i zapisywać przyjęcia bez przycisku. Po zgubieniu kopii odłącz JARVIS-a w AutoLogice.
 - Nowe zlecenie dostaje kwoty domyślne formularza: limit diagnostyki 350 zł i stawkę z cennika.
 - Nie sprawdzono na prawdziwej bazie, z synchronizacją Supabase ani przez zaporę między dwoma komputerami.

@@ -4,9 +4,11 @@ const fs=require('node:fs'),path=require('node:path'),https=require('node:https'
 const {createBridge}=require('./server.cjs'),{createIntake}=require('./intake.cjs'),{BridgeError}=require('./reads.cjs')
 const {createLedger}=require('../../shared/jarvis-bridge/operation-ledger.cjs'),{createCertificate,fingerprint}=require('./certificate.cjs')
 
-const FILE='jarvis-bridge.json',MARK='jarvis_bridge_mark',PORT=8788,CODE_MS=10*60*1000,PREFIX='JARVIS1-'
+const FILE='jarvis-bridge.json',MARK='jarvis_bridge_mark',PORT=8788,CODE_MS=10*60*1000,PREFIX='JARVIS1-',PER_ADDRESS=10
 const SCOPES=['customers:read','vehicles:read','calendar:read','intake:commit','operations:read']
 const sha=value=>crypto.createHash('sha256').update(value).digest('hex'),token=prefix=>prefix+crypto.randomBytes(12).toString('hex')
+// JARVIS przyjmuje tylko adresy sieci prywatnej (i Tailscale). Publiczny adres tego komputera nie ma po co być w kodzie.
+const PRIVATE=/^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|169\.254\.|127\.)/
 const HASH=/^[0-9a-f]{64}$/,KID=/^[A-Za-z0-9_-]{1,128}$/,PUBLIC=/^[A-Za-z0-9_-]{43}$/
 // Ten sam krótki odcisk widać w obu programach. Obejmuje oba klucze urządzenia.
 const checkOf=request=>sha(request.owner_public_key+'.'+request.key_sha256).slice(0,12).toUpperCase().match(/.{4}/g).join(' ')
@@ -15,9 +17,9 @@ const checkOf=request=>sha(request.owner_public_key+'.'+request.key_sha256).slic
  * dir: folder danych programu. seal/unseal: szyfrowanie klucza systemem (safeStorage); bez niego nie da się włączyć.
  * getPolicy(): kwoty dla nowych zleceń. getMinutes(): domyślna długość wizyty. addresses(): adresy tego komputera.
  */
-function createHost({dir,getDb,getPolicy,getMinutes,isCloudConfigured,seal,unseal,addresses,port=PORT,bind='0.0.0.0',now=Date.now,onChange=()=>{},onIntake=()=>{},onError=()=>{}}){
+function createHost({dir,getDb,getPolicy,getMinutes,isCloudConfigured,seal,unseal,addresses,port=PORT,bind='0.0.0.0',handshakeMs=5000,retryMs=5000,now=Date.now,onChange=()=>{},onIntake=()=>{},onError=()=>{}}){
  const file=path.join(dir,FILE)
- let state=null,server=null,ledger=null,pairing=null,timer=null,problem='',lastSeen=null,queue=Promise.resolve()
+ let state=null,server=null,ledger=null,pairing=null,timer=null,problem='',lastSeen=null,unsaved=false,queue=Promise.resolve()
 
  function load(){
   if(state)return state
@@ -30,7 +32,7 @@ function createHost({dir,getDb,getPolicy,getMinutes,isCloudConfigured,seal,unsea
  function save(change){
   const next={...load(),...change},temporary=file+'.tmp'
   fs.writeFileSync(temporary,JSON.stringify(next,null,1),{encoding:'utf8',mode:0o600});fs.renameSync(temporary,file)
-  state=next
+  state=next;unsaved=false
  }
 
  // ---------------------------------------------------------------- rozpoznanie odtworzonej bazy
@@ -69,14 +71,23 @@ function createHost({dir,getDb,getPolicy,getMinutes,isCloudConfigured,seal,unsea
   if(server)return
   ledger=createLedger(getDb());checkDatabase()
   if(!load().tls){const {cert,key}=createCertificate();save({tls:{cert,key:seal(key)}})}
+  let key
+  try{key=unseal(state.tls.key)}catch(error){throw Object.assign(error,{owner:'Windows nie odczytał klucza tego połączenia. Odłącz JARVIS-a i połącz go od nowa.'})}
   const handle=createBridge({getDb,getIntake:countingIntake,onError,now,pair:answerPairing,pairingOf:paired,
    getState:()=>({enabled:state.enabled,recovery:state.recovery,provider_id:state.provider_id,workshop_id:state.workshop_id,generation:state.generation,default_diagnostic_minutes:getMinutes()}),
    getDevices:()=>state.device?[{principal_id:state.device.principal_id,owner_id:state.owner_id,key_sha256:state.device.key_sha256,scopes:SCOPES,revoked:false}]:[],
    onSeen:()=>{lastSeen=now()}})
-  const next=https.createServer({cert:state.tls.cert,key:unseal(state.tls.key),minVersion:'TLSv1.2',headersTimeout:10000,requestTimeout:15000},(req,res)=>{
+  const next=https.createServer({cert:state.tls.cert,key,minVersion:'TLSv1.2',handshakeTimeout:handshakeMs,headersTimeout:10000,requestTimeout:15000,connectionsCheckingInterval:5000},(req,res)=>{
    handle(req,res).then(done=>{if(!done){res.writeHead(404);res.end()}}).catch(()=>res.destroy())
   })
   next.maxConnections=50;next.on('tlsClientError',()=>{})
+  // Jedno urządzenie w sieci nie może zająć wszystkich miejsc i odciąć JARVIS-a.
+  const from=new Map()
+  next.on('connection',socket=>{
+   const address=String(socket.remoteAddress||''),count=(from.get(address)||0)+1
+   from.set(address,count);socket.once('close',()=>{const left=from.get(address)-1;if(left)from.set(address,left);else from.delete(address)})
+   if(count>PER_ADDRESS)socket.destroy()
+  })
   await new Promise((resolve,reject)=>{next.once('error',reject);next.listen(port,bind,()=>{next.off('error',reject);resolve()})})
   next.on('error',error=>onError({name:'BridgeServer',code:String(error.code||'')}))
   server=next
@@ -92,8 +103,24 @@ function createHost({dir,getDb,getPolicy,getMinutes,isCloudConfigured,seal,unsea
   try{await listen()}
   catch(error){
    await close()
-   problem=error.code==='EADDRINUSE'?`Port ${port} jest zajęty przez inny program.`:'Nie udało się uruchomić połączenia z JARVIS-em.'
+   problem=error.code==='EADDRINUSE'?`Port ${port} jest zajęty przez inny program.`:error.owner||'Nie udało się uruchomić połączenia z JARVIS-em.'
    onError({name:String(error.name),code:String(error.code||'')});throw new Error(problem)
+  }
+ }
+
+ // Najpierw odebranie dostępu w pamięci i zamknięcie portu, potem plik: zajęty dysk nie może zostawić JARVIS-a połączonego.
+ async function turnOff(){
+  const had=!!load().device
+  dropPairing();state={...state,device:null,enabled:false};unsaved=true;lastSeen=null;problem=''
+  await close();saveOff(had)
+ }
+ function saveOff(had){
+  if(!unsaved)return
+  try{save({});problem=''}
+  catch(error){
+   onError({name:String(error.name),code:String(error.code||'')})
+   if(had)problem='JARVIS stracił dostęp, ale nie udało się tego zapisać na dysku. Program ponawia zapis. Nie zamykaj go, dopóki ten komunikat nie zniknie.'
+   setTimeout(()=>inTurn(async()=>saveOff(had)).catch(()=>{}),retryMs).unref?.()
   }
  }
 
@@ -102,7 +129,7 @@ function createHost({dir,getDb,getPolicy,getMinutes,isCloudConfigured,seal,unsea
  const live=()=>pairing&&now()<pairing.expires?pairing:null
  function expireLater(){
   clearTimeout(timer)
-  timer=setTimeout(()=>inTurn(async()=>{if(live())return;dropPairing();if(!state.device){save({enabled:false});await close()}}).catch(()=>{}),Math.max(0,pairing.expires-now())+50);timer.unref?.()
+  timer=setTimeout(()=>inTurn(async()=>{if(live())return;if(state.device)dropPairing();else await turnOff()}).catch(()=>{}),Math.max(0,pairing.expires-now())+50);timer.unref?.()
  }
  function answerPairing(body){
   const current=live(),given=Buffer.from(sha(String(body.code)),'hex')
@@ -121,11 +148,10 @@ function createHost({dir,getDb,getPolicy,getMinutes,isCloudConfigured,seal,unsea
   stop:()=>inTurn(async()=>{dropPairing();await close()}),
   pair:()=>inTurn(async()=>{
    if(load().device)throw new Error('JARVIS jest już połączony. Najpierw go odłącz.')
-   const {enabled}=state
-   save({enabled:true})
-   try{await turnOn()}catch(error){save({enabled});throw error}
-   dropPairing()
-   const code=crypto.randomBytes(16).toString('base64url'),at=addresses()
+   dropPairing();await close()
+   save({enabled:true,tls:null}) // nowy certyfikat przy każdym parowaniu: stary mógł zostać na innym koncie Windows
+   try{await turnOn()}catch(error){save({enabled:false});throw error}
+   const code=crypto.randomBytes(16).toString('base64url'),at=addresses().filter(address=>PRIVATE.test(address))
    const urls=[...new Set([...at,'127.0.0.1'])].slice(0,6).map(host=>`https://${host}:${server.address().port}`)
    pairing={code,expires:now()+CODE_MS,request:null,decision:null,text:PREFIX+Buffer.from(JSON.stringify({a:urls,f:fingerprint(state.tls.cert),c:code})).toString('base64url')}
    expireLater()
@@ -137,9 +163,9 @@ function createHost({dir,getDb,getPolicy,getMinutes,isCloudConfigured,seal,unsea
    current.decision='approved';current.expires=now()+CODE_MS;expireLater() // JARVIS musi zdążyć odebrać odpowiedź
   }),
   reject:()=>inTurn(async()=>{requireRequest().decision='rejected'}),
-  cancel:()=>inTurn(async()=>{dropPairing();if(!load().device){save({enabled:false});await close()}}),
+  cancel:()=>inTurn(async()=>{if(load().device)dropPairing();else await turnOff()}),
   setVoice:voice=>inTurn(async()=>{if(!load().device)throw new Error('JARVIS nie jest połączony.');save({device:{...state.device,voice:voice===true}})}),
-  disconnect:()=>inTurn(async()=>{dropPairing();load();save({device:null,enabled:false});lastSeen=null;problem='';await close()}),
+  disconnect:()=>inTurn(turnOff),
   // Właściciel sprawdził dane po odtworzeniu kopii. Nowa generacja unieważnia wszystko, co JARVIS zaczął wcześniej.
   recovered:()=>inTurn(async()=>{if(!load().recovery)return;ledger??=createLedger(getDb());save({recovery:false,generation:token('gen_')});renewMark()}),
   status(){

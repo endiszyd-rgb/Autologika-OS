@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict')
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 
 const verified=()=>({file:'synthetic.db',manifest:{verification:{quickCheck:'ok',foreignKeyErrors:0,sha256:'a'.repeat(64)}}})
-function fixture(prepareInstall){
+function fixture(prepareInstall,onInstallFailed){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'al-updater-safety-')),events={},scheduled=[]
  let quits=0,checks=0,throwOnQuit=false
  const auto={setFeedURL(){},on:(name,fn)=>{events[name]=fn},checkForUpdates:async()=>{checks++},quitAndInstall:()=>{if(throwOnQuit)throw new Error('installer failed');quits++}}
@@ -15,7 +15,7 @@ function fixture(prepareInstall){
   return require(id)
  },setTimeout:()=>({unref(){}}),setImmediate:fn=>scheduled.push(fn),console}
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../electron/updater.cjs'),'utf8'),sandbox)
- const api=module.exports;api.init({prepareInstall});events['update-downloaded']({version:'1.1.27'})
+ const api=module.exports;api.init({prepareInstall,onInstallFailed});events['update-downloaded']({version:'1.1.27'})
  return{api,events,scheduled,quits:()=>quits,checks:()=>checks,failQuit:()=>{throwOnQuit=true},cleanup:()=>fs.rmSync(dir,{recursive:true,force:true})}
 }
 
@@ -58,5 +58,15 @@ test('installer error reported as an event releases the guard; an unrelated erro
   assert.equal(f.api.getStatus().state,'DOWNLOADED');assert.equal(f.api.getStatus().canInstall,true)
   await f.api.check();assert.equal(f.checks(),1)
   const again=f.api.install();finish(verified());assert.equal((await again).ok,true);assert.equal(f.scheduled.length,2)
+ }finally{f.cleanup()}
+})
+
+test('what was stopped for the update is resumed after a failed backup and after a failed launch, not after a good start',async()=>{
+ let fail=true,resumed=0
+ const f=fixture(async()=>{if(fail)throw new Error('no disk space');return verified()},()=>{resumed++})
+ try{
+  await f.api.install();assert.equal(resumed,1)
+  fail=false;await f.api.install();f.scheduled[0]();assert.equal(resumed,1);assert.equal(f.quits(),1)
+  f.events.error(new Error('installer blocked'));assert.equal(resumed,2)
  }finally{f.cleanup()}
 })

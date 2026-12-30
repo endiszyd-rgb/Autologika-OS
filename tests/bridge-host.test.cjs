@@ -105,3 +105,41 @@ test('zajęty port i brak szyfrowania klucza dają zrozumiały błąd i nic nie 
  host=build({port:other.address().port});await assert.rejects(host.pair(),/zajęty/);assert.deepEqual([host.status().enabled,host.status().running],[false,false]);other.close()
  fs.rmSync(file,{force:true});host=build({seal:()=>{throw new Error('brak')}});await assert.rejects(host.pair(),/Nie udało się/);assert.equal(host.status().enabled,false)
 })
+async function lockedDisk(action){const real=fs.renameSync;fs.renameSync=()=>{throw Object.assign(new Error('zajęty'),{code:'EPERM'})};try{return await action()}finally{fs.renameSync=real}}
+const until=async ready=>{for(let i=0;i<100&&!ready();i++)await new Promise(done=>setTimeout(done,20));assert.ok(ready())}
+test('odłączenie odbiera dostęp także wtedy, gdy pliku nie da się zapisać, i samo ponawia zapis',async()=>{
+ host=build({retryMs:20});const item=await connect()
+ await lockedDisk(async()=>{
+  await host.disconnect();assert.deepEqual([host.status().state,host.status().running],['OFF',false]);assert.match(host.status().problem,/stracił dostęp/)
+  await assert.rejects(call('GET','/capabilities',undefined,{key:item.key}))
+ })
+ await until(()=>!host.status().problem);assert.equal(JSON.parse(fs.readFileSync(file)).device,null)
+})
+test('anulowanie zamyka port także wtedy, gdy pliku nie da się zapisać',async()=>{
+ await begin();await lockedDisk(()=>host.cancel());assert.deepEqual([host.status().state,host.status().running],['OFF',false])
+})
+test('każde parowanie ma nowy certyfikat, więc nieczytelny klucz nie blokuje na zawsze',async()=>{
+ await connect();const old=fingerprint(address.cert);await host.stop()
+ host=build({unseal:()=>{throw new Error('inne konto Windows')}});await assert.rejects(host.start(),/Odłącz JARVIS-a i połącz go od nowa/)
+ host=build();await host.disconnect();await connect();assert.notEqual(fingerprint(address.cert),old)
+ await host.disconnect();await begin();const first=fingerprint(address.cert);await begin();assert.notEqual(fingerprint(address.cert),first,'nowy kod przy działającym serwerze')
+})
+const silent=from=>new Promise(resolve=>{const socket=net.connect({port:Number(new URL(address.url).port),host:'127.0.0.1',localAddress:from});socket.on('error',()=>{}).on('connect',()=>resolve(socket)).on('close',()=>resolve(socket))})
+test('milczące połączenia z jednego adresu nie blokują JARVIS-a i same się kończą',async()=>{
+ host=build({handshakeMs:300});const item=await connect(),sockets=await Promise.all(Array.from({length:60},()=>silent('127.0.0.2')))
+ try{
+  assert.equal((await call('GET','/capabilities',undefined,{key:item.key})).status,200)
+  await until(()=>sockets.every(socket=>socket.closed))
+ }finally{sockets.forEach(socket=>socket.destroy())}
+})
+test('po nieudanym starcie połączenie można wznowić bez ponownego uruchamiania programu',async()=>{
+ const item=await connect(),port=Number(new URL(address.url).port);await host.stop()
+ const other=net.createServer();await new Promise(done=>other.listen(port,'127.0.0.1',done))
+ host=build({port});await assert.rejects(host.start(),/zajęty/);assert.deepEqual([host.status().state,host.status().running],['PAIRED',false])
+ await new Promise(done=>other.close(done));await host.start()
+ assert.deepEqual([host.status().running,host.status().problem],[true,'']);assert.equal((await call('GET','/capabilities',undefined,{key:item.key})).status,200)
+})
+test('kod zawiera tylko adresy sieci prywatnej',async()=>{
+ host=build({addresses:()=>['8.8.8.8','203.0.114.9','172.32.0.1','192.168.1.5','10.0.0.2','172.16.0.3','100.64.0.4']});await host.pair()
+ assert.deepEqual(opened().a.map(url=>new URL(url).hostname),['192.168.1.5','10.0.0.2','172.16.0.3','100.64.0.4','127.0.0.1'])
+})

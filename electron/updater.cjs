@@ -11,11 +11,11 @@ const stateFile = () => path.join(app.getPath('userData'),'updater-state.json')
 const logFile = () => path.join(app.getPath('userData'),'logs','updater.log')
 let autoUpdater=null
 let initialized=false
-let prepareInstall=null
+let prepareInstall=null,onInstallFailed=null
 let installing=false
 let launching=false
 // electron-updater zgłasza nieudany start instalatora zdarzeniem error, bez wyjątku.
-function launchFailed(error){installing=false;launching=false;log('ERROR',error);return notify({state:'DOWNLOADED',message:`Instalator nie wystartował: ${sanitize(error)}`,canCheck:true,canInstall:true})}
+function launchFailed(error){installing=false;launching=false;log('ERROR',error);onInstallFailed?.();return notify({state:'DOWNLOADED',message:`Instalator nie wystartował: ${sanitize(error)}`,canCheck:true,canInstall:true})}
 let status={state:'IDLE',currentVersion:'',availableVersion:'',channel:'STABLE',percent:0,lastChecked:'',releaseNotes:'',message:'',configured,canCheck:false,canDownload:false,canInstall:false}
 const currentVersion = () => app.isPackaged?app.getVersion():packageInfo.version
 
@@ -34,7 +34,7 @@ function unavailable(message){return notify({state:'IDLE',message,canCheck:false
 
 function init(options={}){
   if(initialized)return status
-  initialized=true;prepareInstall=options.prepareInstall||null
+  initialized=true;prepareInstall=options.prepareInstall||null;onInstallFailed=options.onInstallFailed||null
   const saved=readSavedState()
   status={...status,currentVersion:currentVersion(),lastChecked:saved.lastChecked||'',channel:saved.channel==='BETA'?'BETA':'STABLE'}
   if(!app.isPackaged)return unavailable('Aktualizacje są wyłączone w trybie developerskim.')
@@ -85,7 +85,7 @@ async function install(){
     notify({message:'Backup gotowy. Instalowanie aktualizacji…',canInstall:false})
     setImmediate(()=>{launching=true;try{autoUpdater.quitAndInstall(false,true)}catch(error){launchFailed(error)}})
     return{ok:true,backup}
-  }catch(error){installing=false;log('ERROR',error);notify({state:'DOWNLOADED',message:`Aktualizacja nie została zainstalowana: ${sanitize(error)}`,canCheck:true,canInstall:true});return{ok:false,error:sanitize(error)}}
+  }catch(error){installing=false;log('ERROR',error);onInstallFailed?.();notify({state:'DOWNLOADED',message:`Aktualizacja nie została zainstalowana: ${sanitize(error)}`,canCheck:true,canInstall:true});return{ok:false,error:sanitize(error)}}
 }
 
 function setChannel(channel){
