@@ -63,7 +63,7 @@ test('klient po telefonie i nazwie; kilku pasujących wraca jako lista, bez wybo
  assert.equal((await customers('phone','601000002')).matches[0].name,'Łukasz Próbny (Żółw Serwis)')
  const two=await customers('name','testowy  JAN');assert.equal(two.matches.length,2);assert.equal(two.truncated,false);assert.equal(new Set(two.matches.map(m=>m.ref)).size,2)
  assert.equal((await customers('name','lukasz zolw')).matches.length,1);assert.equal((await customers('name','nikt taki')).matches.length,0)
- assert.ok(!JSON.stringify(two).includes('600'),'pełny numer nie wychodzi')
+ assert.ok(!JSON.stringify(two.matches.map(({ref,...shown})=>shown)).includes('600'),'pełny numer nie wychodzi') // losowy ref może zawierać „600”
  await refused(400,'INVALID_INPUT','POST','/customers/search',{field:'phone',query:'12345'})
  await refused(400,'INVALID_INPUT','POST','/customers/search',{field:'name',query:'  a '})
 })
