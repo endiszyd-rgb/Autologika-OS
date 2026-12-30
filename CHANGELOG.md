@@ -1,3 +1,8 @@
+## Niewydane
+
+- Przygotowanie do współpracy z JARVIS-em: moduł odczytu klientów, aut i terminów. Nieaktywny, bez wpływu na działanie programu.
+- Przygotowanie do współpracy z JARVIS-em: przyjęcie auta (klient, auto, zlecenie i termin) zapisywane w całości albo wcale, dopiero po potwierdzeniu właściciela. Nieaktywne, bez wpływu na działanie programu.
+
 ## 1.1.28 — 2026-12-28
 
 - Szkody: poprawny odczyt kosztorysów Audatex i Eurotax. Każda pozycja i suma jest sprawdzana rachunkiem, a wątpliwe wiersze dostają oznaczenie „sprawdź”.
