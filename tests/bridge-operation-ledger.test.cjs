@@ -186,3 +186,41 @@ test('old experimental 2a layout fails closed, no migration or invented plan',()
  assert.equal(db.prepare('PRAGMA table_info(bridge_operations)').all().some(c=>c.name==='plan_json'),false);
  } finally {db.close();}
 });
+
+// RV-GPT-104-2B P1: SQLite can end the transaction by itself (disk full, I/O error) while
+// domain code swallows the error. The operation must never become COMMITTED outside it.
+for(const [name,sql] of [['ROLLBACK','ROLLBACK'],['ROLLBACK and a new BEGIN','ROLLBACK; BEGIN IMMEDIATE']])
+test('apply ending the transaction by '+name+' never reports COMMITTED',()=>memory((db,ledger)=>{
+ const p=makePreview(ledger),token=proof(p);
+ assert.throws(()=>commit(ledger,p,token,({plan})=>{const receipt=applyOrder(db,plan);db.exec(sql);return receipt;}),{code:'APPLY_ENDED_TRANSACTION'});
+ const after=ledger.status(ctx,p.operation_id);
+ assert.equal(after.state,'PREVIEWED'); assert.equal(after.receipt,null);
+ assert.equal(count(db,'synthetic_orders'),0);
+ assert.equal(count(db,'bridge_consumed_proofs'),0);
+ assert.equal(commit(ledger,p,token,({plan})=>applyOrder(db,plan)).state,'COMMITTED');
+ assert.equal(count(db,'synthetic_orders'),1);
+}));
+test('apply committing by itself is reported and cannot write twice',()=>memory((db,ledger)=>{
+ const p=makePreview(ledger);
+ assert.throws(()=>commit(ledger,p,proof(p),({plan})=>{const receipt=applyOrder(db,plan);db.exec('COMMIT');return receipt;}),{code:'APPLY_ENDED_TRANSACTION'});
+ assert.equal(ledger.status(ctx,p.operation_id).receipt,null);
+ assert.throws(()=>commit(ledger,p,proof(p),()=>assert.fail('second write ran')),/UNIQUE/);
+ assert.equal(count(db,'synthetic_orders'),1);
+}));
+// RV-GPT-104-2B P2: a preview nobody returns to must not keep customer data.
+test('new preview expires abandoned previews and drops their customer data',()=>{
+ const db=new DatabaseSync(':memory:'); createBusiness(db);
+ try {
+  let time=1000;
+  const ledger=createLedger(db,{clock:()=>time});
+  const stored=id=>({...db.prepare('SELECT state,plan_json FROM bridge_operations WHERE operation_id=?').get(id)});
+  const old=makePreview(ledger),done=makePreview(ledger),live=ledger.preview(ctx,structuredClone(example),1041);
+  commit(ledger,done,proof(done),({plan})=>applyOrder(db,plan));
+  time=1040;
+  ledger.preview(ctx,structuredClone(example),1100);
+  assert.deepEqual(stored(old.operation_id),{state:'EXPIRED',plan_json:null});
+  assert.equal(stored(live.operation_id).state,'PREVIEWED');
+  assert.notEqual(stored(live.operation_id).plan_json,null);
+  assert.equal(ledger.status(ctx,done.operation_id).state,'COMMITTED');
+ } finally {db.close();}
+});

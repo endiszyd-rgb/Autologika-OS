@@ -103,6 +103,8 @@ function createLedger(db, { clock = () => Math.floor(Date.now()/1000) } = {}) {
       return transaction(()=>{
         const n=now();
         if(!Number.isSafeInteger(expiresAt)||expiresAt<=n||expiresAt-n>300) fail('INVALID_EXPIRY');
+        // Previews nobody came back to must not keep customer data past their expiry.
+        db.prepare("UPDATE bridge_operations SET state='EXPIRED',plan_json=NULL WHERE state='PREVIEWED' AND expires_at<=?").run(n);
         const id=randomUUID();
         db.prepare("INSERT INTO bridge_operations (operation_id,binding,plan_sha256,expires_at,state,receipt,plan_json) VALUES (?,?,?,?,'PREVIEWED',NULL,?)").run(id,binding(ctx),hash,expiresAt,json);
         return {...view(row(id,ctx)),plan_sha256:hash,...stored};
@@ -128,6 +130,9 @@ function createLedger(db, { clock = () => Math.floor(Date.now()/1000) } = {}) {
         if(db.prepare('SELECT 1 FROM bridge_consumed_proofs WHERE proof_id=?').get(claims.proof_id)) fail('PROOF_REUSED');
         if(typeof apply!=='function'||types.isAsyncFunction(apply)||types.isGeneratorFunction(apply)) fail('INVALID_APPLY');
         db.prepare('INSERT INTO bridge_consumed_proofs VALUES (?,?)').run(claims.proof_id,id);
+        // A savepoint exists only inside this transaction: if it is gone, apply (or SQLite
+        // itself, e.g. on a full disk) ended the transaction and nothing may be marked COMMITTED.
+        db.exec('SAVEPOINT bridge_apply');
         const receipt=apply({plan:stored.plan,display:stored.display,operation_id:id,plan_sha256:hash});
         if(types.isPromise(receipt)) {
           // A rejected Promise from a misconfigured trusted callback must not create
@@ -135,6 +140,7 @@ function createLedger(db, { clock = () => Math.floor(Date.now()/1000) } = {}) {
           Promise.prototype.then.call(receipt,undefined,()=>{});
           fail('INVALID_RECEIPT');
         }
+        try { db.exec('RELEASE bridge_apply'); } catch { fail('APPLY_ENDED_TRANSACTION'); }
         const serialized=encodeObject(receipt,'INVALID_RECEIPT');
         if(serialized==='{}') fail('INVALID_RECEIPT');
         db.prepare("UPDATE bridge_operations SET state='COMMITTED',receipt=?,plan_json=NULL WHERE operation_id=?").run(serialized,id);
