@@ -48,6 +48,6 @@ Ponowienie tego samego żądania jest bezpieczne. `GET /bridge/v1/pairing` (Bear
 ## Ograniczenia
 
 - Jedno urządzenie naraz.
-- JARVIS trzyma klucze połączenia w swojej bazie bez szyfrowania, więc są też w jej kopiach. Kto ma taką kopię i dostęp do sieci warsztatu, może czytać klientów i zapisywać przyjęcia bez przycisku. Po zgubieniu kopii odłącz JARVIS-a w AutoLogice.
+- JARVIS szyfruje klucze połączenia, więc sama jego baza ani kopia nie wystarczą do połączenia. Nie chroni to przed programem na tym samym koncie Windows ani przed kimś, kto ma całą kartę Raspberry. Po zgubieniu komputera albo karty odłącz JARVIS-a w AutoLogice.
 - Nowe zlecenie dostaje kwoty domyślne formularza: limit diagnostyki 350 zł i stawkę z cennika.
 - Nie sprawdzono na prawdziwej bazie, z synchronizacją Supabase ani przez zaporę między dwoma komputerami.
