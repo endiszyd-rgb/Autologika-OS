@@ -1,6 +1,6 @@
 const {formatMoney}=require('../shared/money-format.cjs')
 const {withQuoteHistory}=require('./quote-history.cjs')
-const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, Notification, net, nativeImage, systemPreferences } = require('electron')
+const { app, BrowserWindow, ipcMain, dialog, shell, clipboard, Notification, net, nativeImage, systemPreferences, safeStorage } = require('electron')
 const path = require('path')
 const fs = require('fs')
 const http = require('http')
@@ -42,6 +42,7 @@ const { wholePartQuantity } = require('./part-quantity.cjs')
 const { approvalDecision, approvalEntry, assertApprovalPending, paymentEntry } = require('./financial-entry.cjs')
 const localAI = require('./local-ai.cjs')
 const { registerClaims } = require('./claims.cjs')
+const { createHost, bridgePolicy } = require('./bridge/host.cjs')
 const { mailDraft } = require('../shared/claims/mail.cjs')
 
 // Grafika: domyślnie akceleracja GPU (płynne animacje i przejścia). Tryb zgodności (renderowanie programowe)
@@ -111,7 +112,8 @@ app.whenReady().then(async()=>{
   try{ cloudSync.startAuto() }catch(e){ console.error('[cloud sync autostart]',e) }
   try{ await autoBackupDb() }catch(e){ console.error('[auto backup]',e) }
   try{ const cfg=loadRemoteConfig(); if(cfg.autoStart) await createMobileServer(cfg.port) }catch(e){ console.error('[mobile autostart]',e) }
-  updater.init({prepareInstall:prepareUpdateInstall})
+  try{ await jarvisBridge().start() }catch(e){ console.error('[jarvis bridge autostart]',e.message) }
+  updater.init({prepareInstall:prepareUpdateInstall,onInstallFailed:()=>jarvisBridge().start().catch(e=>console.error('[jarvis bridge resume]',e.message))})
   app.on('activate',()=>{if(BrowserWindow.getAllWindows().length===0)createWindow()})
 })
 app.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit()})
@@ -430,6 +432,33 @@ function createMobileServer(port=8787){
   })
 }
 function stopMobileServer(){return new Promise(resolve=>{if(!mobileServer){mobileServerPin=null;return resolve(mobileStatus())}const s=mobileServer;mobileServer=null;s.close(()=>{mobileServerPin=null;resolve(mobileStatus())})})}
+// Połączenie z JARVIS-em. Bez włączenia przez właściciela nie ma portu, kluczy ani tabel w bazie.
+let bridgeHost=null
+function jarvisBridge(){
+  if(bridgeHost)return bridgeHost
+  const secure=()=>{if(!safeStorage.isEncryptionAvailable())throw new Error('Windows nie udostępnia bezpiecznego schowka na klucze.')}
+  return bridgeHost=createHost({
+    dir:app.getPath('userData'),getDb,
+    seal:text=>{secure();return safeStorage.encryptString(text).toString('base64')},unseal:text=>{secure();return safeStorage.decryptString(Buffer.from(text,'base64'))},
+    addresses:()=>localIPv4().map(x=>x.address),
+    getMinutes:()=>getWorkshopLayout(getDb()).defaultAppointmentMinutes,
+    getPolicy:()=>bridgePolicy(readCatalogOverrides()),
+    isCloudConfigured:()=>{const s=cloudSync.status();return !!(s.configured&&s.loggedIn)},
+    onChange:()=>{for(const w of BrowserWindow.getAllWindows())if(!w.isDestroyed())w.webContents.send('jarvisBridge:changed')},
+    onIntake:()=>notifyDesktopSync('jarvis-intake'),
+    onError:item=>console.error('[jarvis bridge]',JSON.stringify(item))
+  })
+}
+const bridgeAction=action=>async(_e,value)=>{await action(jarvisBridge(),value);return jarvisBridge().status()}
+ipcMain.handle('jarvisBridge:status',()=>jarvisBridge().status())
+ipcMain.handle('jarvisBridge:pair',bridgeAction(host=>host.pair()))
+ipcMain.handle('jarvisBridge:approve',bridgeAction((host,value)=>host.approve(value)))
+ipcMain.handle('jarvisBridge:reject',bridgeAction(host=>host.reject()))
+ipcMain.handle('jarvisBridge:cancel',bridgeAction(host=>host.cancel()))
+ipcMain.handle('jarvisBridge:setVoice',bridgeAction((host,value)=>host.setVoice(value)))
+ipcMain.handle('jarvisBridge:retry',bridgeAction(host=>host.start()))
+ipcMain.handle('jarvisBridge:disconnect',bridgeAction(host=>host.disconnect()))
+ipcMain.handle('jarvisBridge:recovered',bridgeAction(host=>host.recovered()))
 ipcMain.handle('mobileServer:start',(_,port)=>createMobileServer(port))
 ipcMain.handle('mobileServer:stop',()=>stopMobileServer())
 ipcMain.handle('mobileServer:status',()=>mobileStatus())
@@ -877,6 +906,7 @@ async function prepareUpdateInstall({currentVersion,targetVersion}){
   for(let i=0;i<50&&cloudSync.status().running;i++)await new Promise(resolve=>setTimeout(resolve,100))
   if(cloudSync.status().running)throw new Error('Synchronizacja danych nadal trwa. Spróbuj ponownie za chwilę.')
   if(mobileServer)await stopMobileServer()
+  await jarvisBridge().stop()
   return createVersionBackup({currentVersion,targetVersion,kind:'BEFORE_UPDATE'})
 }
 

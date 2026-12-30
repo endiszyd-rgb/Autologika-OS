@@ -1,7 +1,9 @@
 ## Niewydane
 
-- Przygotowanie do współpracy z JARVIS-em: moduł odczytu klientów, aut i terminów. Nieaktywny, bez wpływu na działanie programu.
-- Przygotowanie do współpracy z JARVIS-em: przyjęcie auta (klient, auto, zlecenie i termin) zapisywane w całości albo wcale, dopiero po potwierdzeniu właściciela. Nieaktywne, bez wpływu na działanie programu.
+- Przygotowanie do współpracy z JARVIS-em: moduł odczytu klientów, aut i terminów. Działa dopiero po połączeniu JARVIS-a, bez wpływu na działanie programu.
+- Przygotowanie do współpracy z JARVIS-em: przyjęcie auta (klient, auto, zlecenie i termin) zapisywane w całości albo wcale, dopiero po potwierdzeniu właściciela. Działa dopiero po połączeniu JARVIS-a, bez wpływu na działanie programu.
+- JARVIS: w Ustawieniach można połączyć JARVIS-a z programem. Domyślnie wyłączone. Połączenie jest szyfrowane, nowe urządzenie zatwierdzasz po porównaniu odcisku, a odłączasz jednym przyciskiem. Zapis po samym głosowym „tak” włącza się osobno.
+- JARVIS: odłączenie działa także przy zablokowanym pliku ustawień, każde parowanie ma nowy certyfikat, a przerwane połączenie wznawia przycisk „Spróbuj ponownie”. Po nieudanej aktualizacji połączenie wraca samo.
 
 ## 1.1.28 — 2026-12-28
 
