@@ -159,4 +159,7 @@ test('spoza tego komputera tylko z szyfrowaniem',async()=>{
  const ask=async socket=>{let status,body;await server.bridge({method:'GET',url:'/bridge/v1/capabilities',headers:{authorization:'Bearer '+KEY},socket,complete:true},{writeHead:code=>{status=code},end:data=>{body=JSON.parse(data)}});return [status,body.code]}
  assert.deepEqual(await ask({remoteAddress:'192.168.1.20'}),[403,'FORBIDDEN']);assert.deepEqual(await ask({remoteAddress:'192.168.1.20',encrypted:true}),[200,undefined]);assert.deepEqual(await ask({remoteAddress:'::ffff:127.0.0.1'}),[200,undefined])
 })
-test('działająca aplikacja nie podłącza Bridge',()=>{for(const file of ['main.cjs','preload.cjs'])assert.ok(!/bridge\/|createBridge/.test(fs.readFileSync(path.join(__dirname,'..','electron',file),'utf8')))})
+test('aplikacja sięga do Bridge tylko przez host, który bez zgody właściciela nie otwiera portu',()=>{
+ const main=fs.readFileSync(path.join(__dirname,'..','electron','main.cjs'),'utf8')
+ assert.deepEqual(main.match(/require\('\.\/bridge\/[^']+'\)/g),["require('./bridge/host.cjs')"]);assert.ok(!main.includes('createBridge('))
+})

@@ -1,5 +1,5 @@
 // AutoLogika Bridge v1: odczyty (GPT-102) i przyjęcie auta (GPT-104). Kontrakt: docs/jarvis-bridge/contract-v1.openapi.json.
-// Tylko obsługa żądań: nic tu nie otwiera portu, a main.cjs tego modułu nie ładuje. Domyślnie odmowa.
+// Tylko obsługa żądań; port otwiera host.cjs, dopiero po włączeniu przez właściciela. Domyślnie odmowa.
 const crypto=require('node:crypto')
 const {strictJson}=require('./strict-json.cjs')
 const {BridgeError,searchCustomers,searchVehicles,calendarResources,checkSlot}=require('./reads.cjs')
@@ -27,6 +27,7 @@ const INTAKE_ROUTES={
  }},
  'GET /operations/':{scopes:['operations:read'],write:(intake,ctx,{id})=>({data:intake.status(ctx,id)})}
 }
+const PAIR_BODY={required:{contract_version:choice('1.0-draft'),code:short(64,16),kid:short(128),owner_public_key:short(64),key_sha256:short(64),device_label:short(60)}}
 function assertBody(value,{required,optional={}}){
  if(!value||typeof value!=='object'||Array.isArray(value))throw new BridgeError('INVALID_INPUT','Treść żądania ma być obiektem JSON.')
  for(const name of Object.keys(value))if(!Object.hasOwn(required,name)&&!Object.hasOwn(optional,name))throw new BridgeError('INVALID_INPUT','Nieznane pole w żądaniu.')
@@ -50,8 +51,9 @@ const loopback=address=>/^(?:127\.\d+\.\d+\.\d+|::1|::ffff:127\.\d+\.\d+\.\d+)$/
  * getState(): {enabled, recovery, provider_id, workshop_id, generation, default_diagnostic_minutes}; bez enabled===true odmowa.
  * getDevices(): [{principal_id, owner_id, key_sha256, scopes, revoked}]; sam klucz nie jest nigdzie zapisany.
  * getIntake(): createIntake() na bieżącym połączeniu z bazą. Bez niego Bridge tylko czyta.
+ * pair(body), pairingOf(): parowanie z host.cjs (docs/jarvis-bridge/pairing.md). Bez nich tych tras nie ma.
  */
-function createBridge({getDb,getState,getDevices,getIntake,onError=()=>{},now=Date.now,requestsPerMinute=120,failuresPerMinute=10}){
+function createBridge({getDb,getState,getDevices,getIntake,pair,pairingOf,onError=()=>{},onSeen=()=>{},now=Date.now,requestsPerMinute=120,failuresPerMinute=10}){
  const requests=limiter(requestsPerMinute,now),failures=limiter(failuresPerMinute,now)
 
  const unknownKey=()=>new BridgeError('UNAUTHENTICATED','Nieznany albo odwołany klucz urządzenia.')
@@ -93,7 +95,15 @@ function createBridge({getDb,getState,getDevices,getIntake,onError=()=>{},now=Da
   if(!req.socket.encrypted&&!loopback(req.socket.remoteAddress))throw new BridgeError('FORBIDDEN','Połączenie spoza tego komputera wymaga szyfrowania.')
   if(req.headers.origin!==undefined)throw new BridgeError('FORBIDDEN','Bridge nie obsługuje stron w przeglądarce.')
   currentState()
-  const device=authenticate(req),route=`${req.method} ${req.url.slice(BASE.length)}`
+  const route=`${req.method} ${req.url.slice(BASE.length)}`
+  if(pair&&route==='POST /pair'){
+   const address=String(req.socket.remoteAddress||'')
+   if(failures.full(address))throw new BridgeError('RATE_LIMITED','Za dużo nieudanych prób. Odczekaj minutę.',{retryable:true})
+   const body=await readBody(req,MAX_BODY);assertBody(body,PAIR_BODY);currentState()
+   try{return pair(body)}catch(error){if(error?.code==='UNAUTHENTICATED')failures.add(address);throw error}
+  }
+  const device=authenticate(req);onSeen()
+  if(pairingOf&&route==='GET /pairing')return {data:pairingOf()}
   if(route==='GET /capabilities'){
    const state=currentState()
    return {data:{contract_version:'1.0-draft',provider_id:state.provider_id,workshop_id:state.workshop_id,generation:state.generation,mode:device.scopes.includes('intake:commit')?'LAB':'READ_ONLY',capabilities:device.scopes,timezone:'Europe/Warsaw',default_diagnostic_minutes:state.default_diagnostic_minutes}}
