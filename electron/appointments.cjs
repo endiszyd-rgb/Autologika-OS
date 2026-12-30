@@ -71,10 +71,13 @@ function resourceAvailabilityIssues(db,{resource,start_at,end_at}){
  }
  return issues
 }
+// Jedyna reguła „czy zasób jest wolny”. Tylko czyta, więc korzysta z niej też Bridge (/calendar/check).
+function slotProblems(db,{id=null,start_at,end_at,resource}){
+ const conflicts=appointmentConflicts(db,{id,start_at,end_at,resourceId:resource.id}),capacity=Math.max(1,Number(resource.capacity)||1)
+ return {conflicts,capacity,capacityExceeded:conflicts.length>=capacity,availability:resourceAvailabilityIssues(db,{resource,start_at,end_at})}
+}
 function assertOrAuditConflict(db,{id=null,data,resource}){
- const conflicts=appointmentConflicts(db,{id,start_at:data.start_at,end_at:data.end_at,resourceId:resource.id})
- const capacity=Math.max(1,Number(resource.capacity)||1),capacityExceeded=conflicts.length>=capacity
- const availability=resourceAvailabilityIssues(db,{resource,start_at:data.start_at,end_at:data.end_at})
+ const {conflicts,capacity,capacityExceeded,availability}=slotProblems(db,{id,start_at:data.start_at,end_at:data.end_at,resource})
  if(!capacityExceeded&&!availability.length)return []
  const override=data.override_conflict===true&&String(data.override_reason||'').trim()&&String(data.override_actor||'').trim()
  if(!override){const reason=availability.length?availability[0].reason:`wykorzystuje już pełną pojemność (${capacity})`;throw new Error(`Zasób „${resource.name}” jest zajęty lub niedostępny: ${reason}. Zmień termin albo zapisz jawny wyjątek z uzasadnieniem.`)}
@@ -141,4 +144,4 @@ function updateResource(db,id,input={}){ensureResourceSchema(db);const current=d
 function listUnavailability(db,resourceId,from=null,to=null){ensureResourceSchema(db);let sql='SELECT * FROM resource_unavailability WHERE resource_id=?',args=[Number(resourceId)];if(from&&to){sql+=' AND datetime(start_at)<datetime(?) AND datetime(end_at)>datetime(?)';args.push(new Date(to).toISOString(),new Date(from).toISOString())}return db.prepare(sql+' ORDER BY start_at').all(...args)}
 function createUnavailability(db,input={}){ensureResourceSchema(db);const resourceId=Number(input.resource_id),resource=db.prepare('SELECT id FROM work_resources WHERE id=? AND active=1').get(resourceId),start=new Date(input.start_at),end=new Date(input.end_at);if(!resource)throw new Error('Wybierz istniejący zasób.');if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<=start)throw new Error('Podaj prawidłowy czas niedostępności.');const result=db.prepare('INSERT INTO resource_unavailability(resource_id,start_at,end_at,reason) VALUES (?,?,?,?)').run(resourceId,start.toISOString(),end.toISOString(),String(input.reason||'Niedostępny').trim());return{id:Number(result.lastInsertRowid)}}
 function removeUnavailability(db,id){ensureResourceSchema(db);const result=db.prepare('DELETE FROM resource_unavailability WHERE id=?').run(Number(id));if(!result.changes)throw new Error('Okres niedostępności już nie istnieje.');return true}
-module.exports={appointmentStatus,normalizeAppointment,listAppointments,createAppointment,updateAppointment,removeAppointment,appointmentConflicts,slotNeedsCheck,resourceAvailabilityIssues,listResources,createResource,updateResource,listUnavailability,createUnavailability,removeUnavailability}
+module.exports={appointmentStatus,normalizeAppointment,listAppointments,createAppointment,updateAppointment,removeAppointment,appointmentConflicts,slotNeedsCheck,resourceAvailabilityIssues,slotProblems,listResources,createResource,updateResource,listUnavailability,createUnavailability,removeUnavailability}
