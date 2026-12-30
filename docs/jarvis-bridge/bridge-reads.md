@@ -11,7 +11,7 @@ Implementacja części odczytowej kontraktu z `06d6182` (bez zmian w kontrakcie)
 | `electron/bridge/strict-json.cjs` | odrzucenie powtórzonych kluczy i niepoprawnego Unicode |
 | `electron/appointments.cjs` | wydzielone `slotProblems`: ta sama reguła dla terminarza i Bridge |
 
-Moduł **nie jest podłączony**: `main.cjs` go nie ładuje, nie ma trasy, ustawień ani kluczy. `capabilities` zgłasza `READ_ONLY`.
+Moduł **nie jest podłączony**: `main.cjs` go nie ładuje, nie ma trasy, ustawień ani kluczy. `capabilities` zgłasza `READ_ONLY`, dopóki nie podłączono przyjęcia auta (`intake.md`).
 
 ## Zasady
 
