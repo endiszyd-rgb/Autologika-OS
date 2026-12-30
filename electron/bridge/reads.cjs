@@ -4,7 +4,7 @@ const {plateKey,normalizedPlate,normalizedVin}=require('../record-editing.cjs')
 const {slotProblems}=require('../appointments.cjs')
 
 const MAX_MATCHES=20,MAX_RESOURCES=100,MAX_CONFLICTS=30
-class BridgeError extends Error{constructor(code,message,{retryable=false}={}){super(message);this.code=code;this.retryable=retryable}}
+class BridgeError extends Error{constructor(code,message,{retryable=false,details={}}={}){super(message);this.code=code;this.retryable=retryable;this.details=details}}
 const invalid=message=>new BridgeError('INVALID_INPUT',message)
 
 const text=value=>String(value??'').normalize('NFC').replace(/\s+/g,' ').trim()
@@ -93,4 +93,4 @@ function checkSlot(db,slot){
  return {available:!conflicts.length,conflicts:conflicts.slice(0,MAX_CONFLICTS)}
 }
 
-module.exports={BridgeError,searchCustomers,searchVehicles,calendarResources,checkSlot,instant,ref,cloudIdOf,phones,fold}
+module.exports={BridgeError,customerCandidate,vehicleCandidate,activeResources,resourceRef,text,cut,searchCustomers,searchVehicles,calendarResources,checkSlot,instant,ref,cloudIdOf,phones,fold}

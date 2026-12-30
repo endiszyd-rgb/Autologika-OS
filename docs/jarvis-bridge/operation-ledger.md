@@ -15,3 +15,10 @@ The ledger is **not wired to any HTTP route or desktop database**. It is tested 
 ## Evidence
 
 Node 24.24: `node --test tests/bridge-operation-ledger.test.cjs tests/bridge-owner-proof.test.cjs` — 73/73 PASS. Existing proof vectors 51 tests, 22 ledger tests including restart before commit, restart/replay, wrong hash/tenant, stored plan tampering, malformed canonical inputs, Promise/thenable/async defense, business-write rollback and retry; injections after proof insert, receipt update and just before COMMIT, original rollback error preservation, fail-closed old test schema. Actual Electron/better-sqlite3, real domain transaction, restore, HTTP and production NOT_RUN. No changes to application database schema.
+
+## Zmiany po recenzji RV-GPT-104-2B i dla 2c
+
+- Transakcja zakończona wewnątrz `apply` (także przez samo SQLite) daje `APPLY_ENDED_TRANSACTION`, nigdy `COMMITTED`. Wykrywa to SAVEPOINT założony przed `apply`.
+- Każdy nowy podgląd wygasza porzucone podglądy i usuwa z nich plan z danymi klienta.
+- Nowe kolumny rejestru: `policy_revision`, `intent_sha256` i `committed_at`. Starszy układ próbny nadal jest odrzucany bez migracji.
+- `status` zwraca plan i opis ważnego podglądu, a `recent` znajduje świeżo zapisane powtórzenie. Domenę opisuje [intake.md](intake.md).

@@ -1,48 +1,9 @@
 // GPT-102: odczyty Bridge v1 przez prawdziwe HTTP, na pełnym schemacie z getDb() i danych syntetycznych.
 // SQLite z node:sqlite zastępuje better-sqlite3; natywny Electron sprawdza się osobno.
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),os=require('node:os'),path=require('node:path'),Module=require('node:module')
-const {DatabaseSync}=require('node:sqlite')
-const profile=fs.mkdtempSync(path.join(os.tmpdir(),'autologika-bridge-'))
-class SQLite{
- constructor(file){this.db=new DatabaseSync(file);this.depth=0}
- prepare(sql){return this.db.prepare(sql)}
- exec(sql){this.db.exec(sql);return this}
- pragma(sql,{simple=false}={}){const rows=this.db.prepare('PRAGMA '+sql).all();return simple?Object.values(rows[0]||{})[0]:rows}
- transaction(fn){
-  const run=mode=>(...args)=>{const name='s'+this.depth;this.db.exec(this.depth?`SAVEPOINT ${name}`:`BEGIN ${mode}`);this.depth++;try{const value=fn(...args);this.depth--;this.db.exec(this.depth?`RELEASE ${name}`:'COMMIT');return value}catch(error){this.depth--;this.db.exec(this.depth?`ROLLBACK TO ${name};RELEASE ${name}`:'ROLLBACK');throw error}}
-  return Object.assign(run(''),{immediate:run('IMMEDIATE')})
- }
- close(){this.db.close()}
-}
-const stub=(id,exports)=>{const m=new Module(id);m.filename=id;m.loaded=true;m.exports=exports;require.cache[id]=m}
-stub(require.resolve('electron'),{app:{getPath:()=>profile,getVersion:()=>'0.0.0'}})
-stub(require.resolve('better-sqlite3'),SQLite)
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),path=require('node:path')
+const {profile,violations,spec}=require('./bridge-fixture.cjs')
 const {getDb}=require('../electron/db.cjs'),{createBridge,keyVerifier}=require('../electron/bridge/server.cjs'),{strictJson}=require('../electron/bridge/strict-json.cjs'),{instant}=require('../electron/bridge/reads.cjs')
 const {createCustomer,createVehicle}=require('../electron/record-editing.cjs'),{createAppointment,createResource,updateResource,createUnavailability}=require('../electron/appointments.cjs')
-
-const spec=JSON.parse(fs.readFileSync(path.join(__dirname,'..','docs','jarvis-bridge','contract-v1.openapi.json'),'utf8'))
-// Sprawdza tylko słowa kluczowe użyte w kontrakcie; nieznane słowo przerywa test, zamiast przejść po cichu.
-function violations(schema,value,at='$'){
- if(schema.$ref)return violations(spec.components.schemas[schema.$ref.split('/').pop()],value,at)
- const out=[],bad=what=>out.push(`${at}: ${what}`)
- for(const [word,rule] of Object.entries(schema)){
-  if(word==='type'){const ok={object:value&&typeof value==='object'&&!Array.isArray(value),array:Array.isArray(value),string:typeof value==='string',boolean:typeof value==='boolean',integer:Number.isInteger(value)}[rule];if(!ok){bad(rule);return out}}
-  else if(word==='const'){if(value!==rule)bad('const')}
-  else if(word==='enum'){if(!rule.includes(value))bad('enum')}
-  else if(word==='required'){for(const name of rule)if(!Object.hasOwn(value,name))bad('brak '+name)}
-  else if(word==='properties'){for(const [name,item] of Object.entries(rule))if(Object.hasOwn(value,name))out.push(...violations(item,value[name],`${at}.${name}`))}
-  else if(word==='additionalProperties'){assert.equal(rule,false);for(const name of Object.keys(value))if(!Object.hasOwn(schema.properties,name))bad('nadmiarowe '+name)}
-  else if(word==='items')value.forEach((item,i)=>out.push(...violations(rule,item,`${at}[${i}]`)))
-  else if(word==='minItems'||word==='maxItems'){if(word==='minItems'?value.length<rule:value.length>rule)bad(word)}
-  else if(word==='uniqueItems'){if(new Set(value).size!==value.length)bad(word)}
-  else if(word==='minLength'||word==='maxLength'){const size=Array.from(value).length;if(word==='minLength'?size<rule:size>rule)bad(word)}
-  else if(word==='minimum'||word==='maximum'){if(word==='minimum'?value<rule:value>rule)bad(word)}
-  else if(word==='pattern'){if(!new RegExp(rule,'u').test(value))bad(word)}
-  else if(word==='format'){if(rule==='uuid'&&!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value))bad(rule)}
-  else if(!['description','title'].includes(word))assert.fail('Nieobsługiwane słowo schematu: '+word)
- }
- return out
-}
 
 const KEY='k'.repeat(43),NARROW='n'.repeat(43),REVOKED='r'.repeat(43),ALL=['customers:read','vehicles:read','calendar:read','intake:commit','operations:read']
 let db,server,port,state,devices,clock,errors,limits={}

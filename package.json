@@ -16,6 +16,7 @@
     "test:pwa": "npm run build && node scripts/check-pwa-build.mjs && node scripts/run-pwa-browser-smoke.cjs",
     "test:layout": "npm run build && node scripts/run-electron-smoke.cjs ui-layout-audit.cjs",
     "test:claims": "npm run build && node scripts/run-electron-smoke.cjs claims-ui-smoke.cjs",
+    "test:bridge:native": "node scripts/run-bridge-native.cjs",
     "test:protocol": "node scripts/run-electron-smoke.cjs protocol-preview.cjs",
     "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
     "build": "vite build",

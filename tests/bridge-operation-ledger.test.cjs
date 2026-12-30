@@ -172,7 +172,7 @@ for(const fault of ['proof insert','receipt update','commit']) test('rollback in
 test('rollback failure preserves original transaction error',()=>{
  const original=new Error('original write failure');
  const calls=[];
- const db={exec(sql){calls.push(sql);if(sql==='ROLLBACK')throw new Error('rollback failure');},prepare(sql){if(sql==='PRAGMA table_info(bridge_operations)')return {all:()=>[{name:'plan_json'}]};throw original;}};
+ const db={exec(sql){calls.push(sql);if(sql==='ROLLBACK')throw new Error('rollback failure');},prepare(sql){if(sql==='PRAGMA table_info(bridge_operations)')return {all:()=>['plan_json','policy_revision','intent_sha256','committed_at'].map(name=>({name}))};throw original;}};
  const ledger=createLedger(db);
  assert.throws(()=>ledger.status({},'synthetic'),error=>error===original);
  assert.deepEqual(calls.slice(-2),['BEGIN IMMEDIATE','ROLLBACK']);
