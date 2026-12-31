@@ -1,4 +1,4 @@
-## Niewydane
+## 1.1.29 — 2026-12-31
 
 - Synchronizacja PC: po odtworzeniu starszej kopii bazy program sam pobiera z chmury wszystkie dane. Dotąd mógł pominąć zmiany zapisane po zrobieniu kopii. Po tej aktualizacji pierwsza synchronizacja też pobierze wszystko, jeden raz.
 
